@@ -8,7 +8,7 @@ import { LiaTelegramPlane } from "react-icons/lia"
 import { Input } from "@/components/ui/input"
 import { searchGroups } from "@/queries/groups"
 import type { ApiOutput } from "@/types"
-import { Glass } from "../glass"
+import { FloatingGlass, GLASS_LAYER } from "../glass"
 import { Spinner } from "../spinner"
 
 const PLATFORM_ICON = { tg: LiaTelegramPlane, wa: FaWhatsapp }
@@ -52,8 +52,9 @@ export function GroupSearch({ onSelect }: { onSelect?: (group: SearchGroup) => v
       />
 
       {query && (
-        <Glass className="absolute top-15 z-20 grid w-full overflow-hidden rounded-xl p-0">
-          <div className="max-h-70 overflow-y-auto">
+        <FloatingGlass layer={GLASS_LAYER.page} className="absolute top-15 z-20 grid w-full rounded-xl">
+          {/* The list clips the rows, not the glass: a clipped glass would lose its shadow */}
+          <div className="max-h-70 overflow-y-auto rounded-[inherit]">
             {results && results.count > 0 ? (
               results?.groups
                 .filter((g): g is SearchGroup => !!g.link)
@@ -97,7 +98,7 @@ export function GroupSearch({ onSelect }: { onSelect?: (group: SearchGroup) => v
               </div>
             )}
           </div>
-        </Glass>
+        </FloatingGlass>
       )}
     </div>
   )

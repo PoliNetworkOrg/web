@@ -4,7 +4,7 @@ import { AnimatePresence, MotionConfig, motion } from "motion/react"
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 import { FiMenu, FiX } from "react-icons/fi"
-import { Glass } from "@/components/glass"
+import { FloatingGlass, GLASS_LAYER } from "@/components/glass"
 import { cn } from "@/lib/utils"
 import { useRoutePathname } from "@/utils/use-route-pathname"
 import { headerMenuItems, isActiveHref } from "./constants"
@@ -38,86 +38,87 @@ export const MobileLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
   }, [mobileMenuOpen])
 
   return (
-    <Glass
-      ref={panelRef}
-      className={cn(
-        "fixed inset-x-6 top-(--nav-top) z-20 box-border rounded-[36px] px-6 py-5",
-        // The Figma frame is a full device screen, so its 56px offset includes the status bar, while the
-        // browser viewport already starts below it. Keep a small gap that grows toward the desktop's 40px,
-        // and fall back to the safe-area inset when the page is drawn under the status bar.
-        "[--nav-top:max(1rem,env(safe-area-inset-top))] sm:[--nav-top:max(1.5rem,env(safe-area-inset-top))] md:[--nav-top:max(2rem,env(safe-area-inset-top))]",
-        // Open, the panel covers the page: a stronger blur keeps the titles underneath from competing with the links
-        mobileMenuOpen && "backdrop-blur-xl"
-      )}
-      // Following any link, the current page and the logo included, closes the menu; so does tabbing out of it
-      onClick={(event) => (event.target as HTMLElement).closest("a") && close()}
-      onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && close()}
-    >
-      <div className={cn("flex w-full items-center", logoOnly ? "justify-center" : "justify-between")}>
-        <Logo />
-        {!logoOnly && (
-          <button
-            ref={toggleRef}
-            type="button"
-            onClick={() => setOpenOn(mobileMenuOpen ? null : pathname)}
-            className="-m-2 ml-auto rounded-full p-2 outline-none focus-visible:ring-2 focus-visible:ring-blue-secondary"
-            aria-label={mobileMenuOpen ? "Chiudi il menu" : "Apri il menu"}
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-menu"
-          >
-            {mobileMenuOpen ? (
-              <FiX size={24} className="text-text-primary" />
-            ) : (
-              <FiMenu size={24} className="text-text-primary" />
-            )}
-          </button>
+    // The ref is on a box around the glass (`contents`, out of the layout): the glass keeps its own on its element
+    <div ref={panelRef} className="contents">
+      <FloatingGlass
+        layer={GLASS_LAYER.chrome}
+        className={cn(
+          "fixed inset-x-6 top-(--nav-top) z-20 box-border rounded-[36px] px-6 py-5",
+          // The Figma frame is a full device screen, so its 56px offset includes the status bar, while the
+          // browser viewport already starts below it. Keep a small gap that grows toward the desktop's 40px,
+          // and fall back to the safe-area inset when the page is drawn under the status bar.
+          "[--nav-top:max(1rem,env(safe-area-inset-top))] sm:[--nav-top:max(1.5rem,env(safe-area-inset-top))] md:[--nav-top:max(2rem,env(safe-area-inset-top))]"
         )}
-      </div>
-
-      {/* The panel unfolds to the menu's height and folds back; with reduced motion it only fades */}
-      <MotionConfig reducedMotion="user">
-        <AnimatePresence initial={false}>
-          {mobileMenuOpen && (
-            <motion.nav
-              id="mobile-menu"
-              aria-label="Menu principale"
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1, transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] } }}
-              exit={{ height: 0, opacity: 0, transition: { duration: 0.2, ease: [0.22, 1, 0.36, 1] } }}
-              className="max-h-[calc(100dvh-var(--nav-top)*2-4.5rem)] overflow-y-auto overscroll-contain pb-1"
+        // Following any link, the current page and the logo included, closes the menu; so does tabbing out of it
+        onClick={(event) => (event.target as HTMLElement).closest("a") && close()}
+        onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && close()}
+      >
+        <div className={cn("flex w-full items-center", logoOnly ? "justify-center" : "justify-between")}>
+          <Logo />
+          {!logoOnly && (
+            <button
+              ref={toggleRef}
+              type="button"
+              onClick={() => setOpenOn(mobileMenuOpen ? null : pathname)}
+              className="-m-2 ml-auto rounded-full p-2 outline-none focus-visible:ring-2 focus-visible:ring-blue-secondary"
+              aria-label={mobileMenuOpen ? "Chiudi il menu" : "Apri il menu"}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-menu"
             >
-              {headerMenuItems.map((item) => (
-                <div key={item.title} className="mt-5">
-                  <p className="typo-title-medium text-text-secondary">{item.title}</p>
-                  {"menu" in item && item.menu && (
-                    <ul className="mt-1 flex flex-col">
-                      {item.menu.map((subItem) => {
-                        const active = isActiveHref(pathname, subItem.href)
-                        const Icon = subItem.icon
-                        return (
-                          <li key={subItem.title}>
-                            <Link
-                              href={subItem.href}
-                              aria-current={active ? "page" : undefined}
-                              className={cn(
-                                "typo-body-large flex min-h-10 items-center justify-between gap-2 rounded-md text-text-primary decoration-1 decoration-blue-secondary underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-blue-secondary",
-                                active && "underline"
-                              )}
-                            >
-                              {subItem.title}
-                              <Icon size={18} className="text-text-secondary" aria-hidden />
-                            </Link>
-                          </li>
-                        )
-                      })}
-                    </ul>
-                  )}
-                </div>
-              ))}
-            </motion.nav>
+              {mobileMenuOpen ? (
+                <FiX size={24} className="text-text-primary" />
+              ) : (
+                <FiMenu size={24} className="text-text-primary" />
+              )}
+            </button>
           )}
-        </AnimatePresence>
-      </MotionConfig>
-    </Glass>
+        </div>
+
+        {/* The panel unfolds to the menu's height and folds back; with reduced motion it only fades */}
+        <MotionConfig reducedMotion="user">
+          <AnimatePresence initial={false}>
+            {mobileMenuOpen && (
+              <motion.nav
+                id="mobile-menu"
+                aria-label="Menu principale"
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1, transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] } }}
+                exit={{ height: 0, opacity: 0, transition: { duration: 0.2, ease: [0.22, 1, 0.36, 1] } }}
+                className="max-h-[calc(100dvh-var(--nav-top)*2-4.5rem)] overflow-y-auto overscroll-contain pb-1"
+              >
+                {headerMenuItems.map((item) => (
+                  <div key={item.title} className="mt-5">
+                    <p className="typo-title-medium text-text-secondary">{item.title}</p>
+                    {"menu" in item && item.menu && (
+                      <ul className="mt-1 flex flex-col">
+                        {item.menu.map((subItem) => {
+                          const active = isActiveHref(pathname, subItem.href)
+                          const Icon = subItem.icon
+                          return (
+                            <li key={subItem.title}>
+                              <Link
+                                href={subItem.href}
+                                aria-current={active ? "page" : undefined}
+                                className={cn(
+                                  "typo-body-large flex min-h-10 items-center justify-between gap-2 rounded-md text-text-primary decoration-1 decoration-blue-secondary underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-blue-secondary",
+                                  active && "underline"
+                                )}
+                              >
+                                {subItem.title}
+                                <Icon size={18} className="text-text-secondary" aria-hidden />
+                              </Link>
+                            </li>
+                          )
+                        })}
+                      </ul>
+                    )}
+                  </div>
+                ))}
+              </motion.nav>
+            )}
+          </AnimatePresence>
+        </MotionConfig>
+      </FloatingGlass>
+    </div>
   )
 }

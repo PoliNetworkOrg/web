@@ -40,7 +40,7 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
   }, [])
 
   return (
-    <Glass className="flex h-[calc(100svh-184px)] min-h-120 flex-col gap-4 rounded-rectangles border-white/50 bg-background-blur p-3 sm:h-[calc(100svh-200px)] sm:p-6">
+    <Glass className="flex h-[calc(100svh-184px)] min-h-120 flex-col gap-4 rounded-rectangles p-3 sm:h-[calc(100svh-200px)] sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 flex-1 basis-full items-center gap-3 sm:basis-auto">
           <Button asChild variant="glass" size="icon-lg" className="size-11">

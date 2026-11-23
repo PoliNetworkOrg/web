@@ -1,6 +1,7 @@
 import { Background } from "@/components/background"
 import { ConditionalFooter } from "@/components/conditional-footer"
 import { Footer } from "@/components/footer"
+import { GlassRoot } from "@/components/glass"
 import { Header } from "@/components/header/header"
 import { ThemeProvider } from "@/components/theme-provider"
 import "@/styles/globals.css"
@@ -77,15 +78,17 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           // storageKey="polinetwork_darkmode_temp" // TODO: enable when dark mode design is ready
           disableTransitionOnChange
         >
-          {/* Outside the page wrapper: inside it, Chromium did not blur the content behind the fixed header's glass */}
-          <Header />
-          <div className="relative isolate flex min-h-screen w-full flex-col items-center justify-start overflow-clip">
-            <Background />
-            {children}
-            <ConditionalFooter>
-              <Footer />
-            </ConditionalFooter>
-          </div>
+          <GlassRoot>
+            {/* Outside the page wrapper: inside it, Chromium did not blur the content behind the fixed header's glass */}
+            <Header />
+            <div className="relative isolate flex min-h-screen w-full flex-col items-center justify-start overflow-clip">
+              <Background />
+              {children}
+              <ConditionalFooter>
+                <Footer />
+              </ConditionalFooter>
+            </div>
+          </GlassRoot>
         </ThemeProvider>
       </body>
     </html>

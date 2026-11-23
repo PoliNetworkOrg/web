@@ -11,7 +11,7 @@ const teamNames = new Intl.ListFormat("it").format(teamLeads.map((lead) => lead.
 const CHART_LABEL = `Il Direttivo coordina i Capi admin e il Team Growth. I Capi admin coordinano gli Admin. Il Team Growth coordina i team lead ${teamNames}, con i rispettivi membri.`
 
 // Nodes are not links, so they have no hover state
-const tileClassName = "rounded-rectangles border-white/50 bg-background-blur text-text-primary"
+const tileClassName = "rounded-rectangles text-text-primary"
 
 /** `fill` stretches the node to its column instead of sizing it by its label. */
 function Node({ icon, label, fill = false }: { icon: IconType; label: string; fill?: boolean }) {

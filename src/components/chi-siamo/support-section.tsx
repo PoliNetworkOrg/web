@@ -14,7 +14,7 @@ export function SupportSection() {
   return (
     // `id`: the footer's 5x1000 card links here
     <section id="sostienici" className={`${CONTAINER} scroll-mt-40`}>
-      <Glass className="relative grid gap-10 overflow-hidden rounded-rectangles border-white/60 bg-background-blur p-6 sm:p-10 lg:grid-cols-2 lg:gap-16 lg:p-14">
+      <Glass className="relative grid gap-10 overflow-hidden rounded-rectangles p-6 sm:p-10 lg:grid-cols-2 lg:gap-16 lg:p-14">
         {/* A soft blue glow behind the figure, so the panel doesn't read as one more flat card */}
         <div
           aria-hidden

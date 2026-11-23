@@ -32,7 +32,7 @@ export function PathSection() {
                 "after:-bottom-10 after:absolute after:top-21 after:left-10.25 after:w-0.5 after:bg-blue-primary/40 after:content-[''] lg:after:top-10.25 lg:after:bottom-auto lg:after:left-[calc(50%+2.625rem)] lg:after:h-0.5 lg:after:w-[calc(100%-3.75rem)]"
             )}
           >
-            <Glass className="flex size-21 shrink-0 items-center justify-center rounded-rectangles border-white/50 bg-background-blur p-0">
+            <Glass className="flex size-21 shrink-0 items-center justify-center rounded-rectangles p-0">
               <GradientIcon icon={step.icon} className="size-14" />
             </Glass>
             <div className="flex flex-col gap-2 pt-2 lg:pt-0">

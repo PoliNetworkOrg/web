@@ -2,7 +2,7 @@ import * as SelectPrimitive from "@radix-ui/react-select"
 import type * as React from "react"
 import { FiChevronDown, FiChevronUp } from "react-icons/fi"
 import { cn } from "@/lib/utils"
-import { Glass } from "../glass"
+import { FloatingGlass, GLASS_LAYER, Glass } from "../glass"
 
 function Select(props: React.ComponentProps<typeof SelectPrimitive.Root>) {
   return <SelectPrimitive.Root data-slot="select" {...props} />
@@ -33,25 +33,31 @@ function SelectTrigger({
   const paddingClass = size === "sm" ? "px-4 py-2" : "px-5 py-2.5"
 
   return (
-    <SelectPrimitive.Trigger data-slot="select-trigger" data-size={size} asChild {...props}>
-      <Glass
-        className={cn(
-          "group inline-flex items-center justify-center gap-1.5",
-          paddingClass,
-          "rounded-buttonsM",
-          "border border-white/50 bg-background-blur",
-          // A clear hover and open state, like the accordions and course rows: the bare glass gave no feedback
-          "outline-none transition-colors duration-200 hover:border-white hover:bg-white/70 focus-visible:ring-2 focus-visible:ring-blue-secondary data-[state=open]:bg-white/70",
-          "typo-body-medium text-text-primary",
-          "disabled:cursor-not-allowed disabled:opacity-50",
-          className
-        )}
-      >
-        {children}
-        <SelectPrimitive.Icon asChild>
-          <FiChevronDown className="h-4 w-4 text-text-primary transition-transform duration-300 group-data-[state=open]:rotate-180" />
-        </SelectPrimitive.Icon>
+    <SelectPrimitive.Trigger
+      data-slot="select-trigger"
+      data-size={size}
+      className={cn(
+        "group relative isolate inline-flex items-center justify-center gap-1.5",
+        paddingClass,
+        "rounded-buttonsM",
+        "outline-none focus-visible:ring-2 focus-visible:ring-blue-secondary",
+        "typo-body-medium text-text-primary",
+        "disabled:cursor-not-allowed disabled:opacity-50",
+        className
+      )}
+      {...props}
+    >
+      {/* The glass is a layer behind the label, not the trigger itself: Radix gives its trigger a ref, which would
+          replace the glass's own */}
+      <Glass className="-z-1 pointer-events-none absolute inset-0 rounded-[inherit] p-0">
+        {/* A clear hover and open state, like the accordions and course rows: the bare glass gave no feedback. Over the
+            glass's tint, under the label */}
+        <span className="absolute inset-0 rounded-[inherit] transition-colors duration-200 group-hover:bg-white/60 group-data-[state=open]:bg-white/60" />
       </Glass>
+      {children}
+      <SelectPrimitive.Icon asChild>
+        <FiChevronDown className="h-4 w-4 text-text-primary transition-transform duration-300 group-data-[state=open]:rotate-180" />
+      </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   )
 }
@@ -76,10 +82,8 @@ function SelectContent({
           "data-[side=bottom]:slide-in-from-top-2 data-[side=top]:slide-in-from-bottom-2",
           "data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2",
 
-          "relative z-50 max-h-(--radix-select-content-available-height)",
-          "origin-(--radix-select-content-transform-origin) overflow-y-auto overflow-x-hidden",
-          "rounded-rectangles border border-white/40",
-          "bg-background-blur shadow-lg backdrop-blur-xl",
+          "relative z-50 flex max-h-(--radix-select-content-available-height) flex-col",
+          "origin-(--radix-select-content-transform-origin)",
           "text-text-primary",
           className
         )}
@@ -87,17 +91,24 @@ function SelectContent({
         align={align}
         {...props}
       >
-        <SelectScrollUpButton />
-        <SelectPrimitive.Viewport
-          className={cn(
-            // il menu matcha la larghezza del trigger
-            "p-1",
-            position === "popper" && "h-(--radix-select-trigger-height) w-(--radix-select-trigger-width) scroll-my-1"
-          )}
-        >
-          {children}
-        </SelectPrimitive.Viewport>
-        <SelectScrollDownButton />
+        {/* Opens over the page and the header: 3D glass, on the layer above the header's */}
+        <FloatingGlass layer={GLASS_LAYER.overlay} className="flex min-h-0 flex-1 flex-col rounded-rectangles">
+          {/* Clips the list to the corners, inside the glass: a clipped glass would lose its shadow */}
+          <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[inherit]">
+            <SelectScrollUpButton />
+            <SelectPrimitive.Viewport
+              className={cn(
+                // il menu matcha la larghezza del trigger
+                "p-1",
+                position === "popper" &&
+                  "h-(--radix-select-trigger-height) w-(--radix-select-trigger-width) scroll-my-1"
+              )}
+            >
+              {children}
+            </SelectPrimitive.Viewport>
+            <SelectScrollDownButton />
+          </div>
+        </FloatingGlass>
       </SelectPrimitive.Content>
     </SelectPrimitive.Portal>
   )
