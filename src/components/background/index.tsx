@@ -5,6 +5,7 @@ import { hasFooter } from "@/utils/footer-routes"
 import { useRoutePathname } from "@/utils/use-route-pathname"
 import { animateScene } from "./animate"
 import { LOOPER_ASPECT, Looper, loadLooperLine, looperLine } from "./looper"
+import { MEASURE_SCRIPT, measureScene } from "./measure"
 import { figmaScene, type SceneShape, sceneSegment } from "./scene"
 
 /** Where the background moves: wide screens with a mouse, and no request to reduce motion */
@@ -62,33 +63,22 @@ function Scene({ pathname, footer, shared }: { pathname: string; footer: boolean
     session.navigated = true
   }, [])
 
-  // a layout effect, so the shapes are placed by the measured footer before the new page is painted
+  // a layout effect, so the shapes are placed by the measured footer before the new page is painted. On the first
+  // page the inline script (`SceneMeasure`) already measured it before the first paint: this finds the same values.
   useLayoutEffect(() => {
     const el = ref.current
-    const page = el?.parentElement
-    if (!el || !page) return
-    // the width the content height was frozen at: a resized window lays the page out again, so it is measured again
-    const footerEl = footer ? page.querySelector<HTMLElement>(":scope > footer") : null
-    let frozenWidth: number | undefined
+    if (!el) return
     const measure = () => {
-      // the region from the top of the footer to the end of the page, which Figma's footer shapes are spread over
-      if (footerEl) el.style.setProperty("--bg-footer", `${el.offsetHeight - footerEl.offsetTop}px`)
-      else el.style.removeProperty("--bg-footer")
-      if ((shared || pathname === "/storia") && frozenWidth !== el.offsetWidth) {
-        frozenWidth = el.offsetWidth
-        el.style.setProperty("--bg-content", `${footerEl ? footerEl.offsetTop : el.offsetHeight}px`)
-        if (pathname === "/storia") el.style.setProperty("--bg-page", `${el.offsetHeight}px`)
-      }
-      if (fixedShapes) return
-      const segment = Number.parseFloat(getComputedStyle(el).getPropertyValue("--bg-segment"))
-      setSegments(Math.max(1, Math.ceil(el.offsetHeight / segment)))
+      const count = measureScene(el)
+      if (!fixedShapes && count) setSegments(count)
     }
     measure()
     const observer = new ResizeObserver(measure)
     observer.observe(el)
+    const footerEl = footer ? el.parentElement?.querySelector<HTMLElement>(":scope > footer") : null
     if (footerEl) observer.observe(footerEl)
     return () => observer.disconnect()
-  }, [shared, pathname, fixedShapes, footer])
+  }, [fixedShapes, footer])
 
   useEffect(() => {
     const media = matchMedia(ANIMATED_MEDIA)
@@ -127,6 +117,8 @@ function Scene({ pathname, footer, shared }: { pathname: string; footer: boolean
         aria-hidden
         data-scene={pathname}
         data-footer={footer ? undefined : "none"}
+        data-freeze={shared || pathname === "/storia" ? "" : undefined}
+        data-page={pathname === "/storia" ? "" : undefined}
         className={cn(
           "shape-scene -z-10 pointer-events-none absolute inset-0 overflow-clip",
           fadeIn && "[animation-duration:0.6s] motion-safe:animate-fade-in"
@@ -174,4 +166,14 @@ function SceneItem({ shape, animated }: { shape: SceneShape; animated: boolean }
       </div>
     </div>
   )
+}
+
+/**
+ * Placed after the footer in the page wrapper: measures the page as soon as it is parsed, so the first paint already
+ * has the background in place (the shapes placed by the footer's height or the content's moved when the page hydrated).
+ * Only the server's HTML runs it; React keeps it as it is when hydrating.
+ */
+export function SceneMeasure() {
+  // biome-ignore lint/security/noDangerouslySetInnerHtml: our own code, not content
+  return <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: MEASURE_SCRIPT }} />
 }

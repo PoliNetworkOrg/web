@@ -23,4 +23,16 @@
   &[data-footer="none"] {
     --bg-footer: 0px;
   }
+
+  /*
+   * Hidden until the page has been measured (see `measureScene`): a long page is painted while it is still being
+   * read, and its shapes, placed by the page's height, would jump once it is complete.
+   */
+  &:not([data-measured]) {
+    visibility: hidden;
+  }
+
+  &[data-measured="parse"] {
+    animation: fade-in 300ms ease-out;
+  }
 }

@@ -3,7 +3,7 @@ import { type ReactNode, useEffect } from "react"
 import dmSans from "@/assets/fonts/dm-sans-latin.woff2?url"
 import poppins from "@/assets/fonts/poppins-400-latin.woff2?url"
 import redHatText from "@/assets/fonts/red-hat-text-latin.woff2?url"
-import { Background } from "@/components/background"
+import { Background, SceneMeasure } from "@/components/background"
 import { ConditionalFooter } from "@/components/conditional-footer"
 import { Footer } from "@/components/footer"
 import { Header } from "@/components/header/header"
@@ -88,6 +88,7 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
             <ConditionalFooter>
               <Footer />
             </ConditionalFooter>
+            <SceneMeasure />
           </div>
         </ThemeProvider>
         <Scripts />

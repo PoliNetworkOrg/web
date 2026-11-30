@@ -1,10 +1,10 @@
-import { type AnimationPlaybackControls, animate, useReducedMotion } from "motion/react"
 import { useEffect, useRef } from "react"
 import TabsNavigation from "@/components/tabs"
 import { Tabs } from "@/components/tabs/tabs"
 import { TabsContent } from "@/components/tabs/tabs-content"
 import { type Area, formatPeriod, type Term } from "@/lib/people"
 import { cn } from "@/lib/utils"
+import { useReducedMotion } from "@/utils/motion"
 
 const SCHOOLS = [
   { value: "ingegneria", label: "Ingegneria" },
@@ -69,7 +69,7 @@ function CourseCard({ course }: { course: Area }) {
   )
 }
 
-const EASE = [0.22, 1, 0.36, 1] as const
+const EASE = "cubic-bezier(0.22, 1, 0.36, 1)"
 
 /**
  * Courses by school, one tab each. Engineering alone is twenty courses and the other schools a handful, so switching
@@ -83,7 +83,7 @@ export function CourseAdmins({ courses }: { courses: Area[] }) {
   const content = useRef<HTMLDivElement>(null)
   /** From a switch until the box has reached the new panel's height */
   const switching = useRef(false)
-  const running = useRef<AnimationPlaybackControls | null>(null)
+  const running = useRef<Animation | null>(null)
   const fallback = useRef<number | undefined>(undefined)
   // Back to the content's own height, so a resized window or a reflow never leaves it stuck
   const release = useRef(() => {
@@ -103,18 +103,28 @@ export function CourseAdmins({ courses }: { courses: Area[] }) {
       // From wherever the box is, mid-animation too: a quick second switch carries on from there
       const start = el.offsetHeight
       const end = inner.offsetHeight
-      running.current?.stop()
-      const controls = animate(el, { height: [start, end] }, { duration: 0.38, ease: EASE })
-      running.current = controls
-      controls.finished.then(() => {
-        // A later switch owns the box now
-        if (running.current === controls) release()
+      running.current?.cancel()
+      // `fill` holds the end height until `release` hands the box back to its content
+      const animation = el.animate([{ height: `${start}px` }, { height: `${end}px` }], {
+        duration: 380,
+        easing: EASE,
+        fill: "forwards",
       })
+      running.current = animation
+      animation.finished.then(
+        () => {
+          // A later switch owns the box now
+          if (running.current !== animation) return
+          animation.cancel()
+          release()
+        },
+        () => undefined
+      )
     })
     observer.observe(inner)
     return () => {
       observer.disconnect()
-      running.current?.stop()
+      running.current?.cancel()
       window.clearTimeout(fallback.current)
     }
   }, [release])
@@ -127,7 +137,7 @@ export function CourseAdmins({ courses }: { courses: Area[] }) {
         if (!el || reduceMotion) return
         // Held at the height it has now until the new panel is in place: read before stopping a running animation
         const height = el.offsetHeight
-        running.current?.stop()
+        running.current?.cancel()
         running.current = null
         el.style.height = `${height}px`
         el.style.overflow = "hidden"

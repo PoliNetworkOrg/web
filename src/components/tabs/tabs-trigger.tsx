@@ -1,9 +1,52 @@
 import * as TabsPrimitive from "@radix-ui/react-tabs"
-import { motion } from "motion/react"
 import type * as React from "react"
+import { useLayoutEffect, useRef } from "react"
 
 import { cn } from "@/lib/utils"
 import { useTabsState } from "./tabs"
+
+const REDUCE = "(prefers-reduced-motion: reduce)"
+
+/**
+ * The active tab's fill. Mounted in the new tab, it starts drawn over the previous one and slides into place (FLIP,
+ * on the compositor: only `transform` moves).
+ */
+function ActivePill({ pill }: { pill: React.RefObject<DOMRect | null> }) {
+  const ref = useRef<HTMLSpanElement>(null)
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const to = el.getBoundingClientRect()
+    const from = pill.current
+    pill.current = to
+    if (!from || !to.width || !to.height || matchMedia(REDUCE).matches) return
+    const dx = from.left - to.left
+    const dy = from.top - to.top
+    if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return
+    el.animate(
+      [
+        {
+          transform: `translate(${dx}px, ${dy}px) scale(${from.width / to.width}, ${from.height / to.height})`,
+        },
+        { transform: "none" },
+      ],
+      // A soft spring: slight overshoot, then settles
+      {
+        duration: 450,
+        easing:
+          "linear(0, 0.13 6%, 0.45 15%, 0.8 26%, 0.98 36%, 1.04 44%, 1.05 50%, 1.03 60%, 1.005 75%, 0.998 85%, 1)",
+      }
+    )
+  }, [pill])
+  // Leaving: the next pill reads where this one ended, mid-slide too
+  useLayoutEffect(
+    () => () => {
+      if (ref.current) pill.current = ref.current.getBoundingClientRect()
+    },
+    [pill]
+  )
+  return <span ref={ref} aria-hidden className="-z-10 absolute inset-0 origin-top-left rounded-xl bg-blue-tertiary" />
+}
 
 export function TabsTrigger({ className, children, ...props }: React.ComponentProps<typeof TabsPrimitive.Trigger>) {
   const tabs = useTabsState()
@@ -22,14 +65,7 @@ export function TabsTrigger({ className, children, ...props }: React.ComponentPr
       {...props}
     >
       {/* The active fill slides from the previous tab to the new one */}
-      {active && tabs && (
-        <motion.span
-          layoutId={tabs.layoutId}
-          aria-hidden
-          className="-z-10 absolute inset-0 rounded-xl bg-blue-tertiary"
-          transition={{ type: "spring", bounce: 0.15, duration: 0.45 }}
-        />
-      )}
+      {active && tabs && <ActivePill pill={tabs.pill} />}
       {children}
     </TabsPrimitive.Trigger>
   )

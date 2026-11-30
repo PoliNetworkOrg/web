@@ -32,6 +32,15 @@
   animation: ui-enter 420ms var(--ease-ui-out) backwards;
 }
 
+/* A tab's panel rising in when picked; with reduced motion it only fades */
+@utility animate-tab-enter {
+  animation: ui-enter 350ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  @media (prefers-reduced-motion: no-preference) {
+    --enter-offset: 12px;
+  }
+}
+
 @utility animate-content-enter {
   --enter-opacity: 0.7;
   animation: ui-enter 200ms var(--ease-ui-out);
@@ -221,4 +230,44 @@
 
 @utility animate-fade-out {
   animation: fade-out 0.15s ease-in forwards;
+}
+
+/*
+  The chat on /storia: hidden until the list is in view, then each message pops in 0.5s after the previous one with a
+  slight overshoot. With reduced motion they only fade in.
+*/
+@keyframes chat-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.9);
+  }
+}
+
+@keyframes chat-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.chat-reveal > li {
+  opacity: 0;
+}
+
+.chat-reveal[data-shown] > li {
+  opacity: 1;
+  animation: chat-pop 500ms linear(0, 0.18 7%, 0.55 17%, 0.88 28%, 1.04 38%, 1.07 45%, 1.05 54%, 1.01 66%, 0.995 80%, 1)
+    both;
+  animation-delay: calc(100ms + var(--i) * 500ms);
+}
+
+.chat-reveal[data-shown] > .chat-reveal-badge {
+  animation-name: chat-rise;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-reveal[data-shown] > li {
+    animation-name: fade-in;
+  }
 }

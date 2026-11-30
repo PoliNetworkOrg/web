@@ -1,7 +1,7 @@
-import { animate, motion, useInView, useReducedMotion, useScroll } from "motion/react"
 import { useEffect, useRef, useState } from "react"
 import { cn } from "@/lib/utils"
 import { fillOnceAt } from "@/utils/fill-loop"
+import { useInView, useReducedMotion } from "@/utils/motion"
 
 /** Which way the line fills: down, across, or down on phones and across from lg or sm (timelines that turn there) */
 type Direction = "down" | "across" | "down-then-across" | "down-then-across-sm"
@@ -72,21 +72,53 @@ export function FillLine({
   )
 }
 
-/** Reading progress: each segment follows the scroll, reversing when the reader goes back up. */
+/**
+ * Reading progress: each segment follows the scroll, reversing when the reader goes back up. It is full when its end
+ * reaches the 70% line of the viewport, empty while its start is still below it. Only a segment on screen listens to
+ * the scroll, and it writes its fill at most once a frame.
+ */
 export function ScrollFillLine({ className }: { className?: string }) {
   const track = useRef<HTMLSpanElement>(null)
+  const fill = useRef<HTMLSpanElement>(null)
   const reduceMotion = useReducedMotion()
-  const { scrollYProgress } = useScroll({
-    target: track,
-    offset: ["start 0.7", "end 0.7"],
-    trackContentSize: true,
-  })
+  const inView = useInView(track)
+
+  useEffect(() => {
+    const el = track.current
+    const bar = fill.current
+    if (!el || !bar || reduceMotion) return
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const { top, height } = el.getBoundingClientRect()
+      const line = window.innerHeight * REVEAL_LINE
+      const progress = height > 0 ? Math.min(1, Math.max(0, (line - top) / height)) : 0
+      bar.style.transform = `scaleY(${progress})`
+    }
+    update()
+    if (!inView) return
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    window.addEventListener("scroll", schedule, { passive: true })
+    window.addEventListener("resize", schedule)
+    // The page can grow under a still reader (an accordion opening above)
+    const observer = new ResizeObserver(schedule)
+    observer.observe(document.body)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener("scroll", schedule)
+      window.removeEventListener("resize", schedule)
+      observer.disconnect()
+    }
+  }, [inView, reduceMotion])
 
   return (
     <span ref={track} aria-hidden className={cn("overflow-hidden rounded-full bg-blue-primary/25", className)}>
-      <motion.span
+      <span
+        ref={fill}
         className="block size-full origin-top rounded-full bg-blue-primary"
-        style={{ scaleY: reduceMotion ? 1 : scrollYProgress }}
+        style={{ transform: reduceMotion ? "none" : "scaleY(0)" }}
       />
     </span>
   )
@@ -156,9 +188,17 @@ export function RevealFillLine({ className }: { className?: string }) {
     const run: { cancelled: boolean; stop?: () => void } = { cancelled: false }
     const done = (queues.get(list) ?? Promise.resolve()).then(() => {
       if (run.cancelled) return
-      const controls = animate(el, { scaleY: [0, 1] }, { duration: 0.6, ease: [0.25, 0.1, 0.25, 1] })
-      run.stop = () => controls.stop()
-      return controls.finished.then(() => undefined)
+      // On the compositor; `fill` keeps it full once done
+      const animation = el.animate([{ transform: "scaleY(0)" }, { transform: "scaleY(1)" }], {
+        duration: 600,
+        easing: "cubic-bezier(0.25, 0.1, 0.25, 1)",
+        fill: "forwards",
+      })
+      run.stop = () => animation.cancel()
+      return animation.finished.then(
+        () => undefined,
+        () => undefined
+      )
     })
     queues.set(list, done)
     return () => {
