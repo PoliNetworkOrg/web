@@ -1,10 +1,11 @@
-import { MotionConfig, motion, useInView, useReducedMotion } from "motion/react"
+import { MotionConfig, motion, useInView } from "motion/react"
 import { useEffect, useRef, useState } from "react"
 import { FiBook, FiClipboard, FiFileText, FiGift, FiUser, FiUserCheck } from "react-icons/fi"
 import { Glass } from "@/components/glass"
 import { GradientIcon } from "@/components/gradient-icon"
 import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
 import { cn } from "@/lib/utils"
+import { useReducedMotion } from "@/utils/motion"
 
 const steps = [
   { title: "TOL", description: "Simulazioni, guide e consigli per affrontarlo al meglio.", icon: FiBook },

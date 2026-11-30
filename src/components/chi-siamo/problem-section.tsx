@@ -1,4 +1,4 @@
-import { AnimatePresence, MotionConfig, motion, useInView, useReducedMotion } from "motion/react"
+import { AnimatePresence, MotionConfig, motion, useInView } from "motion/react"
 import { useEffect, useRef, useState } from "react"
 import {
   FiBook,
@@ -14,6 +14,7 @@ import {
 import { GradientIcon } from "@/components/gradient-icon"
 import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
 import { cn } from "@/lib/utils"
+import { useReducedMotion } from "@/utils/motion"
 
 const questions = [
   { text: "Dove trovo il gruppo del mio corso?", icon: FiUsers },
