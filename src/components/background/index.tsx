@@ -4,8 +4,11 @@ import { cn } from "@/lib/utils"
 import { hasFooter } from "@/utils/footer-routes"
 import { useRoutePathname } from "@/utils/use-route-pathname"
 import { animateScene } from "./animate"
-import { LOOPER_ASPECT, Looper } from "./looper"
+import { LOOPER_ASPECT, Looper, loadLooperLine, looperLine } from "./looper"
 import { figmaScene, type SceneShape, sceneSegment } from "./scene"
+
+/** Where the background moves: wide screens with a mouse, and no request to reduce motion */
+const ANIMATED_MEDIA = "(min-width: 48rem) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
 
 /** Rendered on the server, before the page height can be measured */
 const INITIAL_SEGMENTS = 2
@@ -88,36 +91,52 @@ function Scene({ pathname, footer, shared }: { pathname: string; footer: boolean
   }, [shared, pathname, fixedShapes, footer])
 
   useEffect(() => {
-    const media = matchMedia("(min-width: 48rem) and (pointer: fine) and (prefers-reduced-motion: no-preference)")
-    const sync = () => setAnimated(media.matches && !document.hidden)
+    const media = matchMedia(ANIMATED_MEDIA)
+    let cancelled = false
+    const sync = () => {
+      if (!media.matches || document.hidden) return setAnimated(false)
+      // The animated loopers are drawn from `looper-line.webp`: the static SVG stays until it is decoded, so the
+      // loopers never show up empty while it downloads
+      loadLooperLine().then(() => {
+        if (!cancelled && media.matches && !document.hidden) setAnimated(true)
+      })
+    }
     sync()
     media.addEventListener("change", sync)
     document.addEventListener("visibilitychange", sync)
     return () => {
+      cancelled = true
       media.removeEventListener("change", sync)
       document.removeEventListener("visibilitychange", sync)
     }
   }, [])
 
+  // Read by the animation loop on every frame: a taller page adds shapes without restarting the loop
+  const shapesRef = useRef(shapes)
+  shapesRef.current = shapes
   useLayoutEffect(() => {
-    if (ref.current && animated) return animateScene(ref.current, shapes)
-  }, [animated, shapes])
+    if (ref.current && animated) return animateScene(ref.current, () => shapesRef.current)
+  }, [animated])
 
   return (
-    <div
-      ref={ref}
-      aria-hidden
-      data-scene={pathname}
-      data-footer={footer ? undefined : "none"}
-      className={cn(
-        "shape-scene -z-10 pointer-events-none absolute inset-0 overflow-clip",
-        fadeIn && "[animation-duration:0.6s] motion-safe:animate-fade-in"
-      )}
-    >
-      {shapes.map((shape) => (
-        <SceneItem key={shape.id} shape={shape} animated={animated && shape.layout !== "mobile"} />
-      ))}
-    </div>
+    <>
+      {/* Fetched in parallel with the page where the background moves, ignored by phones */}
+      <link rel="preload" as="image" href={looperLine.src} media={ANIMATED_MEDIA} fetchPriority="low" />
+      <div
+        ref={ref}
+        aria-hidden
+        data-scene={pathname}
+        data-footer={footer ? undefined : "none"}
+        className={cn(
+          "shape-scene -z-10 pointer-events-none absolute inset-0 overflow-clip",
+          fadeIn && "[animation-duration:0.6s] motion-safe:animate-fade-in"
+        )}
+      >
+        {shapes.map((shape) => (
+          <SceneItem key={shape.id} shape={shape} animated={animated && shape.layout !== "mobile"} />
+        ))}
+      </div>
+    </>
   )
 }
 

@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react"
 import staticLooper from "@/assets/shapes/looper.svg?img"
-import line from "@/assets/shapes/looper-line.webp?img"
+import looperLine from "@/assets/shapes/looper-line.webp?img"
 import { cn } from "@/lib/utils"
 
 /**
@@ -47,6 +47,20 @@ export const LOOPER_ASPECT = VIEW.height / VIEW.width
 /** Rotation of the line `i`, `spread` is the extra angle between consecutive lines */
 export const lineAngle = (i: number, spread: number) => (i - LAST) * 6 + (i - MIDDLE) * spread
 
+export { looperLine }
+
+let lineLoad: Promise<void> | undefined
+
+/** Resolves once the line texture is downloaded and decoded; also when that fails, so a broken file never stops the background */
+export function loadLooperLine() {
+  lineLoad ??= (() => {
+    const image = new Image()
+    image.src = looperLine.src
+    return image.decode().catch(() => undefined)
+  })()
+  return lineLoad
+}
+
 const percent = (value: number) => `${value * 100}%`
 
 export function Looper({
@@ -78,7 +92,7 @@ export function Looper({
             top: percent(LINE.y / VIEW.height),
             width: percent(LINE.width / VIEW.width),
             height: percent(LINE.height / VIEW.height),
-            backgroundImage: `url(${line.src})`,
+            backgroundImage: `url(${looperLine.src})`,
             backgroundSize: "100% 100%",
             opacity: (i + 1) / PIVOTS.length,
             transformOrigin: `${percent((x - LINE.x) / LINE.width)} ${percent((y - LINE.y) / LINE.height)}`,

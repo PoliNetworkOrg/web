@@ -25,34 +25,53 @@ const smoothstep = (x: number) => {
  * offset and a small rotation. Loopers also open their fan while scrolling
  * past them. Only `transform`s are touched, so nothing is repainted.
  *
- * `scene` children must match the order of `shapes`, each being
- * `layout box > motion > content`. Observe the untransformed boxes to track viewport proximity.
+ * `scene` children must match the order of `getShapes()`, each being
+ * `layout box > motion > content`. The loop runs once for the life of the scene: shapes added later (a taller page
+ * gets more segments) are picked up as they are mounted, so the shapes already placed never lose their transform.
+ * An `IntersectionObserver` limits the per-frame work to the shapes near the viewport; a box it hasn't reported on
+ * yet (every box on the first frame, a new one afterwards) is placed anyway, so nothing shows up out of place.
  */
-export function animateScene(scene: HTMLElement, shapes: SceneShape[]) {
+export function animateScene(scene: HTMLElement, getShapes: () => SceneShape[]) {
   let scroll = window.scrollY
   let last = performance.now()
   const start = last
   introStart ??= start
   const introFrom = introStart
 
-  const visible = new Map<HTMLElement, SceneShape>()
-  const boxes = Array.from(scene.children) as HTMLElement[]
-  const byBox = new Map(boxes.map((box, index) => [box, shapes[index]]))
+  /** Boxes near the viewport, and boxes the observer hasn't reported on yet */
+  const active = new Set<HTMLElement>()
+  const index = new Map<HTMLElement, number>()
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
         const box = entry.target as HTMLElement
-        const shape = byBox.get(box)
-        if (entry.isIntersecting && shape && entry.boundingClientRect.height > 0) {
-          visible.set(box, shape)
-        } else {
-          visible.delete(box)
-        }
+        if (entry.isIntersecting && entry.boundingClientRect.height > 0) active.add(box)
+        else active.delete(box)
       }
     },
     { rootMargin: `${MARGIN}px` }
   )
-  for (const box of boxes) observer.observe(box)
+  const sync = () => {
+    const seen = new Set<HTMLElement>()
+    for (const [i, box] of (Array.from(scene.children) as HTMLElement[]).entries()) {
+      seen.add(box)
+      if (!index.has(box)) {
+        observer.observe(box)
+        active.add(box)
+      }
+      index.set(box, i)
+    }
+    for (const box of index.keys()) {
+      if (seen.has(box)) continue
+      observer.unobserve(box)
+      index.delete(box)
+      active.delete(box)
+    }
+  }
+  sync()
+  // Delivered as a microtask, before the next frame: a new box is placed in the same frame it is first painted
+  const mutations = new MutationObserver(sync)
+  mutations.observe(scene, { childList: true })
 
   const tick = (now: number) => {
     frame = requestAnimationFrame(tick)
@@ -60,13 +79,20 @@ export function animateScene(scene: HTMLElement, shapes: SceneShape[]) {
     last = now
     if (now - start < SETTLE) scroll = window.scrollY
     else scroll += (window.scrollY - scroll) * (1 - Math.exp(-dt / SCROLL_INERTIA))
+    if (active.size === 0) return
 
+    const shapes = getShapes()
     const t = now / 1000
     const intro = smoothstep((now - introFrom) / INTRO)
     const viewport = window.innerHeight
     const scrollOffset = window.scrollY - scroll
-    // Read only nearby layout boxes, before updating any of their animated children.
-    const positions = Array.from(visible, ([box, shape]) => ({ box, shape, rect: box.getBoundingClientRect() }))
+    // Read every nearby layout box before updating any animated child: interleaving them would force a style flush
+    // per shape. The boxes themselves are never transformed, so their rects don't depend on the animation.
+    const positions = []
+    for (const box of active) {
+      const shape = shapes[index.get(box) ?? -1]
+      if (shape) positions.push({ box, shape, rect: box.getBoundingClientRect() })
+    }
     for (const { box, shape, rect } of positions) {
       const motion = box.firstElementChild as HTMLElement | null
       if (!motion) continue
@@ -97,6 +123,7 @@ export function animateScene(scene: HTMLElement, shapes: SceneShape[]) {
   let frame = 0
   tick(start)
   return () => {
+    mutations.disconnect()
     observer.disconnect()
     cancelAnimationFrame(frame)
     const boxes = scene.children as HTMLCollectionOf<HTMLElement>
