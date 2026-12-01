@@ -20,6 +20,26 @@ const LAST = steps.length - 1
 /** Time between highlighted steps; the complete path remains highlighted. */
 const STEP_EVERY = 700
 const EASE_OUT = [0.22, 1, 0.36, 1] as const
+/** From lg the path runs across and plays on its own; below, it runs down the page and follows the scroll */
+const ACROSS = "(min-width: 64rem)"
+/** On phones a step is reached when its icon's centre passes this fraction of the viewport's height */
+const READING_LINE = 0.6
+
+/**
+ * Whether the path follows the scroll: below lg, unless motion is reduced (then it is shown complete). `null` until the
+ * screen has been measured, after the first render: neither mode starts before it is known
+ */
+function useFollowsScroll(reduceMotion: boolean) {
+  const [down, setDown] = useState<boolean | null>(null)
+  useEffect(() => {
+    const media = matchMedia(ACROSS)
+    const sync = () => setDown(!media.matches)
+    sync()
+    media.addEventListener("change", sync)
+    return () => media.removeEventListener("change", sync)
+  }, [])
+  return down === null ? null : down && !reduceMotion
+}
 
 export function PathSection() {
   const ref = useRef<HTMLOListElement>(null)
@@ -28,9 +48,50 @@ export function PathSection() {
   // The highlighted step (-1: not started).
   const [active, setActive] = useState(-1)
   const reachedStep = useRef(-1)
+  const followsScroll = useFollowsScroll(reduceMotion)
+  const icons = useRef<(HTMLDivElement | null)[]>([])
+  const bars = useRef<(HTMLSpanElement | null)[]>([])
 
+  // Phones: the step whose icon has passed the reading line is reached, and each line fills as the reading line moves
+  // from its step to the next, both ways. The fills are written to the bars directly, not rendered on every frame
   useEffect(() => {
-    if (!inView) return
+    if (!followsScroll) return
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const line = window.innerHeight * READING_LINE
+      const centres = icons.current.map((icon) => {
+        const box = icon?.getBoundingClientRect()
+        return box ? box.top + box.height / 2 : Number.POSITIVE_INFINITY
+      })
+      let reached = -1
+      for (const [index, centre] of centres.entries()) if (centre <= line) reached = index
+      for (const [index, bar] of bars.current.entries()) {
+        if (!bar || index >= LAST) continue
+        const from = centres[index]
+        const to = centres[index + 1]
+        if (from === undefined || to === undefined || to <= from) continue
+        const fill = Math.min(1, Math.max(0, (line - from) / (to - from)))
+        bar.style.setProperty("--fill", String(fill))
+      }
+      setActive(reached)
+    }
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener("scroll", schedule, { passive: true })
+    window.addEventListener("resize", schedule)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener("scroll", schedule)
+      window.removeEventListener("resize", schedule)
+    }
+  }, [followsScroll])
+
+  // From lg, or with reduced motion: the steps light up one after the other once the section is in view
+  useEffect(() => {
+    if (followsScroll !== false || !inView) return
     // Reduced motion: show the complete path.
     if (reduceMotion) {
       reachedStep.current = LAST
@@ -51,7 +112,7 @@ export function PathSection() {
     setActive(step)
     timer = setTimeout(advance, STEP_EVERY)
     return () => clearTimeout(timer)
-  }, [inView, reduceMotion])
+  }, [followsScroll, inView, reduceMotion])
 
   return (
     <section className={`${CONTAINER} flex flex-col gap-10 md:gap-14`}>
@@ -81,16 +142,31 @@ export function PathSection() {
                       className="-bottom-10 absolute top-21 left-10 w-1 overflow-hidden rounded-full bg-blue-primary/25 lg:top-10 lg:bottom-auto lg:left-[calc(50%+2.625rem)] lg:h-1 lg:w-[calc(100%-3.75rem)]"
                     >
                       {/* `--fill` grows the bar down on phones and across from lg */}
-                      <motion.span
-                        className="block size-full origin-top scale-x-100 scale-y-(--fill) rounded-full bg-blue-primary lg:origin-left lg:scale-x-(--fill) lg:scale-y-100"
-                        initial={{ "--fill": 0 } as Record<string, number>}
-                        animate={{ "--fill": index < active ? 1 : 0 } as Record<string, number>}
-                        // `MotionConfig reducedMotion` leaves CSS variables alone: with reduced motion the bars just appear
-                        transition={reduceMotion ? { duration: 0 } : { duration: 0.6, ease: EASE_OUT }}
-                      />
+                      {followsScroll ? (
+                        // set by the scroll (see above): it follows the page, with no animation of its own
+                        <span
+                          ref={(bar) => {
+                            bars.current[index] = bar
+                          }}
+                          className="block size-full origin-top scale-y-(--fill) rounded-full bg-blue-primary [--fill:0]"
+                        />
+                      ) : (
+                        <motion.span
+                          className="block size-full origin-top scale-x-100 scale-y-(--fill) rounded-full bg-blue-primary lg:origin-left lg:scale-x-(--fill) lg:scale-y-100"
+                          initial={{ "--fill": 0 } as Record<string, number>}
+                          animate={{ "--fill": index < active ? 1 : 0 } as Record<string, number>}
+                          // `MotionConfig reducedMotion` leaves CSS variables alone: with reduced motion the bars just appear
+                          transition={reduceMotion ? { duration: 0 } : { duration: 0.6, ease: EASE_OUT }}
+                        />
+                      )}
                     </span>
                   )}
-                  <div className="relative shrink-0">
+                  <div
+                    ref={(icon) => {
+                      icons.current[index] = icon
+                    }}
+                    className="relative shrink-0"
+                  >
                     <Glass
                       className={cn(
                         "flex size-21 items-center justify-center rounded-rectangles border-white/50 bg-background-blur p-0 transition-[background-color,border-color,scale] duration-500 motion-reduce:transition-none",

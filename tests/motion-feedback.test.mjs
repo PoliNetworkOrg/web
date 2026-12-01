@@ -344,6 +344,8 @@ test("the path pauses outside the viewport and resumes without clearing complete
   }, {
     setTimeout: fn => { timers.set(++id, fn); return id },
     clearTimeout: id => timers.delete(id),
+    // From lg the path runs across and plays on its own
+    matchMedia: () => ({ matches: true, addEventListener() {}, removeEventListener() {} }),
   })
   const render = () => view.render(() => PathSection())
   const tick = () => { const pending = [...timers.values()]; timers.clear(); for (const fn of pending) fn(); render() }
@@ -356,6 +358,65 @@ test("the path pauses outside the viewport and resumes without clearing complete
   assert.equal(timers.size, 0)
   visible = true; render(); tick()
   assert.equal(step(), 2)
+  view.unmount()
+})
+
+test("on phones the path follows the scroll both ways", async () => {
+  const view = hooks()
+  const listeners = {}
+  // Icons 200px apart, from y=100 of the page; the reading line is at 60% of an 1000px viewport
+  let scrollY = 0
+  const icon = (index) => ({ getBoundingClientRect: () => ({ top: 100 + index * 200 - scrollY, height: 0 }) })
+  const bar = () => { const style = new Map(); return { style: { setProperty: (k, v) => style.set(k, v) }, fill: () => style.get("--fill") } }
+  const { PathSection } = await load("../src/components/chi-siamo/path-section.tsx", {
+    react: view.react,
+    "motion/react": { MotionConfig: "motion-config", motion: { span: "span" }, useInView: () => true },
+    "react-icons/fi": { FiBook: "book", FiClipboard: "clipboard", FiFileText: "file", FiGift: "gift", FiUser: "user", FiUserCheck: "check" },
+    "@/components/glass": { Glass: "glass" },
+    "@/components/gradient-icon": { GradientIcon: "icon" },
+    "@/components/layout/page": { CONTAINER: "", SECTION_LEAD: "", SECTION_TITLE: "" },
+    "@/lib/utils": { cn: (...classes) => classes.filter(Boolean).join(" ") },
+    "@/utils/motion": { useReducedMotion: () => false },
+  }, {
+    matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }),
+    window: {
+      innerHeight: 1000,
+      addEventListener: (type, fn) => { listeners[type] = fn },
+      removeEventListener: (type) => { delete listeners[type] },
+    },
+    // runs the frame at once; 0, as if it had already been delivered (a browser's frame comes after the call returns)
+    requestAnimationFrame: (fn) => { fn(); return 0 },
+    cancelAnimationFrame() {},
+    setTimeout: () => assert.fail("the path follows the scroll on phones, not a timer"),
+    clearTimeout() {},
+  })
+  const items = (tree) => tree.props.children[1].props.children[0].props.children[0].props.children[0]
+  const bars = []
+  // the fake renderer doesn't call refs: hand each step's icon and bar its element, as React would
+  const attach = (tree) => items(tree).forEach((item, index) => {
+    item.props.children[1].props.ref(icon(index))
+    if (item.props.children[0]) item.props.children[0].props.children[0].props.ref((bars[index] ??= bar()))
+  })
+  const lit = (tree) => items(tree).filter((item) => item.props.children[1].props.children[0].props.className.includes("border-white bg-white/70")).length
+  const scrollTo = (y) => { scrollY = y; listeners.scroll(); return view.render(() => PathSection()) }
+
+  // first render (the media query is read in an effect), then the scroll mode with its refs attached
+  view.render(() => PathSection())
+  attach(view.render(() => PathSection()))
+  listeners.scroll()
+  // line at 600: icons at 100, 300 and 500 are reached, the line to the fourth (700) is half full
+  let tree = scrollTo(0)
+  assert.equal(lit(tree), 3)
+  assert.equal(bars[2].fill(), "0.5")
+  assert.equal(bars[3].fill(), "0")
+  tree = scrollTo(600)
+  assert.equal(lit(tree), 6)
+  assert.equal(bars[4].fill(), "1")
+  // back up (icons at 50, 250, 450, 650): the steps and the lines empty again
+  tree = scrollTo(50)
+  assert.equal(lit(tree), 3)
+  assert.equal(bars[2].fill(), "0.75")
+  assert.equal(bars[3].fill(), "0")
   view.unmount()
 })
 
