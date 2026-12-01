@@ -124,6 +124,7 @@ async function background() {
   const imports = {
     react: view.react,
     "@/lib/utils": { cn: (...classes) => classes.filter(Boolean).join(" ") },
+    "@/components/glass": { useGlassRecapture: () => () => {} },
     "@/assets/shapes/looper.svg?img": { default: { src: "/looper.svg" } },
     "@/assets/shapes/looper-line.webp?img": { default: { src: "/looper-line.webp" } },
   }
@@ -268,7 +269,7 @@ test("history navigation never reopens a previously open mobile menu", async () 
   const { MobileLayout } = await load("../src/components/header/mobile-layout.tsx", {
     react: view.react,
     "react-icons/fi": { FiMenu: "menu-icon", FiX: "close-icon" },
-    "@/components/glass": { Glass: "glass" },
+    "@/components/glass": { FloatingGlass: "glass", GLASS_LAYER: { chrome: 2 } },
     "@/components/link": { Link: "link" },
     "@/lib/utils": { cn: (...classes) => classes.filter(Boolean).join(" ") },
     "@/utils/use-route-pathname": { useRoutePathname: () => pathname },
@@ -278,7 +279,7 @@ test("history navigation never reopens a previously open mobile menu", async () 
     document: { addEventListener() {}, removeEventListener() {} },
   })
   const render = () => view.render(() => MobileLayout({}))
-  const toggle = tree => tree.props.children[0].props.children[1]
+  const toggle = tree => tree.props.children[0].props.children[0].props.children[1]
   toggle(render()).props.onClick()
   assert.equal(toggle(render()).props["aria-expanded"], true)
   pathname = "/storia"
