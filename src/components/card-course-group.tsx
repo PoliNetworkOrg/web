@@ -40,9 +40,10 @@ export function CardCourseGroup({
   tgGroupId?: number
   iconTelegram?: IconType
 } & VariantProps<typeof cardCourseGroupVariants>) {
-  // The platform buttons are the only links in the row, so they carry the hover state, not the card
+  // The platform buttons are the only links in the row, so they carry the hover state, not the card: like the site's
+  // primary buttons, they turn dark blue with a light icon
   const actionClassName = cn(
-    "rounded-full p-2 transition-[filter] group-hover/action:brightness-90 sm:p-3",
+    "rounded-full p-2 text-text-accent-lightbg transition-colors group-hover/action:bg-blue-secondary group-hover/action:text-text-accent-darkbg group-focus-visible/action:bg-blue-secondary group-focus-visible/action:text-text-accent-darkbg sm:p-3",
     secondary ? "bg-[#51A2FF]" : "bg-[#74D4FF]"
   )
   return (
