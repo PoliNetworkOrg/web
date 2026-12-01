@@ -45,60 +45,64 @@ export function FaqsTabs({ categories }: { categories: FaqCategory[] }) {
 
   return (
     <div className="mx-auto flex w-full max-w-225 flex-col gap-16 md:gap-24">
-      <div className="mx-auto flex w-full max-w-lg flex-col gap-3">
-        <Input
-          type="search"
-          icon={<FiSearch className="size-5" />}
-          aria-label="Cerca nelle domande e nelle risposte"
-          placeholder="Cerca nelle FAQ…"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-        />
-        <output className="typo-body-medium min-h-6 text-center text-text-secondary">
-          {searching && `${resultCount} ${resultCount === 1 ? "risposta trovata" : "risposte trovate"}`}
-        </output>
-      </div>
-      {tabs.length === 0 ? (
-        <div className={EMPTY_STATE}>
-          <p>
-            {searching
-              ? "Nessuna FAQ corrisponde alla ricerca. Prova con altre parole."
-              : "Nessuna FAQ disponibile al momento."}
-          </p>
-          {searching && (
-            <Button variant="glass" className="mt-4" onClick={() => setQuery("")}>
-              Cancella ricerca
-            </Button>
-          )}
+      {/* Search, categories and answers read as one block right under the hero, as the group search on the home */}
+      <div className="flex w-full flex-col items-center gap-9">
+        <div className="relative mx-auto w-full max-w-lg">
+          <Input
+            type="search"
+            icon={<FiSearch className="size-5" />}
+            aria-label="Cerca nelle domande e nelle risposte"
+            placeholder="Cerca nelle FAQ…"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+          />
+          {/* In the gap under the field, so the categories stay right below the search */}
+          <output className="typo-body-medium absolute inset-x-0 top-full mt-1.5 text-center text-text-secondary">
+            {searching && `${resultCount} ${resultCount === 1 ? "risposta trovata" : "risposte trovate"}`}
+          </output>
         </div>
-      ) : (
-        <Tabs
-          value={activeTab}
-          onValueChange={setSelected}
-          className="flex w-full flex-col items-center gap-10 sm:gap-14"
-        >
-          {/* With several categories the strip scrolls: on phones it runs to the screen edges */}
-          {tabs.length > 1 && (
-            <TabsNavigation
-              items={tabs}
-              className="max-sm:-mx-6 max-sm:w-[calc(100%+3rem)] max-sm:rounded-none max-sm:border-x-0"
-            />
-          )}
-          {tabs.map((tab) => (
-            <TabsContent value={tab.value} key={tab.value} className="w-full min-w-0">
-              {tab.accordionItems.length > 0 ? (
-                <AccordionList
-                  key={query.trim()}
-                  items={tab.accordionItems}
-                  defaultValue={tab.accordionItems[0]?.value}
-                />
-              ) : (
-                <p className={EMPTY_STATE}>Non ci sono ancora domande in questa categoria.</p>
-              )}
-            </TabsContent>
-          ))}
-        </Tabs>
-      )}
+        {tabs.length === 0 ? (
+          <div className={EMPTY_STATE}>
+            <p>
+              {searching
+                ? "Nessuna FAQ corrisponde alla ricerca. Prova con altre parole."
+                : "Nessuna FAQ disponibile al momento."}
+            </p>
+            {searching && (
+              <Button variant="glass" className="mt-4" onClick={() => setQuery("")}>
+                Cancella ricerca
+              </Button>
+            )}
+          </div>
+        ) : (
+          <Tabs
+            value={activeTab}
+            onValueChange={setSelected}
+            className="flex w-full flex-col items-center gap-10 sm:gap-14"
+          >
+            {/* With several categories the strip scrolls: on phones it runs to the screen edges */}
+            {tabs.length > 1 && (
+              <TabsNavigation
+                items={tabs}
+                className="max-sm:-mx-6 max-sm:w-[calc(100%+3rem)] max-sm:rounded-none max-sm:border-x-0"
+              />
+            )}
+            {tabs.map((tab) => (
+              <TabsContent value={tab.value} key={tab.value} className="w-full min-w-0">
+                {tab.accordionItems.length > 0 ? (
+                  <AccordionList
+                    key={query.trim()}
+                    items={tab.accordionItems}
+                    defaultValue={tab.accordionItems[0]?.value}
+                  />
+                ) : (
+                  <p className={EMPTY_STATE}>Non ci sono ancora domande in questa categoria.</p>
+                )}
+              </TabsContent>
+            ))}
+          </Tabs>
+        )}
+      </div>
 
       <CalloutItem
         title="Non trovi ciò che stai cercando?"
