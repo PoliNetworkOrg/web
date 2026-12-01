@@ -1,6 +1,12 @@
 import { FiUser, FiUserCheck, FiUsers } from "react-icons/fi"
 import telegram from "@/assets/icons/telegram-gradient.svg?img"
+import ale from "@/assets/images/storia/ale-he.jpg?img"
+import alessandro from "@/assets/images/storia/alessandro-gabbini.jpg?img"
+import elia from "@/assets/images/storia/elia-falzoni.jpg?img"
+import elisabeta from "@/assets/images/storia/elisabeta-hoxhaj.jpg?img"
+import gabriele from "@/assets/images/storia/gabriele-vigano.jpg?img"
 import lorenzo from "@/assets/images/storia/lorenzo-corallo.jpg?img"
+import tommaso from "@/assets/images/storia/tommaso-morganti.jpg?img"
 import type { StaticImage } from "@/components/image"
 
 // Contenuti del design Figma “La nostra storia”, nodo 5368:5885.
@@ -96,5 +102,64 @@ export const boardMembers: BoardMember[] = [
   { name: "Raffaele Andolina", role: "" },
   { name: "Eliana Bacila", role: "" },
 ]
+
+/** The Direttivo 3's portraits (2024 – 2026): its tab in Storia keeps them, as it showed them while in office */
+const thirdBoardMembers: BoardMember[] = [
+  {
+    name: "Elisabeta Hoxhaj",
+    role: "Presidente",
+    image: elisabeta,
+    crop: "-top-[6.05%] left-[-3.77%] h-[131.91%] w-[103.59%]",
+    linkedin: "https://www.linkedin.com/in/elisabeta-hoxhaj-219a14323/",
+  },
+  {
+    name: "Alessandro Gabbini",
+    role: "Vicepresidente",
+    image: alessandro,
+    crop: "-top-[10.85%] left-[-0.16%] h-[127.91%] w-full",
+    linkedin: "https://www.linkedin.com/in/alessandro-gabbini-7596b3311/",
+  },
+  {
+    name: "Gabriele Viganò",
+    role: "Tesoriere",
+    image: gabriele,
+    crop: "-top-[8.21%] left-[0.2%] h-[127.48%] w-[99.66%]",
+    linkedin: "https://www.linkedin.com/in/viganogabriele/",
+  },
+  {
+    name: "Lorenzo Corallo",
+    role: "Segretario",
+    image: lorenzo,
+    crop: "-top-[8.82%] left-[-0.03%] h-[127.91%] w-full",
+    linkedin: "https://www.linkedin.com/in/lorenzocorallo/",
+  },
+  {
+    name: "Elia Falzoni",
+    role: "",
+    image: elia,
+    crop: "-top-[6.96%] left-0 h-[127.34%] w-full",
+    linkedin: "https://www.linkedin.com/in/elia-falzoni",
+  },
+  {
+    name: "Ale He",
+    role: "",
+    image: ale,
+    crop: "-top-[8.01%] left-[0.22%] h-[127.06%] w-[99.78%]",
+    linkedin: "https://www.linkedin.com/in/ale-he",
+  },
+  {
+    name: "Tommaso Morganti",
+    role: "",
+    image: tommaso,
+    crop: "-top-[5.9%] left-0 h-[127.34%] w-full",
+    linkedin: "https://www.linkedin.com/in/tommaso-morganti",
+  },
+]
+
+/** The boards with portraits, by their title in lib/people: the one in office and the past ones that had them */
+export const boardPortraits: Record<string, BoardMember[]> = {
+  "Direttivo 3": thirdBoardMembers,
+  "Direttivo 4": boardMembers,
+}
 
 // The portraits above are the board in office; its term and the past boards are in lib/people
