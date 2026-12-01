@@ -47,8 +47,10 @@ export function DocumentCategoryCard({ category }: { category: DocumentCategory 
 function DocumentRow({ document }: { document: DocumentCategory["documents"][number] }) {
   const titleId = useId()
   return (
-    <div className="press-feedback group/card relative isolate flex items-center gap-3 overflow-hidden rounded-3xl border border-white bg-white/70 py-3 pr-3 pl-4 has-[[data-row-link]:focus-visible]:ring-2 has-[[data-row-link]:focus-visible]:ring-blue-secondary sm:gap-5 sm:py-4 sm:pr-4 sm:pl-5">
-      <CardHoverBackground />
+    <div className="group/row relative isolate flex items-center gap-3 overflow-hidden rounded-3xl border border-white bg-white/70 py-3 pr-3 pl-4 transition-[scale] duration-150 ease-out has-[[data-row-link]:active]:scale-[0.99] has-[[data-row-link]:focus-visible]:ring-2 has-[[data-row-link]:focus-visible]:ring-blue-secondary sm:gap-5 sm:py-4 sm:pr-4 sm:pl-5">
+      {/* The shapes of the site's clickable cards, while the row's own link (the viewer) is hovered or focused: not while
+          the download is, which only lights up its own button */}
+      <CardHoverBackground className="group-has-[[data-row-link]:focus-visible]/row:opacity-100 group-has-[[data-row-link]:hover]/row:opacity-100" />
       <FiFile aria-hidden="true" className="relative z-10 size-6 shrink-0 text-blue-secondary" />
       {/* Title and, when admin wrote one, the description: never the version or the upload date */}
       <div className="relative z-10 min-w-0 flex-1">
@@ -62,7 +64,7 @@ function DocumentRow({ document }: { document: DocumentCategory["documents"][num
           download is */}
       <span
         aria-hidden="true"
-        className="group-has-[[data-row-link]:focus-visible]/card:glass-glow group-has-[[data-row-link]:hover]/card:glass-glow relative z-10 grid size-10 shrink-0 place-items-center rounded-full text-text-primary transition-colors"
+        className="group-has-[[data-row-link]:focus-visible]/row:glass-glow group-has-[[data-row-link]:hover]/row:glass-glow relative z-10 grid size-10 shrink-0 place-items-center rounded-full text-text-primary transition-colors"
       >
         <FiEye className="size-6" />
       </span>
