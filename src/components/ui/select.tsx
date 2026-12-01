@@ -120,8 +120,9 @@ function SelectItem({ className, children, ...props }: React.ComponentProps<type
         "typo-body-medium text-text-primary",
         "outline-none",
         "data-disabled:pointer-events-none data-disabled:opacity-50",
-        // The glow of the glass menus (the header's mobile menu): the menu is glass, its options light up on it
-        "data-highlighted:glass-glow transition-colors data-[state=checked]:font-semibold",
+        // On the glass menu the chosen option, and the one under the pointer or keyboard, are white, like the white
+        // buttons (the documents' rows, the filters themselves); no bold
+        "border border-transparent transition-colors data-[state=checked]:border-white data-[state=checked]:bg-white/70 data-highlighted:bg-white/50",
         className
       )}
       {...props}

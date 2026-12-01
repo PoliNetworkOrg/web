@@ -154,6 +154,26 @@
   opacity: 1;
 }
 
+/*
+  While a card shows its hover shapes, its semi-transparent white border would sit on them as a white rim: it goes.
+  The card is the one holding the shapes, or the parent of the link that does (CardIcon); an accordion lights up from
+  its trigger, a document row from its viewer link.
+*/
+@media (hover: hover) {
+  .group\/card:hover:has(> .card-hover-background),
+  :has(> .group\/card:hover > .card-hover-background),
+  .group\/accordion:has([data-slot="accordion-trigger"]:hover),
+  .group\/accordion:has([data-slot="accordion-trigger"]:hover) > :has(> .card-hover-background),
+  .group\/row:has([data-row-link]:hover) {
+    border-color: transparent;
+  }
+}
+
+/* A filter keeps its shapes while its menu is open (`SelectTrigger`), on any screen: and no rim with them */
+[data-slot="select-trigger"][data-state="open"] {
+  border-color: transparent;
+}
+
 @keyframes accordion-down {
   from {
     height: 0;
