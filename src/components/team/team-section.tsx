@@ -8,21 +8,24 @@ import { teamLeads } from "@/lib/people"
 import { cn } from "@/lib/utils"
 import { applicationHref, type Team } from "./constants"
 
-/** Each specialism on a glass card. They are not links, so the cards have no hover state. */
+/**
+ * Each specialism on a glass card. They are not links, so the cards have no hover state. Two to a row on phones too,
+ * smaller there: a full-width card each made the list longer than the team's own text
+ */
 function RoleList({ team }: { team: Team }) {
   return (
-    <ul aria-label={`Specializzazioni di ${team.title}`} className="grid w-full min-w-0 gap-4 sm:grid-cols-2 sm:gap-6">
+    <ul aria-label={`Specializzazioni di ${team.title}`} className="grid w-full min-w-0 grid-cols-2 gap-3 sm:gap-6">
       {team.roles.map(({ title, icon }) => (
         <li key={title} className="min-w-0">
-          <Glass className="flex h-full min-w-0 items-center gap-4 rounded-rectangles border-white/50 bg-background-blur px-5 py-5">
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-rectangles bg-white/70">
+          <Glass className="flex h-full min-w-0 items-center gap-3 rounded-3xl border-white/50 bg-background-blur p-3 sm:gap-4 sm:rounded-rectangles sm:p-5">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-white/70 sm:size-12 sm:rounded-rectangles">
               {typeof icon !== "function" ? (
-                <Image src={icon} alt="" width={24} height={24} className="size-6" />
+                <Image src={icon} alt="" width={24} height={24} className="size-5 sm:size-6" />
               ) : (
-                <GradientIcon icon={icon} className="size-6" />
+                <GradientIcon icon={icon} className="size-5 sm:size-6" />
               )}
             </span>
-            <span className="typo-title-large min-w-0 text-balance text-text-primary">{title}</span>
+            <span className="typo-title-small sm:typo-title-large min-w-0 text-balance text-text-primary">{title}</span>
           </Glass>
         </li>
       ))}
