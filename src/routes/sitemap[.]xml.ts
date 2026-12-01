@@ -18,9 +18,6 @@ const ROUTES = [
   "/matricole",
   "/matricole/guida",
   "/associazioni",
-  "/guide",
-  "/guide/generali",
-  "/guide/corso",
   "/faq",
   "/progetti",
 ]

@@ -10,7 +10,6 @@ export const headerMenuItems: HeaderMenuItem[] = [
       { title: "Progetti", href: "/progetti", icon: FiChevronRight },
       // Leaves the site: ↗ instead of ›, as in the rest of the site
       { title: "Appunti", href: MATERIALS_URL, icon: FiArrowUpRight },
-      { title: "Guide", href: "/guide", icon: FiChevronRight },
       { title: "FAQ", href: "/faq", icon: FiChevronRight },
     ],
   },

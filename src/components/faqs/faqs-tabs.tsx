@@ -106,13 +106,9 @@ export function FaqsTabs({ categories }: { categories: FaqCategory[] }) {
 
       <CalloutItem
         title="Non trovi ciò che stai cercando?"
-        href="/guide"
-        buttonText={
-          <>
-            <span className="sm:hidden">Guide</span>
-            <span className="hidden sm:inline">Esplora le Guide</span>
-          </>
-        }
+        // The guides are switched off for now (see routes/guide/route.tsx): an unanswered question goes to us
+        href="/contatti"
+        buttonText="Contattaci"
         className="w-full"
       />
     </div>
