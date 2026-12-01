@@ -763,7 +763,7 @@ export const MOBILE_FRAMES = {
       ["looper", 218, 1154, 328, 386, -64],
     ],
   },
-  // "Groups home", the wizard has no footer: the frame's one is left out
+  // "Groups home", without the frame's footer: the standard one is added below (see `FIGMA_SCENES`)
   "/gruppi": {
     width: 402,
     height: 1119,

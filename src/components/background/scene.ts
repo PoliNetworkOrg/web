@@ -171,7 +171,11 @@ const FIGMA_SCENES: Record<string, FigmaScene> = {
   "/unisciti": { desktop: DESKTOP_FRAMES["/unisciti"], mobile: MOBILE_FRAMES["/unisciti"] },
   "/collabora": { desktop: DESKTOP_FRAMES["/collabora"], mobile: MOBILE_FRAMES["/collabora"] },
   "/contatti": { desktop: DESKTOP_FRAMES["/contatti"], mobile: MOBILE_FRAMES["/contatti"] },
-  "/gruppi": { desktop: DESKTOP_FRAMES["/gruppi"], mobile: MOBILE_FRAMES["/gruppi"] },
+  // drawn without the footer, which the groups pages used to hide: the standard one is added below
+  "/gruppi": {
+    desktop: withFooter(DESKTOP_FRAMES["/gruppi"], DESKTOP_FOOTER),
+    mobile: withFooter(MOBILE_FRAMES["/gruppi"], MOBILE_FOOTER),
+  },
   "/matricole": { desktop: DESKTOP_FRAMES["/matricole"], mobile: MOBILE_FRAMES["/matricole"] },
   // a full-screen guide, with the background of the guides
   "/matricole/guida": { desktop: DESKTOP_FRAMES["/guide"], mobile: withoutFooter(MOBILE_FRAMES["/guide"]) },
