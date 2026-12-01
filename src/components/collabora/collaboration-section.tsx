@@ -5,7 +5,7 @@ import { Highlight } from "./section"
 export function CollaborationSection() {
   return (
     <section className={CONTAINER}>
-      <div className="flex flex-col gap-6 md:gap-3">
+      <div className="flex flex-col gap-6 max-lg:items-center max-lg:text-center md:gap-3">
         <h2 className={SECTION_TITLE}>Cosa possiamo fare insieme?</h2>
         <div className={cn(SECTION_LEAD, "flex flex-col gap-5 pb-2 md:gap-3 md:pb-0")}>
           {/* Figma runs this paragraph 959px wide at 24px; at 20px that is ~90 characters a line, so it narrows below 3xl */}

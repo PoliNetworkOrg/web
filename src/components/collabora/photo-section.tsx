@@ -39,7 +39,12 @@ export function PhotoSection({
           photoFirst ? "lg:grid-cols-[611fr_719fr]" : "lg:grid-cols-[719fr_611fr]"
         )}
       >
-        <div className={cn("flex w-full flex-col gap-6 md:max-w-179.75 md:gap-3", photoFirst && "lg:order-last")}>
+        <div
+          className={cn(
+            "flex w-full flex-col gap-6 max-lg:mx-auto max-lg:items-center max-lg:text-center md:max-w-179.75 md:gap-3",
+            photoFirst && "lg:order-last"
+          )}
+        >
           <h2 className={SECTION_TITLE}>{title}</h2>
           <div className={cn(SECTION_LEAD, "flex flex-col gap-5 pb-2 md:gap-3 md:pb-0")}>{children}</div>
         </div>

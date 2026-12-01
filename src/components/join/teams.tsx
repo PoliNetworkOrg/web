@@ -10,7 +10,7 @@ import { teamCards } from "./constants"
 export function TeamsSection() {
   return (
     <section id="team" className={cn(CONTAINER, "grid scroll-mt-36 items-start gap-12.5 xl:grid-cols-2 xl:gap-20")}>
-      <div className="flex min-w-0 flex-col items-start gap-7.5">
+      <div className="flex min-w-0 flex-col items-start gap-7.5 max-xl:items-center max-xl:text-center">
         <h2 className={SECTION_TITLE}>Entra in un Team</h2>
         <div className={cn(SECTION_LEAD, "flex max-w-200 flex-col gap-6.25")}>
           <p>

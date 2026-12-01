@@ -15,7 +15,7 @@ const CURRENT = currentBoard.title ?? ""
 export function Boards() {
   return (
     <section id="direttivi" className={`${CONTAINER} flex scroll-mt-36 flex-col gap-8 md:gap-10`}>
-      <h2 className={SECTION_TITLE}>Ogni mandato, un nuovo capitolo</h2>
+      <h2 className={`${SECTION_TITLE} max-lg:text-center`}>Ogni mandato, un nuovo capitolo</h2>
       <Tabs defaultValue={CURRENT} className="gap-12">
         <TabsNavigation items={boards.map((board) => ({ value: board.title ?? "", label: board.title ?? "" }))} />
         {boards.map((board) => (

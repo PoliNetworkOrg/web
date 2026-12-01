@@ -75,7 +75,9 @@ export function TeamSection({ team, reverse = false }: { team: Team; reverse?: b
         reverse && "xl:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]"
       )}
     >
-      <div className={cn("flex min-w-0 flex-col gap-6", reverse && "xl:order-last")}>
+      <div
+        className={cn("flex min-w-0 flex-col gap-6 max-xl:items-center max-xl:text-center", reverse && "xl:order-last")}
+      >
         {title}
         {description}
         <Leads team={team} />
