@@ -1,5 +1,21 @@
-import { type GlassProps, GlassProvider, glassColors, glassPresets, Glass as LiquidGlass } from "@polinetwork/glass"
-import { type ComponentProps, type CSSProperties, createContext, type ReactNode, useContext, useState } from "react"
+import {
+  type GlassProps,
+  GlassProvider,
+  glassColors,
+  glassThemeTint,
+  Glass as LiquidGlass,
+  withPreset,
+} from "@polinetwork/glass"
+import { useTheme } from "next-themes"
+import {
+  type ComponentProps,
+  type CSSProperties,
+  createContext,
+  type ReactNode,
+  useContext,
+  useState,
+  useSyncExternalStore,
+} from "react"
 import { cn } from "@/lib/utils"
 import { useRoutePathname } from "@/utils/use-route-pathname"
 
@@ -42,15 +58,34 @@ type DivProps = Omit<ComponentProps<"div">, "ref" | "color" | "children"> & { ch
 const CAPTURED = { "glass-ignore": undefined }
 
 /**
+ * The color and options of the glass for the current theme: the package measures a dark glass with its own tint (more
+ * of what is behind it shows through, and its shadows are lifted), so the color and the tint change together. The
+ * server and the hydration render are light: the saved theme is read on the client's first render, and React does not
+ * patch the styles of a hydrated tree that differ from the server's, so a dark glass there would stay light.
+ */
+const subscribe = () => () => {}
+function useGlassTheme() {
+  const { resolvedTheme } = useTheme()
+  const hydrated = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false
+  )
+  const theme = hydrated && resolvedTheme === "dark" ? "dark" : "light"
+  return { color: glassColors[theme], tint: glassThemeTint[theme] }
+}
+
+/**
  * Glass for what sits on the page's background (cards, accordions, fields, the footer): the CSS glass of
  * `@polinetwork/glass`, which blurs and tints what is behind it with the same rim, stroke and shadow as the 3D one.
  */
 export function Glass({ className, style, children, ...props }: DivProps) {
+  const { color, tint } = useGlassTheme()
   return (
     <LiquidGlass
       disable3D
-      options={glassPresets.regular}
-      color={glassColors.light}
+      options={withPreset("regular", { tint })}
+      color={color}
       className={cn(BASE, "rounded-lg p-4", className)}
       style={{ ...UNSET_POSITION, ...style }}
       {...CAPTURED}
@@ -73,19 +108,13 @@ type FloatingGlassProps = DivProps &
  * behind it at its edges. Where the device can't draw it, the package falls back to the CSS glass by itself. A glass
  * inside another glass, in the React tree, is always the CSS one.
  */
-export function FloatingGlass({
-  className,
-  style,
-  children,
-  layer,
-  options = glassPresets.regular,
-  ...props
-}: FloatingGlassProps) {
+export function FloatingGlass({ className, style, children, layer, options, ...props }: FloatingGlassProps) {
+  const { color, tint } = useGlassTheme()
   return (
     <LiquidGlass
       layer={layer}
-      options={options}
-      color={glassColors.light}
+      options={options ?? withPreset("regular", { tint })}
+      color={color}
       className={cn(BASE, className)}
       style={{ ...UNSET_POSITION, ...style }}
       {...props}
