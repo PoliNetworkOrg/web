@@ -6,7 +6,7 @@ import TabsNavigation from "@/components/tabs"
 import { Tabs } from "@/components/tabs/tabs"
 import { TabsContent } from "@/components/tabs/tabs-content"
 import { currentBoard, formatPeriod, pastBoards } from "@/lib/people"
-import { boardPortraits } from "./constants"
+import { boardFocus, boardPortraits } from "./constants"
 
 /** The boards in order, the one in office last: its tab opens first */
 const boards = [...pastBoards, currentBoard]
@@ -41,10 +41,9 @@ export function Boards() {
                     <p className="typo-title-large bg-linear-to-b from-blue-secondary to-blue-primary bg-clip-text text-transparent">
                       {formatPeriod(board)}
                     </p>
-                    <p className="typo-body-large text-pretty">
-                      Si concentra sul rafforzamento della struttura, sull’evoluzione dei servizi e sullo sviluppo di
-                      nuovi progetti per la community.
-                    </p>
+                    {boardFocus[board.title ?? ""] && (
+                      <p className="typo-body-large text-pretty">{boardFocus[board.title ?? ""]}</p>
+                    )}
                     <p className="typo-body-large text-pretty">
                       Viene eletto <span className="text-blue-secondary">ogni due anni</span> dall’Assemblea dei Soci,
                       tra i soci dell’associazione.

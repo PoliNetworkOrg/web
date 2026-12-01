@@ -162,4 +162,12 @@ export const boardPortraits: Record<string, BoardMember[]> = {
   "Direttivo 4": boardMembers,
 }
 
+/** What each of those boards focuses on, beside its portraits */
+export const boardFocus: Record<string, string> = {
+  "Direttivo 3":
+    "Si concentra sul rafforzamento della struttura, sull’evoluzione dei servizi e sullo sviluppo di nuovi progetti per la community.",
+  "Direttivo 4":
+    "Si concentra sul proseguire la ristrutturazione dell’associazione, sul far crescere il numero dei membri e sullo sviluppo di nuove partnership.",
+}
+
 // The portraits above are the board in office; its term and the past boards are in lib/people
