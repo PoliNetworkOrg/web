@@ -177,7 +177,7 @@
 }
 
 @utility animate-accordion-down {
-  animation: accordion-down 320ms var(--ease-ui-out);
+  animation: accordion-down 300ms var(--ease-ui-out);
 
   @media (prefers-reduced-motion: reduce) {
     animation: ui-enter 120ms var(--ease-ui-out);
@@ -185,7 +185,7 @@
 }
 
 @utility animate-accordion-up {
-  animation: accordion-up 240ms var(--ease-ui-in) both;
+  animation: accordion-up 300ms var(--ease-ui-out) both;
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;

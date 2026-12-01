@@ -120,7 +120,8 @@ function Scene({ pathname, footer, shared }: { pathname: string; footer: boolean
         data-scene={pathname}
         data-footer={footer ? undefined : "none"}
         data-freeze={shared || pathname === "/storia" || pathname === "/faq" ? "" : undefined}
-        data-page={pathname === "/storia" || pathname === "/faq" ? "" : undefined}
+        // Not the FAQ's page height: its tabs and answers change it, and the footer's shapes must follow the footer
+        data-page={pathname === "/storia" ? "" : undefined}
         className={cn(
           "shape-scene -z-10 pointer-events-none absolute inset-0 overflow-clip",
           fadeIn && "[--fade-duration:0.6s] motion-safe:animate-fade-in"
