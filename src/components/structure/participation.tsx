@@ -32,7 +32,7 @@ function ParticipationCard({ path }: { path: ParticipationPath }) {
       icon={path.icon}
       iconPosition="top"
       href={path.href}
-      className="h-full w-full gap-4 p-6"
+      className="h-full w-full gap-4 p-6 pt-9"
       titleClassName="typo-headline-small lg:typo-headline-medium text-balance"
       captionClassName="typo-body-large text-pretty"
     />

@@ -39,7 +39,7 @@ const contactCards: ContactCardData[] = [
 
 export function EmailSection() {
   return (
-    <section className={`${CONTAINER} flex flex-col gap-6`}>
+    <section className={`${CONTAINER} flex flex-col gap-6 max-lg:items-center max-lg:text-center`}>
       <h2 className={SECTION_TITLE}>Hai una richiesta specifica?</h2>
       <p className={SECTION_LEAD}>
         Qui sotto trovi a chi scrivere in base al tipo di richiesta: per tutto il resto,{" "}

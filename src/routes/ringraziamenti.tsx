@@ -81,11 +81,10 @@ function AcknowledgementsPage() {
   const projectCredits = acknowledgements.projects
 
   return (
-    <main className={cn(PAGE_MAIN, "md:gap-40 xl:gap-60")}>
+    <main className={PAGE_MAIN}>
       <section className={cn(CONTAINER, PAGE_HERO)}>
         <Hero title="Ringraziamenti" description={description} />
       </section>
-
       <section
         aria-label="Introduzione"
         className={cn(CONTAINER, "grid items-center gap-10 lg:grid-cols-[720fr_663fr] lg:gap-16")}

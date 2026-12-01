@@ -71,7 +71,7 @@ export function CurrentRoles() {
           </li>
         ))}
       </ul>
-      <Button asChild variant="tertiary" size="lg">
+      <Button asChild size="lg">
         <Link href="/storia#incarichi">
           Tutti gli incarichi dal 2016 <FiArrowRight aria-hidden />
         </Link>

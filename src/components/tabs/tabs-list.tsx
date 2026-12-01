@@ -11,7 +11,10 @@ const REDUCE = "(prefers-reduced-motion: reduce)"
 /** Width of the faded edge on a side with more tabs to reveal */
 const FADE = 24
 
-/** Beside the strip, not over it: dimmed and inert once that side has nothing left to reveal */
+/**
+ * Beside the strip, not over it: dimmed and inert once that side has nothing left to reveal. Not on phones, where the
+ * strip is swiped and its faded edges are enough to show there is more
+ */
 function ScrollButton({ side, enabled, onClick }: { side: "left" | "right"; enabled: boolean; onClick: () => void }) {
   const Icon = side === "left" ? FiChevronLeft : FiChevronRight
   return (
@@ -23,7 +26,7 @@ function ScrollButton({ side, enabled, onClick }: { side: "left" | "right"; enab
       disabled={!enabled}
       onClick={onClick}
       className={cn(
-        "press-feedback flex size-8 shrink-0 items-center justify-center rounded-full border border-white/70 bg-white/80 text-text-primary shadow-sm transition-opacity duration-200 ease-out hover:bg-white",
+        "press-feedback flex size-8 shrink-0 items-center justify-center rounded-full border border-white/70 bg-white/80 text-text-primary shadow-sm transition-opacity duration-200 ease-out hover:bg-white max-sm:hidden",
         "disabled:pointer-events-none disabled:opacity-30"
       )}
     >
@@ -92,17 +95,22 @@ export function TabsList({ className, children, ...props }: React.ComponentProps
       <Glass
         className={cn(
           "flex w-full min-w-0 max-w-full items-center gap-1 overflow-hidden rounded-3xl border-white/50 bg-background-blur px-0 py-2.5 text-card-foreground sm:w-fit",
-          more.overflow && "px-2",
+          more.overflow && "sm:px-2",
           className
         )}
       >
         {more.overflow && <ScrollButton side="left" enabled={more.left} onClick={() => page(-1)} />}
         <div
           ref={scrollerRef}
-          style={{ maskImage: fade, WebkitMaskImage: fade }}
-          className="min-w-0 flex-1 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          // On phones the strip is as it was before the arrows: both edges always faded, the tabs inset from them
+          style={{ "--tabs-fade": fade } as React.CSSProperties}
+          className="min-w-0 flex-1 overflow-x-auto overscroll-x-contain [mask-image:linear-gradient(to_right,transparent,black_28px,black_calc(100%-28px),transparent)] [scrollbar-width:none] sm:[mask-image:var(--tabs-fade)] [&::-webkit-scrollbar]:hidden"
         >
-          <TabsPrimitive.List data-slot="tabs-list" className="flex min-w-max items-center gap-2 px-2.5" {...props}>
+          <TabsPrimitive.List
+            data-slot="tabs-list"
+            className="flex min-w-max items-center gap-2 px-2.5 max-sm:px-10"
+            {...props}
+          >
             {children}
           </TabsPrimitive.List>
         </div>

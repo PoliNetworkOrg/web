@@ -25,12 +25,12 @@ function Node({ icon, label, className }: { icon: IconType; label: string; class
     <Glass
       className={cn(
         TILE,
-        "flex h-36 w-full min-w-0 flex-col items-center justify-center gap-3 px-3 py-4 text-center",
+        "flex h-26 w-full min-w-0 flex-col items-center justify-center gap-2 px-3 py-3 text-center xl:h-36 xl:gap-3 xl:py-4",
         className
       )}
     >
-      <GradientIcon icon={icon} className="size-9 shrink-0" />
-      <span className="typo-title-medium text-balance">{label}</span>
+      <GradientIcon icon={icon} className="size-7 shrink-0 xl:size-9" />
+      <span className="typo-title-small xl:typo-title-medium text-balance">{label}</span>
     </Glass>
   )
 }

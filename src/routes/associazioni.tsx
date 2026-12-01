@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router"
 import { AssociationsList } from "@/components/associations/associations-list"
-import { CONTAINER, PAGE_HERO, PAGE_MAIN } from "@/components/layout/page"
+import { CONTAINER, CONTENT_HERO, CONTENT_MAIN } from "@/components/layout/page"
 import { Hero } from "@/components/ui/hero"
 import { pageMeta } from "@/lib/seo"
 import { fetchAssociations } from "@/queries/functions"
@@ -17,8 +17,8 @@ function AssociationsPage() {
   const associations = Route.useLoaderData()
 
   return (
-    <main className={PAGE_MAIN}>
-      <section className={`${CONTAINER} ${PAGE_HERO}`}>
+    <main className={CONTENT_MAIN}>
+      <section className={`${CONTAINER} ${CONTENT_HERO}`}>
         <Hero title="Associazioni" description="Scopri le associazioni studentesche del Politecnico" />
       </section>
 

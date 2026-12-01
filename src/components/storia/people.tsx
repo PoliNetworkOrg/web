@@ -44,7 +44,7 @@ export function HistoricalPeople() {
       aria-labelledby="incarichi-title"
       className={`${CONTAINER} flex scroll-mt-36 flex-col gap-8 md:gap-10`}
     >
-      <div className="flex max-w-200 flex-col gap-4">
+      <div className="flex max-w-200 flex-col gap-4 max-lg:mx-auto max-lg:items-center max-lg:text-center">
         <h2 id="incarichi-title" className={SECTION_TITLE}>
           Chi ha fatto crescere la rete
         </h2>
