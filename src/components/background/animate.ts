@@ -58,28 +58,19 @@ export function animateScene(scene: HTMLElement, getShapes: () => SceneShape[]) 
       const height = heights[i]
       if (!motion || top === undefined || height === undefined) break
 
-      const visible = top < viewport + MARGIN && top + height > -MARGIN
-      // promote only what's on screen: these are huge, and Firefox ignores will-change over a memory budget
-      motion.style.willChange = visible ? "transform" : ""
-      if (!visible) continue
+      // Only the loopers move: the blobs stay still
+      if (shape.variant !== "looper") continue
+      if (top >= viewport + MARGIN || top + height <= -MARGIN) continue
       // 0 when the shape enters from the bottom of the viewport, 1 when it leaves from the top
       const progress = Math.min(1, Math.max(0, (viewport - top) / (viewport + height)))
 
-      const x = shape.driftX * wave(t, shape.periodX, shape.phase)
-      const y = shape.driftY * wave(t, shape.periodY, shape.phase + 0.25) + shape.depth * (1 - 2 * progress)
-      const rotate = shape.sway * wave(t, shape.periodSway, shape.phase + 0.5) + shape.spin * (progress - 0.5)
-      const scale = shape.breathe * wave(t, shape.periodY, shape.phase + 0.25)
-      motion.style.transform = `translate3d(${x * intro}px, ${y * intro}px, 0) rotate(${rotate * intro}deg) scale(${1 + scale * intro})`
-
-      if (shape.variant === "looper") {
-        // tight when entering the viewport, wide when leaving it
-        const spread = shape.spread * (2 * smoothstep(progress) - 1) + shape.fan * wave(t, shape.periodFan, shape.phase)
-        const lines = motion.firstElementChild?.children ?? []
-        const middle = (lines.length - 1) / 2
-        for (let j = 0; j < lines.length; j++) {
-          // The static fan already supplies its base rotation via CSS transform.
-          ;(lines[j] as HTMLElement).style.rotate = `${(j - middle) * spread * intro}deg`
-        }
+      // tight when entering the viewport, wide when leaving it
+      const spread = shape.spread * (2 * smoothstep(progress) - 1) + shape.fan * wave(t, shape.periodFan, shape.phase)
+      const lines = motion.firstElementChild?.children ?? []
+      const middle = (lines.length - 1) / 2
+      for (let j = 0; j < lines.length; j++) {
+        // The static fan already supplies its base rotation via CSS transform.
+        ;(lines[j] as HTMLElement).style.rotate = `${(j - middle) * spread * intro}deg`
       }
     }
   }
