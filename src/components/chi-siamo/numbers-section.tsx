@@ -1,10 +1,11 @@
-import { animate, useInView, useReducedMotion } from "motion/react"
+import { animate, useInView } from "motion/react"
 import { useEffect, useRef, useState } from "react"
 import { FiBook, FiBookOpen, FiHeadphones, FiSend, FiUser, FiUsers } from "react-icons/fi"
 import { GradientIcon } from "@/components/gradient-icon"
 import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
 import { PeekCarousel } from "@/components/peek-carousel"
 import { Card } from "@/components/ui/card"
+import { useReducedMotion } from "@/utils/motion"
 
 const stats = [
   { value: "500+", label: "gruppi Telegram e WhatsApp attivi", icon: FiSend },
@@ -30,7 +31,11 @@ function CountUp({ value }: { value: string }) {
   const seen = useRef(false)
 
   useEffect(() => {
-    if (reduceMotion) return
+    // Reduced motion: the final value, always (the preference is only known after hydration)
+    if (reduceMotion) {
+      setCount(target)
+      return
+    }
     if (!inView) {
       // Ready to count again the next time it comes into view. `inView` also starts false right after hydration:
       // until it has been seen once, a figure already on screen keeps the final value instead of flashing to 0

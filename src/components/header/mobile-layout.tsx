@@ -10,12 +10,19 @@ import { Logo } from "./logo"
 export const MobileLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
   const pathname = useRoutePathname()
   const [openOn, setOpenOn] = useState<string | null>(null)
+  // The links are mounted the first time the menu opens, then kept: hydrating a page doesn't pay for a closed menu
+  const [rendered, setRendered] = useState(false)
   const panelRef = useRef<HTMLDivElement>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
   const navRef = useRef<HTMLElement>(null)
-  // Tied to the page it was opened on, so any navigation closes it: this component persists across pages
+  // Tied to the page it was opened on, so any navigation closes it (with its transition): this component persists
+  // across pages
   const mobileMenuOpen = !logoOnly && openOn === pathname
   const close = () => setOpenOn(null)
+
+  useEffect(() => {
+    setOpenOn(null)
+  }, [pathname])
 
   useEffect(() => {
     if (!mobileMenuOpen) return
@@ -44,6 +51,8 @@ export const MobileLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
         // browser viewport already starts below it. Keep a small gap that grows toward the desktop's 40px,
         // and fall back to the safe-area inset when the page is drawn under the status bar.
         "[--nav-top:max(1rem,env(safe-area-inset-top))] sm:[--nav-top:max(1.5rem,env(safe-area-inset-top))] md:[--nav-top:max(2rem,env(safe-area-inset-top))]",
+        // Its own layout root: the menu growing and shrinking never lays out the page under it
+        "[contain:layout_style]",
         // Open, the panel covers the page: a stronger blur keeps the titles underneath from competing with the links
         mobileMenuOpen && "backdrop-blur-xl"
       )}
@@ -59,6 +68,7 @@ export const MobileLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
             type="button"
             onClick={() => {
               if (!mobileMenuOpen && navRef.current) navRef.current.scrollTop = 0
+              setRendered(true)
               setOpenOn(mobileMenuOpen ? null : pathname)
             }}
             className="press-feedback group -m-2 hover:glass-glow ml-auto grid size-11 place-items-center rounded-full text-text-primary outline-none focus-visible:ring-2 focus-visible:ring-blue-secondary"
@@ -82,41 +92,43 @@ export const MobileLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
 
       {!logoOnly && (
         <div className="mobile-menu-panel" data-state={mobileMenuOpen ? "open" : "closed"} inert={!mobileMenuOpen}>
-          <nav
-            ref={navRef}
-            id="mobile-menu"
-            aria-label="Menu principale"
-            className="max-h-[calc(100dvh-var(--nav-top)*2-5rem)] min-h-0 overflow-y-auto overscroll-contain"
-          >
-            {headerMenuItems.map((item) => (
-              <div key={item.title} className="mt-5">
-                <p className="typo-title-medium text-text-secondary">{item.title}</p>
-                {"menu" in item && item.menu && (
-                  <ul className="mt-1 flex flex-col">
-                    {item.menu.map((subItem) => {
-                      const active = isActiveHref(pathname, subItem.href)
-                      const Icon = subItem.icon
-                      return (
-                        <li key={subItem.title}>
-                          <Link
-                            href={subItem.href}
-                            aria-current={active ? "page" : undefined}
-                            className={cn(
-                              "typo-body-large hover:glass-glow focus-visible:glass-glow flex min-h-10 items-center justify-between gap-2 rounded-md text-text-primary decoration-1 decoration-blue-secondary underline-offset-4 outline-none transition-colors hover:underline focus-visible:ring-2 focus-visible:ring-blue-secondary focus-visible:ring-inset",
-                              active && "underline"
-                            )}
-                          >
-                            {subItem.title}
-                            <Icon size={18} className="text-text-secondary" aria-hidden />
-                          </Link>
-                        </li>
-                      )
-                    })}
-                  </ul>
-                )}
-              </div>
-            ))}
-          </nav>
+          {rendered && (
+            <nav
+              ref={navRef}
+              id="mobile-menu"
+              aria-label="Menu principale"
+              className="max-h-[calc(100dvh-var(--nav-top)*2-5rem)] min-h-0 overflow-y-auto overscroll-contain"
+            >
+              {headerMenuItems.map((item) => (
+                <div key={item.title} className="mt-5">
+                  <p className="typo-title-medium text-text-secondary">{item.title}</p>
+                  {"menu" in item && item.menu && (
+                    <ul className="mt-1 flex flex-col">
+                      {item.menu.map((subItem) => {
+                        const active = isActiveHref(pathname, subItem.href)
+                        const Icon = subItem.icon
+                        return (
+                          <li key={subItem.title}>
+                            <Link
+                              href={subItem.href}
+                              aria-current={active ? "page" : undefined}
+                              className={cn(
+                                "typo-body-large hover:glass-glow focus-visible:glass-glow flex min-h-10 items-center justify-between gap-2 rounded-md text-text-primary decoration-1 decoration-blue-secondary underline-offset-4 outline-none transition-colors hover:underline focus-visible:ring-2 focus-visible:ring-blue-secondary focus-visible:ring-inset",
+                                active && "underline"
+                              )}
+                            >
+                              {subItem.title}
+                              <Icon size={18} className="text-text-secondary" aria-hidden />
+                            </Link>
+                          </li>
+                        )
+                      })}
+                    </ul>
+                  )}
+                </div>
+              ))}
+            </nav>
+          )}
         </div>
       )}
     </Glass>

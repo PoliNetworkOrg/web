@@ -1,4 +1,4 @@
-import { AnimatePresence, MotionConfig, motion, useInView, useReducedMotion } from "motion/react"
+import { AnimatePresence, MotionConfig, motion, useInView } from "motion/react"
 import { useEffect, useRef, useState } from "react"
 import {
   FiBook,
@@ -14,6 +14,7 @@ import {
 import { GradientIcon } from "@/components/gradient-icon"
 import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
 import { cn } from "@/lib/utils"
+import { useReducedMotion } from "@/utils/motion"
 
 const questions = [
   { text: "Dove trovo il gruppo del mio corso?", icon: FiUsers },
@@ -126,8 +127,13 @@ export function ProblemSection() {
                     >
                       {/* Each bubble bobs gently, out of step with the others */}
                       <motion.div
-                        animate={reduceMotion ? { y: 0 } : { y: [0, -3, 0] }}
-                        transition={{ duration: 4 + i * 0.7, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }}
+                        // Only while the section is on screen: off screen it would keep the glass re-blurring for nothing
+                        animate={reduceMotion || !inView ? { y: 0 } : { y: [0, -3, 0] }}
+                        transition={
+                          reduceMotion || !inView
+                            ? { duration: 0.3 }
+                            : { duration: 4 + i * 0.7, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }
+                        }
                         className="flex items-center gap-4 rounded-rectangles border border-white/50 bg-background-blur px-5 py-4 backdrop-blur-md"
                       >
                         <GradientIcon icon={question.icon} className="size-6 shrink-0" />

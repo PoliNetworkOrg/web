@@ -1,9 +1,9 @@
-import externalLink from "@/assets/icons/join/external-link.svg?img"
 import membersPhoto from "@/assets/images/join/members.webp?img"
 import { Highlight } from "@/components/collabora/section"
 import { FillLine } from "@/components/fill-line"
 import { Image } from "@/components/image"
 import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
+import { Link } from "@/components/link"
 import { PhotoShapes } from "@/components/shapes"
 import { cn } from "@/lib/utils"
 import { membershipSteps } from "./constants"
@@ -48,7 +48,7 @@ export function MembershipSection() {
             >
               <h3 className="typo-headline-extrasmall sm:typo-title-large text-pretty text-blue-secondary">
                 {"href" in step ? (
-                  <a
+                  <Link
                     href={step.href}
                     target={step.href.startsWith("https:") ? "_blank" : undefined}
                     rel={step.href.startsWith("https:") ? "noopener noreferrer" : undefined}
@@ -56,10 +56,7 @@ export function MembershipSection() {
                     className="rounded-sm outline-none transition-colors duration-200 hover:text-blue-primary focus-visible:ring-2 focus-visible:ring-blue-secondary"
                   >
                     {step.title}
-                    {step.href.startsWith("https:") && (
-                      <Image src={externalLink} alt="" className="ml-2 inline-block size-4 align-baseline" />
-                    )}
-                  </a>
+                  </Link>
                 ) : (
                   step.title
                 )}

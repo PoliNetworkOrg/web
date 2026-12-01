@@ -1,11 +1,8 @@
-import { animate, motion, useAnimationFrame, useInView, useReducedMotion, useScroll } from "motion/react"
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef } from "react"
 import { cn } from "@/lib/utils"
-import { fillOnceAt } from "@/utils/fill-loop"
+import { useInView, useReducedMotion } from "@/utils/motion"
 
-/** Which way the line fills: down, across, or down on phones and across from lg or sm (timelines that turn there) */
 type Direction = "down" | "across" | "down-then-across" | "down-then-across-sm"
-
 const SCALE: Record<Direction, string> = {
   down: "origin-top scale-x-100 scale-y-(--fill)",
   across: "origin-left scale-x-(--fill) scale-y-100",
@@ -13,17 +10,15 @@ const SCALE: Record<Direction, string> = {
   "down-then-across-sm": "origin-top scale-x-100 scale-y-(--fill) sm:origin-left sm:scale-x-(--fill) sm:scale-y-100",
 }
 
-const starts = new WeakMap<HTMLElement, number>()
+/** Lines that become visible together fill in reading order, within their own list. */
+const queues = new WeakMap<Element, Promise<void>>()
 
 /**
- * A light blue track that fills once. Line `step` fills when the one before it is full and then stays full.
- * Each list's clock starts when it first enters the viewport, so its first frame is empty.
- * It only runs while the line is on screen. With reduced motion the line is full.
- * `className` places and sizes the track.
+ * The common timeline behavior: reveal once when visible, then stay full. Each visible segment waits for the
+ * previous visible segment of its list. Offscreen segments pause and keep their progress until they return.
  */
 export function FillLine({
   direction,
-  step = 0,
   className,
   fillClassName,
 }: {
@@ -31,29 +26,58 @@ export function FillLine({
   step?: number
   steps?: number
   className?: string
-  /** The fill's colour, when it isn't the plain blue (a gradient, for example) */
   fillClassName?: string
 }) {
-  const reduceMotion = useReducedMotion()
-  // The track is watched, not the fill: the fill can have no width or height, which the browser can't tell in view
   const track = useRef<HTMLSpanElement>(null)
   const fill = useRef<HTMLSpanElement>(null)
+  const progress = useRef(0)
   const inView = useInView(track)
-  const started = useRef<number | null>(null)
+  const reduceMotion = useReducedMotion()
 
-  useAnimationFrame(() => {
-    if (!inView || reduceMotion || !fill.current) return
-    const now = performance.now() / 1000
-    if (started.current === null) {
-      const list = track.current?.closest("ol")
-      started.current = (list && starts.get(list)) ?? now
-      if (list) starts.set(list, started.current)
+  useEffect(() => {
+    const el = fill.current
+    if (!el) return
+    if (reduceMotion || progress.current === 1) {
+      progress.current = 1
+      el.style.setProperty("--fill", "1")
+      return
     }
-    fill.current.style.setProperty("--fill", String(fillOnceAt(now - started.current, step)))
-  })
+    if (!inView) return
+    const list = track.current?.closest("ol") ?? el
+    const run: { cancelled: boolean } = { cancelled: false }
+    let frame = 0
+    let finish: (() => void) | undefined
+    const done = (queues.get(list) ?? Promise.resolve()).then(() => {
+      if (run.cancelled) return
+      return new Promise<void>((resolve) => {
+        finish = resolve
+        const start = performance.now()
+        const from = progress.current
+        const update = (now: number) => {
+          const elapsed = Math.min(1, (now - start) / 600)
+          progress.current = from + (1 - from) * (1 - (1 - elapsed) ** 3)
+          el.style.setProperty("--fill", String(progress.current))
+          if (elapsed < 1) frame = requestAnimationFrame(update)
+          else resolve()
+        }
+        frame = requestAnimationFrame(update)
+      })
+    })
+    queues.set(list, done)
+    return () => {
+      run.cancelled = true
+      cancelAnimationFrame(frame)
+      finish?.()
+    }
+  }, [inView, reduceMotion])
 
   return (
-    <span ref={track} aria-hidden className={cn("overflow-hidden rounded-full bg-blue-primary/25", className)}>
+    <span
+      ref={track}
+      aria-hidden
+      data-fill-line
+      className={cn("overflow-hidden rounded-full bg-blue-primary/25", className)}
+    >
       <span
         ref={fill}
         className={cn("block size-full rounded-full bg-blue-primary", SCALE[direction], fillClassName)}
@@ -63,108 +87,7 @@ export function FillLine({
   )
 }
 
-/** Reading progress: each segment follows the scroll, reversing when the reader goes back up. */
-export function ScrollFillLine({ className }: { className?: string }) {
-  const track = useRef<HTMLSpanElement>(null)
-  const reduceMotion = useReducedMotion()
-  const { scrollYProgress } = useScroll({
-    target: track,
-    offset: ["start 0.7", "end 0.7"],
-    trackContentSize: true,
-  })
-
-  return (
-    <span ref={track} aria-hidden className={cn("overflow-hidden rounded-full bg-blue-primary/25", className)}>
-      <motion.span
-        className="block size-full origin-top rounded-full bg-blue-primary"
-        style={{ scaleY: reduceMotion ? 1 : scrollYProgress }}
-      />
-    </span>
-  )
-}
-
-/** When the last line of each list will be full: the next one waits for it, so the lines fill one after the other */
-const queues = new WeakMap<Element, Promise<void>>()
-
-/** Where a segment has to be to start filling: its middle above this fraction of the viewport height */
-const REVEAL_LINE = 0.7
-
-/**
- * Reading progress that plays by itself: a segment fills once its middle is above the 70% line of the screen, like
- * `ScrollFillLine`, but on its own clock instead of following the scroll, and it stays full when the reader goes back
- * up. Segments of the same list that reach that point together fill one after the other. In a closed accordion the
- * segment is clipped, so it fills when the accordion is opened and the segment is on screen. With reduced motion the
- * line is full.
- */
+/** The people lists use the same reveal policy as all the other timelines. */
 export function RevealFillLine({ className }: { className?: string }) {
-  const track = useRef<HTMLSpanElement>(null)
-  const fill = useRef<HTMLSpanElement>(null)
-  const reduceMotion = useReducedMotion()
-  const [reached, setReached] = useState(false)
-
-  // Watches the segment while any part of it is visible above the line (clipped parts don't count), and latches once
-  // its middle is. The margin is in px: a percentage there isn't reliably a share of the viewport's height, and the
-  // line has to follow the viewport when it is resized.
-  useEffect(() => {
-    const el = track.current
-    if (reached || reduceMotion || !el) return
-    let observer: IntersectionObserver | undefined
-    const state = { visible: false }
-    const check = () => {
-      const { top, height } = el.getBoundingClientRect()
-      if (state.visible && top + height / 2 <= window.innerHeight * REVEAL_LINE) setReached(true)
-    }
-    const observe = () => {
-      observer?.disconnect()
-      observer = new IntersectionObserver(
-        (entries) => {
-          // The latest entry is the current state
-          state.visible = entries.at(-1)?.isIntersecting ?? false
-          if (state.visible) check()
-        },
-        { rootMargin: `0px 0px ${-Math.round(window.innerHeight * (1 - REVEAL_LINE))}px 0px` }
-      )
-      observer.observe(el)
-    }
-    const onResize = () => {
-      observe()
-      check()
-    }
-    observe()
-    window.addEventListener("scroll", check, { passive: true })
-    window.addEventListener("resize", onResize)
-    return () => {
-      observer?.disconnect()
-      window.removeEventListener("scroll", check)
-      window.removeEventListener("resize", onResize)
-    }
-  }, [reached, reduceMotion])
-
-  useEffect(() => {
-    const el = fill.current
-    if (!reached || reduceMotion || !el) return
-    const list = track.current?.closest("ol") ?? el
-    const run: { cancelled: boolean; stop?: () => void } = { cancelled: false }
-    const done = (queues.get(list) ?? Promise.resolve()).then(() => {
-      if (run.cancelled) return
-      const controls = animate(el, { scaleY: [0, 1] }, { duration: 0.6, ease: [0.25, 0.1, 0.25, 1] })
-      run.stop = () => controls.stop()
-      return controls.finished.then(() => undefined)
-    })
-    queues.set(list, done)
-    return () => {
-      run.cancelled = true
-      run.stop?.()
-    }
-  }, [reached, reduceMotion])
-
-  return (
-    <span ref={track} aria-hidden className={cn("overflow-hidden rounded-full bg-blue-primary/25", className)}>
-      <span
-        ref={fill}
-        className="block size-full origin-top rounded-full bg-blue-primary"
-        style={{ transform: reduceMotion ? "none" : "scaleY(0)" }}
-      />
-    </span>
-  )
+  return <FillLine direction="down" className={className} />
 }
