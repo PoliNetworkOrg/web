@@ -4,7 +4,6 @@ import { Shape } from "@/components/shapes"
 import { cn } from "@/lib/utils"
 import { hasFooter } from "@/utils/footer-routes"
 import { useRoutePathname } from "@/utils/use-route-pathname"
-import { animateScene } from "./animate"
 import { LOOPER_ASPECT, Looper } from "./looper"
 import { figmaScene, type SceneShape, sceneSegment } from "./scene"
 
@@ -27,10 +26,10 @@ const sceneKey = (pathname: string) =>
 const session: { navigated: boolean } = { navigated: false }
 
 /**
- * Animated decorative background shared by every page. It covers the whole
+ * Decorative background shared by every page. It covers the whole
  * page (footer included). Pages drawn in Figma get their shapes from
  * `figmaScene`; the others are split into `--bg-segment` tall segments, each
- * filled with shapes from `sceneSegment`. Both are animated by `animateScene`.
+ * filled with shapes from `sceneSegment`.
  * Every page (or flow, see `SHARED_SCENES`) gets a fresh scene, rendered
  * directly in its final place.
  */
@@ -88,27 +87,6 @@ function Scene({ pathname, footer, shared }: { pathname: string; footer: boolean
     if (footerEl) observer.observe(footerEl)
     return () => observer.disconnect()
   }, [shared, pathname])
-
-  // a layout effect, so the first frame is applied before the new page is painted
-  useLayoutEffect(() => {
-    const el = ref.current
-    if (!el) return
-
-    const preference = matchMedia("(prefers-reduced-motion: reduce)")
-    let stop: (() => void) | undefined
-
-    const syncMotion = () => {
-      stop?.()
-      stop = preference.matches ? undefined : animateScene(el, () => shapesRef.current)
-    }
-
-    syncMotion()
-    preference.addEventListener("change", syncMotion)
-    return () => {
-      preference.removeEventListener("change", syncMotion)
-      stop?.()
-    }
-  }, [])
 
   return (
     <div
