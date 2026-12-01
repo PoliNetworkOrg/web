@@ -59,6 +59,7 @@ function Scene({ pathname, footer, shared }: { pathname: string; footer: boolean
     [fixedShapes, pathname, segments]
   )
   const [fadeIn] = useState(() => session.navigated)
+  const [faded, setFaded] = useState(false)
   const recaptureGlass = useGlassRecapture()
 
   useEffect(() => {
@@ -125,10 +126,15 @@ function Scene({ pathname, footer, shared }: { pathname: string; footer: boolean
         data-page={pathname === "/storia" || pathname === "/faq" ? "" : undefined}
         className={cn(
           "shape-scene -z-10 pointer-events-none absolute inset-0 overflow-clip",
-          fadeIn && "[--fade-duration:0.6s] motion-safe:animate-fade-in"
+          fadeIn && !faded && "[--fade-duration:0.6s] motion-safe:animate-fade-in"
         )}
-        // The 3D glass captured the page as the scene started to fade in, still transparent
-        onAnimationEnd={(event) => fadeIn && event.target === event.currentTarget && recaptureGlass()}
+        // The 3D glass captured the page as the scene started to fade in, still transparent. The class is dropped
+        // with the recapture: the capture copies it, and its animation would start over from opacity 0
+        onAnimationEnd={(event) => {
+          if (!fadeIn || event.target !== event.currentTarget) return
+          setFaded(true)
+          recaptureGlass()
+        }}
       >
         {shapes.map((shape) => (
           <SceneItem key={shape.id} shape={shape} animated={animated && shape.layout !== "mobile"} />
