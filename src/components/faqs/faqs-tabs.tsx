@@ -2,6 +2,7 @@ import type { IconType } from "react-icons"
 import { FiBookOpen, FiDollarSign, FiEdit, FiFileText, FiHelpCircle, FiSend } from "react-icons/fi"
 import AccordionList from "@/components/accordion-list"
 import CalloutItem from "@/components/callout-item"
+import { FaqAnswer } from "@/components/faqs/faq-answer"
 import { EMPTY_STATE } from "@/components/layout/page"
 import TabsNavigation from "@/components/tabs"
 import { Tabs } from "@/components/tabs/tabs"
@@ -29,8 +30,7 @@ export function FaqsTabs({ categories }: { categories: FaqCategory[] }) {
       accordionItems: category.faqs.map((faq) => ({
         value: String(faq.faqId),
         trigger: faq.titleIt,
-        // Answers are plain text: keep the line breaks the editors typed
-        content: <p className="whitespace-pre-line">{faq.descriptionIt}</p>,
+        content: <FaqAnswer text={faq.descriptionIt} />,
       })),
     }))
   const defaultTab = tabs[0]
