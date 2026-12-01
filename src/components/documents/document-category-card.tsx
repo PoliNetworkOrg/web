@@ -1,5 +1,5 @@
 import { useId } from "react"
-import { FiDownload, FiFile } from "react-icons/fi"
+import { FiDownload, FiEye, FiFile } from "react-icons/fi"
 import { CardHoverBackground } from "@/components/card-icon/hover-background"
 import { Glass } from "@/components/glass"
 import { Link } from "@/components/link"
@@ -57,6 +57,12 @@ function DocumentRow({ document }: { document: DocumentCategory["documents"][num
         </p>
         {document.description?.trim() && <p className="typo-body-medium text-text-secondary">{document.description}</p>}
       </div>
+      {/* As in Figma: the eye and the download, plain dark icons. The eye is the row's own action, the viewer, so it
+          turns blue while the row is hovered or focused (not while the download is) */}
+      <FiEye
+        aria-hidden="true"
+        className="relative z-10 size-6 shrink-0 text-text-primary transition-colors group-has-[[data-row-link]:focus-visible]/card:text-blue-secondary group-has-[[data-row-link]:hover]/card:text-blue-secondary"
+      />
       <Link
         href={getDocumentViewerHref(document)}
         aria-labelledby={titleId}
@@ -67,9 +73,10 @@ function DocumentRow({ document }: { document: DocumentCategory["documents"][num
         href={getDocumentFileHref(document)}
         download={getDocumentFileName(document)}
         aria-label={`Scarica ${document.title}`}
-        className="press-feedback relative z-20 grid size-10 shrink-0 place-items-center rounded-full bg-button-primary text-text-accent-lightbg outline-none transition-colors hover:bg-blue-secondary hover:text-text-accent-darkbg focus-visible:ring-2 focus-visible:ring-blue-secondary focus-visible:ring-offset-2"
+        // 40px to tap, around the 24px icon
+        className="press-feedback -m-2 relative z-20 grid size-10 shrink-0 place-items-center rounded-full text-text-primary outline-none transition-colors hover:text-blue-secondary focus-visible:text-blue-secondary focus-visible:ring-2 focus-visible:ring-blue-secondary"
       >
-        <FiDownload aria-hidden="true" className="size-5" />
+        <FiDownload aria-hidden="true" className="size-6" />
       </a>
     </div>
   )
