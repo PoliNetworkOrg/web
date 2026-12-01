@@ -101,11 +101,10 @@ export const MobileLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
             >
               {headerMenuItems.map((item) => (
                 <div key={item.title} className="mt-5">
-                  {/* A heading, not a link: smaller, semibold and in the blue gradient of the cards' titles (Figma), so it doesn't
-                      read as an entry */}
-                  <p className="typo-title-small w-fit font-semibold text-gradient-blue">{item.title}</p>
+                  {/* As in Figma: the section is a larger title in the blue gradient, its entries indented under it */}
+                  <p className="typo-title-large w-fit text-gradient-blue">{item.title}</p>
                   {"menu" in item && item.menu && (
-                    <ul className="mt-1 flex flex-col">
+                    <ul className="mt-1 flex flex-col pl-3">
                       {item.menu.map((subItem) => {
                         const active = isActiveHref(pathname, subItem.href)
                         const Icon = subItem.icon
