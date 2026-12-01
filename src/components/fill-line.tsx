@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import { cn } from "@/lib/utils"
 import { useInView, useReducedMotion } from "@/utils/motion"
 
@@ -13,9 +13,36 @@ const SCALE: Record<Direction, string> = {
 /** Lines that become visible together fill in reading order, within their own list. */
 const queues = new WeakMap<Element, Promise<void>>()
 
+/** The width from which a line of each direction runs across instead of down (`null`: it never does) */
+const ACROSS_FROM: Record<Direction, string | null> = {
+  down: null,
+  across: "(min-width: 0px)",
+  "down-then-across": "(min-width: 64rem)",
+  "down-then-across-sm": "(min-width: 40rem)",
+}
+/** A line running down is full where it has scrolled past this fraction of the viewport's height */
+const READING_LINE = 0.6
+
+/** Whether the line runs down the page now: then it follows the scroll. `null` until measured, after the first render */
+function useRunsDown(direction: Direction) {
+  const [down, setDown] = useState<boolean | null>(null)
+  useEffect(() => {
+    const query = ACROSS_FROM[direction]
+    if (!query) return setDown(true)
+    const media = matchMedia(query)
+    const sync = () => setDown(!media.matches)
+    sync()
+    media.addEventListener("change", sync)
+    return () => media.removeEventListener("change", sync)
+  }, [direction])
+  return down
+}
+
 /**
- * The common timeline behavior: reveal once when visible, then stay full. Each visible segment waits for the
- * previous visible segment of its list. Offscreen segments pause and keep their progress until they return.
+ * The common timeline behavior. A line running down the page follows the scroll: it fills as the reading line moves
+ * through it, and empties again on the way back up. A line running across can't follow a vertical scroll: it reveals
+ * once when visible, then stays full; each visible segment waits for the previous visible segment of its list, and
+ * offscreen segments pause and keep their progress until they return. With reduced motion every line is full.
  */
 export function FillLine({
   direction,
@@ -33,10 +60,42 @@ export function FillLine({
   const progress = useRef(0)
   const inView = useInView(track)
   const reduceMotion = useReducedMotion()
+  const runsDown = useRunsDown(direction)
 
+  // Down: the fill is where the reading line is along the track, written on every scroll frame
   useEffect(() => {
     const el = fill.current
-    if (!el) return
+    const line = track.current
+    if (!runsDown || reduceMotion || !el || !line) return
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const box = line.getBoundingClientRect()
+      // A hidden track (another layout's line) has no height: it is left alone
+      if (!box.height) return
+      progress.current = Math.min(1, Math.max(0, (window.innerHeight * READING_LINE - box.top) / box.height))
+      el.style.setProperty("--fill", String(progress.current))
+    }
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener("scroll", schedule, { passive: true })
+    window.addEventListener("resize", schedule)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener("scroll", schedule)
+      window.removeEventListener("resize", schedule)
+    }
+  }, [runsDown, reduceMotion])
+
+  // Across: reveal once in reading order (see above)
+  useEffect(() => {
+    const el = fill.current
+    if (!el || runsDown !== false) {
+      if (el && reduceMotion) el.style.setProperty("--fill", "1")
+      return
+    }
     if (reduceMotion || progress.current === 1) {
       progress.current = 1
       el.style.setProperty("--fill", "1")
@@ -69,7 +128,7 @@ export function FillLine({
       cancelAnimationFrame(frame)
       finish?.()
     }
-  }, [inView, reduceMotion])
+  }, [inView, reduceMotion, runsDown])
 
   return (
     <span
