@@ -120,9 +120,9 @@ function SelectItem({ className, children, ...props }: React.ComponentProps<type
         "typo-body-medium text-text-primary",
         "outline-none",
         "data-disabled:pointer-events-none data-disabled:opacity-50",
-        // On the glass menu the chosen option, and the one under the pointer or keyboard, are white, like the white
-        // buttons (the documents' rows, the filters themselves); no bold
-        "border border-transparent transition-colors data-[state=checked]:border-white data-[state=checked]:bg-white/70 data-highlighted:bg-white/50",
+        // On the glass menu the chosen option is white, like the white buttons (the documents' rows, the filters
+        // themselves), and the one under the pointer or keyboard light blue; no bold
+        "border border-transparent transition-colors data-highlighted:data-[state=checked]:bg-blue-tertiary/40 data-[state=checked]:border-white data-[state=checked]:bg-white/70 data-highlighted:bg-blue-tertiary/40",
         className
       )}
       {...props}
