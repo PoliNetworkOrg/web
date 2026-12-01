@@ -2,8 +2,10 @@ import { createFileRoute } from "@tanstack/react-router"
 import { FiBook, FiStar } from "react-icons/fi"
 import { CardIcon } from "@/components/card-icon"
 import { GroupSearch } from "@/components/home/group-search"
-import { PAGE_HERO_TOP } from "@/components/layout/page"
+import { CONTAINER, CONTENT_HERO_GAP, CONTENT_MAIN, PAGE_HERO_TOP } from "@/components/layout/page"
+import { Hero } from "@/components/ui/hero"
 import { pageMeta, STATIC_PAGE_HEADERS } from "@/lib/seo"
+import { cn } from "@/lib/utils"
 
 const groups = [
   {
@@ -35,32 +37,31 @@ export const Route = createFileRoute("/gruppi/")({
 
 function Home() {
   return (
-    <main className="w-full">
-      <div className={`${PAGE_HERO_TOP} flex min-h-svh flex-col items-center gap-16 px-6 pb-32 md:gap-20`}>
-        <div className="flex w-full flex-col items-center gap-5 text-center">
-          <h1 className="typo-display-fluid-extralarge w-fit py-4 text-gradient-grey motion-safe:animate-hero-enter md:py-10">
-            Gruppi
-          </h1>
-          <GroupSearch />
-        </div>
+    <main className={CONTENT_MAIN}>
+      {/* The search and the two kinds of group are the page's content, as the search and the tabs are on the FAQ */}
+      <section className={cn(CONTAINER, PAGE_HERO_TOP, CONTENT_HERO_GAP, "flex flex-col items-center")}>
+        <Hero title="Gruppi" description="Trova i gruppi del tuo corso e quelli per vivere al meglio il Politecnico" />
 
-        <div className="flex w-full flex-col items-center justify-center gap-4 md:flex-row md:gap-13">
-          {groups.map((group) => (
-            <CardIcon
-              key={group.title}
-              title={group.title}
-              description={group.caption}
-              href={group.href}
-              icon={group.icon}
-              cta={group.cta}
-              align="start"
-              hoverEffect
-              className="w-full max-w-108"
-              size="compact"
-            />
-          ))}
+        <div className="flex w-full flex-col items-center gap-12 md:gap-16">
+          <GroupSearch />
+          <div className="flex w-full flex-col items-center justify-center gap-4 md:flex-row md:gap-13">
+            {groups.map((group) => (
+              <CardIcon
+                key={group.title}
+                title={group.title}
+                description={group.caption}
+                href={group.href}
+                icon={group.icon}
+                cta={group.cta}
+                align="start"
+                hoverEffect
+                className="w-full max-w-108"
+                size="compact"
+              />
+            ))}
+          </div>
         </div>
-      </div>
+      </section>
     </main>
   )
 }
