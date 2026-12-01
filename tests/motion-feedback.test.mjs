@@ -380,13 +380,17 @@ test("typing preserves manual tab scrolling while a new selection reveals its ta
   })
   const render = () => view.render(() => TabsList({ children: [] }))
   render()
+  assert.equal(queries, 1)
+  // The tabs overflow: the arrows mount and narrow the strip, so the selected tab is aligned again
+  render()
+  assert.equal(queries, 2)
   scroller.scrollLeft = 400
   render()
-  assert.equal(queries, 1)
+  assert.equal(queries, 2)
   assert.equal(scroller.scrollLeft, 400)
   value = "next"
   render()
-  assert.equal(queries, 2)
+  assert.equal(queries, 3)
   assert.ok(scroller.scrollLeft < 400)
   view.unmount()
 })

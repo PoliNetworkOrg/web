@@ -63,7 +63,7 @@ export function TabsList({ className, children, ...props }: React.ComponentProps
   }, [])
 
   // On phones the strip scrolls: bring the selected tab into view (e.g. the latest board on /storia),
-  // moving only the strip and not the page
+  // moving only the strip and not the page. Again once the arrows mount, since they narrow the strip
   useEffect(() => {
     const scroller = scrollerRef.current
     const active = scroller?.querySelector<HTMLElement>('[role="tab"][data-state="active"]')
@@ -72,7 +72,7 @@ export function TabsList({ className, children, ...props }: React.ComponentProps
     const viewport = scroller.getBoundingClientRect()
     if (tab.left < viewport.left + FADE) scroller.scrollLeft -= viewport.left + FADE - tab.left
     else if (tab.right > viewport.right - FADE) scroller.scrollLeft += tab.right - (viewport.right - FADE)
-  }, [value])
+  }, [value, more.overflow])
 
   const page = (direction: -1 | 1) => {
     const scroller = scrollerRef.current
