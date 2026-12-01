@@ -25,7 +25,7 @@ export const headerMenuItems: HeaderMenuItem[] = [
   {
     title: "Chi siamo",
     menu: [
-      { title: "Su di noi", href: "/chi-siamo", icon: FiChevronRight },
+      { title: "Su di noi", href: "/su-di-noi", icon: FiChevronRight },
       { title: "La nostra storia", href: "/storia", icon: FiChevronRight },
       { title: "Documenti", href: "/documenti", icon: FiChevronRight },
       { title: "Ringraziamenti", href: "/ringraziamenti", icon: FiChevronRight },

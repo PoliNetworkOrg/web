@@ -22,6 +22,7 @@ import { Route as SegnalaProblemaRouteImport } from './routes/segnala-problema'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StoriaRouteImport } from './routes/storia'
 import { Route as StrutturaRouteImport } from './routes/struttura'
+import { Route as SuDiNoiRouteImport } from './routes/su-di-noi'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as UniscitiRouteImport } from './routes/unisciti'
 import { Route as DocumentiIndexRouteImport } from './routes/documenti/index'
@@ -109,6 +110,11 @@ const StoriaRoute = StoriaRouteImport.update({
 const StrutturaRoute = StrutturaRouteImport.update({
   id: '/struttura',
   path: '/struttura',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SuDiNoiRoute = SuDiNoiRouteImport.update({
+  id: '/su-di-noi',
+  path: '/su-di-noi',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TeamRoute = TeamRouteImport.update({
@@ -246,6 +252,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/storia': typeof StoriaRoute
   '/struttura': typeof StrutturaRoute
+  '/su-di-noi': typeof SuDiNoiRoute
   '/team': typeof TeamRoute
   '/unisciti': typeof UniscitiRoute
   '/gruppi/didattica': typeof GruppiDidatticaRouteRouteWithChildren
@@ -283,6 +290,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/storia': typeof StoriaRoute
   '/struttura': typeof StrutturaRoute
+  '/su-di-noi': typeof SuDiNoiRoute
   '/team': typeof TeamRoute
   '/unisciti': typeof UniscitiRoute
   '/gruppi/extra': typeof GruppiExtraRoute
@@ -320,6 +328,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/storia': typeof StoriaRoute
   '/struttura': typeof StrutturaRoute
+  '/su-di-noi': typeof SuDiNoiRoute
   '/team': typeof TeamRoute
   '/unisciti': typeof UniscitiRoute
   '/gruppi/didattica': typeof GruppiDidatticaRouteRouteWithChildren
@@ -360,6 +369,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/storia'
     | '/struttura'
+    | '/su-di-noi'
     | '/team'
     | '/unisciti'
     | '/gruppi/didattica'
@@ -397,6 +407,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/storia'
     | '/struttura'
+    | '/su-di-noi'
     | '/team'
     | '/unisciti'
     | '/gruppi/extra'
@@ -433,6 +444,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/storia'
     | '/struttura'
+    | '/su-di-noi'
     | '/team'
     | '/unisciti'
     | '/gruppi/didattica'
@@ -472,6 +484,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StoriaRoute: typeof StoriaRoute
   StrutturaRoute: typeof StrutturaRoute
+  SuDiNoiRoute: typeof SuDiNoiRoute
   TeamRoute: typeof TeamRoute
   UniscitiRoute: typeof UniscitiRoute
   GuideCorsoRouteRoute: typeof GuideCorsoRouteRouteWithChildren
@@ -577,6 +590,13 @@ declare module '@tanstack/react-router' {
       path: '/struttura'
       fullPath: '/struttura'
       preLoaderRoute: typeof StrutturaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/su-di-noi': {
+      id: '/su-di-noi'
+      path: '/su-di-noi'
+      fullPath: '/su-di-noi'
+      preLoaderRoute: typeof SuDiNoiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/team': {
@@ -808,6 +828,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StoriaRoute: StoriaRoute,
   StrutturaRoute: StrutturaRoute,
+  SuDiNoiRoute: SuDiNoiRoute,
   TeamRoute: TeamRoute,
   UniscitiRoute: UniscitiRoute,
   GuideCorsoRouteRoute: GuideCorsoRouteRouteWithChildren,

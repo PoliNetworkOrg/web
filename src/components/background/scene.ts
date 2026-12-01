@@ -162,7 +162,7 @@ type FigmaScene = { desktop: FigmaFrame; mobile: FigmaFrame }
 const FIGMA_SCENES: Record<string, FigmaScene> = {
   "/": { desktop: DESKTOP_FRAMES["/"], mobile: MOBILE_FRAMES["/"] },
   "/progetti": { desktop: DESKTOP_FRAMES["/progetti"], mobile: MOBILE_FRAMES["/progetti"] },
-  "/chi-siamo": { desktop: DESKTOP_FRAMES["/chi-siamo"], mobile: MOBILE_FRAMES["/chi-siamo"] },
+  "/su-di-noi": { desktop: DESKTOP_FRAMES["/su-di-noi"], mobile: MOBILE_FRAMES["/su-di-noi"] },
   // drawn on desktop only, after "Su di noi": on phones it has Su di noi's frame, with an opening of its own
   "/storia": { desktop: withFooter(DESKTOP_FRAMES["/storia"], DESKTOP_FOOTER), mobile: MOBILE_FRAMES["/storia"] },
   "/ringraziamenti": { desktop: DESKTOP_FRAMES["/ringraziamenti"], mobile: MOBILE_FRAMES["/ringraziamenti"] },

@@ -147,7 +147,7 @@ export function Footer() {
             </p>
             <div className="flex flex-col gap-0.5">
               <Link
-                href="/chi-siamo#sostienici"
+                href="/su-di-noi#sostienici"
                 className="typo-title-large text-text-primary outline-none after:absolute after:inset-0 after:content-['']"
               >
                 Sostienici!
