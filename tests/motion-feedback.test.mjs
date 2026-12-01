@@ -371,6 +371,7 @@ test("typing preserves manual tab scrolling while a new selection reveals its ta
   const { TabsList } = await load("../src/components/tabs/tabs-list.tsx", {
     react: { ...view.react, useRef: () => view.react.useRef(scroller) },
     "@radix-ui/react-tabs": { List: "list" },
+    "react-icons/fi": { FiChevronLeft: "chevron-left", FiChevronRight: "chevron-right" },
     "@/lib/utils": { cn: (...classes) => classes.filter(Boolean).join(" ") },
     "../glass": { Glass: "glass" },
     "./tabs": { useTabsState: () => ({ value }) },
