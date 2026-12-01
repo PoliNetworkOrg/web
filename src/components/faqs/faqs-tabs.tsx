@@ -84,7 +84,7 @@ export function FaqsTabs({ categories }: { categories: FaqCategory[] }) {
             {tabs.length > 1 && (
               <TabsNavigation
                 items={tabs}
-                className="max-sm:-mx-6 max-sm:w-[calc(100%+3rem)] max-sm:rounded-none max-sm:border-x-0"
+                className="max-sm:-mx-6 max-sm:w-[calc(100%+3rem)] max-sm:max-w-none max-sm:rounded-none max-sm:border-x-0"
               />
             )}
             {tabs.map((tab) => (
