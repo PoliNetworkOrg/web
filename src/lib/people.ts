@@ -117,9 +117,23 @@ export const pastBoards: Term[] = [
       { name: "Lucrezia Alparone", role: "Membro del Direttivo" },
     ],
   },
+  {
+    title: "Direttivo 3",
+    from: "2024-11",
+    to: "2026-12",
+    people: [
+      { name: "Elisabeta Hoxhaj", role: "Presidente" },
+      { name: "Alessandro Gabbini", role: "Vicepresidente" },
+      { name: "Gabriele Viganò", role: "Tesoriere" },
+      { name: "Lorenzo Corallo", role: "Segretario" },
+      { name: "Elia Falzoni", role: "Membro del Direttivo" },
+      { name: "Ale He", role: "Membro del Direttivo" },
+      { name: "Tommaso Morganti", role: "Membro del Direttivo" },
+    ],
+  },
 ]
 
-export const currentBoard: Term = { title: "Direttivo 3", from: "2024-11", current: true, people: [] }
+export const currentBoard: Term = { title: "Direttivo 4", from: "2026-12", current: true, people: [] }
 
 export const arbiters: Term[] = [
   {
