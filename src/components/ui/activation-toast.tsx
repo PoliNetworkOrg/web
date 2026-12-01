@@ -1,5 +1,3 @@
-"use client"
-
 import { useEffect, useState } from "react"
 import { createPortal } from "react-dom"
 import { FiInfo } from "react-icons/fi"
@@ -22,7 +20,7 @@ export function useActivationToast() {
           <FloatingGlass
             key={announcement}
             layer={GLASS_LAYER.chrome}
-            className="pointer-events-none fixed right-4 bottom-4 z-100 max-w-[calc(100vw-2rem)] rounded-2xl sm:right-6 sm:bottom-6"
+            className="pointer-events-none fixed right-4 bottom-4 z-100 max-w-[calc(100vw-2rem)] animate-content-enter rounded-2xl sm:right-6 sm:bottom-6"
           >
             <output
               aria-live="polite"

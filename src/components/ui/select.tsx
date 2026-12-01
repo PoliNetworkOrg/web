@@ -37,7 +37,7 @@ function SelectTrigger({
       data-slot="select-trigger"
       data-size={size}
       className={cn(
-        "group relative isolate inline-flex items-center justify-center gap-1.5",
+        "press-feedback group relative isolate inline-flex items-center justify-center gap-1.5",
         paddingClass,
         "rounded-buttonsM",
         "outline-none focus-visible:ring-2 focus-visible:ring-blue-secondary",
@@ -52,11 +52,11 @@ function SelectTrigger({
       <Glass className="-z-1 pointer-events-none absolute inset-0 rounded-[inherit] p-0">
         {/* A clear hover and open state, like the accordions and course rows: the bare glass gave no feedback. Over the
             glass's tint, under the label */}
-        <span className="absolute inset-0 rounded-[inherit] transition-colors duration-200 group-hover:bg-white/60 group-data-[state=open]:bg-white/60" />
+        <span className="group-hover:glass-glow absolute inset-0 rounded-[inherit] transition-colors duration-200 group-data-[state=open]:bg-white/60" />
       </Glass>
       {children}
       <SelectPrimitive.Icon asChild>
-        <FiChevronDown className="h-4 w-4 text-text-primary transition-transform duration-300 group-data-[state=open]:rotate-180" />
+        <FiChevronDown className="h-4 w-4 shrink-0 text-text-primary group-data-[state=open]:rotate-180 motion-safe:transition-transform" />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   )
@@ -76,12 +76,7 @@ function SelectContent({
         data-slot="select-content"
         sideOffset={sideOffset}
         className={cn(
-          "data-[state=closed]:animate-out data-[state=open]:animate-in",
-          "data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
-          "data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
-          "data-[side=bottom]:slide-in-from-top-2 data-[side=top]:slide-in-from-bottom-2",
-          "data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2",
-
+          "animate-popover motion-safe:data-[side=top]:[--enter-offset:4px]",
           "relative z-50 flex max-h-(--radix-select-content-available-height) flex-col",
           "origin-(--radix-select-content-transform-origin)",
           "text-text-primary",
@@ -134,7 +129,7 @@ function SelectItem({ className, children, ...props }: React.ComponentProps<type
         "typo-body-medium text-text-primary",
         "outline-none",
         "data-disabled:pointer-events-none data-disabled:opacity-50",
-        "data-highlighted:bg-blue-tertiary/10",
+        "data-highlighted:bg-blue-tertiary/40 data-[state=checked]:font-semibold",
         className
       )}
       {...props}

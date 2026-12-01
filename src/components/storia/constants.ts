@@ -1,37 +1,34 @@
 import { FiUser, FiUserCheck, FiUsers } from "react-icons/fi"
-import telegram from "@/assets/icons/telegram-gradient.svg"
-import ale from "@/assets/images/storia/ale-he.jpg"
-import alessandro from "@/assets/images/storia/alessandro-gabbini.jpg"
-import elia from "@/assets/images/storia/elia-falzoni.jpg"
-import elisabeta from "@/assets/images/storia/elisabeta-hoxhaj.jpg"
-import gabriele from "@/assets/images/storia/gabriele-vigano.jpg"
-import lorenzo from "@/assets/images/storia/lorenzo-corallo.jpg"
-import tommaso from "@/assets/images/storia/tommaso-morganti.jpg"
+import telegram from "@/assets/icons/telegram-gradient.svg?img"
+import ale from "@/assets/images/storia/ale-he.jpg?img"
+import alessandro from "@/assets/images/storia/alessandro-gabbini.jpg?img"
+import elia from "@/assets/images/storia/elia-falzoni.jpg?img"
+import elisabeta from "@/assets/images/storia/elisabeta-hoxhaj.jpg?img"
+import gabriele from "@/assets/images/storia/gabriele-vigano.jpg?img"
+import lorenzo from "@/assets/images/storia/lorenzo-corallo.jpg?img"
+import tommaso from "@/assets/images/storia/tommaso-morganti.jpg?img"
+import type { StaticImage } from "@/components/image"
 
 // Contenuti del design Figma “La nostra storia”, nodo 5368:5885.
 export const milestones = [
   {
     year: "2016",
-    href: "#capitolo-1",
     icon: FiUser,
     description:
       "Nasce il primo gruppo per rispondere a una necessità semplice: trovare informazioni e parlare con i compagni di corso.",
   },
   {
     year: "2017",
-    href: "#capitolo-1",
     icon: telegram.src,
     description: "I gruppi si moltiplicano su Telegram e WhatsApp e iniziamo a coprire tutti i corsi di laurea.",
   },
   {
     year: "2022",
-    href: "#capitolo-5",
     icon: FiUserCheck,
     description: "PoliNetwork diventa un’APS-ETS, con un direttivo eletto e una struttura ancora più democratica.",
   },
   {
-    year: "OGGI",
-    href: "#direttivi",
+    year: "Oggi",
     icon: FiUsers,
     description:
       "Oltre 200 admin volontari e una community che accompagna ogni giorno migliaia di studenti del Politecnico di Milano.",
@@ -77,35 +74,66 @@ export const chapters = [
   },
 ] as const
 
-export const boardMembers = [
+export type BoardMember = {
+  name: string
+  role: string
+  image: StaticImage
+  crop: string
+  /** The member's LinkedIn profile: when set, the portrait links to it */
+  linkedin?: string
+}
+
+// Each portrait links to linkedin.com/in/name-surname; when someone's profile has another address, use theirs
+export const boardMembers: BoardMember[] = [
   {
     name: "Elisabeta Hoxhaj",
     role: "Presidente",
     image: elisabeta,
     crop: "-top-[6.05%] left-[-3.77%] h-[131.91%] w-[103.59%]",
+    linkedin: "https://www.linkedin.com/in/elisabeta-hoxhaj-219a14323/",
   },
   {
     name: "Alessandro Gabbini",
     role: "Vicepresidente",
     image: alessandro,
     crop: "-top-[10.85%] left-[-0.16%] h-[127.91%] w-full",
+    linkedin: "https://www.linkedin.com/in/alessandro-gabbini-7596b3311/",
   },
   {
     name: "Gabriele Viganò",
     role: "Tesoriere",
     image: gabriele,
     crop: "-top-[8.21%] left-[0.2%] h-[127.48%] w-[99.66%]",
+    linkedin: "https://www.linkedin.com/in/viganogabriele/",
   },
   {
     name: "Lorenzo Corallo",
     role: "Segretario",
     image: lorenzo,
     crop: "-top-[8.82%] left-[-0.03%] h-[127.91%] w-full",
+    linkedin: "https://www.linkedin.com/in/lorenzocorallo/",
   },
-  { name: "Elia Falzoni", role: "", image: elia, crop: "-top-[6.96%] left-0 h-[127.34%] w-full" },
-  { name: "Ale He", role: "", image: ale, crop: "-top-[8.01%] left-[0.22%] h-[127.06%] w-[99.78%]" },
-  { name: "Tommaso Morganti", role: "", image: tommaso, crop: "-top-[5.9%] left-0 h-[127.34%] w-full" },
-] as const
+  {
+    name: "Elia Falzoni",
+    role: "",
+    image: elia,
+    crop: "-top-[6.96%] left-0 h-[127.34%] w-full",
+    linkedin: "https://www.linkedin.com/in/elia-falzoni",
+  },
+  {
+    name: "Ale He",
+    role: "",
+    image: ale,
+    crop: "-top-[8.01%] left-[0.22%] h-[127.06%] w-[99.78%]",
+    linkedin: "https://www.linkedin.com/in/ale-he",
+  },
+  {
+    name: "Tommaso Morganti",
+    role: "",
+    image: tommaso,
+    crop: "-top-[5.9%] left-0 h-[127.34%] w-full",
+    linkedin: "https://www.linkedin.com/in/tommaso-morganti",
+  },
+]
 
-// Il mockup fornisce i ritratti soltanto per il mandato 2024–oggi.
-export const boardTerms = ["2016-2019", "2019-2021", "2022-2023", "2023-2024", "2024-OGGI"] as const
+// The portraits above are the board in office; its term and the past boards are in lib/people

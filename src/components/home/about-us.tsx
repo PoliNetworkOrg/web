@@ -1,5 +1,5 @@
-import Link from "next/link"
 import { FiArrowUpRight } from "react-icons/fi"
+import { Link } from "@/components/link"
 import { Button } from "@/components/ui/button"
 
 export function AboutUs() {
@@ -11,7 +11,7 @@ export function AboutUs() {
       </h2>
 
       <Button variant="primary" size="lg" asChild>
-        <Link href="/about">
+        <Link href="/struttura">
           Scopri di più
           <FiArrowUpRight />
         </Link>

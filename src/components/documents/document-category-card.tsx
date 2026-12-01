@@ -1,6 +1,6 @@
-import Link from "next/link"
 import { FiDownload, FiEye, FiFile } from "react-icons/fi"
 import { Glass } from "@/components/glass"
+import { Link } from "@/components/link"
 import { Button } from "@/components/ui/button"
 import type { DocumentCategory } from "./types"
 import {
@@ -10,13 +10,6 @@ import {
   getDocumentFileName,
   getDocumentViewerHref,
 } from "./utils"
-
-// Dates are plain YYYY-MM-DD (UTC midnight): format them in UTC so no server timezone shifts the day
-const dateFormat = new Intl.DateTimeFormat("it-IT", { dateStyle: "long", timeZone: "UTC" })
-
-function formatDate(date: string) {
-  return dateFormat.format(new Date(date))
-}
 
 export function DocumentCategoryCard({ category }: { category: DocumentCategory }) {
   const anchor = getCategoryAnchor(category.id)
@@ -28,26 +21,26 @@ export function DocumentCategoryCard({ category }: { category: DocumentCategory 
           <h2 id={headingId} className="typo-headline-medium sm:typo-display-small text-text-primary">
             {category.title}
           </h2>
-          <p className="typo-body-large max-w-65 text-text-secondary">{category.description}</p>
+          {/* Like the documents' descriptions, it is left out when admin leaves it empty */}
+          {category.description.trim() && (
+            <p className="typo-body-large max-w-65 text-text-secondary">{category.description}</p>
+          )}
         </div>
         <ul className="flex min-w-0 flex-col gap-2.5">
           {category.documents.map((document) => (
             <li
               key={document.slug}
-              // Figma: title above the actions on phones, one row from sm; 8px padding and 16px between the icons
-              className="flex flex-col gap-3 border-grey border-b p-2 sm:flex-row sm:items-center sm:justify-between"
+              // Figma: title above the actions on phones, one row from sm; 8px padding and 16px between the icons. On phones
+              // the last row has no line under it: the card's edge closes the list
+              className="flex flex-col gap-3 border-grey border-b p-2 max-sm:last:border-b-0 sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="flex min-w-0 items-start gap-6">
                 <FiFile aria-hidden="true" className="size-6 shrink-0 text-text-primary" />
+                {/* Title and, when admin wrote one, the description: never the version or the upload date */}
                 <div className="min-w-0">
                   <p className="typo-body-large text-text-primary">{document.title}</p>
-                  {document.description && (
+                  {document.description?.trim() && (
                     <p className="typo-body-medium text-text-secondary">{document.description}</p>
-                  )}
-                  {document.version && document.date && (
-                    <p className="typo-body-small text-text-secondary">
-                      Versione {document.version} · aggiornato il {formatDate(document.date)}
-                    </p>
                   )}
                 </div>
               </div>
@@ -57,7 +50,7 @@ export function DocumentCategoryCard({ category }: { category: DocumentCategory 
                   asChild
                   variant="glass"
                   size="icon-lg"
-                  className="size-10 bg-transparent backdrop-blur-none hover:bg-blue-tertiary/30"
+                  className="hover:glass-glow size-10 bg-transparent backdrop-blur-none"
                 >
                   <Link href={getDocumentViewerHref(document)} aria-label={`Visualizza ${document.title}`}>
                     <FiEye aria-hidden="true" className="size-6" />
@@ -67,7 +60,7 @@ export function DocumentCategoryCard({ category }: { category: DocumentCategory 
                   asChild
                   variant="glass"
                   size="icon-lg"
-                  className="size-10 bg-transparent backdrop-blur-none hover:bg-blue-tertiary/30"
+                  className="hover:glass-glow size-10 bg-transparent backdrop-blur-none"
                 >
                   <a
                     href={getDocumentFileHref(document)}

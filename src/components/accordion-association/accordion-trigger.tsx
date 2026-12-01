@@ -14,7 +14,7 @@ export function AccordionTrigger({
         data-slot="accordion-trigger"
         className={cn(
           // Same padding open or closed: the name doesn't jump when the item expands
-          "flex w-full cursor-pointer items-center justify-between gap-3 p-4 text-left outline-none sm:gap-4 sm:p-5 md:px-8 md:py-6",
+          "focus-visible:glass-glow flex w-full cursor-pointer items-center justify-between gap-3 rounded-3xl p-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-blue-secondary focus-visible:ring-inset sm:gap-4 sm:p-5 md:px-8 md:py-6",
           "typo-headline-extrasmall sm:typo-title-large md:typo-headline-medium",
           "[&[data-state=open]>svg]:rotate-180",
           className
@@ -22,7 +22,7 @@ export function AccordionTrigger({
         {...props}
       >
         {children}
-        <FiChevronDown className="pointer-events-none size-6 shrink-0 text-blue-secondary transition-transform duration-200" />
+        <FiChevronDown className="pointer-events-none size-6 shrink-0 text-blue-secondary ease-(--ease-ui-out) motion-safe:transition-transform" />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   )

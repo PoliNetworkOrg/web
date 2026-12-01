@@ -1,12 +1,12 @@
-import Image from "next/image"
-import Link from "next/link"
 import type { ReactNode } from "react"
-import { FiArrowUpRight, FiFacebook, FiGithub, FiInstagram, FiLinkedin } from "react-icons/fi"
-import discord from "@/assets/icons/discord.svg"
-import telegram from "@/assets/icons/telegram.svg"
+import { FiArrowUpRight, FiFacebook, FiGithub, FiInstagram, FiLinkedin, FiMessageSquare } from "react-icons/fi"
+import discord from "@/assets/icons/discord.svg?img"
+import telegram from "@/assets/icons/telegram.svg?img"
 import { CardMultipleIcons } from "@/components/card-multiple-icons"
 import { Glass } from "@/components/glass"
+import { Image } from "@/components/image"
 import { CONTAINER, SECTION_TITLE } from "@/components/layout/page"
+import { Link } from "@/components/link"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
@@ -20,20 +20,22 @@ const socials: { label: string; href: string; icon: ReactNode }[] = [
   { label: "GitHub", href: "https://github.com/PoliNetworkOrg", icon: <FiGithub /> },
 ]
 
-// Site pages, not PDFs: they open in the same tab
+// The privacy policy is published on its own page (polinetwork.github.io/privacy), outside this site: it opens in a new
+// tab. The terms are a page of this site
 const legal = [
-  { label: "Come trattiamo i tuoi dati", title: "Privacy & Cookie Policy", href: "/privacy-policy" },
+  { label: "Come trattiamo i tuoi dati", title: "Privacy & Cookie Policy", href: "https://polinetwork.org/privacy/" },
   { label: "Le regole per usare il sito", title: "Termini e condizioni", href: "/termini-e-condizioni" },
 ]
 
 const emails = [
   { label: "Per collaborazioni ed eventi", email: "events@polinetwork.org" },
-  { label: "Per domande e richieste", email: "info@polinetwork.org" },
+  { label: "Per domande e richieste", email: "direttivo@polinetwork.org" },
 ]
 
 const HEADING = "typo-headline-extrasmall text-text-primary"
+// Links turn blue on hover, never underlined, like the rest of the site
 const LINK =
-  "rounded-sm outline-none decoration-1 decoration-blue-secondary underline-offset-4 transition-colors hover:text-blue-secondary hover:underline focus-visible:underline focus-visible:ring-2 focus-visible:ring-blue-secondary focus-visible:ring-offset-2"
+  "rounded-sm outline-none transition-colors hover:text-blue-secondary focus-visible:ring-2 focus-visible:ring-blue-secondary focus-visible:ring-offset-2"
 
 function FooterLink({ href, children, className }: { href: string; children: ReactNode; className?: string }) {
   const external = !href.startsWith("/")
@@ -67,7 +69,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="flex size-9 items-center justify-center rounded-full outline-none transition-colors hover:bg-white/70 focus-visible:ring-2 focus-visible:ring-blue-secondary sm:size-10"
+                className="hover:glass-glow flex size-9 items-center justify-center rounded-full outline-none transition-colors focus-visible:ring-2 focus-visible:ring-blue-secondary sm:size-10"
               >
                 {icon}
               </a>
@@ -122,22 +124,22 @@ export function Footer() {
             <div className="flex flex-col items-center gap-4 md:items-start">
               <h3 className={HEADING}>Sei interessato?</h3>
               <Button variant="primary" size="lg" className="mt-auto" asChild>
-                <Link href="/join">Unisciti a noi!</Link>
+                <Link href="/unisciti">Unisciti a noi!</Link>
               </Button>
             </div>
             <div className="flex flex-col items-center gap-4 md:items-start">
               <h3 className={HEADING}>Qualche problema?</h3>
               <Button variant="tertiary" size="lg" className="mt-auto" asChild>
-                <a href="https://github.com/PoliNetworkOrg/web/issues/new" target="_blank" rel="noopener noreferrer">
-                  <FiGithub />
+                <Link href="/segnala-problema">
+                  <FiMessageSquare aria-hidden="true" />
                   Segnalalo
-                </a>
+                </Link>
               </Button>
             </div>
           </div>
 
           {/* A lighter tile, not a second glass layer inside the panel; as wide as its content at every size */}
-          <div className="relative flex w-fit flex-col items-center gap-1 self-start justify-self-center rounded-rectangles border border-white/70 bg-white/40 px-5 py-4 transition-colors hover:bg-white/70 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-blue-secondary sm:col-span-2 sm:flex-row sm:gap-8 sm:px-8 sm:text-left md:col-span-1 md:col-start-1 md:row-start-2 md:flex-col md:items-start md:gap-1 md:justify-self-start lg:col-span-6 lg:flex-row lg:items-center lg:gap-8">
+          <div className="hover:glass-glow relative flex w-fit flex-col items-center gap-1 self-start justify-self-center rounded-rectangles border border-white/70 bg-white/40 px-5 py-4 transition-colors has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-blue-secondary sm:col-span-2 sm:flex-row sm:gap-8 sm:px-8 sm:text-left md:col-span-1 md:col-start-1 md:row-start-2 md:flex-col md:items-start md:gap-1 md:justify-self-start lg:col-span-6 lg:flex-row lg:items-center lg:gap-8">
             <p className="typo-headline-large sm:typo-display-small bg-linear-to-b from-blue-secondary to-blue-primary bg-clip-text text-transparent">
               5x1000
             </p>
@@ -155,7 +157,8 @@ export function Footer() {
 
         {/* slate-600 rather than text-secondary (slate-500, 4.3:1 on the page background) so the small print passes AA */}
         <div className="typo-body-small md:typo-body-medium mx-auto mt-10 flex max-w-6xl flex-col items-center gap-1 text-slate-600 sm:flex-row sm:justify-between md:mt-12">
-          <p>© PoliNetwork APS 2016–{new Date().getFullYear()}</p>
+          {/* The server's year and the visitor's can differ for a few hours around New Year: either is fine */}
+          <p suppressHydrationWarning>© PoliNetwork APS 2016–{new Date().getFullYear()}</p>
           <p lang="en">All rights reserved</p>
         </div>
       </Glass>

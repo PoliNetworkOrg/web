@@ -1,7 +1,9 @@
-import Image from "next/image"
-import Link from "next/link"
 import { FiArrowUpRight } from "react-icons/fi"
-import { CONTAINER, INLINE_LINK, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
+import groupPhoto from "@/assets/images/contact/group.png?img"
+import { Highlight } from "@/components/collabora/section"
+import { Image } from "@/components/image"
+import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
+import { Link } from "@/components/link"
 import { Button } from "@/components/ui/button"
 
 export function GroupsSection() {
@@ -16,14 +18,12 @@ export function GroupsSection() {
 
         <p className={`${SECTION_LEAD} max-w-2xl`}>
           Il modo più rapido per ottenere risposte su esami, burocrazia universitaria o sulla vita al Politecnico è{" "}
-          <Link href="/groups" className={INLINE_LINK}>
-            entrare nel gruppo del tuo corso
-          </Link>
-          , su Telegram o su WhatsApp, dove gli admin sono presenti ogni giorno.
+          <Highlight>entrare nel gruppo del tuo corso</Highlight>, su Telegram o su WhatsApp, dove gli admin sono
+          presenti ogni giorno.
         </p>
 
         <Button variant="primary" size="lg" className="mt-2" asChild>
-          <Link href="/groups">
+          <Link href="/gruppi">
             Trova il tuo gruppo
             <FiArrowUpRight />
           </Link>
@@ -31,7 +31,7 @@ export function GroupsSection() {
       </div>
 
       <Image
-        src="/contact-group.png"
+        src={groupPhoto}
         alt="Foto di gruppo della community PoliNetwork"
         width={512}
         height={246}

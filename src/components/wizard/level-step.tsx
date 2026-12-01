@@ -1,6 +1,6 @@
-import Link from "next/link"
-import { notFound } from "next/navigation"
+import { notFound } from "@tanstack/react-router"
 import { CardPathSelection } from "@/components/card-path-selection"
+import { Link } from "@/components/link"
 import { getLevelsForSchool, getSchool } from "@/components/wizard/constants"
 import { WizardShell } from "@/components/wizard/wizard-shell"
 import { cn } from "@/lib/utils"
@@ -16,7 +16,8 @@ export function LevelStep({
   stepHref: StepHrefBuilder
 }) {
   const school = getSchool(schoolSlug)
-  if (!school) notFound()
+  // The route's loader has already answered 404 for an unknown school
+  if (!school) throw notFound()
 
   const levels = getLevelsForSchool(schoolSlug)
 
@@ -38,7 +39,7 @@ export function LevelStep({
               href={stepHref({ school: schoolSlug, level: level.slug })}
               className={cn(
                 // Pressed, the card shrinks a little like the site's other clickable cards
-                "block rounded-rectangles outline-none transition-transform duration-150 ease-out focus-visible:ring-2 focus-visible:ring-blue-secondary active:scale-[0.98]",
+                "press-feedback block rounded-rectangles outline-none focus-visible:ring-2 focus-visible:ring-blue-secondary",
                 isLastOdd && "md:col-span-2"
               )}
             >

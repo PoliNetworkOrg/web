@@ -1,17 +1,16 @@
-"use client"
-
-import { useSelectedLayoutSegments } from "next/navigation"
+import { useParams } from "@tanstack/react-router"
 import { type ReactNode, useLayoutEffect, useRef, useState } from "react"
 import { Glass } from "@/components/glass"
+import { PAGE_HERO_TOP } from "@/components/layout/page"
 
 /**
  * The wizard's card, rendered by the layout of the flow (school → level → course) so it stays mounted while the user
  * moves between steps: it doesn't flash with the page, and when a step is taller or shorter it grows or shrinks
- * smoothly instead of jumping. The results page that follows the last step (`depth` segments below the layout) has its
- * own layout, so the card is left out there.
+ * smoothly instead of jumping. Pages `depth` or more steps into the flow are left out of the card.
  */
 export function WizardFrame({ depth, children }: { depth: number; children: ReactNode }) {
-  const framed = useSelectedLayoutSegments().length < depth
+  // Each step adds a parameter to the route: the school, then the level, then the course
+  const framed = useParams({ strict: false, select: (params) => Object.keys(params).length }) < depth
   const contentRef = useRef<HTMLDivElement>(null)
   // Unset until measured: the server and the first paint use the content's natural height
   const [height, setHeight] = useState<number>()
@@ -28,7 +27,7 @@ export function WizardFrame({ depth, children }: { depth: number; children: Reac
   if (!framed) return children
 
   return (
-    <main className="flex min-h-svh w-full min-w-0 flex-col items-center px-6 py-50 md:py-52">
+    <main className={`${PAGE_HERO_TOP} flex min-h-svh w-full min-w-0 flex-col items-center px-6 pb-50 md:pb-52`}>
       {/* Anchored to the top, not centred: centred, it would also move while changing height */}
       <div className="relative isolate mx-auto w-full max-w-7xl">
         {/* The card is glass from md only: on phones the step sits on the page. A glass can't be turned off by a class,

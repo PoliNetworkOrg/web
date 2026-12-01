@@ -1,10 +1,12 @@
 @import "tailwindcss";
+@import "./fonts.css";
 @import "./typography.css";
 @import "./figma.css";
 @import "./sidebar.css";
 @import "./charts.css";
 @import "./animations.css";
 @import "./background.css";
+@import "./devices.css";
 
 @custom-variant dark (&:is(.dark *));
 

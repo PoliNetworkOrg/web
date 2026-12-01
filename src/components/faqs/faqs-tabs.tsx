@@ -1,5 +1,3 @@
-"use client"
-
 import type { IconType } from "react-icons"
 import { FiBookOpen, FiDollarSign, FiEdit, FiFileText, FiHelpCircle, FiSend } from "react-icons/fi"
 import AccordionList from "@/components/accordion-list"
@@ -64,7 +62,7 @@ export function FaqsTabs({ categories }: { categories: FaqCategory[] }) {
 
       <CalloutItem
         title="Non trovi ciò che stai cercando?"
-        href="/guides"
+        href="/guide"
         buttonText={
           <>
             <span className="sm:hidden">Guide</span>

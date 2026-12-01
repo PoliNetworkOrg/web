@@ -1,23 +1,45 @@
-import Image from "next/image"
 import { FiUsers } from "react-icons/fi"
+import { Glass } from "@/components/glass"
 import { GradientIcon } from "@/components/gradient-icon"
+import { Image } from "@/components/image"
 import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
 import { Button } from "@/components/ui/button"
+import { teamLeads } from "@/lib/people"
 import { cn } from "@/lib/utils"
 import { applicationHref, type Team } from "./constants"
 
-/** The specialisms are not links: a plain list, not tiles. */
+/** Each specialism on a glass card. They are not links, so the cards have no hover state. */
 function RoleList({ team }: { team: Team }) {
   return (
-    <ul aria-label={`Specializzazioni di ${team.title}`} className="grid w-full min-w-0 gap-x-10 sm:grid-cols-2">
+    <ul aria-label={`Specializzazioni di ${team.title}`} className="grid w-full min-w-0 gap-4 sm:grid-cols-2 sm:gap-6">
       {team.roles.map(({ title, icon }) => (
-        <li key={title} className="flex min-w-0 items-center gap-4 border-slate-300/70 border-t py-5">
-          {typeof icon === "string" ? (
-            <Image src={icon} alt="" width={24} height={24} className="size-6 shrink-0" />
-          ) : (
-            <GradientIcon icon={icon} className="size-6 shrink-0" />
-          )}
-          <span className="typo-title-large text-text-primary">{title}</span>
+        <li key={title} className="min-w-0">
+          <Glass className="flex h-full min-w-0 items-center gap-4 rounded-rectangles px-5 py-5">
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-rectangles bg-white/70">
+              {typeof icon !== "function" ? (
+                <Image src={icon} alt="" width={24} height={24} className="size-6" />
+              ) : (
+                <GradientIcon icon={icon} className="size-6" />
+              )}
+            </span>
+            <span className="typo-title-large min-w-0 text-balance text-text-primary">{title}</span>
+          </Glass>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/** Who leads the team today, from the register in lib/people */
+function Leads({ team }: { team: Team }) {
+  const leads = teamLeads(team.id)
+  if (leads.length === 0) return null
+  return (
+    <ul aria-label={`Chi guida ${team.title}`} className="flex flex-wrap gap-x-8 gap-y-3">
+      {leads.map((lead, index) => (
+        <li key={`${index}:${lead.name}`} className="flex flex-col">
+          <span className="typo-title-medium text-text-primary">{lead.name}</span>
+          {lead.role && <span className="typo-body-medium text-text-secondary">{lead.role}</span>}
         </li>
       ))}
     </ul>
@@ -56,6 +78,7 @@ export function TeamSection({ team, reverse = false }: { team: Team; reverse?: b
       <div className={cn("flex min-w-0 flex-col gap-6", reverse && "xl:order-last")}>
         {title}
         {description}
+        <Leads team={team} />
         <div className="pt-2">
           <JoinButton team={team} />
         </div>

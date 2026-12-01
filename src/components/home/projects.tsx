@@ -1,17 +1,14 @@
-import Link from "next/link"
 import { FiArrowUpRight } from "react-icons/fi"
 import { CONTAINER } from "@/components/layout/page"
+import { Link } from "@/components/link"
 import { PeekCarousel } from "@/components/peek-carousel"
 import { ProjectCard } from "@/components/projects/project-card"
+import type { Project } from "@/components/projects/resources"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-import { getAllProjects } from "@/queries/projects"
 
-export async function Projects() {
-  const live = (await getAllProjects()).filter((project) => project.category !== "deprecated")
-  // The first four, in the order set from the admin dashboard
-  const featured = live.slice(0, 4)
-
+/** `featured`: the first four live projects, in the order set from the admin dashboard (see `fetchFeaturedProjects`) */
+export function Projects({ featured }: { featured: Project[] }) {
   return (
     <section
       className={cn(
@@ -19,8 +16,8 @@ export async function Projects() {
         "grid grid-cols-1 gap-y-6 py-12 sm:gap-y-8 sm:py-24 xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:gap-x-16 xl:gap-y-10 xl:py-32"
       )}
     >
-      <h2 className="typo-display-fluid-extralarge bg-linear-to-b from-text-primary to-text-secondary bg-clip-text text-center text-transparent xl:col-span-2 xl:text-start">
-        Progetti più amati
+      <h2 className="typo-display-fluid-extralarge text-center text-gradient-grey xl:col-span-2 xl:text-start">
+        Progetti
       </h2>
 
       <div className="flex flex-col items-center gap-8 text-center xl:items-start xl:text-start">
@@ -34,7 +31,7 @@ export async function Projects() {
           l’innovazione. Hai un’idea? Proponila, trova collaboratori e realizza la tua soluzione.
         </p>
         <Button variant="primary" size="lg" className="w-fit" asChild>
-          <Link href="/projects">
+          <Link href="/progetti">
             Esplora la raccolta
             <FiArrowUpRight />
           </Link>
@@ -42,8 +39,10 @@ export async function Projects() {
       </div>
 
       {featured.length > 0 && (
-        <>
-          <ul className="mx-auto hidden w-full max-w-4xl auto-rows-fr gap-6 pt-8 md:grid md:grid-cols-2 xl:max-w-none xl:pt-0">
+        // A small heading over the cards: these four are the community's favourites, not the whole collection
+        <div className="mx-auto flex w-full min-w-0 max-w-4xl flex-col gap-4 pt-8 xl:max-w-none xl:pt-0">
+          <h3 className="typo-title-large text-center text-blue-secondary sm:text-start">I più amati</h3>
+          <ul className="hidden w-full auto-rows-fr gap-6 md:grid md:grid-cols-2">
             {featured.map((project) => (
               <li key={project.id} className="min-w-0">
                 <ProjectCard project={project} />
@@ -55,9 +54,9 @@ export async function Projects() {
             items={featured}
             getKey={(project) => project.id}
             render={(project) => <ProjectCard project={project} />}
-            className="pt-6 md:hidden"
+            className="md:hidden"
           />
-        </>
+        </div>
       )}
     </section>
   )

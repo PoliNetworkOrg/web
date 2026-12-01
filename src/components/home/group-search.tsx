@@ -1,18 +1,20 @@
-"use client"
 import { useAsyncDebouncer } from "@tanstack/react-pacer"
-import Link from "next/link"
 import { useEffect, useState } from "react"
 import { FaWhatsapp } from "react-icons/fa"
 import { FiSearch } from "react-icons/fi"
 import { LiaTelegramPlane } from "react-icons/lia"
+import { Link } from "@/components/link"
 import { Input } from "@/components/ui/input"
-import { searchGroups } from "@/queries/groups"
+import { searchGroupsFn } from "@/queries/functions"
 import type { ApiOutput } from "@/types"
 import { FloatingGlass, GLASS_LAYER } from "../glass"
 import { Spinner } from "../spinner"
 
 const PLATFORM_ICON = { tg: LiaTelegramPlane, wa: FaWhatsapp }
 const PLATFORM_LABEL = { tg: "Telegram", wa: "WhatsApp" }
+
+const resultClass =
+  "block w-full text-start outline-none transition-colors hover:glass-glow focus-visible:glass-glow focus-visible:ring-2 focus-visible:ring-blue-secondary focus-visible:ring-inset"
 
 export type SearchGroup = ApiOutput["groups"]["search"]["search"]["groups"][number] & { link: string }
 
@@ -22,7 +24,7 @@ export function GroupSearch({ onSelect }: { onSelect?: (group: SearchGroup) => v
 
   const debouncedSearch = useAsyncDebouncer(
     async (searchTerm: string) => {
-      const res = await searchGroups(searchTerm, 20)
+      const res = await searchGroupsFn({ data: { query: searchTerm, limit: 20 } })
       setResults(res)
     },
     {
@@ -52,7 +54,10 @@ export function GroupSearch({ onSelect }: { onSelect?: (group: SearchGroup) => v
       />
 
       {query && (
-        <FloatingGlass layer={GLASS_LAYER.page} className="absolute top-15 z-20 grid w-full rounded-xl">
+        <FloatingGlass
+          layer={GLASS_LAYER.page}
+          className="absolute top-15 z-20 grid w-full animate-content-enter rounded-xl"
+        >
           {/* The list clips the rows, not the glass: a clipped glass would lose its shadow */}
           <div className="max-h-70 overflow-y-auto rounded-[inherit]">
             {results && results.count > 0 ? (
@@ -61,7 +66,7 @@ export function GroupSearch({ onSelect }: { onSelect?: (group: SearchGroup) => v
                 .map((g) => {
                   const Icon = PLATFORM_ICON[g.type]
                   const content = (
-                    <div className="flex items-center justify-start gap-3 px-4 py-3 text-start hover:bg-background-blur">
+                    <div className="flex items-center justify-start gap-3 px-4 py-3 text-start">
                       <div
                         role="img"
                         aria-label={PLATFORM_LABEL[g.type]}
@@ -77,13 +82,13 @@ export function GroupSearch({ onSelect }: { onSelect?: (group: SearchGroup) => v
                     <button
                       key={`${g.type}:${g.telegramId}`}
                       type="button"
-                      className="w-full"
+                      className={resultClass}
                       onClick={() => onSelect(g)}
                     >
                       {content}
                     </button>
                   ) : (
-                    <Link key={`${g.type}:${g.telegramId}`} href={g.link} target="_blank">
+                    <Link key={`${g.type}:${g.telegramId}`} href={g.link} target="_blank" className={resultClass}>
                       {content}
                     </Link>
                   )

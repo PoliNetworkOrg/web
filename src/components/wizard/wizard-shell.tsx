@@ -1,6 +1,4 @@
-"use client"
-
-import { useRouter } from "next/navigation"
+import { useRouter } from "@tanstack/react-router"
 import type { ReactNode } from "react"
 import { FiArrowLeft, FiX } from "react-icons/fi"
 import { ButtonIcon } from "@/components/button-icon"
@@ -25,7 +23,7 @@ export function WizardShell({
   caption,
   captionPosition = "below",
   backHref,
-  closeHref = "/groups",
+  closeHref = "/gruppi",
   action,
   children,
 }: WizardShellProps) {
@@ -41,7 +39,7 @@ export function WizardShell({
           iconClassName="size-5"
           className="md:rounded-full md:bg-white/60 md:backdrop-blur-none"
           aria-label="Indietro"
-          onClick={() => (backHref ? router.replace(backHref) : router.back())}
+          onClick={() => (backHref ? router.navigate({ href: backHref, replace: true }) : router.history.back())}
         />
 
         <ol className="flex min-w-0 flex-1 items-end justify-between gap-1 md:gap-4">
@@ -68,11 +66,11 @@ export function WizardShell({
           iconClassName="size-5"
           className="md:rounded-full md:bg-white/60 md:backdrop-blur-none"
           aria-label="Chiudi"
-          onClick={() => router.push(closeHref)}
+          onClick={() => router.navigate({ href: closeHref })}
         />
       </div>
 
-      <div className="flex min-h-0 flex-1 flex-col gap-6 md:gap-10">
+      <div key={activeStep} className="flex min-h-0 flex-1 animate-content-enter flex-col gap-6 md:gap-10">
         <div className="flex shrink-0 flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="flex flex-col items-center gap-2.5 text-center md:items-start md:text-left">
             {captionPosition === "above" && caption && (
