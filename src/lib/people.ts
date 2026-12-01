@@ -155,13 +155,20 @@ export const arbiters: Term[] = [
     ],
   },
   {
-    // Il sito precedente non riporta la data di inizio
+    // Il sito precedente non riporta la data di inizio. Giulia La Ferla è decaduta prima della fine del mandato
     title: "Terzo Collegio",
-    current: true,
+    to: "2026-12",
     people: [
       { name: "Giacomo Marra", role: "Presidente" },
       { name: "Giulia La Ferla", role: "Segretario" },
     ],
+  },
+  {
+    // Eletto con il Direttivo 4. Le cariche interne non sono ancora state comunicate: si aggiungono con `role`
+    title: "Quarto Collegio",
+    from: "2026-12",
+    current: true,
+    people: [{ name: "Nicolò Rovaris" }, { name: "Luca Riva" }, { name: "Giacomo Marra" }],
   },
 ]
 
