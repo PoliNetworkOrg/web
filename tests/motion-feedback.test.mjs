@@ -10,6 +10,7 @@ async function load(file, imports, globals = {}) {
   const { code } = await transformWithOxc(source, file, { lang: "tsx", jsx: { runtime: "classic" } })
   const names = (list) => list.replace(/\s+as\s+/g, ": ")
   const commonjs = code
+    .replace(/^import\s+\*\s+as\s+(\w+)\s+from\s*"([^"]+)";?/gm, (_, name, id) => `const ${name} = require("${id}");`)
     .replace(/^import\s+\{([^}]*)\}\s*from\s*"([^"]+)";?/gm,
       (_, list, id) => `const {${names(list)}} = require("${id}");`)
     .replace(/^import\s+(\w+)\s+from\s*"([^"]+)";?/gm,
@@ -179,7 +180,10 @@ async function timeline() {
   const { FillLine } = await load("../src/components/fill-line.tsx", {
     react,
     "@/lib/utils": { cn: (...classes) => classes.filter(Boolean).join(" ") },
-    "@/utils/motion": { useInView: () => current.visible, useReducedMotion: () => current.reduced },
+    "@/utils/motion": { useInView: (_ref, options) => {
+      if (current.visible) current.seen = true
+      return options?.once ? current.seen ?? false : current.visible
+    }, useReducedMotion: () => current.reduced },
   }, {
     performance: { now: () => now },
     requestAnimationFrame: fn => { frames.set(++id, fn); return id },
@@ -199,6 +203,7 @@ async function timeline() {
       return {
         value: () => progress,
         async enter() { view.visible = true; render(); await flush() },
+        async leave() { view.visible = false; render(); await flush() },
         async reduce(value) { view.reduced = value; render(); await flush() },
         render,
         unmount: view.unmount,
@@ -255,4 +260,132 @@ test("reduced motion completes timeline segments and turning it off never emptie
   await line.reduce(false)
   assert.equal(line.value(), 1)
   line.unmount()
+})
+
+test("history navigation never reopens a previously open mobile menu", async () => {
+  const view = hooks()
+  let pathname = "/faq"
+  const { MobileLayout } = await load("../src/components/header/mobile-layout.tsx", {
+    react: view.react,
+    "react-icons/fi": { FiMenu: "menu-icon", FiX: "close-icon" },
+    "@/components/glass": { Glass: "glass" },
+    "@/components/link": { Link: "link" },
+    "@/lib/utils": { cn: (...classes) => classes.filter(Boolean).join(" ") },
+    "@/utils/use-route-pathname": { useRoutePathname: () => pathname },
+    "./constants": { headerMenuItems: [], isActiveHref: () => false },
+    "./logo": { Logo: "logo" },
+  }, {
+    document: { addEventListener() {}, removeEventListener() {} },
+  })
+  const render = () => view.render(() => MobileLayout({}))
+  const toggle = tree => tree.props.children[0].props.children[1]
+  toggle(render()).props.onClick()
+  assert.equal(toggle(render()).props["aria-expanded"], true)
+  pathname = "/storia"
+  assert.equal(toggle(render()).props["aria-expanded"], false)
+  pathname = "/faq"
+  assert.equal(toggle(render()).props["aria-expanded"], false)
+  view.unmount()
+})
+
+test("offscreen lines pause active work and leave the queue until visible again", async () => {
+  const view = await timeline()
+  const first = view.line(), queued = view.line()
+  await first.enter(); await queued.enter()
+  await view.tick(200)
+  const partial = first.value()
+  await queued.leave(); await first.leave()
+  await view.tick(10_000)
+  assert.equal(first.value(), partial)
+  assert.equal(queued.value(), 0)
+  await first.enter()
+  assert.equal(first.value(), partial)
+  await view.tick(600)
+  assert.equal(first.value(), 1)
+  assert.equal(queued.value(), 0)
+  await queued.enter(); await view.tick(600)
+  assert.equal(queued.value(), 1)
+  first.unmount(); queued.unmount()
+})
+
+test("closing accordion answers become inert before the exit animation ends", async () => {
+  const view = hooks()
+  const { AccordionContent } = await load("../src/components/accordion-list/accordion-content.tsx", {
+    react: view.react,
+    "@radix-ui/react-accordion": { Content: "content" },
+    "@/lib/utils": { cn: (...classes) => classes.filter(Boolean).join(" ") },
+  })
+  const tree = AccordionContent({ children: "answer" })
+  assert.equal(tree.props.asChild, true)
+  const child = tree.props.children[0]
+  assert.equal(child.type({ "data-state": "closed" }).props.inert, true)
+  assert.equal(child.type({ "data-state": "open" }).props.inert, false)
+  assert.equal(child.type({ "data-state": "open", inert: true }).props.inert, true)
+})
+
+test("the path pauses outside the viewport and resumes without clearing completed steps", async () => {
+  const view = hooks()
+  let visible = false, seen = false, id = 0
+  const timers = new Map()
+  const { PathSection } = await load("../src/components/chi-siamo/path-section.tsx", {
+    react: view.react,
+    "motion/react": { MotionConfig: "motion-config", motion: { span: "span" },
+      useInView: (_ref, options) => {
+        if (visible) seen = true
+        return options?.once ? seen : visible
+      },
+    },
+    "react-icons/fi": { FiBook: "book", FiClipboard: "clipboard", FiFileText: "file", FiGift: "gift", FiUser: "user", FiUserCheck: "check" },
+    "@/components/glass": { Glass: "glass" },
+    "@/components/gradient-icon": { GradientIcon: "icon" },
+    "@/components/layout/page": { CONTAINER: "", SECTION_LEAD: "", SECTION_TITLE: "" },
+    "@/lib/utils": { cn: (...classes) => classes.filter(Boolean).join(" ") },
+    "@/utils/motion": { useReducedMotion: () => false },
+  }, {
+    setTimeout: fn => { timers.set(++id, fn); return id },
+    clearTimeout: id => timers.delete(id),
+  })
+  const render = () => view.render(() => PathSection())
+  const tick = () => { const pending = [...timers.values()]; timers.clear(); for (const fn of pending) fn(); render() }
+  const step = () => render().props.children[1].props.children[0].props.children[0].props.children[0]
+    .filter(node => node.props.children[1].props.children[0].props.className.includes("border-white bg-white/70")).length - 1
+  render(); visible = true; render(); tick()
+  assert.equal(step(), 1)
+  visible = false; render(); tick(); tick()
+  assert.equal(step(), 1)
+  assert.equal(timers.size, 0)
+  visible = true; render(); tick()
+  assert.equal(step(), 2)
+  view.unmount()
+})
+
+test("typing preserves manual tab scrolling while a new selection reveals its tab", async () => {
+  const view = hooks()
+  let value = "first", queries = 0
+  const scroller = {
+    scrollWidth: 1000, clientWidth: 300, scrollLeft: 150, firstElementChild: {},
+    addEventListener() {}, removeEventListener() {},
+    getBoundingClientRect: () => ({ left: 0, right: 300 }),
+    querySelector() { queries++; return { getBoundingClientRect: () => ({ left: -150, right: -50 }) } },
+  }
+  const { TabsList } = await load("../src/components/tabs/tabs-list.tsx", {
+    react: { ...view.react, useRef: () => view.react.useRef(scroller) },
+    "@radix-ui/react-tabs": { List: "list" },
+    "@/lib/utils": { cn: (...classes) => classes.filter(Boolean).join(" ") },
+    "../glass": { Glass: "glass" },
+    "./tabs": { useTabsState: () => ({ value }) },
+  }, {
+    ResizeObserver: class { observe() {} disconnect() {} },
+  })
+  const render = () => view.render(() => TabsList({ children: [] }))
+  render()
+  scroller.scrollLeft = 400
+  render()
+  assert.equal(queries, 1)
+  assert.equal(scroller.scrollLeft, 400)
+  value = "next"
+  render()
+  assert.equal(queries, 2)
+  assert.ok(scroller.scrollLeft < 400)
+  view.unmount()
 })

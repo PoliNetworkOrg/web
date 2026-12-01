@@ -62,6 +62,8 @@ async function shrink(file, width) {
 
 let total = 0
 const selected = process.argv.slice(2)
+const unknown = selected.filter((pattern) => !IMAGES.some((image) => image.files === pattern))
+if (unknown.length) throw new Error(`Unknown image patterns: ${unknown.join(", ")}`)
 for (const { files, min, max, widths } of IMAGES.filter((image) => !selected.length || selected.includes(image.files))) {
   for (const file of await expand(files)) {
     const widest = widths ? Math.max(...widths) : max

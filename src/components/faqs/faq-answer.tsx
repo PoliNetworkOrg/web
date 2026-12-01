@@ -35,7 +35,7 @@ function ExternalLink({ href, children }: { href: string; children: React.ReactN
 
 function linkifyLine(line: string, lineStart: number): React.ReactNode[] {
   const titled = TITLED_LINK_LINE.exec(line)
-  if (titled?.[1] && titled[2]) {
+  if (titled?.[1] && titled[2] && !/https?:\/\//.test(titled[1])) {
     const href = urlEnd(titled[2])
     return [
       <ExternalLink key={lineStart} href={href}>

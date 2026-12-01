@@ -131,6 +131,14 @@
     transition-duration: 240ms;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    @starting-style {
+      .mobile-menu-panel[data-state="open"] > * {
+        translate: 0 -6px;
+      }
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .mobile-menu-panel,
     .mobile-menu-panel[data-state="open"],
@@ -241,7 +249,7 @@
 }
 
 @utility animate-fade-in {
-  animation: fade-in 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: fade-in var(--fade-duration, 0.25s) cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @utility animate-fade-out {

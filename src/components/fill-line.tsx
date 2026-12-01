@@ -15,7 +15,7 @@ const queues = new WeakMap<Element, Promise<void>>()
 
 /**
  * The common timeline behavior: reveal once when visible, then stay full. Each visible segment waits for the
- * previous visible segment of its list, without an offscreen clock that makes later lines jump straight to full.
+ * previous visible segment of its list. Offscreen segments pause and keep their progress until they return.
  */
 export function FillLine({
   direction,
@@ -31,7 +31,7 @@ export function FillLine({
   const track = useRef<HTMLSpanElement>(null)
   const fill = useRef<HTMLSpanElement>(null)
   const progress = useRef(0)
-  const inView = useInView(track, { once: true })
+  const inView = useInView(track)
   const reduceMotion = useReducedMotion()
 
   useEffect(() => {

@@ -43,3 +43,10 @@ test("FAQ answers keep line breaks and escape HTML instead of rendering it", () 
   assert.doesNotMatch(answer("javascript:alert(1)"), /<a /)
 })
 
+
+test("multiple titled URLs on one line remain independent clickable links", () => {
+  const html = answer("Portale: https://example.it Guida: https://example.org")
+  assert.equal((html.match(/<a /g) ?? []).length, 2)
+  assert.match(html, /href="https:\/\/example.it"/)
+  assert.match(html, /href="https:\/\/example.org"/)
+})

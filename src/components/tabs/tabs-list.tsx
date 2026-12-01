@@ -39,7 +39,7 @@ export function TabsList({ className, children, ...props }: React.ComponentProps
     const viewport = scroller.getBoundingClientRect()
     if (tab.left < viewport.left) scroller.scrollLeft -= viewport.left - tab.left + 40
     else if (tab.right > viewport.right) scroller.scrollLeft += tab.right - viewport.right + 40
-  }, [value, children])
+  }, [value])
 
   return (
     <div className="flex w-full min-w-0 flex-col items-center gap-2">

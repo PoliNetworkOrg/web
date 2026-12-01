@@ -127,7 +127,7 @@ function FadeIn({ children }: { children: ReactNode }) {
     <div
       className={
         animate
-          ? "flex w-full flex-col items-center [animation-duration:0.5s] motion-safe:animate-fade-in"
+          ? "flex w-full flex-col items-center [--fade-duration:0.5s] motion-safe:animate-fade-in"
           : "flex w-full flex-col items-center"
       }
     >

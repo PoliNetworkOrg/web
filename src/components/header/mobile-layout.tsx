@@ -21,6 +21,10 @@ export const MobileLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
   const close = () => setOpenOn(null)
 
   useEffect(() => {
+    setOpenOn(null)
+  }, [pathname])
+
+  useEffect(() => {
     if (!mobileMenuOpen) return
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return

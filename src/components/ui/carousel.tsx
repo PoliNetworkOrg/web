@@ -192,8 +192,8 @@ function Carousel({
         else api.scrollTo(0)
       }, autoplay)
     }
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry?.isIntersecting ?? false
+    const observer = new IntersectionObserver((entries) => {
+      visible = entries.at(-1)?.isIntersecting ?? false
       sync()
     })
     observer.observe(api.rootNode())

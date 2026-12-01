@@ -23,7 +23,7 @@ const EASE_OUT = [0.22, 1, 0.36, 1] as const
 
 export function PathSection() {
   const ref = useRef<HTMLOListElement>(null)
-  const inView = useInView(ref, { amount: 0.1, once: true })
+  const inView = useInView(ref, { amount: 0.1 })
   const reduceMotion = useReducedMotion()
   // The highlighted step (-1: not started).
   const [active, setActive] = useState(-1)

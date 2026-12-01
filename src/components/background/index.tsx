@@ -103,7 +103,9 @@ function Scene({ pathname, footer, shared }: { pathname: string; footer: boolean
 
   // Read by the animation loop on every frame: a taller page adds shapes without restarting the loop
   const shapesRef = useRef(shapes)
-  shapesRef.current = shapes
+  useLayoutEffect(() => {
+    shapesRef.current = shapes
+  }, [shapes])
   useLayoutEffect(() => {
     if (ref.current && animated) return animateScene(ref.current, () => shapesRef.current)
   }, [animated])
@@ -121,7 +123,7 @@ function Scene({ pathname, footer, shared }: { pathname: string; footer: boolean
         data-page={pathname === "/storia" || pathname === "/faq" ? "" : undefined}
         className={cn(
           "shape-scene -z-10 pointer-events-none absolute inset-0 overflow-clip",
-          fadeIn && "[animation-duration:0.6s] motion-safe:animate-fade-in"
+          fadeIn && "[--fade-duration:0.6s] motion-safe:animate-fade-in"
         )}
       >
         {shapes.map((shape) => (

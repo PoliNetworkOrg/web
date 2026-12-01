@@ -119,6 +119,7 @@ async function mount(file, name, props = {}) {
     motion(matches) { media.matches = matches; for (const fn of listeners) fn(media); render() },
     // Embla emits `scroll` on every animation frame, whether or not the slides moved
     visible(value) { intersection?.([{ isIntersecting: value }]) },
+    visibilityBatch(values) { intersection?.(values.map(isIntersecting => ({ isIntersecting }))) },
     drag() { emit("pointerDown"); progress += 0.1; emit("scroll"); emit("pointerUp"); render() },
     tap() { emit("pointerDown"); emit("scroll"); emit("pointerUp"); render() },
     // Released before the first frame: Embla picks the next slide in `pointerUp`, emitting `select` first
@@ -250,6 +251,16 @@ test("an offscreen carousel releases its timer until it returns to view", async 
   assert.equal(view.timerCount(), 0)
   assert.equal(view.tick(), 0)
   view.visible(true)
+  assert.equal(view.tick(), 1)
+  view.unmount()
+})
+
+test("autoplay follows the latest visibility in an observer batch", async () => {
+  const view = await carousel()
+  view.visibilityBatch([true, false])
+  assert.equal(view.timerCount(), 0)
+  assert.equal(view.tick(), 0)
+  view.visibilityBatch([false, true])
   assert.equal(view.tick(), 1)
   view.unmount()
 })
