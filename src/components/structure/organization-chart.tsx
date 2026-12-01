@@ -13,7 +13,8 @@ const CHART_LABEL = `Il Direttivo coordina i Capi admin e i Team. I Capi admin c
 // Nodes are not links, so they have no hover state
 const TILE = "rounded-rectangles text-text-primary"
 /** The chart's lines: 4px and rounded in the site's light blue, like the timelines. No arrows */
-const LINE = "rounded-full bg-blue-primary/25"
+// Opaque ink and square joins: translucent rounded segments darkened and bulged where the rails met.
+const LINE = "bg-[color-mix(in_oklab,var(--color-blue-primary)_25%,var(--color-background))]"
 
 /**
  * Every node of the chart: the same size, icon and title whatever its level. Only Membri Team, which gathers the

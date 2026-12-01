@@ -3,6 +3,22 @@
   --ease-ui-in: cubic-bezier(0.4, 0, 1, 1);
 }
 
+@keyframes school-icon-hover {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(2deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .school-card:is(:hover, :focus-within) [data-card-media] {
+    animation: school-icon-hover 1800ms ease-in-out infinite;
+  }
+}
+
 @utility glass-glow {
   background-color: color-mix(in oklab, var(--color-blue-tertiary) 30%, transparent);
   background-image: radial-gradient(
@@ -30,6 +46,15 @@
   --enter-opacity: 0.65;
   --enter-offset: 10px;
   animation: ui-enter 420ms var(--ease-ui-out) backwards;
+}
+
+/* A tab's panel rising in when picked; with reduced motion it only fades */
+@utility animate-tab-enter {
+  animation: ui-enter 350ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  @media (prefers-reduced-motion: no-preference) {
+    --enter-offset: 12px;
+  }
 }
 
 @utility animate-content-enter {
@@ -72,6 +97,10 @@
   }
 }
 
+/*
+  Mobile menu. The panel grows from 0 to its content's height (grid rows, so no height has to be measured): that only
+  lays out the header, which is its own layout root (`contain`). The links fade and slide in on the compositor.
+*/
 @layer components {
   .mobile-menu-panel {
     display: grid;
@@ -84,6 +113,11 @@
       visibility 0s 180ms;
   }
 
+  .mobile-menu-panel > * {
+    translate: 0 -6px;
+    transition: translate 180ms var(--ease-ui-out);
+  }
+
   .mobile-menu-panel[data-state="open"] {
     grid-template-rows: 1fr;
     opacity: 1;
@@ -92,10 +126,25 @@
     transition-delay: 0s;
   }
 
+  .mobile-menu-panel[data-state="open"] > * {
+    translate: none;
+    transition-duration: 240ms;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @starting-style {
+      .mobile-menu-panel[data-state="open"] > * {
+        translate: 0 -6px;
+      }
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .mobile-menu-panel,
-    .mobile-menu-panel[data-state="open"] {
+    .mobile-menu-panel[data-state="open"],
+    .mobile-menu-panel > * {
       transition: none;
+      translate: none;
     }
   }
 }
@@ -128,7 +177,7 @@
 }
 
 @utility animate-accordion-down {
-  animation: accordion-down 200ms var(--ease-ui-out);
+  animation: accordion-down 320ms var(--ease-ui-out);
 
   @media (prefers-reduced-motion: reduce) {
     animation: ui-enter 120ms var(--ease-ui-out);
@@ -136,7 +185,7 @@
 }
 
 @utility animate-accordion-up {
-  animation: accordion-up 150ms var(--ease-ui-in) both;
+  animation: accordion-up 240ms var(--ease-ui-in) both;
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;
@@ -200,9 +249,50 @@
 }
 
 @utility animate-fade-in {
-  animation: fade-in 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: fade-in var(--fade-duration, 0.25s) cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @utility animate-fade-out {
   animation: fade-out 0.15s ease-in forwards;
+}
+
+/*
+  The chat on /storia: hidden until the list is in view, then each message pops in 0.5s after the previous one with a
+  slight overshoot. With reduced motion they only fade in.
+*/
+@keyframes chat-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.9);
+  }
+}
+
+@keyframes chat-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.chat-reveal > li {
+  opacity: 0;
+}
+
+.chat-reveal[data-shown] > li {
+  opacity: 1;
+  animation: chat-pop 500ms linear(0, 0.18 7%, 0.55 17%, 0.88 28%, 1.04 38%, 1.07 45%, 1.05 54%, 1.01 66%, 0.995 80%, 1)
+    both;
+  animation-delay: calc(100ms + var(--i) * 500ms);
+}
+
+.chat-reveal[data-shown] > .chat-reveal-badge {
+  animation-name: chat-rise;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-reveal[data-shown] > li,
+  .chat-reveal[data-shown] > .chat-reveal-badge {
+    animation-name: fade-in;
+  }
 }
