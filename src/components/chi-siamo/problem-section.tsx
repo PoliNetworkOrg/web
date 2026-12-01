@@ -38,6 +38,16 @@ const questions = [
 ] as const
 
 const SLOTS = 8
+/**
+ * On phones only the first four slots are shown, scattered across the screen's whole width and running past its edges:
+ * fewer bubbles in less height than a column of them. From sm they line up in two columns
+ */
+const PHONE_SLOTS = [
+  "max-sm:top-0 max-sm:left-[-12%]",
+  "max-sm:top-[4.5rem] max-sm:left-[40%]",
+  "max-sm:top-[9rem] max-sm:left-[-6%]",
+  "max-sm:top-[13.5rem] max-sm:left-[30%]",
+]
 const SWAP_EVERY = 450
 const ENTRANCE_STAGGER = 0.06
 
@@ -97,23 +107,31 @@ export function ProblemSection() {
         ))}
       </ul>
       <MotionConfig reducedMotion="user">
-        <div ref={ref} aria-hidden className="grid w-full max-w-6xl grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
+        <div
+          ref={ref}
+          aria-hidden
+          // On phones it spans the screen, past the page's gutters, so the bubbles can run off its edges
+          className="max-sm:-mx-6 relative h-72 w-[calc(100%+3rem)] sm:grid sm:h-auto sm:w-full sm:max-w-6xl sm:grid-cols-2 sm:gap-x-6 sm:gap-y-2"
+        >
           {shown.map((bubble, i) => {
             const question = questions[bubble.question] ?? questions[0]
             // The first question of each slot waits for the ones above it; the later ones swap in at once
             const delay = bubble.id < SLOTS ? i * ENTRANCE_STAGGER : 0
             return (
               // A fixed-height slot: a question wrapping onto two lines doesn't push the others
-              <div key={bubble.slot} className={cn("flex h-24 min-w-0 items-start", i >= 6 && "hidden sm:flex")}>
+              <div
+                key={bubble.slot}
+                className={cn(
+                  "min-w-0 items-start max-sm:absolute sm:flex sm:h-24",
+                  i < PHONE_SLOTS.length ? cn("flex", PHONE_SLOTS[i]) : "hidden"
+                )}
+              >
                 <AnimatePresence mode="wait">
                   {(entered || reduceMotion) && (
                     <motion.div
                       key={bubble.id}
-                      style={{
-                        marginLeft: `${bubble.offset}%`,
-                        marginTop: bubble.top,
-                        maxWidth: `${100 - bubble.offset}%`,
-                      }}
+                      // The sideways jitter is for the columns from sm: on phones the slot already places the bubble
+                      style={{ "--offset": `${bubble.offset}%`, marginTop: bubble.top } as React.CSSProperties}
                       initial={reduceMotion ? false : { opacity: 0, scale: 0.94, y: 8 }}
                       animate={{
                         opacity: 1,
@@ -123,7 +141,7 @@ export function ProblemSection() {
                       }}
                       exit={{ opacity: 0, transition: { duration: 0.12 } }}
                       transition={{ type: "spring", bounce: 0.35, duration: 0.5 }}
-                      className="max-w-full"
+                      className="sm:ml-(--offset) sm:max-w-[calc(100%-var(--offset))]"
                     >
                       {/* Each bubble bobs gently, out of step with the others */}
                       <motion.div
@@ -137,7 +155,10 @@ export function ProblemSection() {
                         className="flex items-center gap-4 rounded-rectangles border border-white/50 bg-background-blur px-5 py-4 backdrop-blur-md"
                       >
                         <GradientIcon icon={question.icon} className="size-6 shrink-0" />
-                        <span className="typo-body-medium sm:typo-body-large text-pretty">{question.text}</span>
+                        {/* One line on phones, however long: the bubble runs off the screen rather than wrapping */}
+                        <span className="typo-body-medium sm:typo-body-large max-sm:whitespace-nowrap sm:text-pretty">
+                          {question.text}
+                        </span>
                       </motion.div>
                     </motion.div>
                   )}
