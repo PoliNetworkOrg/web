@@ -79,31 +79,29 @@ function Scene({ pathname, footer, shared }: { pathname: string; footer: boolean
   }, [fixedShapes, footer])
 
   return (
-    <>
-      <div
-        ref={ref}
-        aria-hidden
-        data-scene={pathname}
-        data-footer={footer ? undefined : "none"}
-        data-freeze={shared || pathname === "/storia" || pathname === "/faq" ? "" : undefined}
-        data-page={pathname === "/storia" || pathname === "/faq" ? "" : undefined}
-        className={cn(
-          "shape-scene -z-10 pointer-events-none absolute inset-0 overflow-clip",
-          fadeIn && !faded && "[--fade-duration:0.6s] motion-safe:animate-fade-in"
-        )}
-        // The 3D glass captured the page as the scene started to fade in, still transparent. The class is dropped
-        // with the recapture: the capture copies it, and its animation would start over from opacity 0
-        onAnimationEnd={(event) => {
-          if (!fadeIn || event.target !== event.currentTarget) return
-          setFaded(true)
-          recaptureGlass()
-        }}
-      >
-        {shapes.map((shape) => (
-          <SceneItem key={shape.id} shape={shape} />
-        ))}
-      </div>
-    </>
+    <div
+      ref={ref}
+      aria-hidden
+      data-scene={pathname}
+      data-footer={footer ? undefined : "none"}
+      data-freeze={shared || pathname === "/storia" || pathname === "/faq" ? "" : undefined}
+      data-page={pathname === "/storia" || pathname === "/faq" ? "" : undefined}
+      className={cn(
+        "shape-scene -z-10 pointer-events-none absolute inset-0 overflow-clip",
+        fadeIn && !faded && "[--fade-duration:0.6s] motion-safe:animate-fade-in"
+      )}
+      // The 3D glass captured the page as the scene started to fade in, still transparent. The class is dropped
+      // with the recapture: the capture copies it, and its animation would start over from opacity 0
+      onAnimationEnd={(event) => {
+        if (!fadeIn || event.target !== event.currentTarget) return
+        setFaded(true)
+        recaptureGlass()
+      }}
+    >
+      {shapes.map((shape) => (
+        <SceneItem key={shape.id} shape={shape} />
+      ))}
+    </div>
   )
 }
 
