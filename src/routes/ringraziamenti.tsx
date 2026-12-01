@@ -7,15 +7,7 @@ import { LuMegaphone } from "react-icons/lu"
 import groupPhoto from "@/assets/images/ringraziamenti.webp?img"
 import { Glass } from "@/components/glass"
 import { Image } from "@/components/image"
-import {
-  CONTAINER,
-  NARRATIVE_HERO,
-  PAGE_END,
-  PAGE_SECTIONS,
-  SECTION_LEAD,
-  SECTION_STACK,
-  SECTION_TITLE,
-} from "@/components/layout/page"
+import { CONTAINER, PAGE_HERO, PAGE_MAIN, SECTION_LEAD, SECTION_STACK, SECTION_TITLE } from "@/components/layout/page"
 import { PhotoShapes, type PhotoShapesLayout } from "@/components/shapes"
 import { Hero } from "@/components/ui/hero"
 import { pageMeta } from "@/lib/seo"
@@ -89,113 +81,103 @@ function AcknowledgementsPage() {
   const projectCredits = acknowledgements.projects
 
   return (
-    <main className={cn(PAGE_END, "flex w-full flex-col")}>
-      <section className={cn(CONTAINER, NARRATIVE_HERO)}>
+    <main className={PAGE_MAIN}>
+      <section className={cn(CONTAINER, PAGE_HERO)}>
         <Hero title="Ringraziamenti" description={description} />
       </section>
-      {/* Sections further apart than on the other pages from md: each list is long */}
-      <div className={cn(PAGE_SECTIONS, "md:gap-40 xl:gap-60")}>
-        <section
-          aria-label="Introduzione"
-          className={cn(CONTAINER, "grid items-center gap-10 lg:grid-cols-[720fr_663fr] lg:gap-16")}
-        >
-          <div className={cn(SECTION_LEAD, "flex flex-col gap-4 text-center lg:text-start")}>
-            <p>
-              Dal 2016 a oggi, sono moltissime le persone che, in diversi modi, hanno fatto crescere PoliNetwork e reso
-              la vita universitaria più semplice per gli studenti del PoliMi.
-            </p>
-            <p>
-              Qui trovi i loro nomi e ciò che hanno fatto,
-              <span className={cn("block", accent)}>
-                è il nostro modo <br className="sm:hidden" />
-                di dire grazie
-              </span>
-            </p>
-          </div>
-          <div className="relative isolate mx-auto aspect-[663/351] w-full max-w-83 sm:max-w-166 lg:max-w-none">
-            <Image
-              src={groupPhoto}
-              alt="Foto di gruppo di PoliNetwork"
-              fill
-              sizes="(min-width: 1440px) 663px, (min-width: 1024px) 45vw, (min-width: 640px) 664px, 332px"
-              className="rounded-images lg:rounded-rectangles"
-            />
-            <PhotoShapes mobile={photoShapes} desktop={photoShapes} />
-          </div>
-        </section>
+      <section
+        aria-label="Introduzione"
+        className={cn(CONTAINER, "grid items-center gap-10 lg:grid-cols-[720fr_663fr] lg:gap-16")}
+      >
+        <div className={cn(SECTION_LEAD, "flex flex-col gap-4 text-center lg:text-start")}>
+          <p>
+            Dal 2016 a oggi, sono moltissime le persone che, in diversi modi, hanno fatto crescere PoliNetwork e reso la
+            vita universitaria più semplice per gli studenti del PoliMi.
+          </p>
+          <p>
+            Qui trovi i loro nomi e ciò che hanno fatto,
+            <span className={cn("block", accent)}>
+              è il nostro modo <br className="sm:hidden" />
+              di dire grazie
+            </span>
+          </p>
+        </div>
+        <div className="relative isolate mx-auto aspect-[663/351] w-full max-w-83 sm:max-w-166 lg:max-w-none">
+          <Image
+            src={groupPhoto}
+            alt="Foto di gruppo di PoliNetwork"
+            fill
+            sizes="(min-width: 1440px) 663px, (min-width: 1024px) 45vw, (min-width: 640px) 664px, 332px"
+            className="rounded-images lg:rounded-rectangles"
+          />
+          <PhotoShapes mobile={photoShapes} desktop={photoShapes} />
+        </div>
+      </section>
 
-        {websiteGroups.length > 0 && (
-          <section aria-labelledby="nuovo-sito" className={SECTION_STACK}>
-            <div className="flex flex-col gap-6">
-              <h2 id="nuovo-sito" className={sectionTitle}>
-                Realizzazione del nuovo sito web
-              </h2>
-              <p className={cn(sectionLead, "max-w-200")}>
-                Pubblicato a dicembre 2026, è frutto del lavoro di designer e sviluppatori che hanno reso le
-                informazioni su PoliNetwork più accessibili
-              </p>
-            </div>
-            <Glass className={cn(glassPanel, "flex flex-col gap-10")}>
-              {websiteGroups.map(({ id, title, icon, entries }) => {
-                const Icon = groupIcons[icon] ?? FiSmile
-                return (
-                  <div key={id} className="flex flex-col gap-4">
-                    <h3 className={cn("typo-title-large flex items-center gap-2.5 uppercase", accent)}>
-                      <Icon className="size-5 shrink-0" aria-hidden />
-                      {title}
-                    </h3>
-                    <CreditList
-                      credits={entries}
-                      className="grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
-                    />
-                  </div>
-                )
-              })}
-            </Glass>
-          </section>
-        )}
-
-        {projectCredits.length > 0 && (
-          <section aria-labelledby="progetti" className={SECTION_STACK}>
-            <div className="flex flex-col gap-6">
-              <h2 id="progetti" className={sectionTitle}>
-                I progetti di PoliNetwork
-              </h2>
-              <p className={cn(sectionLead, "max-w-200")}>
-                Siamo grati ai molti studenti che negli anni hanno dedicato il loro tempo libero alla realizzazione di
-                strumenti open source utili a tutta la comunità
-              </p>
-            </div>
-            <Glass className={glassPanel}>
-              <CreditList
-                credits={projectCredits}
-                className="grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
-              />
-            </Glass>
-          </section>
-        )}
-
-        <section
-          aria-labelledby="consulenza"
-          className={cn(CONTAINER, "grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16")}
-        >
+      {websiteGroups.length > 0 && (
+        <section aria-labelledby="nuovo-sito" className={SECTION_STACK}>
           <div className="flex flex-col gap-6">
-            <h2 id="consulenza" className={sectionTitle}>
-              Consulenza aziendale
+            <h2 id="nuovo-sito" className={sectionTitle}>
+              Realizzazione del nuovo sito web
             </h2>
-            <p className={cn(sectionLead, "max-w-150")}>
-              Abbiamo il supporto di professionisti che ci offrono consulenza fiscale, contabile, societaria e del
-              lavoro
+            <p className={cn(sectionLead, "max-w-200")}>
+              Pubblicato a dicembre 2026, è frutto del lavoro di designer e sviluppatori che hanno reso le informazioni
+              su PoliNetwork più accessibili
             </p>
           </div>
-          <Glass className={cn(glassPanel, "mx-auto w-fit lg:mx-0 lg:justify-self-end")}>
-            <p className={cn("typo-title-large flex items-center gap-4", accent)}>
-              <GoLaw className="size-8 shrink-0" aria-hidden />
-              Studio Cappa-Pometto
-            </p>
+          <Glass className={cn(glassPanel, "flex flex-col gap-10")}>
+            {websiteGroups.map(({ id, title, icon, entries }) => {
+              const Icon = groupIcons[icon] ?? FiSmile
+              return (
+                <div key={id} className="flex flex-col gap-4">
+                  <h3 className={cn("typo-title-large flex items-center gap-2.5 uppercase", accent)}>
+                    <Icon className="size-5 shrink-0" aria-hidden />
+                    {title}
+                  </h3>
+                  <CreditList credits={entries} className="grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5" />
+                </div>
+              )
+            })}
           </Glass>
         </section>
-      </div>
+      )}
+
+      {projectCredits.length > 0 && (
+        <section aria-labelledby="progetti" className={SECTION_STACK}>
+          <div className="flex flex-col gap-6">
+            <h2 id="progetti" className={sectionTitle}>
+              I progetti di PoliNetwork
+            </h2>
+            <p className={cn(sectionLead, "max-w-200")}>
+              Siamo grati ai molti studenti che negli anni hanno dedicato il loro tempo libero alla realizzazione di
+              strumenti open source utili a tutta la comunità
+            </p>
+          </div>
+          <Glass className={glassPanel}>
+            <CreditList credits={projectCredits} className="grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5" />
+          </Glass>
+        </section>
+      )}
+
+      <section
+        aria-labelledby="consulenza"
+        className={cn(CONTAINER, "grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16")}
+      >
+        <div className="flex flex-col gap-6">
+          <h2 id="consulenza" className={sectionTitle}>
+            Consulenza aziendale
+          </h2>
+          <p className={cn(sectionLead, "max-w-150")}>
+            Abbiamo il supporto di professionisti che ci offrono consulenza fiscale, contabile, societaria e del lavoro
+          </p>
+        </div>
+        <Glass className={cn(glassPanel, "mx-auto w-fit lg:mx-0 lg:justify-self-end")}>
+          <p className={cn("typo-title-large flex items-center gap-4", accent)}>
+            <GoLaw className="size-8 shrink-0" aria-hidden />
+            Studio Cappa-Pometto
+          </p>
+        </Glass>
+      </section>
     </main>
   )
 }

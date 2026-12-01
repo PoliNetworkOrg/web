@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router"
 import { FaqsTabs } from "@/components/faqs/faqs-tabs"
-import { CONTAINER, CONTENT_HERO_GAP, PAGE_HERO_TOP, PAGE_MAIN } from "@/components/layout/page"
+import { CONTAINER, CONTENT_HERO_GAP, CONTENT_MAIN, PAGE_HERO_TOP } from "@/components/layout/page"
 import { Hero } from "@/components/ui/hero"
 import { pageMeta } from "@/lib/seo"
 import { cn } from "@/lib/utils"
@@ -18,7 +18,7 @@ function FAQsPage() {
   const categories = Route.useLoaderData()
 
   return (
-    <main className={PAGE_MAIN}>
+    <main className={CONTENT_MAIN}>
       {/* The search sits right under the hero, as the group search does on the home */}
       <section
         aria-label="Domande frequenti"

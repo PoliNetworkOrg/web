@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router"
-import { CONTAINER, CONTENT_HERO, CONTENT_MAIN, PAGE_SECTIONS } from "@/components/layout/page"
+import { CONTAINER, CONTENT_HERO, CONTENT_MAIN, CONTENT_SECTIONS } from "@/components/layout/page"
 import { Collection } from "@/components/projects/collection"
 import { CommunityNews } from "@/components/projects/community-news"
 import { Deprecated } from "@/components/projects/deprecated"
@@ -28,7 +28,7 @@ function ProjectsPage() {
       <section className={`${CONTAINER} ${CONTENT_HERO}`}>
         <Hero title="Progetti" description="Esplora e contribuisci ai progetti degli studenti" />
       </section>
-      <div className={PAGE_SECTIONS}>
+      <div className={CONTENT_SECTIONS}>
         <CommunityNews projects={news} />
         <Collection projects={general} searchable={projects} />
         <Upload />
