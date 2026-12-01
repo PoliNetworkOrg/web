@@ -101,10 +101,8 @@ export const MobileLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
             >
               {headerMenuItems.map((item) => (
                 <div key={item.title} className="mt-5">
-                  {/* A heading, not a link: small, bold, blue and in capitals, so it doesn't read as one of the entries */}
-                  <p className="typo-label-large font-bold text-blue-secondary uppercase tracking-wider">
-                    {item.title}
-                  </p>
+                  {/* A heading, not a link: smaller, semibold and in the site's lighter blue, so it doesn't read as an entry */}
+                  <p className="typo-title-small font-semibold text-blue-primary">{item.title}</p>
                   {"menu" in item && item.menu && (
                     <ul className="mt-1 flex flex-col">
                       {item.menu.map((subItem) => {
