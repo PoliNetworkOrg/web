@@ -97,7 +97,7 @@ export const MobileLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
               ref={navRef}
               id="mobile-menu"
               aria-label="Menu principale"
-              className="max-h-[calc(100dvh-var(--nav-top)*2-5rem)] min-h-0 overflow-y-auto overscroll-contain"
+              className="max-h-[calc(100dvh-var(--nav-top)*2-5rem)] min-h-0 overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
               {headerMenuItems.map((item) => (
                 <div key={item.title} className="mt-5">
