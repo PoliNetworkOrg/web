@@ -57,12 +57,12 @@ function DocumentRow({ document }: { document: DocumentCategory["documents"][num
         </p>
         {document.description?.trim() && <p className="typo-body-medium text-text-secondary">{document.description}</p>}
       </div>
-      {/* As in Figma: the eye and the download, plain dark icons. Each becomes a round button on hover, in the primary
-          buttons' blue: the eye, the row's own action (the viewer), while the row is hovered or focused, not while the
+      {/* As in Figma: the eye and the download, plain dark icons. Each becomes a round button on hover, with the light
+          blue glow of the glass buttons (as on the site before): the eye, the row's own action (the viewer), while the row is hovered or focused, not while the
           download is */}
       <span
         aria-hidden="true"
-        className="relative z-10 grid size-10 shrink-0 place-items-center rounded-full text-text-primary transition-colors group-has-[[data-row-link]:focus-visible]/card:bg-button-primary group-has-[[data-row-link]:hover]/card:bg-button-primary group-has-[[data-row-link]:focus-visible]/card:text-text-accent-lightbg group-has-[[data-row-link]:hover]/card:text-text-accent-lightbg"
+        className="group-has-[[data-row-link]:focus-visible]/card:glass-glow group-has-[[data-row-link]:hover]/card:glass-glow relative z-10 grid size-10 shrink-0 place-items-center rounded-full text-text-primary transition-colors"
       >
         <FiEye className="size-6" />
       </span>
@@ -76,7 +76,7 @@ function DocumentRow({ document }: { document: DocumentCategory["documents"][num
         href={getDocumentFileHref(document)}
         download={getDocumentFileName(document)}
         aria-label={`Scarica ${document.title}`}
-        className="press-feedback relative z-20 grid size-10 shrink-0 place-items-center rounded-full text-text-primary outline-none transition-colors hover:bg-button-primary hover:text-text-accent-lightbg focus-visible:ring-2 focus-visible:ring-blue-secondary"
+        className="press-feedback hover:glass-glow relative z-20 grid size-10 shrink-0 place-items-center rounded-full text-text-primary outline-none transition-colors focus-visible:ring-2 focus-visible:ring-blue-secondary"
       >
         <FiDownload aria-hidden="true" className="size-6" />
       </a>
