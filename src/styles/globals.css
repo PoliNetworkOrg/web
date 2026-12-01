@@ -23,6 +23,12 @@
 }
 
 @layer base {
+  /* What Safari shows past the top and bottom of the page when it is pulled (the rubber band). Without it the body's
+     pale grey showed there, white next to the blue shapes at the page's edges: a light blue between the two instead */
+  html {
+    background-color: color-mix(in oklab, var(--color-sky-200) 45%, var(--color-background));
+  }
+
   body {
     @apply bg-background text-text-primary typo-body-large;
   }
