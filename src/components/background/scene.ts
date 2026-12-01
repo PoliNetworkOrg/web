@@ -163,8 +163,8 @@ const FIGMA_SCENES: Record<string, FigmaScene> = {
   "/": { desktop: DESKTOP_FRAMES["/"], mobile: MOBILE_FRAMES["/"] },
   "/progetti": { desktop: DESKTOP_FRAMES["/progetti"], mobile: MOBILE_FRAMES["/progetti"] },
   "/chi-siamo": { desktop: DESKTOP_FRAMES["/chi-siamo"], mobile: MOBILE_FRAMES["/chi-siamo"] },
-  // drawn on desktop only, after "Su di noi"
-  "/storia": { desktop: withFooter(DESKTOP_FRAMES["/storia"], DESKTOP_FOOTER), mobile: MOBILE_FRAMES["/chi-siamo"] },
+  // drawn on desktop only, after "Su di noi": on phones it has Su di noi's frame, with an opening of its own
+  "/storia": { desktop: withFooter(DESKTOP_FRAMES["/storia"], DESKTOP_FOOTER), mobile: MOBILE_FRAMES["/storia"] },
   "/ringraziamenti": { desktop: DESKTOP_FRAMES["/ringraziamenti"], mobile: MOBILE_FRAMES["/ringraziamenti"] },
   "/struttura": { desktop: DESKTOP_FRAMES["/struttura"], mobile: MOBILE_FRAMES["/struttura"] },
   "/team": { desktop: DESKTOP_FRAMES["/team"], mobile: withFooter(MOBILE_FRAMES["/team"], MOBILE_FOOTER) },
