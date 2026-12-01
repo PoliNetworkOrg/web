@@ -1,8 +1,7 @@
 import { ClientOnly, useCanGoBack, useNavigate, useRouter } from "@tanstack/react-router"
 import { Dialog as DialogPrimitive } from "radix-ui"
-import { lazy, Suspense, useEffect } from "react"
+import { lazy, Suspense } from "react"
 import { useTranslations } from "use-intl"
-import { holdBackgroundMotion } from "@/components/background/animate"
 import type { DocumentItem } from "./types"
 
 // PDF.js needs the browser: the viewer is neither rendered on the server nor part of the page's first script
@@ -17,8 +16,6 @@ export function PdfViewerDialog({ document }: { document: DocumentItem }) {
   const router = useRouter()
   const navigate = useNavigate()
   const canGoBack = useCanGoBack()
-  // The dialog blurs the whole page behind it: a background that keeps moving would be blurred again on every frame
-  useEffect(() => holdBackgroundMotion(), [])
   const close = () => (canGoBack ? router.history.back() : navigate({ to: "/documenti", resetScroll: false }))
   const loading = (
     <div className="grid flex-1 place-items-center">
