@@ -9,6 +9,11 @@ export type DocumentItem = {
   version?: string
   /** ISO date (YYYY-MM-DD) of the latest version. */
   date?: string
+  /**
+   * In the admin's "Non pubblicati" category: in force, but not listed on /documenti nor indexed. It opens only from
+   * its link, such as a form's privacy notice.
+   */
+  unlisted?: true
 }
 
 export type DocumentCategory = {

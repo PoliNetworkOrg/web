@@ -1,10 +1,11 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react"
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
 import { useGlassRecapture } from "@/components/glass"
 import { Shape } from "@/components/shapes"
 import { cn } from "@/lib/utils"
 import { hasFooter } from "@/utils/footer-routes"
 import { useRoutePathname } from "@/utils/use-route-pathname"
 import { LOOPER_ASPECT, Looper } from "./looper"
+import { MEASURE_SCRIPT, measureScene } from "./measure"
 import { figmaScene, type SceneShape, sceneSegment } from "./scene"
 
 /** Rendered on the server, before the page height can be measured */
@@ -47,8 +48,11 @@ function Scene({ pathname, footer, shared }: { pathname: string; footer: boolean
   const ref = useRef<HTMLDivElement>(null)
   const [segments, setSegments] = useState(INITIAL_SEGMENTS)
   // Pages composed in Figma keep their layout; the others get a generated segment per screen of page
-  const shapes = figmaScene(pathname) ?? Array.from({ length: segments }, (_, i) => sceneSegment(pathname, i)).flat()
-  const shapesRef = useRef(shapes)
+  const fixedShapes = useMemo(() => figmaScene(pathname), [pathname])
+  const shapes = useMemo(
+    () => fixedShapes ?? Array.from({ length: segments }, (_, i) => sceneSegment(pathname, i)).flat(),
+    [fixedShapes, pathname, segments]
+  )
   const [fadeIn] = useState(() => session.navigated)
   const recaptureGlass = useGlassRecapture()
 
@@ -56,55 +60,44 @@ function Scene({ pathname, footer, shared }: { pathname: string; footer: boolean
     session.navigated = true
   }, [])
 
-  useEffect(() => {
-    shapesRef.current = shapes
-  })
-
-  // a layout effect, so the shapes are placed by the measured footer before the new page is painted
+  // a layout effect, so the shapes are placed by the measured footer before the new page is painted. On the first
+  // page the inline script (`SceneMeasure`) already measured it before the first paint: this finds the same values.
   useLayoutEffect(() => {
     const el = ref.current
-    const page = el?.parentElement
-    if (!el || !page) return
-    // the width the content height was frozen at: a resized window lays the page out again, so it is measured again
-    let frozenWidth: number | undefined
+    if (!el) return
     const measure = () => {
-      // the region from the top of the footer to the end of the page, which Figma's footer shapes are spread over
-      const footerEl = page.querySelector<HTMLElement>(":scope > footer")
-      if (footerEl) el.style.setProperty("--bg-footer", `${el.offsetHeight - footerEl.offsetTop}px`)
-      else el.style.removeProperty("--bg-footer")
-      if ((shared || pathname === "/storia") && frozenWidth !== el.offsetWidth) {
-        frozenWidth = el.offsetWidth
-        el.style.setProperty("--bg-content", `${footerEl ? footerEl.offsetTop : el.offsetHeight}px`)
-        if (pathname === "/storia") el.style.setProperty("--bg-page", `${el.offsetHeight}px`)
-      }
-      const segment = Number.parseFloat(getComputedStyle(el).getPropertyValue("--bg-segment"))
-      setSegments(Math.max(1, Math.ceil(el.offsetHeight / segment)))
+      const count = measureScene(el)
+      if (!fixedShapes && count) setSegments(count)
     }
     measure()
     const observer = new ResizeObserver(measure)
     observer.observe(el)
-    const footerEl = page.querySelector(":scope > footer")
+    const footerEl = footer ? el.parentElement?.querySelector<HTMLElement>(":scope > footer") : null
     if (footerEl) observer.observe(footerEl)
     return () => observer.disconnect()
-  }, [shared, pathname])
+  }, [fixedShapes, footer])
 
   return (
-    <div
-      ref={ref}
-      aria-hidden
-      data-scene={pathname}
-      data-footer={footer ? undefined : "none"}
-      className={cn(
-        "shape-scene -z-10 pointer-events-none absolute inset-0 overflow-clip",
-        fadeIn && "animate-fade-in [animation-duration:0.6s]"
-      )}
-      // The 3D glass captured the page as the scene started to fade in, still transparent
-      onAnimationEnd={(event) => fadeIn && event.target === event.currentTarget && recaptureGlass()}
-    >
-      {shapes.map((shape) => (
-        <SceneItem key={shape.id} shape={shape} />
-      ))}
-    </div>
+    <>
+      <div
+        ref={ref}
+        aria-hidden
+        data-scene={pathname}
+        data-footer={footer ? undefined : "none"}
+        data-freeze={shared || pathname === "/storia" || pathname === "/faq" ? "" : undefined}
+        data-page={pathname === "/storia" || pathname === "/faq" ? "" : undefined}
+        className={cn(
+          "shape-scene -z-10 pointer-events-none absolute inset-0 overflow-clip",
+          fadeIn && "[--fade-duration:0.6s] motion-safe:animate-fade-in"
+        )}
+        // The 3D glass captured the page as the scene started to fade in, still transparent
+        onAnimationEnd={(event) => fadeIn && event.target === event.currentTarget && recaptureGlass()}
+      >
+        {shapes.map((shape) => (
+          <SceneItem key={shape.id} shape={shape} />
+        ))}
+      </div>
+    </>
   )
 }
 
@@ -141,4 +134,14 @@ function SceneItem({ shape }: { shape: SceneShape }) {
       </div>
     </div>
   )
+}
+
+/**
+ * Placed after the footer in the page wrapper: measures the page as soon as it is parsed, so the first paint already
+ * has the background in place (the shapes placed by the footer's height or the content's moved when the page hydrated).
+ * Only the server's HTML runs it; React keeps it as it is when hydrating.
+ */
+export function SceneMeasure() {
+  // biome-ignore lint/security/noDangerouslySetInnerHtml: our own code, not content
+  return <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: MEASURE_SCRIPT }} />
 }

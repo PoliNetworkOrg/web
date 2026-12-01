@@ -15,10 +15,13 @@ export const Route = createFileRoute("/documenti/view/$slug")({
     if (!document && !backendUnavailable) throw missingPage({ title: "Documenti" })
     return { document }
   },
-  // The outage page answers 200: keep it out of search results
+  // The outage page answers 200, and unlisted documents open only from their link: keep both out of search results
   head: ({ loaderData }) => ({
     meta: loaderData
-      ? pageMeta({ title: loaderData.document?.title ?? "Documenti", noindex: !loaderData.document })
+      ? pageMeta({
+          title: loaderData.document?.title ?? "Documenti",
+          noindex: !loaderData.document || !!loaderData.document.unlisted,
+        })
       : [],
   }),
   component: DocumentViewerPage,
