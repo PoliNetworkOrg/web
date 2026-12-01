@@ -418,14 +418,14 @@ export const DESKTOP_FRAMES = {
     height: 2856,
     footer: 1750,
     shapes: [
-      // Opening of its own, and shapes along the answers: a long list on a white page lost its colour
+      // Opening of its own, and shapes along the answers: a long list on a white page lost its colour. Loopers only top
+      // right and behind the footer: one across the answers made them busy
       ["big-blue", 1610, 130, 560, 560, -20],
       ["big-teal", 1420, 420, 974, 974, 0],
       ["looper", 1460, 390, 1610, 1560, -120],
       ["big-teal", 140, 360, 760, 760, 0],
       ["small-blue", 300, 640, 354, 354, 0],
       ["big-teal", 120, 1120, 900, 900, 0],
-      ["looper", 250, 1160, 1610, 1560, -30],
       ["small-blue", 1500, 1260, 354, 354, 20],
       ["big-teal", 1620, 1440, 900, 900, 0],
       ["big-blue", 1690, 1600, 420, 420, 0],
@@ -967,13 +967,13 @@ export const MOBILE_FRAMES = {
     footer: 1406,
     shapes: [
       // Phones: a blue blob half off one edge per screen, crossed by a looper, a small blue under it and the soft
-      // teal lower on the other edge; sides alternate down the page (see the note on MOBILE_FRAMES)
+      // teal lower on the other edge; sides alternate down the page (see the note on MOBILE_FRAMES). Here only the top
+      // right composition keeps its looper, as on desktop: none across the answers
       ["big-blue", 443, 70, 458, 458, 3],
       ["looper", 284, 186, 891, 866, 75],
       ["small-blue", 444, 388, 199, 199, 0],
       ["big-teal", -46, 582, 351, 351, 0],
       ["big-blue", -41, 971, 441, 441, 27],
-      ["looper", 86, 1076, 891, 866, -140],
       ["small-blue", -47, 1281, 192, 192, 0],
       ["big-teal", 85, 1755, 401, 401, 0],
       ["small-blue", 304, 1594, 233, 233, 0],
