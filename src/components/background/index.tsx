@@ -119,8 +119,10 @@ function Scene({ pathname, footer, shared }: { pathname: string; footer: boolean
         aria-hidden
         data-scene={pathname}
         data-footer={footer ? undefined : "none"}
-        data-freeze={shared || pathname === "/storia" || pathname === "/faq" ? "" : undefined}
-        // Not the FAQ's page height: its tabs and answers change it, and the footer's shapes must follow the footer
+        // Hand-composed scenes keep the content height they were first laid out on (until the width changes): opening an
+        // accordion or a list makes the page taller, and the shapes must stay where they are rather than slide with it.
+        // The footer's shapes still follow the footer
+        data-freeze={shared || fixedShapes ? "" : undefined}
         data-page={pathname === "/storia" ? "" : undefined}
         className={cn(
           "shape-scene -z-10 pointer-events-none absolute inset-0 overflow-clip",
