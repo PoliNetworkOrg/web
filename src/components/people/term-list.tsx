@@ -18,9 +18,9 @@ export function TermList({ terms, className }: { terms: Term[]; className?: stri
             className="relative grid grid-cols-[1rem_minmax(0,1fr)] gap-x-4"
           >
             {index < terms.length - 1 && (
-              // Down to the next node, through the gap between the rows. Each line fills by itself once it is reached,
-              // one after the other, and stays full when scrolling back up
-              <RevealFillLine className="-bottom-6 absolute top-5 left-1.5 w-1" />
+              // Down to the next node, through the gap between the rows, following the scroll. 4px from each node: it
+              // starts 4px under this one (which ends at 20px) and stops 4px above the next (at 4px into its row)
+              <RevealFillLine className="-bottom-6 absolute top-6 left-1.5 w-1" />
             )}
             <span
               aria-hidden
