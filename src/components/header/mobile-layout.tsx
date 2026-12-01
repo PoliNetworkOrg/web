@@ -101,10 +101,10 @@ export const MobileLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
             >
               {headerMenuItems.map((item) => (
                 <div key={item.title} className="mt-5">
-                  {/* As in Figma: the section is a larger title in the blue gradient, its entries indented under it */}
-                  <p className="typo-title-large w-fit text-gradient-blue">{item.title}</p>
+                  {/* As in Figma, a larger title in the blue gradient: Figma's title/large, a little smaller (20px) */}
+                  <p className="typo-title-large w-fit text-[1.25rem] text-gradient-blue">{item.title}</p>
                   {"menu" in item && item.menu && (
-                    <ul className="mt-1 flex flex-col pl-3">
+                    <ul className="mt-1 flex flex-col">
                       {item.menu.map((subItem) => {
                         const active = isActiveHref(pathname, subItem.href)
                         const Icon = subItem.icon
