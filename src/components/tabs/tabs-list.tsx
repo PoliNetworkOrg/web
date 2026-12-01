@@ -102,10 +102,15 @@ export function TabsList({ className, children, ...props }: React.ComponentProps
         {more.overflow && <ScrollButton side="left" enabled={more.left} onClick={() => page(-1)} />}
         <div
           ref={scrollerRef}
-          style={{ maskImage: fade, WebkitMaskImage: fade }}
-          className="min-w-0 flex-1 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          // On phones the strip is as it was before the arrows: both edges always faded, the tabs inset from them
+          style={{ "--tabs-fade": fade } as React.CSSProperties}
+          className="min-w-0 flex-1 overflow-x-auto overscroll-x-contain [mask-image:linear-gradient(to_right,transparent,black_28px,black_calc(100%-28px),transparent)] [scrollbar-width:none] sm:[mask-image:var(--tabs-fade)] [&::-webkit-scrollbar]:hidden"
         >
-          <TabsPrimitive.List data-slot="tabs-list" className="flex min-w-max items-center gap-2 px-2.5" {...props}>
+          <TabsPrimitive.List
+            data-slot="tabs-list"
+            className="flex min-w-max items-center gap-2 px-2.5 max-sm:px-10"
+            {...props}
+          >
             {children}
           </TabsPrimitive.List>
         </div>
