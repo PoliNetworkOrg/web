@@ -41,19 +41,14 @@ export function Boards() {
                     <p className="typo-title-large bg-linear-to-b from-blue-secondary to-blue-primary bg-clip-text text-transparent">
                       {formatPeriod(board)}
                     </p>
-                    {/* What the board does, in the present: the one in office only */}
-                    {board.current && (
-                      <>
-                        <p className="typo-body-large text-pretty">
-                          Si concentra sul rafforzamento della struttura, sull’evoluzione dei servizi e sullo sviluppo
-                          di nuovi progetti per la community.
-                        </p>
-                        <p className="typo-body-large text-pretty">
-                          Viene eletto <span className="text-blue-secondary">ogni due anni</span> dall’Assemblea dei
-                          Soci, tra i soci dell’associazione.
-                        </p>
-                      </>
-                    )}
+                    <p className="typo-body-large text-pretty">
+                      Si concentra sul rafforzamento della struttura, sull’evoluzione dei servizi e sullo sviluppo di
+                      nuovi progetti per la community.
+                    </p>
+                    <p className="typo-body-large text-pretty">
+                      Viene eletto <span className="text-blue-secondary">ogni due anni</span> dall’Assemblea dei Soci,
+                      tra i soci dell’associazione.
+                    </p>
                   </div>
                 </div>
               ) : (
