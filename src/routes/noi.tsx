@@ -9,7 +9,7 @@ import { VisionSection } from "@/components/chi-siamo/vision-section"
 import { PAGE_MAIN } from "@/components/layout/page"
 import { pageMeta, STATIC_PAGE_HEADERS } from "@/lib/seo"
 
-export const Route = createFileRoute("/su-di-noi")({
+export const Route = createFileRoute("/noi")({
   head: () => ({
     meta: pageMeta({
       title: "Su di noi",

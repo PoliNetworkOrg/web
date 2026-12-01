@@ -17,13 +17,13 @@ import { Route as ContattiRouteImport } from './routes/contatti'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as GruppiRouteRouteImport } from './routes/gruppi/route'
 import { Route as GuideRouteRouteImport } from './routes/guide/route'
+import { Route as NoiRouteImport } from './routes/noi'
 import { Route as RingraziamentiRouteImport } from './routes/ringraziamenti'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SegnalaProblemaRouteImport } from './routes/segnala-problema'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StoriaRouteImport } from './routes/storia'
 import { Route as StrutturaRouteImport } from './routes/struttura'
-import { Route as SuDiNoiRouteImport } from './routes/su-di-noi'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as UniscitiRouteImport } from './routes/unisciti'
 import { Route as DocumentiIndexRouteImport } from './routes/documenti/index'
@@ -88,6 +88,11 @@ const GuideRouteRoute = GuideRouteRouteImport.update({
   path: '/guide',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NoiRoute = NoiRouteImport.update({
+  id: '/noi',
+  path: '/noi',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RingraziamentiRoute = RingraziamentiRouteImport.update({
   id: '/ringraziamenti',
   path: '/ringraziamenti',
@@ -116,11 +121,6 @@ const StoriaRoute = StoriaRouteImport.update({
 const StrutturaRoute = StrutturaRouteImport.update({
   id: '/struttura',
   path: '/struttura',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SuDiNoiRoute = SuDiNoiRouteImport.update({
-  id: '/su-di-noi',
-  path: '/su-di-noi',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TeamRoute = TeamRouteImport.update({
@@ -253,13 +253,13 @@ export interface FileRoutesByFullPath {
   '/collabora': typeof CollaboraRoute
   '/contatti': typeof ContattiRoute
   '/faq': typeof FaqRoute
+  '/noi': typeof NoiRoute
   '/ringraziamenti': typeof RingraziamentiRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/segnala-problema': typeof SegnalaProblemaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/storia': typeof StoriaRoute
   '/struttura': typeof StrutturaRoute
-  '/su-di-noi': typeof SuDiNoiRoute
   '/team': typeof TeamRoute
   '/unisciti': typeof UniscitiRoute
   '/gruppi/didattica': typeof GruppiDidatticaRouteRouteWithChildren
@@ -291,13 +291,13 @@ export interface FileRoutesByTo {
   '/collabora': typeof CollaboraRoute
   '/contatti': typeof ContattiRoute
   '/faq': typeof FaqRoute
+  '/noi': typeof NoiRoute
   '/ringraziamenti': typeof RingraziamentiRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/segnala-problema': typeof SegnalaProblemaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/storia': typeof StoriaRoute
   '/struttura': typeof StrutturaRoute
-  '/su-di-noi': typeof SuDiNoiRoute
   '/team': typeof TeamRoute
   '/unisciti': typeof UniscitiRoute
   '/gruppi/extra': typeof GruppiExtraRoute
@@ -330,13 +330,13 @@ export interface FileRoutesById {
   '/collabora': typeof CollaboraRoute
   '/contatti': typeof ContattiRoute
   '/faq': typeof FaqRoute
+  '/noi': typeof NoiRoute
   '/ringraziamenti': typeof RingraziamentiRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/segnala-problema': typeof SegnalaProblemaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/storia': typeof StoriaRoute
   '/struttura': typeof StrutturaRoute
-  '/su-di-noi': typeof SuDiNoiRoute
   '/team': typeof TeamRoute
   '/unisciti': typeof UniscitiRoute
   '/gruppi/didattica': typeof GruppiDidatticaRouteRouteWithChildren
@@ -372,13 +372,13 @@ export interface FileRouteTypes {
     | '/collabora'
     | '/contatti'
     | '/faq'
+    | '/noi'
     | '/ringraziamenti'
     | '/robots.txt'
     | '/segnala-problema'
     | '/sitemap.xml'
     | '/storia'
     | '/struttura'
-    | '/su-di-noi'
     | '/team'
     | '/unisciti'
     | '/gruppi/didattica'
@@ -410,13 +410,13 @@ export interface FileRouteTypes {
     | '/collabora'
     | '/contatti'
     | '/faq'
+    | '/noi'
     | '/ringraziamenti'
     | '/robots.txt'
     | '/segnala-problema'
     | '/sitemap.xml'
     | '/storia'
     | '/struttura'
-    | '/su-di-noi'
     | '/team'
     | '/unisciti'
     | '/gruppi/extra'
@@ -448,13 +448,13 @@ export interface FileRouteTypes {
     | '/collabora'
     | '/contatti'
     | '/faq'
+    | '/noi'
     | '/ringraziamenti'
     | '/robots.txt'
     | '/segnala-problema'
     | '/sitemap.xml'
     | '/storia'
     | '/struttura'
-    | '/su-di-noi'
     | '/team'
     | '/unisciti'
     | '/gruppi/didattica'
@@ -489,13 +489,13 @@ export interface RootRouteChildren {
   CollaboraRoute: typeof CollaboraRoute
   ContattiRoute: typeof ContattiRoute
   FaqRoute: typeof FaqRoute
+  NoiRoute: typeof NoiRoute
   RingraziamentiRoute: typeof RingraziamentiRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SegnalaProblemaRoute: typeof SegnalaProblemaRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StoriaRoute: typeof StoriaRoute
   StrutturaRoute: typeof StrutturaRoute
-  SuDiNoiRoute: typeof SuDiNoiRoute
   TeamRoute: typeof TeamRoute
   UniscitiRoute: typeof UniscitiRoute
   MatricoleGuidaRoute: typeof MatricoleGuidaRoute
@@ -565,6 +565,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GuideRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/noi': {
+      id: '/noi'
+      path: '/noi'
+      fullPath: '/noi'
+      preLoaderRoute: typeof NoiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ringraziamenti': {
       id: '/ringraziamenti'
       path: '/ringraziamenti'
@@ -605,13 +612,6 @@ declare module '@tanstack/react-router' {
       path: '/struttura'
       fullPath: '/struttura'
       preLoaderRoute: typeof StrutturaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/su-di-noi': {
-      id: '/su-di-noi'
-      path: '/su-di-noi'
-      fullPath: '/su-di-noi'
-      preLoaderRoute: typeof SuDiNoiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/team': {
@@ -854,13 +854,13 @@ const rootRouteChildren: RootRouteChildren = {
   CollaboraRoute: CollaboraRoute,
   ContattiRoute: ContattiRoute,
   FaqRoute: FaqRoute,
+  NoiRoute: NoiRoute,
   RingraziamentiRoute: RingraziamentiRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SegnalaProblemaRoute: SegnalaProblemaRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StoriaRoute: StoriaRoute,
   StrutturaRoute: StrutturaRoute,
-  SuDiNoiRoute: SuDiNoiRoute,
   TeamRoute: TeamRoute,
   UniscitiRoute: UniscitiRoute,
   MatricoleGuidaRoute: MatricoleGuidaRoute,

@@ -99,7 +99,7 @@ export const DESKTOP_FRAMES = {
     ],
   },
   // "Su di noi"
-  "/su-di-noi": {
+  "/noi": {
     width: 1728,
     height: 7334,
     footer: 6543,
@@ -558,7 +558,7 @@ export const MOBILE_FRAMES = {
     ],
   },
   // "Su di noi"
-  "/su-di-noi": {
+  "/noi": {
     width: 402,
     height: 7108,
     footer: 6629,

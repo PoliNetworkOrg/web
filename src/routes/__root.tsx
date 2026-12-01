@@ -104,7 +104,7 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
 const session: { navigated: boolean } = { navigated: false }
 
 /**
- * The page fades in whenever the first segment of the path changes (/su-di-noi → /team), not while moving inside a
+ * The page fades in whenever the first segment of the path changes (/noi → /team), not while moving inside a
  * section (the groups wizard keeps its card), so changing page reads as a change rather than as the old page scrolling.
  * Header, background and footer stay outside it.
  */

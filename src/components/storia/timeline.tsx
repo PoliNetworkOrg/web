@@ -9,7 +9,7 @@ import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page
 import { cn } from "@/lib/utils"
 import { chapters, milestones } from "./constants"
 
-/** The icon tile of the site's timelines (Unisciti's membership steps, "Il tuo percorso" on /su-di-noi): the symbol at
+/** The icon tile of the site's timelines (Unisciti's membership steps, "Il tuo percorso" on /noi): the symbol at
  * about half the tile, in blue */
 function IconTile({ icon: Icon, className }: { icon: GradientIconType | string; className?: string }) {
   return (
@@ -41,7 +41,7 @@ export function Timeline() {
         </p>
       </div>
 
-      {/* Drawn like "Il tuo percorso" on /su-di-noi: down on phones and tablets, beside the text, following the scroll;
+      {/* Drawn like "Il tuo percorso" on /noi: down on phones and tablets, beside the text, following the scroll;
           across from lg, revealing on its own */}
       <ol className="mx-auto flex w-full max-w-160 flex-col lg:grid lg:max-w-none lg:grid-cols-4 lg:gap-6">
         {milestones.map((milestone, index) => {
