@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router"
 import { DocumentCategoryCard } from "@/components/documents/document-category-card"
-import { DocumentCategoryNav } from "@/components/documents/document-category-nav"
 import { CONTAINER, CONTENT_HERO, CONTENT_MAIN, EMPTY_STATE } from "@/components/layout/page"
 import { Hero } from "@/components/ui/hero"
 import { pageMeta } from "@/lib/seo"
@@ -26,12 +25,7 @@ function DocumentsPage() {
 
       <div className={`${CONTAINER} flex min-w-0 flex-col gap-6`}>
         {categories.length > 0 ? (
-          <>
-            <DocumentCategoryNav categories={categories.map(({ id, title }) => ({ id, title }))} />
-            {categories.map((category) => (
-              <DocumentCategoryCard key={category.id} category={category} />
-            ))}
-          </>
+          categories.map((category) => <DocumentCategoryCard key={category.id} category={category} />)
         ) : (
           // Only what admin published is listed: say why the list is empty instead of showing stand-ins
           <p className={EMPTY_STATE}>
