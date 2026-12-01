@@ -168,3 +168,91 @@ test("a decoded texture enables animation and is reused", async () => {
   view.unmount()
 })
 
+async function timeline() {
+  let current, now = 0, id = 0
+  const frames = new Map(), list = {}
+  const react = {
+    createElement: (type, props, ...children) => ({ type, props: { ...props, children } }),
+    useRef: value => current.react.useRef(value),
+    useEffect: (fn, deps) => current.react.useEffect(fn, deps),
+  }
+  const { FillLine } = await load("../src/components/fill-line.tsx", {
+    react,
+    "@/lib/utils": { cn: (...classes) => classes.filter(Boolean).join(" ") },
+    "@/utils/motion": { useInView: () => current.visible, useReducedMotion: () => current.reduced },
+  }, {
+    performance: { now: () => now },
+    requestAnimationFrame: fn => { frames.set(++id, fn); return id },
+    cancelAnimationFrame: id => frames.delete(id),
+  })
+  const flush = async () => { for (let i = 0; i < 6; i++) await Promise.resolve() }
+  return {
+    line() {
+      const view = hooks()
+      view.visible = false
+      view.reduced = false
+      let progress = 0
+      const render = () => { current = view; return view.render(() => FillLine({ direction: "down" })) }
+      const node = render()
+      node.props.ref.current = { closest: () => list }
+      node.props.children[0].props.ref.current = { style: { setProperty: (_name, value) => { progress = Number(value) } } }
+      return {
+        value: () => progress,
+        async enter() { view.visible = true; render(); await flush() },
+        async reduce(value) { view.reduced = value; render(); await flush() },
+        render,
+        unmount: view.unmount,
+      }
+    },
+    async tick(ms) {
+      now += ms
+      const pending = [...frames.values()]
+      frames.clear()
+      for (const fn of pending) fn(now)
+      await flush()
+    },
+  }
+}
+
+test("timeline segments start when seen and stay full, without an offscreen clock", async () => {
+  const view = await timeline()
+  const first = view.line(), later = view.line()
+  await first.enter()
+  await view.tick(600)
+  assert.equal(first.value(), 1)
+  assert.equal(later.value(), 0)
+  await view.tick(10_000)
+  await later.enter()
+  await view.tick(300)
+  assert.ok(later.value() > 0 && later.value() < 1)
+  await view.tick(300)
+  later.render()
+  assert.equal(later.value(), 1)
+  first.unmount(); later.unmount()
+})
+
+test("visible timeline segments fill in sequence and cancellation releases the queue", async () => {
+  const view = await timeline()
+  const first = view.line(), second = view.line()
+  await first.enter(); await second.enter()
+  await view.tick(300)
+  assert.ok(first.value() > 0)
+  assert.equal(second.value(), 0)
+  first.unmount()
+  await view.tick(0)
+  await view.tick(600)
+  assert.equal(second.value(), 1)
+  second.unmount()
+})
+
+test("reduced motion completes timeline segments and turning it off never empties them", async () => {
+  const view = await timeline()
+  const line = view.line()
+  await line.enter()
+  await view.tick(100)
+  await line.reduce(true)
+  assert.equal(line.value(), 1)
+  await line.reduce(false)
+  assert.equal(line.value(), 1)
+  line.unmount()
+})

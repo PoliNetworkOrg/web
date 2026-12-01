@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react"
+import { CardHoverBackground } from "@/components/card-icon/hover-background"
 import TabsNavigation from "@/components/tabs"
 import { Tabs } from "@/components/tabs/tabs"
 import { TabsContent } from "@/components/tabs/tabs-content"
@@ -44,11 +45,12 @@ function byPerson(course: Area) {
 function CourseCard({ course }: { course: Area }) {
   const rows = byPerson(course)
   return (
-    <li className="flex flex-col gap-3 rounded-2xl border border-white/70 bg-white/45 p-4 sm:p-5">
-      <h4 className="typo-title-medium text-balance text-text-primary">{course.name}</h4>
+    <li className="group/card relative isolate flex flex-col gap-3 overflow-hidden rounded-2xl border border-white/70 bg-white/45 p-4 sm:p-5">
+      <CardHoverBackground />
+      <h4 className="typo-title-medium relative z-10 text-balance text-text-primary">{course.name}</h4>
       <ol
         className={cn(
-          "relative flex flex-col gap-2",
+          "relative z-10 flex flex-col gap-2",
           // The line joins the first node to the last, through the gaps between the rows
           rows.length > 1 &&
             "before:absolute before:top-2.5 before:bottom-2.5 before:left-[5px] before:w-0.5 before:rounded-full before:bg-blue-primary/20"

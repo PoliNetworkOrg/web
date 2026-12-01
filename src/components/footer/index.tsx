@@ -8,6 +8,7 @@ import { Image } from "@/components/image"
 import { CONTAINER, SECTION_TITLE } from "@/components/layout/page"
 import { Link } from "@/components/link"
 import { Button } from "@/components/ui/button"
+import { documentsHref } from "@/lib/documents"
 import { cn } from "@/lib/utils"
 
 const socials: { label: string; href: string; icon: ReactNode }[] = [
@@ -20,10 +21,8 @@ const socials: { label: string; href: string; icon: ReactNode }[] = [
   { label: "GitHub", href: "https://github.com/PoliNetworkOrg", icon: <FiGithub /> },
 ]
 
-// The privacy policy is published on its own page (polinetwork.github.io/privacy), outside this site: it opens in a new
-// tab
 const legal = [
-  { label: "Come trattiamo i tuoi dati", title: "Privacy & Cookie Policy", href: "https://polinetwork.org/privacy/" },
+  { label: "Come trattiamo i tuoi dati", title: "Privacy & Cookie Policy", href: documentsHref },
   // Hidden until /termini-e-condizioni has a page and its text is approved
   // { label: "Le regole per usare il sito", title: "Termini e condizioni", href: "/termini-e-condizioni" },
 ]

@@ -1,6 +1,7 @@
 import * as TabsPrimitive from "@radix-ui/react-tabs"
 import type * as React from "react"
 import { useLayoutEffect, useRef } from "react"
+import { CardHoverBackground } from "@/components/card-icon/hover-background"
 
 import { cn } from "@/lib/utils"
 import { useTabsState } from "./tabs"
@@ -56,8 +57,8 @@ export function TabsTrigger({ className, children, ...props }: React.ComponentPr
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"
       className={cn(
-        "press-feedback typo-label-large relative isolate flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-transparent px-3 py-1.5",
-        "focus-visible:data-[state=inactive]:glass-glow hover:data-[state=inactive]:glass-glow outline-none focus-visible:ring-2 focus-visible:ring-blue-secondary focus-visible:ring-inset",
+        "press-feedback typo-label-large group/tab relative isolate flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-transparent px-3 py-1.5",
+        "outline-none focus-visible:ring-2 focus-visible:ring-blue-secondary focus-visible:ring-inset",
         // Without the shared state (outside `Tabs`) the active tab keeps a static fill
         !tabs && "data-[state=active]:bg-blue-tertiary",
         className
@@ -66,7 +67,8 @@ export function TabsTrigger({ className, children, ...props }: React.ComponentPr
     >
       {/* The active fill slides from the previous tab to the new one */}
       {active && tabs && <ActivePill pill={tabs.pill} />}
-      {children}
+      <CardHoverBackground className="rounded-xl group-hover/tab:opacity-100 group-focus-visible/tab:opacity-100 group-data-[state=active]/tab:hidden" />
+      <span className="relative z-10 flex items-center gap-1.5">{children}</span>
     </TabsPrimitive.Trigger>
   )
 }

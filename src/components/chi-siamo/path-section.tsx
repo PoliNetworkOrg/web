@@ -17,39 +17,38 @@ const steps = [
 ] as const
 
 const LAST = steps.length - 1
-/** Time between highlighted steps, and the pause at the end (ms). */
-const STEP_EVERY = 1200
-const HOLD_AT_END = 3000
+/** Time between highlighted steps; the complete path remains highlighted. */
+const STEP_EVERY = 700
 const EASE_OUT = [0.22, 1, 0.36, 1] as const
 
 export function PathSection() {
   const ref = useRef<HTMLOListElement>(null)
-  const inView = useInView(ref, { amount: 0.4 })
+  const inView = useInView(ref, { amount: 0.1, once: true })
   const reduceMotion = useReducedMotion()
   // The highlighted step (-1: not started).
   const [active, setActive] = useState(-1)
+  const reachedStep = useRef(-1)
 
   useEffect(() => {
     if (!inView) return
     // Reduced motion: show the complete path.
     if (reduceMotion) {
+      reachedStep.current = LAST
       setActive(LAST)
       return
     }
-    let step = 0
+    if (reachedStep.current === LAST) return
+    let step = Math.max(0, reachedStep.current)
     let timer: ReturnType<typeof setTimeout>
     const advance = () => {
-      if (step < LAST) {
-        step++
-      } else {
-        step = 0
-      }
+      step++
+      reachedStep.current = step
       setActive(step)
-      // Hold the final step longer before restarting.
-      timer = setTimeout(advance, step === LAST ? HOLD_AT_END : STEP_EVERY)
+      if (step < LAST) timer = setTimeout(advance, STEP_EVERY)
     }
     // Start highlighting the steps when the section enters the viewport.
-    setActive(0)
+    reachedStep.current = step
+    setActive(step)
     timer = setTimeout(advance, STEP_EVERY)
     return () => clearTimeout(timer)
   }, [inView, reduceMotion])
@@ -87,9 +86,7 @@ export function PathSection() {
                         initial={{ "--fill": 0 } as Record<string, number>}
                         animate={{ "--fill": index < active ? 1 : 0 } as Record<string, number>}
                         // `MotionConfig reducedMotion` leaves CSS variables alone: with reduced motion the bars just appear
-                        transition={
-                          reduceMotion ? { duration: 0 } : { duration: index < active ? 0.9 : 0.3, ease: EASE_OUT }
-                        }
+                        transition={reduceMotion ? { duration: 0 } : { duration: 0.6, ease: EASE_OUT }}
                       />
                     </span>
                   )}

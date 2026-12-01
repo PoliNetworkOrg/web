@@ -117,8 +117,8 @@ function Scene({ pathname, footer, shared }: { pathname: string; footer: boolean
         aria-hidden
         data-scene={pathname}
         data-footer={footer ? undefined : "none"}
-        data-freeze={shared || pathname === "/storia" ? "" : undefined}
-        data-page={pathname === "/storia" ? "" : undefined}
+        data-freeze={shared || pathname === "/storia" || pathname === "/faq" ? "" : undefined}
+        data-page={pathname === "/storia" || pathname === "/faq" ? "" : undefined}
         className={cn(
           "shape-scene -z-10 pointer-events-none absolute inset-0 overflow-clip",
           fadeIn && "[animation-duration:0.6s] motion-safe:animate-fade-in"

@@ -3,6 +3,22 @@
   --ease-ui-in: cubic-bezier(0.4, 0, 1, 1);
 }
 
+@keyframes school-icon-hover {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(2deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .school-card:is(:hover, :focus-within) [data-card-media] {
+    animation: school-icon-hover 1800ms ease-in-out infinite;
+  }
+}
+
 @utility glass-glow {
   background-color: color-mix(in oklab, var(--color-blue-tertiary) 30%, transparent);
   background-image: radial-gradient(
@@ -153,7 +169,7 @@
 }
 
 @utility animate-accordion-down {
-  animation: accordion-down 200ms var(--ease-ui-out);
+  animation: accordion-down 320ms var(--ease-ui-out);
 
   @media (prefers-reduced-motion: reduce) {
     animation: ui-enter 120ms var(--ease-ui-out);
@@ -161,7 +177,7 @@
 }
 
 @utility animate-accordion-up {
-  animation: accordion-up 150ms var(--ease-ui-in) both;
+  animation: accordion-up 240ms var(--ease-ui-in) both;
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;
