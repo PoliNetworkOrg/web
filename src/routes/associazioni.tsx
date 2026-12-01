@@ -30,6 +30,7 @@ export const Route = createFileRoute("/associazioni")({
 function AssociationsPage() {
   const { total, shown, options, events, portalUrl } = Route.useLoaderData()
   const { associazione }: { associazione?: unknown } = Route.useSearch()
+  const filters = Route.useLoaderDeps()
 
   return (
     <main className={PAGE_MAIN}>
@@ -61,7 +62,12 @@ function AssociationsPage() {
               Nessuna associazione corrisponde ai filtri. Le associazioni trasversali compaiono per ogni corso.
             </p>
           ) : (
-            <AssociationsList associations={shown} openId={single(associazione)} />
+            // Remounted when the filters change: the accordion keeps its open item in state, which may be filtered out
+            <AssociationsList
+              key={`${filters.programme ?? ""}|${filters.campus ?? ""}`}
+              associations={shown}
+              openId={single(associazione)}
+            />
           )}
           <p className="mt-10 text-center">
             Rappresenti un’associazione?{" "}

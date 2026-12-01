@@ -90,9 +90,12 @@ function AssociationLinksList({ links }: { links: AssociationLink[] }) {
 }
 
 function AssociationDetails({ association }: { association: Association }) {
+  // Keyed by slug: two catalogue entries can share a name (names are edited by hand)
   const tags = [
-    ...(association.crossProgramme ? ["Tutti i corsi"] : (association.programmes ?? []).map((p) => p.nameIt)),
-    ...(association.campuses ?? []).map((c) => c.nameIt),
+    ...(association.crossProgramme
+      ? [{ key: "programme:all", label: "Tutti i corsi" }]
+      : (association.programmes ?? []).map((p) => ({ key: `programme:${p.slug}`, label: p.nameIt }))),
+    ...(association.campuses ?? []).map((c) => ({ key: `campus:${c.slug}`, label: c.nameIt })),
   ]
   const contacts = association.contacts ?? []
   if (tags.length === 0 && contacts.length === 0) return null
@@ -101,8 +104,8 @@ function AssociationDetails({ association }: { association: Association }) {
       {tags.length > 0 && (
         <ul aria-label="Corsi e sedi" className="flex flex-wrap gap-2">
           {tags.map((tag) => (
-            <li key={tag} className="rounded-full bg-white/60 px-3 py-1 text-sm">
-              {tag}
+            <li key={tag.key} className="rounded-full bg-white/60 px-3 py-1 text-sm">
+              {tag.label}
             </li>
           ))}
         </ul>
@@ -111,8 +114,9 @@ function AssociationDetails({ association }: { association: Association }) {
         <div className="flex flex-col gap-2">
           <span className="typo-title-small text-text-primary">Contatti</span>
           <ul className="flex flex-col gap-1">
-            {contacts.map((contact) => (
-              <li key={`${contact.label}-${contact.email}`}>
+            {contacts.map((contact, index) => (
+              // Two contacts may share label and email (e.g. one shared inbox, two people): the position disambiguates
+              <li key={`${index}-${contact.label}-${contact.email}`}>
                 <span>{contact.label || CONTACT_FUNCTION_LABELS[contact.function]}: </span>
                 <a className="underline underline-offset-4" href={`mailto:${contact.email}`}>
                   {contact.email}
