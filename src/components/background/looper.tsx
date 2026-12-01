@@ -49,14 +49,17 @@ export const lineAngle = (i: number, spread: number) => (i - LAST) * 6 + (i - MI
 
 export { looperLine }
 
-let lineLoad: Promise<void> | undefined
+let lineLoad: Promise<boolean> | undefined
 
-/** Resolves once the line texture is downloaded and decoded; also when that fails, so a broken file never stops the background */
+/** Whether the line texture decoded successfully; on failure the scene keeps its static SVG. */
 export function loadLooperLine() {
   lineLoad ??= (() => {
     const image = new Image()
     image.src = looperLine.src
-    return image.decode().catch(() => undefined)
+    return image.decode().then(
+      () => true,
+      () => false
+    )
   })()
   return lineLoad
 }

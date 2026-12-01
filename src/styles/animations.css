@@ -267,7 +267,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .chat-reveal[data-shown] > li {
+  .chat-reveal[data-shown] > li,
+  .chat-reveal[data-shown] > .chat-reveal-badge {
     animation-name: fade-in;
   }
 }

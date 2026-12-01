@@ -31,9 +31,10 @@ export function useInView(ref: RefObject<Element | null>, { amount = 0, once = f
   useEffect(() => {
     const el = ref.current
     if (!el || (once && inView)) return
-    const observer = new IntersectionObserver(([entry]) => setInView(entry?.isIntersecting ?? false), {
-      threshold: amount,
-    })
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(!!entry?.isIntersecting && entry.intersectionRatio >= amount),
+      { threshold: amount }
+    )
     observer.observe(el)
     return () => observer.disconnect()
   }, [ref, amount, once, inView])

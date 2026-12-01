@@ -87,8 +87,8 @@ function Scene({ pathname, footer, shared }: { pathname: string; footer: boolean
       if (!media.matches || document.hidden) return setAnimated(false)
       // The animated loopers are drawn from `looper-line.webp`: the static SVG stays until it is decoded, so the
       // loopers never show up empty while it downloads
-      loadLooperLine().then(() => {
-        if (!cancelled && media.matches && !document.hidden) setAnimated(true)
+      loadLooperLine().then((loaded) => {
+        if (!cancelled && loaded && media.matches && !document.hidden) setAnimated(true)
       })
     }
     sync()
