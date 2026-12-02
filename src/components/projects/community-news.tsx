@@ -6,7 +6,7 @@ import type { Project } from "./resources"
 export function CommunityNews({ projects }: { projects: Project[] }) {
   return (
     <section aria-labelledby="novita-title" className={SECTION_STACK}>
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-4 max-lg:items-center max-lg:text-center">
         <h2 id="novita-title" className={SECTION_TITLE}>
           Le novità della community
         </h2>

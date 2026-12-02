@@ -66,7 +66,7 @@ export function AboutSection() {
     <section className={CONTAINER}>
       {/* Copy and figures side by side from xl, as in Figma; below, the figures run as one row (two on tablets) */}
       <div className="flex flex-col gap-8.75 md:gap-12 xl:flex-row xl:items-start xl:justify-between">
-        <div className="flex w-full flex-col items-start gap-6 md:max-w-179.75 md:gap-2.5">
+        <div className="flex w-full flex-col items-start gap-6 max-xl:mx-auto max-xl:items-center max-xl:text-center md:max-w-179.75 md:gap-2.5">
           <div className="flex w-full flex-col gap-6 md:gap-3">
             <h2 className={SECTION_TITLE}>Chi siamo?</h2>
             <div className={cn(SECTION_LEAD, "flex flex-col gap-5 pb-2 md:gap-3 md:pb-0")}>

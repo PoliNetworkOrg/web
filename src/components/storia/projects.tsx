@@ -62,7 +62,7 @@ export function HistoryProjects({ projects }: { projects: (Project | null)[] }) 
   return (
     <section className={`${CONTAINER} flex flex-col gap-12 md:gap-16`}>
       <div className="grid items-center gap-12 xl:grid-cols-2 xl:gap-16">
-        <div className="flex min-w-0 flex-col items-start gap-6">
+        <div className="flex min-w-0 flex-col items-start gap-6 max-xl:items-center max-xl:text-center">
           <h2 className={SECTION_TITLE}>Le cose che abbiamo costruito</h2>
           <p className={cn(SECTION_LEAD, "max-w-160")}>
             Nel corso degli anni PoliNetwork ha sviluppato e mantenuto un ecosistema di{" "}

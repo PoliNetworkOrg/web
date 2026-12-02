@@ -5,7 +5,7 @@ const NEEDLESSLY_ENCODED = /%(2D|2E|5F|7E|3[0-9]|4[1-9A-F]|5[0-9A]|6[1-9A-F]|7[0
 
 /**
  * Whether the path could name a page: valid percent-encoding, no control characters, no segment padded with spaces and
- * nothing encoded without need. `/chi%2Dsiamo` and `/chi-siamo%20` are not other addresses of `/chi-siamo`.
+ * nothing encoded without need. `/no%69` and `/noi%20` are not other addresses of `/noi`.
  */
 function wellFormed(pathname: string) {
   if (NEEDLESSLY_ENCODED.test(pathname)) return false

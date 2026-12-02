@@ -77,14 +77,34 @@ export const chapters = [
 export type BoardMember = {
   name: string
   role: string
-  image: StaticImage
-  crop: string
+  /** The portrait and its crop in the card; without one the card shows the member's initials */
+  image?: StaticImage
+  crop?: string
   /** The member's LinkedIn profile: when set, the portrait links to it */
   linkedin?: string
 }
 
-// Each portrait links to linkedin.com/in/name-surname; when someone's profile has another address, use theirs
+// The Direttivo 4, in office from December 2026. Only Lorenzo Corallo has a portrait yet (from the previous board): the
+// others show their initials until theirs arrive. Each portrait links to linkedin.com/in/name-surname; when someone's
+// profile has another address, use theirs
 export const boardMembers: BoardMember[] = [
+  { name: "Matteo Zenti", role: "Presidente" },
+  {
+    name: "Lorenzo Corallo",
+    role: "Vicepresidente",
+    image: lorenzo,
+    crop: "-top-[8.82%] left-[-0.03%] h-[127.91%] w-full",
+    linkedin: "https://www.linkedin.com/in/lorenzocorallo/",
+  },
+  { name: "Bianca Ianosel", role: "Segretario" },
+  { name: "Aurora Mali", role: "Tesoriere" },
+  { name: "Raffaele Viglione", role: "" },
+  { name: "Raffaele Andolina", role: "" },
+  { name: "Eliana Bacila", role: "" },
+]
+
+/** The Direttivo 3's portraits (2024 – 2026): its tab in Storia keeps them, as it showed them while in office */
+const thirdBoardMembers: BoardMember[] = [
   {
     name: "Elisabeta Hoxhaj",
     role: "Presidente",
@@ -135,5 +155,19 @@ export const boardMembers: BoardMember[] = [
     linkedin: "https://www.linkedin.com/in/tommaso-morganti",
   },
 ]
+
+/** The boards with portraits, by their title in lib/people: the one in office and the past ones that had them */
+export const boardPortraits: Record<string, BoardMember[]> = {
+  "Direttivo 3": thirdBoardMembers,
+  "Direttivo 4": boardMembers,
+}
+
+/** What each of those boards focuses on, beside its portraits */
+export const boardFocus: Record<string, string> = {
+  "Direttivo 3":
+    "Si concentra sul rafforzamento della struttura, sull’evoluzione dei servizi e sullo sviluppo di nuovi progetti per la community.",
+  "Direttivo 4":
+    "Si concentra sul proseguire la ristrutturazione dell’associazione, sul far crescere il numero dei membri e sullo sviluppo di nuove partnership.",
+}
 
 // The portraits above are the board in office; its term and the past boards are in lib/people

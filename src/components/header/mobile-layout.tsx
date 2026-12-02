@@ -97,11 +97,12 @@ export const MobileLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
                 ref={navRef}
                 id="mobile-menu"
                 aria-label="Menu principale"
-                className="max-h-[calc(100dvh-var(--nav-top)*2-5rem)] min-h-0 overflow-y-auto overscroll-contain"
+                className="max-h-[calc(100dvh-var(--nav-top)*2-5rem)] min-h-0 overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
               >
                 {headerMenuItems.map((item) => (
                   <div key={item.title} className="mt-5">
-                    <p className="typo-title-medium text-text-secondary">{item.title}</p>
+                    {/* As in Figma, a larger title in the blue gradient: Figma's title/large, a little smaller (20px) */}
+                    <p className="typo-title-large w-fit text-[1.25rem] text-gradient-blue">{item.title}</p>
                     {"menu" in item && item.menu && (
                       <ul className="mt-1 flex flex-col">
                         {item.menu.map((subItem) => {

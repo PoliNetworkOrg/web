@@ -122,8 +122,11 @@ function Scene({ pathname, footer, shared }: { pathname: string; footer: boolean
         aria-hidden
         data-scene={pathname}
         data-footer={footer ? undefined : "none"}
-        data-freeze={shared || pathname === "/storia" || pathname === "/faq" ? "" : undefined}
-        data-page={pathname === "/storia" || pathname === "/faq" ? "" : undefined}
+        // Hand-composed scenes keep the content height they were first laid out on (until the width changes): opening an
+        // accordion or a list makes the page taller, and the shapes must stay where they are rather than slide with it.
+        // The footer's shapes still follow the footer
+        data-freeze={shared || fixedShapes ? "" : undefined}
+        data-page={pathname === "/storia" ? "" : undefined}
         className={cn(
           "shape-scene -z-10 pointer-events-none absolute inset-0 overflow-clip",
           fadeIn && !faded && "[--fade-duration:0.6s] motion-safe:animate-fade-in"

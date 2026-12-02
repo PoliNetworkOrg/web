@@ -16,7 +16,7 @@ export function Continuation() {
       className={`${CONTAINER} grid items-center gap-12 xl:grid-cols-2 xl:gap-16`}
       aria-labelledby="continua-title"
     >
-      <div className="flex min-w-0 flex-col items-start gap-6">
+      <div className="flex min-w-0 flex-col items-start gap-6 max-xl:items-center max-xl:text-center">
         <h2 id="continua-title" className={SECTION_TITLE}>
           La storia continua
         </h2>
