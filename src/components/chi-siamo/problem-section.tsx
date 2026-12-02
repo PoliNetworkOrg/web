@@ -11,29 +11,30 @@ import {
   FiRepeat,
   FiUsers,
 } from "react-icons/fi"
+import { useTranslations } from "use-intl"
 import { GradientIcon } from "@/components/gradient-icon"
 import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
 import { cn } from "@/lib/utils"
 
 const questions = [
-  { text: "Dove trovo il gruppo del mio corso?", icon: FiUsers },
-  { text: "Come funziona il piano degli studi?", icon: FiFileText },
-  { text: "Cosa succede se non passo l’OFA di inglese?", icon: FiEdit },
-  { text: "Quando escono le graduatorie del TOL?", icon: FiClipboard },
-  { text: "Come mi iscrivo a un appello d’esame?", icon: FiCalendar },
-  { text: "Dove trovo appunti e temi d’esame?", icon: FiBook },
-  { text: "Come si calcolano le tasse universitarie?", icon: FiDollarSign },
-  { text: "Posso cambiare corso dopo il primo anno?", icon: FiRepeat },
-  { text: "Come funziona l’Erasmus?", icon: FiGlobe },
-  { text: "Dove si trova l’aula della lezione?", icon: FiBook },
-  { text: "Quando posso modificare il piano studi?", icon: FiFileText },
-  { text: "Quali documenti servono per l’ISEE?", icon: FiClipboard },
-  { text: "Ci sono gruppi per le matricole?", icon: FiUsers },
-  { text: "Come faccio a convalidare un esame?", icon: FiEdit },
-  { text: "Quando scade l’iscrizione al semestre?", icon: FiCalendar },
-  { text: "Come trovo il ricevimento del docente?", icon: FiUsers },
-  { text: "Come si richiede una borsa di studio?", icon: FiDollarSign },
-  { text: "Dove posso studiare tra una lezione e l’altra?", icon: FiBook },
+  { key: "courseGroup", icon: FiUsers },
+  { key: "studyPlan", icon: FiFileText },
+  { key: "englishOfa", icon: FiEdit },
+  { key: "tolRankings", icon: FiClipboard },
+  { key: "examSignUp", icon: FiCalendar },
+  { key: "notes", icon: FiBook },
+  { key: "fees", icon: FiDollarSign },
+  { key: "switchCourse", icon: FiRepeat },
+  { key: "erasmus", icon: FiGlobe },
+  { key: "classroom", icon: FiBook },
+  { key: "editStudyPlan", icon: FiFileText },
+  { key: "isee", icon: FiClipboard },
+  { key: "freshmenGroups", icon: FiUsers },
+  { key: "examRecognition", icon: FiEdit },
+  { key: "semesterDeadline", icon: FiCalendar },
+  { key: "officeHours", icon: FiUsers },
+  { key: "scholarship", icon: FiDollarSign },
+  { key: "studySpots", icon: FiBook },
 ] as const
 
 const SLOTS = 8
@@ -43,6 +44,7 @@ const ENTRANCE_STAGGER = 0.06
 type Bubble = { slot: number; question: number; id: number; offset: number; top: number }
 
 export function ProblemSection() {
+  const t = useTranslations("chiSiamo.problem")
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { amount: 0.3 })
   const reduceMotion = useReducedMotion()
@@ -83,16 +85,14 @@ export function ProblemSection() {
   return (
     <section className={`${CONTAINER} flex flex-col items-center gap-10 md:gap-14`}>
       <div className="flex flex-col items-center gap-4 text-center">
-        <h2 className={SECTION_TITLE}>Il problema</h2>
-        <p className={cn(SECTION_LEAD, "max-w-180 text-balance")}>
-          Il PoliMi è complesso. Le informazioni non dovrebbero esserlo.
-        </p>
+        <h2 className={SECTION_TITLE}>{t("title")}</h2>
+        <p className={cn(SECTION_LEAD, "max-w-180 text-balance")}>{t("lead")}</p>
       </div>
 
       {/* The questions students ask, popping up and fading away. Screen readers get them as a plain list */}
       <ul className="sr-only">
         {questions.map((question) => (
-          <li key={question.text}>{question.text}</li>
+          <li key={question.key}>{t(`questions.${question.key}`)}</li>
         ))}
       </ul>
       <MotionConfig reducedMotion="user">
@@ -131,7 +131,9 @@ export function ProblemSection() {
                         className="flex items-center gap-4 rounded-rectangles border border-white/50 bg-background-blur px-5 py-4 backdrop-blur-md"
                       >
                         <GradientIcon icon={question.icon} className="size-6 shrink-0" />
-                        <span className="typo-body-medium sm:typo-body-large text-pretty">{question.text}</span>
+                        <span className="typo-body-medium sm:typo-body-large text-pretty">
+                          {t(`questions.${question.key}`)}
+                        </span>
                       </motion.div>
                     </motion.div>
                   )}

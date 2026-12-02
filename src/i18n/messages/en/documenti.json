@@ -1,1 +1,66 @@
-{}
+{
+  "meta": {
+    "title": "Documents",
+    "description": "All the documents you're looking for, in one place."
+  },
+  "languageNote": "The documents are available in Italian only.",
+  "empty": {
+    "unavailable": "The documents aren't available right now. Please try again later.",
+    "none": "No documents have been published yet."
+  },
+  "categoriesLabel": "Document categories",
+  "view": "View {title}",
+  "download": "Download {title}",
+  "backToDocuments": "Back to documents",
+  "unavailable": {
+    "title": "Document temporarily unavailable",
+    "description": "We can't reach the document archive right now. Please try again in a few minutes.",
+    "retry": "Try again"
+  },
+  "viewer": {
+    "loading": "Loading the viewer…",
+    "fit": {
+      "label": "Page fit",
+      "actual": "Actual size",
+      "width": "Fit to width",
+      "height": "Fit to page",
+      "short": {
+        "actual": "Actual",
+        "width": "Width",
+        "height": "Whole page"
+      }
+    },
+    "zoom": {
+      "label": "Zoom",
+      "in": "Zoom in",
+      "reset": "Reset zoom",
+      "out": "Zoom out",
+      "error": "This page can't be shown at this zoom level. Try zooming out or downloading the PDF."
+    },
+    "search": {
+      "label": "Search the document",
+      "searching": "Searching…",
+      "error": "The document couldn't be searched. Please try again.",
+      "results": "{current} of {total, plural, one {# page} other {# pages}} with results",
+      "none": "No results. Scanned PDFs may not contain searchable text.",
+      "previous": "Previous result",
+      "next": "Next result"
+    },
+    "pages": {
+      "label": "Document pages",
+      "toggle": "Page thumbnails",
+      "title": "Pages",
+      "previous": "Previous page",
+      "next": "Next page",
+      "count": "{page} of {total}",
+      "countLong": "Page {page} of {total}",
+      "goTo": "Go to page {page}",
+      "thumbnailError": "Preview unavailable"
+    },
+    "preview": "PDF preview",
+    "loadingDocument": "Loading the PDF…",
+    "documentError": "The PDF can't be shown. You can download it with the button at the top.",
+    "loadingPage": "Loading the page…",
+    "pageError": "This page can't be shown. You can download the PDF with the button at the top."
+  }
+}

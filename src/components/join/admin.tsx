@@ -1,53 +1,55 @@
 import { FiMail } from "react-icons/fi"
+import { useTranslations } from "use-intl"
 import { InfoCard } from "@/components/collabora/info-card"
-import { Highlight } from "@/components/collabora/section"
+import { highlight } from "@/components/collabora/section"
 import { FillLine } from "@/components/fill-line"
 import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { JoinCards } from "./cards"
-import { adminApplicationEmail, adminCards, adminSteps } from "./constants"
+import { ADMIN_APPLICATION_ADDRESS, adminCards, adminSteps, mailto } from "./constants"
 
 export function AdminSection() {
+  const t = useTranslations("unisciti.admin")
+  const cards = adminCards.map(({ key, ...card }) => ({
+    ...card,
+    title: t(`cards.${key}.title`),
+    description: t(`cards.${key}.description`),
+  }))
+  const steps = adminSteps.map(({ key, ...card }) => ({
+    ...card,
+    title: t(`steps.${key}.title`),
+    description: t(`steps.${key}.description`),
+  }))
   return (
     <section id="admin" className={cn(CONTAINER, "flex scroll-mt-36 flex-col gap-20 xl:gap-25")}>
       <div className="grid min-w-0 items-start gap-12.5 xl:grid-cols-2 xl:gap-20">
         <div className="flex min-w-0 flex-col gap-7.5">
-          <h2 className={SECTION_TITLE}>Diventa Admin</h2>
+          <h2 className={SECTION_TITLE}>{t("title")}</h2>
           <div className={cn(SECTION_LEAD, "flex max-w-200 flex-col gap-6.25")}>
-            <p>Un admin è la presenza di PoliNetwork nei gruppi ogni giorno.</p>
-            <p>
-              Non servono competenze specifiche ma solamente{" "}
-              <Highlight>conoscenza del Politecnico, disponibilità a rispondere e pazienza</Highlight> con le domande
-              che si ripetono ogni anno.
-            </p>
-            <p>
-              Chi diventa admin entra a far parte di una community di centinaia di studenti distribuiti su tutti i corsi
-              e tutte le sedi del PoliMi, con cui{" "}
-              <Highlight>condivide l’esperienza di tenere in piedi qualcosa di concreto e utile</Highlight>.
-            </p>
+            <p>{t("presence")}</p>
+            <p>{t.rich("skills", { blue: highlight })}</p>
+            <p>{t.rich("community", { blue: highlight })}</p>
           </div>
         </div>
-        <JoinCards cards={adminCards} carousel />
+        <JoinCards cards={cards} carousel />
       </div>
       <div className="flex flex-col gap-7.5">
-        <h3 className="typo-title-large sm:typo-headline-medium text-balance text-text-primary">
-          Ti interessano questi compiti?
-        </h3>
+        <h3 className="typo-title-large sm:typo-headline-medium text-balance text-text-primary">{t("stepsTitle")}</h3>
         <ol className="grid gap-7.5 lg:grid-cols-3 lg:gap-15">
-          {adminSteps.map((card, index) => (
+          {steps.map((card, index) => (
             <li key={card.title} className="relative min-w-0">
               <InfoCard
                 card={card}
                 className="h-full md:p-8"
                 titleClassName="md:typo-title-large md:whitespace-normal text-balance"
               />
-              {index < adminSteps.length - 1 && (
+              {index < steps.length - 1 && (
                 // The line to the next card from lg, filling with blue one after the other
                 <FillLine
                   direction="across"
                   step={index}
-                  steps={adminSteps.length - 1}
+                  steps={steps.length - 1}
                   className="-translate-y-1/2 absolute top-1/2 left-full hidden h-1 w-15 lg:block"
                   fillClassName="bg-linear-to-r from-blue-secondary to-blue-primary"
                 />
@@ -56,13 +58,10 @@ export function AdminSection() {
           ))}
         </ol>
         <div className="flex flex-col items-start gap-7.5 pt-5">
-          <p className={cn(SECTION_LEAD, "max-w-200")}>
-            Il primo passo è farti conoscere nel <Highlight>gruppo del tuo corso</Highlight>, rispondendo a chi ha
-            bisogno. Se vuoi proporti, scrivi al team HR: ti diremo come continuare.
-          </p>
+          <p className={cn(SECTION_LEAD, "max-w-200")}>{t.rich("firstStep", { blue: highlight })}</p>
           <Button asChild size="lg">
-            <a href={adminApplicationEmail}>
-              Scrivi al team HR
+            <a href={mailto(ADMIN_APPLICATION_ADDRESS, t("emailSubject"))}>
+              {t("contact")}
               <FiMail aria-hidden />
             </a>
           </Button>

@@ -1,5 +1,5 @@
 import { RevealFillLine } from "@/components/fill-line"
-import { formatPeriod, type Term } from "@/lib/people"
+import { type Term, usePeopleText } from "@/lib/people"
 import { cn } from "@/lib/utils"
 
 /**
@@ -7,10 +7,11 @@ import { cn } from "@/lib/utils"
  * (and name, when it has one), then who held it. The term in office comes last; its node and years are in blue.
  */
 export function TermList({ terms, className }: { terms: Term[]; className?: string }) {
+  const text = usePeopleText()
   return (
     <ol className={cn("flex flex-col gap-6", className)}>
       {terms.map((term, index) => {
-        const period = formatPeriod(term)
+        const period = text.period(term)
         return (
           <li
             // biome-ignore lint/suspicious/noArrayIndexKey: terms are static and never reordered
@@ -40,13 +41,15 @@ export function TermList({ terms, className }: { terms: Term[]; className?: stri
                     : "text-text-secondary"
                 )}
               >
-                {[term.title, period].filter(Boolean).join(" · ")}
+                {[term.title && text.term(term.title), period].filter(Boolean).join(" · ")}
               </p>
               <ul className="flex flex-wrap gap-x-8 gap-y-2">
                 {term.people.map((person, personIndex) => (
                   <li key={`${personIndex}:${person.name}`} className="flex min-w-0 flex-col">
-                    <span className="typo-title-medium text-text-primary">{person.name}</span>
-                    {person.role && <span className="typo-body-medium text-text-secondary">{person.role}</span>}
+                    <span className="typo-title-medium text-text-primary">{text.name(person)}</span>
+                    {person.role && (
+                      <span className="typo-body-medium text-text-secondary">{text.role(person.role)}</span>
+                    )}
                   </li>
                 ))}
               </ul>

@@ -1,6 +1,7 @@
 import useEmblaCarousel, { type UseEmblaCarouselType } from "embla-carousel-react"
 import * as React from "react"
 import { FiPause, FiPlay } from "react-icons/fi"
+import { useTranslations } from "use-intl"
 import { cn } from "@/lib/utils"
 
 type CarouselApi = UseEmblaCarouselType[1]
@@ -268,6 +269,7 @@ function CarouselItem({ className, ...props }: React.ComponentProps<"fieldset">)
 
 function CarouselDots({ className, ...props }: React.ComponentProps<"div">) {
   const { api, scrollSnaps, selectedIndex, canAutoplay, stopped, toggleAutoplay } = useCarousel()
+  const t = useTranslations("common.carousel")
 
   if (scrollSnaps.length <= 1) return null
 
@@ -277,7 +279,7 @@ function CarouselDots({ className, ...props }: React.ComponentProps<"div">) {
         <button
           type="button"
           data-slot="carousel-autoplay-toggle"
-          aria-label={stopped ? "Avvia lo scorrimento automatico" : "Metti in pausa lo scorrimento automatico"}
+          aria-label={stopped ? t("play") : t("pause")}
           onClick={toggleAutoplay}
           // Same height as the current dot; the pseudo-element enlarges the hit area like the dots'
           className="after:-inset-1.5 relative mr-1.5 flex size-4 shrink-0 items-center justify-center rounded-full text-blue-primary after:absolute after:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-secondary"
@@ -291,7 +293,7 @@ function CarouselDots({ className, ...props }: React.ComponentProps<"div">) {
           // biome-ignore lint/suspicious/noArrayIndexKey: one dot per snap index
           key={index}
           type="button"
-          aria-label={`Vai alla slide ${index + 1}`}
+          aria-label={t("goTo", { number: index + 1 })}
           aria-current={selectedIndex === index}
           onClick={() => api?.scrollTo(index)}
           className="group after:-inset-y-2 relative grid size-4 shrink-0 place-items-center rounded-full outline-none after:absolute after:inset-x-0 focus-visible:ring-2 focus-visible:ring-blue-secondary focus-visible:ring-offset-2"

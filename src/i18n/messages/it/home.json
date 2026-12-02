@@ -1,1 +1,37 @@
-{}
+{
+  "hero": {
+    "title": "Trova gruppi, risorse e supporto tra gli studenti del Polimi",
+    "moreGroups": "Altri gruppi"
+  },
+  "search": {
+    "placeholder": "Corso, Scuola, Interessi...",
+    "noResults": "Nessun gruppo trovato"
+  },
+  "materials": {
+    "title": "Materiali",
+    "description": "Il più grande archivio didattico creato dagli studenti per gli studenti del Politecnico di Milano. Cerca tra migliaia di appunti, dispense, temi d'esame e molto altro. Carica i tuoi file per far crescere la community e trova tutto ciò che ti serve, organizzato per corso di studi.",
+    "descriptionShort": "Il più grande archivio didattico degli studenti del Politecnico. Trova appunti, dispense ed esami, oppure carica i tuoi file per far crescere la community.",
+    "cta": "Scopri di più",
+    "cards": {
+      "upload": {
+        "title": "Carica",
+        "description": "Hai appunti, dispense o temi d'esame che vuoi condividere? Caricali qui! Il tuo contributo è prezioso per aiutare migliaia di colleghi con materiale aggiornato!"
+      },
+      "browse": {
+        "title": "Visualizza",
+        "description": "Cerca ciò che ti serve per il tuo prossimo esame: dispense, esami e appunti, divisi per corso di studi e condivisi da altri studenti come te."
+      }
+    }
+  },
+  "projects": {
+    "title": "Progetti",
+    "description": "Progetti e strumenti creati dalla nostra community. Qui trovi le iniziative nate dagli studenti del Politecnico per semplificare la vita universitaria e creare innovazione. Hai un'idea o un progetto? Proponilo! Puoi trovare collaboratori, ricevere supporto dal nostro team e dare vita alla tua soluzione.",
+    "descriptionShort": "Progetti e strumenti nati dalla community del Politecnico per semplificare la vita universitaria e promuovere l’innovazione. Hai un’idea? Proponila, trova collaboratori e realizza la tua soluzione.",
+    "cta": "Esplora la raccolta",
+    "featured": "I più amati"
+  },
+  "aboutUs": {
+    "title": "PoliNetwork unisce gli studenti del Polimi: gruppi, risorse e supporto, tutti in un'unica community.",
+    "cta": "Scopri di più"
+  }
+}

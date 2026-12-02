@@ -1,1 +1,66 @@
-{}
+{
+  "meta": {
+    "title": "Documenti",
+    "description": "Tutti i documenti che cerchi, in un unico posto."
+  },
+  "languageNote": "I documenti sono disponibili solo in italiano.",
+  "empty": {
+    "unavailable": "I documenti non sono disponibili al momento. Riprova più tardi.",
+    "none": "Non ci sono ancora documenti pubblicati."
+  },
+  "categoriesLabel": "Categorie dei documenti",
+  "view": "Visualizza {title}",
+  "download": "Scarica {title}",
+  "backToDocuments": "Torna ai documenti",
+  "unavailable": {
+    "title": "Documento temporaneamente non disponibile",
+    "description": "Non riusciamo a raggiungere l’archivio dei documenti in questo momento. Riprova tra qualche minuto.",
+    "retry": "Riprova"
+  },
+  "viewer": {
+    "loading": "Caricamento del visualizzatore…",
+    "fit": {
+      "label": "Adattamento della pagina",
+      "actual": "Dimensione reale",
+      "width": "Adatta alla larghezza",
+      "height": "Adatta alla pagina",
+      "short": {
+        "actual": "Reale",
+        "width": "Larghezza",
+        "height": "Pagina intera"
+      }
+    },
+    "zoom": {
+      "label": "Zoom",
+      "in": "Aumenta zoom",
+      "reset": "Ripristina lo zoom",
+      "out": "Riduci zoom",
+      "error": "Impossibile visualizzare questa pagina a questo zoom. Prova a ridurre lo zoom o scaricare il PDF."
+    },
+    "search": {
+      "label": "Cerca nel documento",
+      "searching": "Ricerca in corso…",
+      "error": "Impossibile cercare nel documento. Riprova.",
+      "results": "{current} di {total} pagine con risultati",
+      "none": "Nessun risultato. I PDF scansionati potrebbero non contenere testo ricercabile.",
+      "previous": "Risultato precedente",
+      "next": "Risultato successivo"
+    },
+    "pages": {
+      "label": "Pagine del documento",
+      "toggle": "Miniature delle pagine",
+      "title": "Pagine",
+      "previous": "Pagina precedente",
+      "next": "Pagina successiva",
+      "count": "{page} di {total}",
+      "countLong": "Pagina {page} di {total}",
+      "goTo": "Vai a pagina {page}",
+      "thumbnailError": "Anteprima non disponibile"
+    },
+    "preview": "Anteprima PDF",
+    "loadingDocument": "Caricamento del PDF…",
+    "documentError": "Impossibile visualizzare il PDF. Puoi scaricarlo con il pulsante in alto.",
+    "loadingPage": "Caricamento della pagina…",
+    "pageError": "Impossibile visualizzare questa pagina. Puoi scaricare il PDF con il pulsante in alto."
+  }
+}

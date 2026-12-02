@@ -1,19 +1,24 @@
 import { FiUsers } from "react-icons/fi"
+import { useTranslations } from "use-intl"
 import { Glass } from "@/components/glass"
 import { GradientIcon } from "@/components/gradient-icon"
 import { Image } from "@/components/image"
 import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
 import { Button } from "@/components/ui/button"
-import { teamLeads } from "@/lib/people"
+import { teamLeads, usePeopleText } from "@/lib/people"
 import { cn } from "@/lib/utils"
 import { applicationHref, type Team } from "./constants"
 
 /** Each specialism on a glass card. They are not links, so the cards have no hover state. */
 function RoleList({ team }: { team: Team }) {
+  const t = useTranslations("team")
   return (
-    <ul aria-label={`Specializzazioni di ${team.title}`} className="grid w-full min-w-0 gap-4 sm:grid-cols-2 sm:gap-6">
-      {team.roles.map(({ title, icon }) => (
-        <li key={title} className="min-w-0">
+    <ul
+      aria-label={t("rolesLabel", { team: t(`teams.${team.key}.title`) })}
+      className="grid w-full min-w-0 gap-4 sm:grid-cols-2 sm:gap-6"
+    >
+      {team.roles.map(({ key, icon }) => (
+        <li key={key} className="min-w-0">
           <Glass className="flex h-full min-w-0 items-center gap-4 rounded-rectangles border-white/50 bg-background-blur px-5 py-5">
             <span className="flex size-12 shrink-0 items-center justify-center rounded-rectangles bg-white/70">
               {typeof icon !== "function" ? (
@@ -22,7 +27,7 @@ function RoleList({ team }: { team: Team }) {
                 <GradientIcon icon={icon} className="size-6" />
               )}
             </span>
-            <span className="typo-title-large min-w-0 text-balance text-text-primary">{title}</span>
+            <span className="typo-title-large min-w-0 text-balance text-text-primary">{t(`roles.${key}`)}</span>
           </Glass>
         </li>
       ))}
@@ -32,14 +37,16 @@ function RoleList({ team }: { team: Team }) {
 
 /** Who leads the team today, from the register in lib/people */
 function Leads({ team }: { team: Team }) {
+  const t = useTranslations("team")
+  const people = usePeopleText()
   const leads = teamLeads(team.id)
   if (leads.length === 0) return null
   return (
-    <ul aria-label={`Chi guida ${team.title}`} className="flex flex-wrap gap-x-8 gap-y-3">
+    <ul aria-label={t("leadsLabel", { team: t(`teams.${team.key}.title`) })} className="flex flex-wrap gap-x-8 gap-y-3">
       {leads.map((lead, index) => (
-        <li key={`${index}:${lead.name}`} className="flex flex-col">
-          <span className="typo-title-medium text-text-primary">{lead.name}</span>
-          {lead.role && <span className="typo-body-medium text-text-secondary">{lead.role}</span>}
+        <li key={`${index}:${lead.name ?? ""}`} className="flex flex-col">
+          <span className="typo-title-medium text-text-primary">{people.name(lead)}</span>
+          {lead.role && <span className="typo-body-medium text-text-secondary">{people.role(lead.role)}</span>}
         </li>
       ))}
     </ul>
@@ -47,10 +54,11 @@ function Leads({ team }: { team: Team }) {
 }
 
 function JoinButton({ team }: { team: Team }) {
+  const t = useTranslations("team")
   return (
     <Button asChild size="lg" className="w-fit">
-      <a href={applicationHref(team.title)}>
-        Unisciti a noi <FiUsers aria-hidden />
+      <a href={applicationHref(t("application.teamSubject", { team: t(`teams.${team.key}.title`) }))}>
+        {t("join")} <FiUsers aria-hidden />
       </a>
     </Button>
   )
@@ -58,12 +66,13 @@ function JoinButton({ team }: { team: Team }) {
 
 /** `reverse` puts the specialisms on the left: the page alternates sides from one team to the next. */
 export function TeamSection({ team, reverse = false }: { team: Team; reverse?: boolean }) {
+  const t = useTranslations("team.teams")
   const title = (
     <h2 id={`${team.id}-title`} className={SECTION_TITLE}>
-      {team.title}
+      {t(`${team.key}.title`)}
     </h2>
   )
-  const description = <p className={cn(SECTION_LEAD, "max-w-145")}>{team.description}</p>
+  const description = <p className={cn(SECTION_LEAD, "max-w-145")}>{t(`${team.key}.description`)}</p>
 
   return (
     <section

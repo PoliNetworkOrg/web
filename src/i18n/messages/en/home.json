@@ -1,1 +1,37 @@
-{}
+{
+  "hero": {
+    "title": "Find groups, resources and support among Polimi students",
+    "moreGroups": "More groups"
+  },
+  "search": {
+    "placeholder": "Course, School, Interests...",
+    "noResults": "No group found"
+  },
+  "materials": {
+    "title": "Materials",
+    "description": "The largest study archive made by students for students of Politecnico di Milano. Search thousands of notes, lecture handouts, past exams and much more. Upload your files to help the community grow and find everything you need, organised by degree programme.",
+    "descriptionShort": "The largest study archive by Politecnico students. Find notes, handouts and past exams, or upload your files to help the community grow.",
+    "cta": "Learn more",
+    "cards": {
+      "upload": {
+        "title": "Upload",
+        "description": "Got notes, handouts or past exams you want to share? Upload them here! Your contribution helps thousands of fellow students with up-to-date material!"
+      },
+      "browse": {
+        "title": "Browse",
+        "description": "Find what you need for your next exam: handouts, past exams and notes, sorted by degree programme and shared by students like you."
+      }
+    }
+  },
+  "projects": {
+    "title": "Projects",
+    "description": "Projects and tools built by our community. Here you'll find initiatives started by Politecnico students to make university life easier and drive innovation. Have an idea or a project? Pitch it! You can find collaborators, get support from our team and bring your solution to life.",
+    "descriptionShort": "Projects and tools born in the Politecnico community to make university life easier and drive innovation. Have an idea? Pitch it, find collaborators and make it happen.",
+    "cta": "Explore the collection",
+    "featured": "Most loved"
+  },
+  "aboutUs": {
+    "title": "PoliNetwork brings Polimi students together: groups, resources and support, all in one community.",
+    "cta": "Learn more"
+  }
+}

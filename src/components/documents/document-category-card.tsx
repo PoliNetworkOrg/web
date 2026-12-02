@@ -1,4 +1,5 @@
 import { FiDownload, FiEye, FiFile } from "react-icons/fi"
+import { useTranslations } from "use-intl"
 import { Glass } from "@/components/glass"
 import { Link } from "@/components/link"
 import { Button } from "@/components/ui/button"
@@ -12,6 +13,7 @@ import {
 } from "./utils"
 
 export function DocumentCategoryCard({ category }: { category: DocumentCategory }) {
+  const t = useTranslations("documenti")
   const anchor = getCategoryAnchor(category.id)
   const headingId = getCategoryHeadingId(category.id)
   return (
@@ -52,7 +54,7 @@ export function DocumentCategoryCard({ category }: { category: DocumentCategory 
                   size="icon-lg"
                   className="hover:glass-glow size-10 bg-transparent backdrop-blur-none"
                 >
-                  <Link href={getDocumentViewerHref(document)} aria-label={`Visualizza ${document.title}`}>
+                  <Link href={getDocumentViewerHref(document)} aria-label={t("view", { title: document.title })}>
                     <FiEye aria-hidden="true" className="size-6" />
                   </Link>
                 </Button>
@@ -65,7 +67,7 @@ export function DocumentCategoryCard({ category }: { category: DocumentCategory 
                   <a
                     href={getDocumentFileHref(document)}
                     download={getDocumentFileName(document)}
-                    aria-label={`Scarica ${document.title}`}
+                    aria-label={t("download", { title: document.title })}
                   >
                     <FiDownload aria-hidden="true" className="size-6" />
                   </a>

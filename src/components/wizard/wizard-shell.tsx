@@ -1,10 +1,11 @@
 import { useRouter } from "@tanstack/react-router"
 import type { ReactNode } from "react"
 import { FiArrowLeft, FiX } from "react-icons/fi"
+import { useTranslations } from "use-intl"
 import { ButtonIcon } from "@/components/button-icon"
 import { cn } from "@/lib/utils"
 
-const STEPS = ["Scuola", "Triennale/​Magistrale", "Corso"] as const
+const STEPS = ["school", "level", "course"] as const
 
 type WizardShellProps = {
   activeStep: number
@@ -28,6 +29,7 @@ export function WizardShell({
   children,
 }: WizardShellProps) {
   const router = useRouter()
+  const t = useTranslations("gruppi.wizard")
 
   // The card around the step is `WizardFrame`, rendered by the flow's layout so it persists between steps
   return (
@@ -38,14 +40,14 @@ export function WizardShell({
           icon={FiArrowLeft}
           iconClassName="size-5"
           className="md:rounded-full md:bg-white/60 md:backdrop-blur-none"
-          aria-label="Indietro"
+          aria-label={t("back")}
           onClick={() => (backHref ? router.navigate({ href: backHref, replace: true }) : router.history.back())}
         />
 
         <ol className="flex min-w-0 flex-1 items-end justify-between gap-1 md:gap-4">
-          {STEPS.map((label, index) => (
+          {STEPS.map((step, index) => (
             <li
-              key={label}
+              key={step}
               aria-current={index === activeStep ? "step" : undefined}
               className={cn(
                 "md:typo-label-large typo-label-medium border-b-5 pb-2 text-center uppercase md:flex-1",
@@ -55,7 +57,7 @@ export function WizardShell({
                 index <= activeStep ? "border-blue-primary text-blue-primary" : "border-white/40 text-text-secondary"
               )}
             >
-              {label}
+              {t(`steps.${step}`)}
             </li>
           ))}
         </ol>
@@ -65,7 +67,7 @@ export function WizardShell({
           icon={FiX}
           iconClassName="size-5"
           className="md:rounded-full md:bg-white/60 md:backdrop-blur-none"
-          aria-label="Chiudi"
+          aria-label={t("close")}
           onClick={() => router.navigate({ href: closeHref })}
         />
       </div>

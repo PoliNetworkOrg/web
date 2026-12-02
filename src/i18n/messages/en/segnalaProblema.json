@@ -1,1 +1,46 @@
-{}
+{
+  "meta": {
+    "title": "Report a problem",
+    "description": "Report a problem with the website to PoliNetwork’s IT team and leave an email address so we can get back to you."
+  },
+  "header": {
+    "title": "Report a problem",
+    "subtitle": "Tell us what isn’t working. The IT team will receive your report."
+  },
+  "success": {
+    "title": "Report sent",
+    "message": "The IT team has received your message. If we need more details, we’ll get back to you at the address you gave.",
+    "home": "Back to the home page"
+  },
+  "form": {
+    "label": "Problem report",
+    "email": {
+      "label": "Your email",
+      "placeholder": "name@example.com",
+      "help": "We’ll only use it to get back to you about this problem."
+    },
+    "subject": {
+      "label": "What’s the problem?",
+      "placeholder": "For example: I can’t open a document"
+    },
+    "description": {
+      "label": "Describe what happens",
+      "placeholder": "Which page does it happen on? What were you doing and what did you expect? If you can, tell us your device and browser too.",
+      "help": "From 20 to 5000 characters. Don’t include passwords or other confidential data."
+    },
+    "recipient": "Your message will be sent to <email>{address}</email>. Read the <privacy>privacy policy</privacy>.",
+    "checkFields": "Check the highlighted fields and try again.",
+    "sending": "Sending…",
+    "submit": "Send report"
+  },
+  "errors": {
+    "emailInvalid": "Enter a valid email address.",
+    "subjectTooShort": "Write a subject of at least 5 characters.",
+    "subjectTooLong": "Use 120 characters at most.",
+    "subjectOneLine": "The subject must fit on a single line.",
+    "descriptionTooShort": "Describe the problem in at least 20 characters.",
+    "descriptionTooLong": "Use 5000 characters at most.",
+    "tooManyReports": "You’ve sent too many reports. Wait a few minutes and try again.",
+    "sendFailed": "We couldn’t send your report. Your details are still here: try again shortly or write to {address}."
+  }
+}

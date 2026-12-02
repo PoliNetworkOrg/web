@@ -1,1 +1,8 @@
-{}
+{
+  "meta": {
+    "title": "Associazioni",
+    "description": "Scopri le associazioni studentesche del Politecnico"
+  },
+  "listLabel": "Elenco delle associazioni",
+  "empty": "Le associazioni non sono disponibili al momento. Riprova più tardi."
+}

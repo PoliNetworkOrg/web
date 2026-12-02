@@ -1,1 +1,106 @@
-{}
+{
+  "meta": {
+    "title": "Join us",
+    "description": "No simulations, just real projects. Find out how to join PoliNetwork as an admin, a member of an operational team or a member of the association."
+  },
+  "hero": {
+    "title": "Join us",
+    "description": "No simulations, just real projects. Find out how to make a difference for thousands of PoliMi students"
+  },
+  "intro": {
+    "title": "What it means to be part of PoliNetwork",
+    "students": "PoliNetwork is run entirely by <blue>students of Politecnico di Milano</blue>.",
+    "volunteers": "Everything that works, works because someone builds and maintains it: students who moderate hundreds of groups every day, build tools, and run communication, recruiting and events. <blue>As volunteers, without pay.</blue>",
+    "impact": "PoliNetwork is a <blue>project with a real, measurable impact</blue>. Over time, you gain skills that are hard to pick up anywhere else and the <blue>kind of experience people often look for after graduating, but which here you can get while you study.</blue>",
+    "ways": "There are three ways to be part of PoliNetwork: <blue>become an admin</blue>, <blue>join one of the operational teams</blue> or <blue>become a member</blue>."
+  },
+  "admin": {
+    "title": "Become an admin",
+    "presence": "An admin is PoliNetwork’s everyday presence in the groups.",
+    "skills": "You don’t need any special skills, just <blue>knowledge of the Politecnico, willingness to answer and patience</blue> with the questions that come up every year.",
+    "community": "Admins join a community of hundreds of students across every degree programme and every PoliMi campus, with whom they <blue>share the experience of keeping something concrete and useful going</blue>.",
+    "cards": {
+      "answers": {
+        "title": "Answers",
+        "description": "Freshmen’s questions about university red tape"
+      },
+      "removes": {
+        "title": "Removes",
+        "description": "Spam and messages that break the rules"
+      },
+      "moderates": {
+        "title": "Guides",
+        "description": "Conversations, keeping the group in order"
+      },
+      "strengthens": {
+        "title": "Strengthens",
+        "description": "How the group works and how useful it is"
+      }
+    },
+    "stepsTitle": "Interested in these tasks?",
+    "steps": {
+      "activity": {
+        "title": "Show you’re active and available",
+        "description": "At the start of the academic year, in the freshmen groups. Later on, recruiting happens through referrals from the Head Admins or the HR team."
+      },
+      "interview": {
+        "title": "Have a first chat with the HR team",
+        "description": "A short, informal conversation to understand your motivation and availability."
+      },
+      "headAdmin": {
+        "title": "Meet your programme’s Head Admin",
+        "description": "They’ll be your point of reference for any questions about running the group."
+      }
+    },
+    "firstStep": "The first step is to get yourself known in <blue>your programme’s group</blue>, helping those who need it. If you’d like to put yourself forward, write to the HR team: we’ll tell you what comes next.",
+    "contact": "Write to the HR team",
+    "emailSubject": "Admin application"
+  },
+  "teams": {
+    "title": "Join a team",
+    "role": "Joining a team means having an <blue>operational role with real deliverables</blue>, not watching someone else’s project from the sidelines.",
+    "experience": "<blue>Not every role needs previous experience</blue>. What you need is a clear idea of what you can do, the willingness to work independently and an openness to taking on new things.",
+    "building": "PoliNetwork is actively building itself: <blue>whoever joins now has the chance to shape how it will work in the medium term</blue>, rather than just following established procedures.",
+    "discover": "Discover the teams and how to join",
+    "cards": {
+      "development": {
+        "title": "Tech development",
+        "description": "Builds digital products in production, used by thousands of people"
+      },
+      "communication": {
+        "title": "Communication",
+        "description": "Runs the association’s communication and visual identity: Instagram, event graphics…"
+      },
+      "hr": {
+        "title": "HR management",
+        "description": "Shapes the recruiting and onboarding processes and manages the network’s volunteers"
+      },
+      "eventsPartnership": {
+        "title": "Events/Partnership",
+        "description": "Organises events and builds partnerships with companies and external associations"
+      }
+    }
+  },
+  "membership": {
+    "titleShort": "Become a member",
+    "title": "Become a PoliNetwork member",
+    "rights": "Membership is the way to be formally part of PoliNetwork, with <blue>voting rights</blue> in the General Assembly, the right to stand in Board elections and <blue>access to the association’s benefits</blue>.",
+    "openTo": "<blue>It is open to active members</blue> of the organisation: admins and members of the operational teams.",
+    "steps": {
+      "statute": "Read the Association’s Statute (in Italian)",
+      "regulations": "Read the Internal Regulations (in Italian)",
+      "privacy": "Have a look at the privacy notice (in Italian)",
+      "email": "Send an email to {email}",
+      "wait": "Wait for our reply"
+    },
+    "emailSubject": "Richiesta ammissione sotto la qualifica di socio",
+    "emailTips": {
+      "address": "Use a valid PoliMi address if you can.",
+      "subject": "Subject: “{subject}” (Italian for “membership application”).",
+      "details": "Include any useful information, such as your Telegram username.",
+      "roles": "If you already hold roles in PoliNetwork, mention them."
+    },
+    "admission": "As described in the “Ammissione” (Admission) section of the statute.",
+    "photoAlt": "PoliNetwork’s staff posing on a flight of steps, with the association’s flag"
+  }
+}

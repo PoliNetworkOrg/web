@@ -1,1 +1,14 @@
-{}
+{
+  "meta": {
+    "title": "FAQ",
+    "description": "Risposte chiare per vivere al meglio la community"
+  },
+  "listLabel": "Domande frequenti",
+  "empty": "Nessuna FAQ disponibile al momento.",
+  "emptyCategory": "Non ci sono ancora domande in questa categoria.",
+  "callout": {
+    "title": "Non trovi ciò che stai cercando?",
+    "buttonShort": "Guide",
+    "button": "Esplora le Guide"
+  }
+}

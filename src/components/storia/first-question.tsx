@@ -1,4 +1,5 @@
 import { MotionConfig, motion } from "motion/react"
+import { useTranslations } from "use-intl"
 import telegram from "@/assets/icons/telegram-gradient.svg?img"
 import { Glass } from "@/components/glass"
 import { Image } from "@/components/image"
@@ -6,9 +7,9 @@ import { cn } from "@/lib/utils"
 
 /** The question PoliNetwork started from, told as a chat: an illustration, not a real conversation */
 const messages = [
-  { text: "Ciao! Qualcuno sa dove trovo gli altri del mio corso?", from: "them" },
-  { text: "Un posto così non c'è ancora…", from: "them" },
-  { text: "Allora creiamolo noi!", from: "us" },
+  { key: "question", from: "them" },
+  { key: "notYet", from: "them" },
+  { key: "letsCreate", from: "us" },
 ] as const
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const
@@ -18,6 +19,7 @@ const EASE_OUT = [0.22, 1, 0.36, 1] as const
  * view, then the first group is born.
  */
 export function FirstQuestion() {
+  const t = useTranslations("storia.firstQuestion")
   return (
     <MotionConfig reducedMotion="user">
       <Glass
@@ -33,7 +35,7 @@ export function FirstQuestion() {
         >
           {messages.map((message) => (
             <motion.li
-              key={message.text}
+              key={message.key}
               variants={{ hidden: { opacity: 0, y: 10, scale: 0.9 }, shown: { opacity: 1, y: 0, scale: 1 } }}
               transition={{ type: "spring", bounce: 0.35, duration: 0.5 }}
               className={cn(
@@ -43,7 +45,7 @@ export function FirstQuestion() {
                   : "origin-bottom-right self-end rounded-br-sm bg-blue-secondary text-text-accent-darkbg"
               )}
             >
-              {message.text}
+              {t(`messages.${message.key}`)}
             </motion.li>
           ))}
           <motion.li
@@ -52,7 +54,7 @@ export function FirstQuestion() {
             className="typo-label-large mt-2 flex items-center gap-2 self-center rounded-full border border-white/60 bg-white/60 py-1.5 pr-4 pl-2 text-blue-secondary"
           >
             <Image src={telegram} alt="" width={20} height={20} className="size-5" />
-            2016 · Nasce il primo gruppo
+            {t("born")}
           </motion.li>
         </motion.ol>
       </Glass>

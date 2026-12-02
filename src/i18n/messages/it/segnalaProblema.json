@@ -1,1 +1,46 @@
-{}
+{
+  "meta": {
+    "title": "Segnala un problema",
+    "description": "Segnala un problema del sito al team IT di PoliNetwork e lascia un’email a cui ricontattarti."
+  },
+  "header": {
+    "title": "Segnala un problema",
+    "subtitle": "Raccontaci cosa non funziona. Il team IT riceverà la tua segnalazione."
+  },
+  "success": {
+    "title": "Segnalazione inviata",
+    "message": "Il team IT ha ricevuto il tuo messaggio. Se serviranno dettagli, ti ricontatteremo all’indirizzo che hai indicato.",
+    "home": "Torna alla home"
+  },
+  "form": {
+    "label": "Segnalazione di un problema",
+    "email": {
+      "label": "La tua email",
+      "placeholder": "nome@esempio.it",
+      "help": "La useremo solo per ricontattarti su questo problema."
+    },
+    "subject": {
+      "label": "Qual è il problema?",
+      "placeholder": "Ad esempio: non riesco ad aprire un documento"
+    },
+    "description": {
+      "label": "Descrivi cosa succede",
+      "placeholder": "In quale pagina succede? Cosa stavi facendo e cosa ti aspettavi? Se puoi, indica anche dispositivo e browser.",
+      "help": "Da 20 a 5000 caratteri. Non inserire password o altri dati riservati."
+    },
+    "recipient": "Il messaggio sarà inviato a <email>{address}</email>. Leggi l’<privacy>informativa privacy</privacy>.",
+    "checkFields": "Controlla i campi indicati e riprova.",
+    "sending": "Invio in corso…",
+    "submit": "Invia segnalazione"
+  },
+  "errors": {
+    "emailInvalid": "Inserisci un indirizzo email valido.",
+    "subjectTooShort": "Scrivi un oggetto di almeno 5 caratteri.",
+    "subjectTooLong": "Usa al massimo 120 caratteri.",
+    "subjectOneLine": "L’oggetto deve stare su una sola riga.",
+    "descriptionTooShort": "Descrivi il problema con almeno 20 caratteri.",
+    "descriptionTooLong": "Usa al massimo 5000 caratteri.",
+    "tooManyReports": "Hai inviato troppe segnalazioni. Attendi qualche minuto e riprova.",
+    "sendFailed": "Non siamo riusciti a inviare la segnalazione. I dati sono ancora qui: riprova tra poco oppure scrivi a {address}."
+  }
+}

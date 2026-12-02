@@ -1,1 +1,93 @@
-{}
+{
+  "meta": {
+    "title": "Progetti",
+    "description": "Esplora e contribuisci ai progetti degli studenti"
+  },
+  "news": {
+    "title": "Le novità della community",
+    "lead": "Rimani aggiornato sulle idee appena condivise dagli studenti del Politecnico.",
+    "empty": "Nessuna novità al momento. Hai un’idea? <highlight>Proponila</highlight> qui sotto."
+  },
+  "collection": {
+    "title": "Esplora la raccolta completa dei progetti",
+    "searchPlaceholder": "Cerca un progetto",
+    "searchLabel": "Cerca un progetto per nome o descrizione",
+    "results": "{count} progetti trovati",
+    "noMatch": "Nessun progetto corrisponde a “{query}”.",
+    "empty": "La raccolta è vuota per ora: <highlight>proponi il primo progetto</highlight> qui sotto."
+  },
+  "upload": {
+    "title": "Hai un'idea?",
+    "lead": "Proponi un nuovo progetto o un miglioramento al sito: il team di PoliNetwork ti aiuta a svilupparlo e, se è <highlight>open source, utile alla community e senza scopo di lucro</highlight>, lo pubblica qui.",
+    "contacts": "Contatti"
+  },
+  "deprecated": {
+    "title": "Progetti deprecati",
+    "lead": "Qui raccogliamo i progetti non più aggiornati o attivi. Puoi contribuire a riportarli in vita, migliorarli o usarli come base per nuove idee.",
+    "empty": "Nessun progetto deprecato al momento."
+  },
+  "list": {
+    "showLess": "Mostra di meno",
+    "showAll": "Mostra tutti ({count})"
+  },
+  "resources": {
+    "web": {
+      "title": "Web",
+      "description": "Usalo direttamente dal browser, senza installare nulla.",
+      "cta": "Apri il sito"
+    },
+    "telegram": {
+      "title": "Telegram",
+      "description": "Lo trovi su Telegram, senza installare nient’altro.",
+      "cta": "Apri su Telegram"
+    },
+    "windows": {
+      "title": "Windows",
+      "description": "Scarica l’installer per Windows.",
+      "cta": "Scarica per Windows"
+    },
+    "macos": {
+      "title": "macOS",
+      "description": "Scarica l’app per macOS.",
+      "cta": "Scarica per macOS"
+    },
+    "linux": {
+      "title": "Linux",
+      "description": "Scarica il pacchetto per Linux.",
+      "cta": "Scarica per Linux"
+    },
+    "android": {
+      "title": "Android",
+      "description": "Installa l’app su Android.",
+      "cta": "Scarica per Android"
+    },
+    "ios": {
+      "title": "iOS",
+      "description": "Installa l’app su iPhone e iPad.",
+      "cta": "Scarica per iOS"
+    },
+    "source": {
+      "title": "Codice sorgente",
+      "description": "Consulta il codice, segui il README e contribuisci al progetto.",
+      "cta": "Vai alla repository"
+    }
+  },
+  "project": {
+    "notFound": "Progetto non trovato",
+    "allProjects": "Tutti i progetti",
+    "categories": {
+      "news": "Novità della community",
+      "general": "Progetto della community",
+      "deprecated": "Progetto non più mantenuto"
+    },
+    "usage": {
+      "title": "Come usarlo",
+      "leadMany": "Scegli la versione più adatta a te.",
+      "leadOne": "Apri il progetto e segui le istruzioni per iniziare."
+    },
+    "more": {
+      "title": "Scopri gli altri progetti",
+      "lead": "Strumenti e app realizzati dagli studenti del Politecnico, per gli studenti del Politecnico."
+    }
+  }
+}

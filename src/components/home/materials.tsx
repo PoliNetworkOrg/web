@@ -1,32 +1,25 @@
 import { Fragment } from "react"
+import type { IconType } from "react-icons"
 import { FiArrowUpRight, FiBookOpen, FiUploadCloud } from "react-icons/fi"
+import { useTranslations } from "use-intl"
 import { CardIcon } from "@/components/card-icon"
 import { MATERIALS_URL } from "@/components/header/constants"
 import { CONTAINER } from "@/components/layout/page"
 import { Link } from "@/components/link"
 import { useActivationToast } from "@/components/ui/activation-toast"
 import { Button } from "@/components/ui/button"
+import type { Messages } from "@/i18n/messages"
 import { cn } from "@/lib/utils"
 import { CardCaption } from "../card-caption"
 
 // Upload and per-type archive pages will be activated later.
-const featuredCards = [
-  {
-    title: "Carica",
-    description:
-      "Hai appunti, dispense o temi d'esame che vuoi condividere? Caricali qui! Il tuo contributo è prezioso per aiutare migliaia di colleghi con materiale aggiornato!",
-    icon: FiUploadCloud,
-  },
-  {
-    title: "Visualizza",
-    description:
-      "Cerca ciò che ti serve per il tuo prossimo esame: dispense, esami e appunti, divisi per corso di studi e condivisi da altri studenti come te.",
-    icon: FiBookOpen,
-    href: MATERIALS_URL,
-  },
+const featuredCards: { key: keyof Messages["home"]["materials"]["cards"]; icon: IconType; href?: string }[] = [
+  { key: "upload", icon: FiUploadCloud },
+  { key: "browse", icon: FiBookOpen, href: MATERIALS_URL },
 ]
 
 export function Materials() {
+  const t = useTranslations("home.materials")
   const { showActivationToast, activationToast } = useActivationToast()
   return (
     <section
@@ -36,22 +29,15 @@ export function Materials() {
       )}
     >
       <h2 className="typo-display-fluid-extralarge text-center text-gradient-grey xl:col-start-2 xl:text-start">
-        Materiali
+        {t("title")}
       </h2>
 
       <div className="flex flex-col items-center gap-8 text-center xl:col-start-2 xl:row-start-2 xl:items-start xl:text-start">
-        <p className="typo-body-large hidden max-w-xl sm:block">
-          Il più grande archivio didattico creato dagli studenti per gli studenti del Politecnico di Milano. Cerca tra
-          migliaia di appunti, dispense, temi d'esame e molto altro. Carica i tuoi file per far crescere la community e
-          trova tutto ciò che ti serve, organizzato per corso di studi.
-        </p>
-        <p className="typo-body-large max-w-lg sm:hidden">
-          Il più grande archivio didattico degli studenti del Politecnico. Trova appunti, dispense ed esami, oppure
-          carica i tuoi file per far crescere la community.
-        </p>
+        <p className="typo-body-large hidden max-w-xl sm:block">{t("description")}</p>
+        <p className="typo-body-large max-w-lg sm:hidden">{t("descriptionShort")}</p>
         <Button variant="primary" size="lg" className="w-fit" asChild>
           <Link href={MATERIALS_URL}>
-            Scopri di più
+            {t("cta")}
             <FiArrowUpRight />
           </Link>
         </Button>
@@ -59,18 +45,18 @@ export function Materials() {
 
       <div className="mx-auto grid w-full max-w-4xl gap-4 pt-6 sm:grid-cols-2 sm:gap-6 sm:pt-8 xl:col-start-1 xl:row-start-2 xl:max-w-none xl:pt-0">
         {featuredCards.map((card) => (
-          <Fragment key={card.title}>
+          <Fragment key={card.key}>
             <CardCaption
-              title={card.title}
-              caption={card.description}
+              title={t(`cards.${card.key}.title`)}
+              caption={t(`cards.${card.key}.description`)}
               icon={card.icon}
               href={card.href}
               onClick={card.href ? undefined : showActivationToast}
               className="h-auto w-full p-6 xl:hidden"
             />
             <CardIcon
-              title={card.title}
-              description={card.description}
+              title={t(`cards.${card.key}.title`)}
+              description={t(`cards.${card.key}.description`)}
               icon={card.icon}
               href={card.href}
               onClick={card.href ? undefined : showActivationToast}

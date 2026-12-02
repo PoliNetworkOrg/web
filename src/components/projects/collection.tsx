@@ -1,5 +1,7 @@
 import { useState } from "react"
 import { FiSearch } from "react-icons/fi"
+import { useLocale, useTranslations } from "use-intl"
+import { localized } from "@/i18n/localized"
 import { Highlight } from "../collabora/section"
 import { SECTION_STACK, SECTION_TITLE } from "../layout/page"
 import { Input } from "../ui/input"
@@ -16,12 +18,14 @@ function normalize(text: string) {
 
 /** Lists the collection; a search looks through every project on the page, novelties and deprecated ones included. */
 export function Collection({ projects, searchable }: { projects: Project[]; searchable: Project[] }) {
+  const t = useTranslations("progetti.collection")
+  const locale = useLocale()
   const [query, setQuery] = useState("")
   const needle = normalize(query.trim())
   const words = needle.split(/\s+/)
   const matches = needle
     ? searchable.filter((project) => {
-        const text = normalize(`${project.title} ${project.descriptionIt}`)
+        const text = normalize(`${project.title} ${localized(project, "description", locale)}`)
         return words.every((word) => text.includes(word))
       })
     : projects
@@ -30,14 +34,14 @@ export function Collection({ projects, searchable }: { projects: Project[]; sear
     <section aria-labelledby="raccolta-title" className={SECTION_STACK}>
       <div className="flex flex-col items-center gap-8 text-center">
         <h2 id="raccolta-title" className={SECTION_TITLE}>
-          Esplora la raccolta completa dei progetti
+          {t("title")}
         </h2>
         {searchable.length > 0 && (
           <Input
             icon={<FiSearch className="h-5 w-5" />}
             type="search"
-            placeholder="Cerca un progetto"
-            aria-label="Cerca un progetto per nome o descrizione"
+            placeholder={t("searchPlaceholder")}
+            aria-label={t("searchLabel")}
             containerClassName="w-full max-w-xl"
             className="typo-body-medium"
             value={query}
@@ -47,7 +51,7 @@ export function Collection({ projects, searchable }: { projects: Project[]; sear
       </div>
 
       <p aria-live="polite" className="sr-only">
-        {needle && `${matches.length} progetti trovati`}
+        {needle && t("results", { count: matches.length })}
       </p>
       <ProjectList
         // Remount on a new search, so the list starts collapsed and the carousel from the first card
@@ -56,13 +60,9 @@ export function Collection({ projects, searchable }: { projects: Project[]; sear
         initialCount={needle ? undefined : 8}
         empty={
           <ProjectsEmpty>
-            {needle ? (
-              <>Nessun progetto corrisponde a “{query.trim()}”.</>
-            ) : (
-              <>
-                La raccolta è vuota per ora: <Highlight>proponi il primo progetto</Highlight> qui sotto.
-              </>
-            )}
+            {needle
+              ? t("noMatch", { query: query.trim() })
+              : t.rich("empty", { highlight: (chunks) => <Highlight>{chunks}</Highlight> })}
           </ProjectsEmpty>
         }
       />

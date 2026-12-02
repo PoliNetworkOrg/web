@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react"
+import { useTranslations } from "use-intl"
 import { cn } from "@/lib/utils"
 import { getActiveCategory, getCategoryAnchor } from "./utils"
 
@@ -10,6 +11,7 @@ const READING_LINE = 160
  * you are; on phones the row scrolls sideways to keep that tab in view.
  */
 export function DocumentCategoryNav({ categories }: { categories: { id: string; title: string }[] }) {
+  const t = useTranslations("documenti")
   const [active, setActive] = useState<string | null>(null)
   const list = useRef<HTMLUListElement>(null)
 
@@ -54,7 +56,7 @@ export function DocumentCategoryNav({ categories }: { categories: { id: string; 
   }, [active])
 
   return (
-    <nav aria-label="Categorie dei documenti" className="relative overflow-x-auto border-grey border-b">
+    <nav aria-label={t("categoriesLabel")} className="relative overflow-x-auto border-grey border-b">
       <ul ref={list} className="flex w-max gap-16 px-3">
         {categories.map((category) => (
           <li key={category.id} data-category={category.id}>

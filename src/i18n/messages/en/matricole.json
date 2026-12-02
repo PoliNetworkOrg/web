@@ -1,1 +1,36 @@
-{}
+{
+  "meta": {
+    "title": "Freshmen",
+    "description": "Useful resources, guides and tools for freshmen at Politecnico di Milano."
+  },
+  "hero": {
+    "description": "A curated collection of useful resources, guides and tools to support you through your studies."
+  },
+  "unavailable": "The resources for freshmen aren't available right now. Please try again later.",
+  "guides": {
+    "title": "Guides and Tools",
+    "hub": {
+      "title": "Telegram Hub",
+      "description": "Join the largest network of Poli students on Telegram. Dedicated groups for every need, from books to house hunting."
+    },
+    "techTools": {
+      "title": "Tech Tools",
+      "description": "A set of tools built by students of Politecnico di Milano."
+    }
+  },
+  "faqs": {
+    "title": "Frequently Asked Questions from Freshmen"
+  },
+  "guida": {
+    "meta": {
+      "title": "Freshman Guide",
+      "description": "Check the latest version available and download the PDF (in Italian)."
+    },
+    "back": "Freshmen",
+    "title": "Freshman Guide",
+    "lead": "Check the latest version available and download the up-to-date PDF (in Italian).",
+    "version": "Current version",
+    "releasedOn": "Released on: {date}",
+    "download": "Download the latest version (PDF)"
+  }
+}

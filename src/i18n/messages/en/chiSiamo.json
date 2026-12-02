@@ -1,1 +1,123 @@
-{}
+{
+  "meta": {
+    "title": "Who we are",
+    "description": "We make information about PoliMi simpler."
+  },
+  "hero": {
+    "title": "Who we are",
+    "description": "We make information about PoliMi simpler."
+  },
+  "problem": {
+    "title": "The problem",
+    "lead": "PoliMi is complex. Information shouldn’t be.",
+    "questions": {
+      "courseGroup": "Where do I find my programme’s group?",
+      "studyPlan": "How does the study plan work?",
+      "englishOfa": "What happens if I don’t pass the English OFA?",
+      "tolRankings": "When do the TOL rankings come out?",
+      "examSignUp": "How do I sign up for an exam session?",
+      "notes": "Where can I find notes and past exam papers?",
+      "fees": "How are tuition fees calculated?",
+      "switchCourse": "Can I switch programme after the first year?",
+      "erasmus": "How does Erasmus work?",
+      "classroom": "Where is my lecture room?",
+      "editStudyPlan": "When can I change my study plan?",
+      "isee": "Which documents do I need for the ISEE?",
+      "freshmenGroups": "Are there groups for freshmen?",
+      "examRecognition": "How do I get an exam recognised?",
+      "semesterDeadline": "When is the deadline to enrol for the semester?",
+      "officeHours": "How do I find a lecturer’s office hours?",
+      "scholarship": "How do I apply for a scholarship?",
+      "studySpots": "Where can I study between lectures?"
+    }
+  },
+  "answer": {
+    "title": "Our answer",
+    "lead": "We build and run the student communication network of Politecnico di Milano.",
+    "cards": {
+      "community": {
+        "title": "Community",
+        "description": "Telegram and WhatsApp groups for programmes, class sections, campuses and interests. A network moderated every day by volunteer admins."
+      },
+      "tools": {
+        "title": "Tools",
+        "description": "Free, open-source tools: rankings and TOL practice tests, a bot to find your group, notes and past exam papers."
+      },
+      "events": {
+        "title": "Events",
+        "description": "Events to meet up and build community. Partnerships that bring real value to students."
+      }
+    }
+  },
+  "path": {
+    "title": "Your journey, with you all the way",
+    "lead": "From your first TOL practice test to graduation, every student always has <accent>an answer</accent> close at hand and <accent>someone</accent> to ask.",
+    "steps": {
+      "tol": {
+        "title": "TOL",
+        "description": "Practice tests, guides and tips to give it your best."
+      },
+      "admission": {
+        "title": "Admission",
+        "description": "Rankings, deadlines and everything you need to get started."
+      },
+      "firstYear": {
+        "title": "First year",
+        "description": "Orientation, groups, resources and support between students."
+      },
+      "exams": {
+        "title": "Exams",
+        "description": "Notes, past papers, tips and tools to help you prepare."
+      },
+      "track": {
+        "title": "Track",
+        "description": "Clear information to decide your future at PoliMi."
+      },
+      "graduation": {
+        "title": "Graduation",
+        "description": "All the way to the finish line, together."
+      }
+    }
+  },
+  "numbers": {
+    "title": "In numbers",
+    "lead": "Since <accent>2016</accent>, an ever-growing network, built by students, for students.",
+    "stats": {
+      "groups": "active Telegram and WhatsApp groups",
+      "programmes": "degree programmes covered",
+      "students": "students reached every year",
+      "admins": "volunteer admins across every campus",
+      "teams": "operational teams",
+      "openSource": "tech projects released as open source"
+    }
+  },
+  "history": {
+    "story": {
+      "title": "Where we come from",
+      "description": "From the first Telegram group in 2016 to a network built by students, for students.",
+      "cta": "Our story"
+    },
+    "structure": {
+      "title": "How we’re organised",
+      "description": "Board, operational teams, admins and members. See how the machine works from the inside.",
+      "cta": "Our structure"
+    }
+  },
+  "support": {
+    "title": "Support PoliNetwork",
+    "intro": "If you’d like to support PoliNetwork financially, you can give us your 5x1000 in your Italian tax return. It’s a share of your income tax (IRPEF) that you’d pay anyway, and you can choose to direct it to us at no extra cost.",
+    "steps": {
+      "find": "In your tax return (730, Redditi PF or CU), look for the 5x1000 box.",
+      "sign": "Sign in the section for supporting Third Sector organisations (Enti del Terzo Settore).",
+      "taxCode": "Below your signature, enter our tax code."
+    },
+    "highlight": "Your 5x1000 can make a difference",
+    "note": "It costs you nothing and doesn’t replace the 8x1000 or the 2x1000: you can choose all of them.",
+    "taxCode": {
+      "label": "Tax code",
+      "copy": "Copy",
+      "copied": "Copied",
+      "failed": "Copying didn’t work. Select the tax code and copy it yourself."
+    }
+  }
+}

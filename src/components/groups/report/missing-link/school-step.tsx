@@ -1,18 +1,20 @@
+import { useTranslations } from "use-intl"
 import { SelectableCardIcon } from "@/components/groups/report/selectable-card-icon"
 import { DialogDescription, DialogHeader } from "@/components/ui/dialog"
 import { DEFAULT_SCHOOL_ICON, SCHOOL_ICONS, SCHOOLS } from "@/components/wizard/constants"
 
 export function SchoolStep({ onBack, onSelect }: { onBack: () => void; onSelect: (schoolSlug: string) => void }) {
+  const t = useTranslations("gruppi")
   return (
     <>
-      <DialogHeader title="Segnala link mancante" onBack={onBack}>
-        <DialogDescription>Da quale Scuola vuoi partire?</DialogDescription>
+      <DialogHeader title={t("report.missing.title")} onBack={onBack}>
+        <DialogDescription>{t("report.missing.school")}</DialogDescription>
       </DialogHeader>
       <div className="grid gap-3 sm:grid-cols-2">
         {SCHOOLS.map((item) => (
           <SelectableCardIcon
             key={item.slug}
-            title={item.name}
+            title={t(`schools.${item.key}`)}
             icon={SCHOOL_ICONS[item.slug] ?? DEFAULT_SCHOOL_ICON}
             onClick={() => onSelect(item.slug)}
           />

@@ -1,4 +1,5 @@
 import { FiArrowUpRight } from "react-icons/fi"
+import { useTranslations } from "use-intl"
 import { CONTAINER } from "@/components/layout/page"
 import { Link } from "@/components/link"
 import { PeekCarousel } from "@/components/peek-carousel"
@@ -9,6 +10,7 @@ import { cn } from "@/lib/utils"
 
 /** `featured`: the first four live projects, in the order set from the admin dashboard (see `fetchFeaturedProjects`) */
 export function Projects({ featured }: { featured: Project[] }) {
+  const t = useTranslations("home.projects")
   return (
     <section
       className={cn(
@@ -17,22 +19,15 @@ export function Projects({ featured }: { featured: Project[] }) {
       )}
     >
       <h2 className="typo-display-fluid-extralarge text-center text-gradient-grey xl:col-span-2 xl:text-start">
-        Progetti
+        {t("title")}
       </h2>
 
       <div className="flex flex-col items-center gap-8 text-center xl:items-start xl:text-start">
-        <p className="typo-body-large hidden max-w-xl sm:block">
-          Progetti e strumenti creati dalla nostra community. Qui trovi le iniziative nate dagli studenti del
-          Politecnico per semplificare la vita universitaria e creare innovazione. Hai un'idea o un progetto? Proponilo!
-          Puoi trovare collaboratori, ricevere supporto dal nostro team e dare vita alla tua soluzione.
-        </p>
-        <p className="typo-body-large max-w-lg sm:hidden">
-          Progetti e strumenti nati dalla community del Politecnico per semplificare la vita universitaria e promuovere
-          l’innovazione. Hai un’idea? Proponila, trova collaboratori e realizza la tua soluzione.
-        </p>
+        <p className="typo-body-large hidden max-w-xl sm:block">{t("description")}</p>
+        <p className="typo-body-large max-w-lg sm:hidden">{t("descriptionShort")}</p>
         <Button variant="primary" size="lg" className="w-fit" asChild>
           <Link href="/progetti">
-            Esplora la raccolta
+            {t("cta")}
             <FiArrowUpRight />
           </Link>
         </Button>
@@ -41,7 +36,7 @@ export function Projects({ featured }: { featured: Project[] }) {
       {featured.length > 0 && (
         // A small heading over the cards: these four are the community's favourites, not the whole collection
         <div className="mx-auto flex w-full min-w-0 max-w-4xl flex-col gap-4 pt-8 xl:max-w-none xl:pt-0">
-          <h3 className="typo-title-large text-center text-blue-secondary sm:text-start">I più amati</h3>
+          <h3 className="typo-title-large text-center text-blue-secondary sm:text-start">{t("featured")}</h3>
           <ul className="hidden w-full auto-rows-fr gap-6 md:grid md:grid-cols-2">
             {featured.map((project) => (
               <li key={project.id} className="min-w-0">

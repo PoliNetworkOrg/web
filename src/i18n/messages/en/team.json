@@ -1,1 +1,57 @@
-{}
+{
+  "meta": {
+    "title": "Our teams",
+    "description": "Meet PoliNetwork’s teams: IT, Design & Marketing, HR and Events & Partnership."
+  },
+  "hero": {
+    "title": "Our teams",
+    "description": "PoliNetwork runs on four distinct operational teams, each led by its own head of department."
+  },
+  "closing": {
+    "title": "Want to make a difference?",
+    "lead": "PoliNetwork’s doors are open to every student at Politecnico di Milano. Follow our socials so you don’t miss the official recruiting periods… but if you have talent and drive, don’t wait: we consider spontaneous applications all year round."
+  },
+  "join": "Join us",
+  "rolesLabel": "{team} specialisms",
+  "leadsLabel": "{team} leads",
+  "application": {
+    "subject": "PoliNetwork application",
+    "teamSubject": "Application – {team}"
+  },
+  "teams": {
+    "it": {
+      "title": "IT Team",
+      "description": "The IT team brings together frontend and backend developers and specialists in DevOps and process automation, who work together on designing, building and maintaining all of PoliNetwork’s digital tools."
+    },
+    "designMarketing": {
+      "title": "Design & Marketing",
+      "description": "The Design & Marketing team builds PoliNetwork’s visual identity and communication, showcasing the association’s projects and making them recognisable both online and at events."
+    },
+    "hr": {
+      "title": "HR Team",
+      "description": "The HR team looks after the people who make up PoliNetwork, supporting them at every stage of their journey and helping to grow an organised, inclusive and collaborative community."
+    },
+    "eventsPartnership": {
+      "title": "Events & Partnership Team",
+      "description": "The Events & Partnership team organises PoliNetwork’s events and builds partnerships with companies, associations and organisations across the university world, creating valuable opportunities for the Politecnico community."
+    }
+  },
+  "roles": {
+    "frontend": "Frontend Developers",
+    "backend": "Backend Developers",
+    "devops": "DevOps Engineers",
+    "automation": "Process Automation",
+    "brand": "Brand & Graphic Design",
+    "social": "Social & Content",
+    "copywriting": "Copywriting & Communication",
+    "marketing": "Marketing",
+    "recruiting": "Recruiting & Onboarding",
+    "organisation": "Organisation & Processes",
+    "community": "Community & Engagement",
+    "teamBuilding": "Team Building Events",
+    "events": "Events",
+    "partnership": "Partnership",
+    "projectManagement": "Project Management",
+    "networking": "Networking"
+  }
+}

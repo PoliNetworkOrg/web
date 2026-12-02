@@ -1,1 +1,14 @@
-{}
+{
+  "meta": {
+    "title": "FAQ",
+    "description": "Clear answers to make the most of the community"
+  },
+  "listLabel": "Frequently asked questions",
+  "empty": "No FAQs available right now.",
+  "emptyCategory": "There are no questions in this category yet.",
+  "callout": {
+    "title": "Can't find what you're looking for?",
+    "buttonShort": "Guides",
+    "button": "Explore the Guides"
+  }
+}

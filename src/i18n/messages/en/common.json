@@ -2,5 +2,22 @@
   "meta": {
     "description": "The online community of Politecnico di Milano, run by students for students",
     "logoAlt": "PoliNetwork logo"
+  },
+  "actions": {
+    "back": "Back",
+    "close": "Close",
+    "select": "Select"
+  },
+  "status": {
+    "loading": "Loading…",
+    "comingSoon": "Coming soon"
+  },
+  "carousel": {
+    "play": "Start automatic scrolling",
+    "pause": "Pause automatic scrolling",
+    "goTo": "Go to slide {number}"
+  },
+  "contactCard": {
+    "label": "{title}: write to {email}"
   }
 }

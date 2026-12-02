@@ -1,18 +1,19 @@
 import { animate, useInView, useReducedMotion } from "motion/react"
 import { useEffect, useRef, useState } from "react"
 import { FiBook, FiBookOpen, FiHeadphones, FiSend, FiUser, FiUsers } from "react-icons/fi"
+import { useTranslations } from "use-intl"
 import { GradientIcon } from "@/components/gradient-icon"
 import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
 import { PeekCarousel } from "@/components/peek-carousel"
 import { Card } from "@/components/ui/card"
 
 const stats = [
-  { value: "500+", label: "gruppi Telegram e WhatsApp attivi", icon: FiSend },
-  { value: "30+", label: "corsi di laurea coperti", icon: FiBook },
-  { value: "45k+", label: "studenti raggiunti ogni anno", icon: FiUser },
-  { value: "100+", label: "admin volontari su tutte le sedi", icon: FiUsers },
-  { value: "4", label: "team operativi", icon: FiHeadphones },
-  { value: "100%", label: "progetti tecnici rilasciati open source", icon: FiBookOpen },
+  { key: "groups", value: "500+", icon: FiSend },
+  { key: "programmes", value: "30+", icon: FiBook },
+  { key: "students", value: "45k+", icon: FiUser },
+  { key: "admins", value: "100+", icon: FiUsers },
+  { key: "teams", value: "4", icon: FiHeadphones },
+  { key: "openSource", value: "100%", icon: FiBookOpen },
 ] as const
 
 /**
@@ -61,6 +62,7 @@ function CountUp({ value }: { value: string }) {
 }
 
 function StatCard({ stat }: { stat: (typeof stats)[number] }) {
+  const t = useTranslations("chiSiamo.numbers.stats")
   return (
     <Card className="h-full w-full flex-row items-center gap-5 p-6">
       <GradientIcon icon={stat.icon} className="size-10 shrink-0" />
@@ -68,33 +70,33 @@ function StatCard({ stat }: { stat: (typeof stats)[number] }) {
         <p className="typo-headline-large text-blue-secondary tabular-nums">
           <CountUp value={stat.value} />
         </p>
-        <p className="typo-body-large text-pretty">{stat.label}</p>
+        <p className="typo-body-large text-pretty">{t(stat.key)}</p>
       </div>
     </Card>
   )
 }
 
 export function NumbersSection() {
+  const t = useTranslations("chiSiamo.numbers")
   return (
     <section className={`${CONTAINER} flex flex-col gap-10 md:gap-14`}>
       <div className="flex flex-col items-center gap-4 text-center">
-        <h2 className={SECTION_TITLE}>I numeri</h2>
+        <h2 className={SECTION_TITLE}>{t("title")}</h2>
         <p className={`${SECTION_LEAD} max-w-180 text-balance`}>
-          Dal <span className="text-blue-secondary">2016</span> un network in continua crescita, costruito dagli
-          studenti, per gli studenti.
+          {t.rich("lead", { accent: (chunks) => <span className="text-blue-secondary">{chunks}</span> })}
         </p>
       </div>
 
       <ul className="hidden gap-6 md:grid md:grid-cols-2 xl:grid-cols-3">
         {stats.map((stat) => (
-          <li key={stat.label}>
+          <li key={stat.key}>
             <StatCard stat={stat} />
           </li>
         ))}
       </ul>
       <PeekCarousel
         items={stats}
-        getKey={(stat) => stat.label}
+        getKey={(stat) => stat.key}
         render={(stat) => <StatCard stat={stat} />}
         className="md:hidden"
       />

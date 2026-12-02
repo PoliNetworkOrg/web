@@ -1,1 +1,195 @@
-{}
+{
+  "meta": {
+    "title": "La nostra storia",
+    "description": "Da un gruppo Telegram a una rete costruita dagli studenti, per gli studenti. Scopri la storia di PoliNetwork, dal 2016 a oggi."
+  },
+  "hero": {
+    "title": "La nostra storia",
+    "description": "Da un gruppo Telegram a una rete costruita dagli studenti, per gli studenti."
+  },
+  "today": "Oggi",
+  "origin": {
+    "title": "Una domanda semplice, una grande idea",
+    "start": "Tutto è cominciato nel 2016, quando un futuro studente cercava uno spazio per entrare in contatto con i propri compagni e trovare risposte alle prime domande sulla vita universitaria.",
+    "growth": "Da questa esigenza è nato un progetto collettivo, che nel tempo si è trasformato in una <accent>rete capillare costruita dagli studenti, per gli studenti</accent>."
+  },
+  "firstQuestion": {
+    "messages": {
+      "question": "Ciao! Qualcuno sa dove trovo gli altri del mio corso?",
+      "notYet": "Un posto così non c'è ancora…",
+      "letsCreate": "Allora creiamolo noi!"
+    },
+    "born": "2016 · Nasce il primo gruppo"
+  },
+  "timeline": {
+    "title": "Il nostro percorso",
+    "lead": "Da un semplice gruppo a una rete costruita dagli studenti, per gli studenti.",
+    "milestones": {
+      "firstGroup": "Nasce il primo gruppo per rispondere a una necessità semplice: trovare informazioni e parlare con i compagni di corso.",
+      "groupsMultiply": "I gruppi si moltiplicano su Telegram e WhatsApp e iniziamo a coprire tutti i corsi di laurea.",
+      "association": "PoliNetwork diventa un’APS-ETS, con un direttivo eletto e una struttura ancora più democratica.",
+      "today": "Oltre 200 admin volontari e una community che accompagna ogni giorno migliaia di studenti del Politecnico di Milano."
+    }
+  },
+  "chapters": {
+    "label": "La nostra storia completa",
+    "network": {
+      "title": "Costruire la rete",
+      "subtitle": "Dal primo gruppo a una rete per tutti i corsi.",
+      "description": "Il primo gruppo diventa la base per crearne altri. Arrivano i primi admin e volontari e il modello viene testato su Informatica, con gruppi divisi per scaglione. Il test funziona e, dal dicembre successivo, la struttura viene estesa a tutti i corsi, su Telegram e WhatsApp, mesi prima dell’inizio delle lezioni.",
+      "steps": {
+        "firstGroup": "Il primo gruppo",
+        "firstAdmins": "I primi admin e volontari",
+        "trial": "Test su Informatica",
+        "allCourses": "Tutti i corsi"
+      }
+    },
+    "space": {
+      "title": "Trovare il nostro spazio",
+      "subtitle": "Crescere senza perdere la nostra identità.",
+      "description": "All’inizio PoliNetwork è una realtà piccola e cerca collaborazione con le community già presenti al Politecnico. Con la crescita del network, quegli accordi diventano sempre meno necessari e nascono regole interne più chiare.",
+      "steps": {
+        "rules": "Regole interne",
+        "selectedNews": "Comunicazioni selezionate",
+        "independent": "Una community indipendente"
+      }
+    },
+    "council": {
+      "title": "Il Consiglio degli Admin",
+      "subtitle": "Da cinque persone a una struttura rappresentativa.",
+      "description": "All’inizio sono cinque persone a coordinare il network. Dopo circa un anno nasce il Consiglio degli Admin, con un rappresentante per ogni corso e due figure di garanzia. Nel tempo il Consiglio cambia quattro volte: la struttura resta, le persone passano il testimone. È anche qui che nascono le prime responsabilità dedicate a IT, comunicazione, eventi e gestione delle persone.",
+      "steps": {
+        "people": "persone",
+        "representatives": "rappresentanti",
+        "compositions": "composizioni"
+      }
+    },
+    "teams": {
+      "title": "Dai dipartimenti ai team",
+      "subtitle": "Da persone che fanno tutto a persone che lavorano insieme.",
+      "description": "Con la crescita nascono i primi dipartimenti: IT, HR, eventi, gestione interna, social media e marketing. Arrivano processi più strutturati, il recruiting e nuovi eventi. La rete supera i 200 admin attivi e i dipartimenti diventano la base dei team di oggi.",
+      "before": {
+        "title": "I primi dipartimenti",
+        "items": {
+          "events": "Eventi",
+          "hr": "HR",
+          "it": "IT",
+          "social": "Social",
+          "management": "Gestione"
+        }
+      },
+      "after": {
+        "title": "I team di oggi",
+        "items": {
+          "it": "IT",
+          "designMarketing": "Design & Marketing",
+          "hr": "HR",
+          "eventsPartnership": "Events & Partnership"
+        }
+      }
+    },
+    "association": {
+      "title": "2022: l’associazione",
+      "subtitle": "Il network diventa un’associazione.",
+      "description": "Dopo circa un anno di lavoro sullo Statuto, nel luglio 2022 nasce PoliNetwork APS, iscritta al RUNTS come Ente del Terzo Settore. Il Consiglio degli Admin lascia il posto al Consiglio Direttivo, nasce il Collegio dei Probiviri e le regole che prima dipendevano dalle persone diventano parte della struttura.",
+      "before": {
+        "title": "Prima",
+        "items": {
+          "adminCouncil": "Consiglio degli Admin",
+          "guarantors": "Garanti",
+          "coordination": "Coordinamento"
+        }
+      },
+      "after": {
+        "title": "Dal 2022",
+        "items": {
+          "board": "Consiglio Direttivo",
+          "arbiters": "Collegio dei Probiviri",
+          "statute": "Statuto e regolamenti"
+        }
+      }
+    },
+    "register": {
+      "title": "L’albo, ancora",
+      "subtitle": "Un obiettivo che resta aperto.",
+      "description": "PoliNetwork è APS-ETS e iscritta al RUNTS, ma non è ancora nell’albo delle associazioni studentesche del Politecnico. La forma scelta non è prevista dal regolamento dell’Ateneo. È un obiettivo ancora da raggiungere.",
+      "reached": "Raggiunto",
+      "notReached": "Non ancora raggiunto",
+      "items": {
+        "apsEts": {
+          "title": "APS-ETS",
+          "status": "Riconosciuto dallo Stato"
+        },
+        "runts": {
+          "title": "RUNTS",
+          "status": "Iscritta come ETS"
+        },
+        "albo": {
+          "title": "Albo PoliMi",
+          "status": "Ancora da raggiungere"
+        }
+      }
+    }
+  },
+  "boards": {
+    "title": "Ogni mandato, un nuovo capitolo",
+    "current": {
+      "title": "Il Direttivo",
+      "focus": "Si concentra sul rafforzamento della struttura, sull’evoluzione dei servizi e sullo sviluppo di nuovi progetti per la community.",
+      "election": "Viene eletto <accent>ogni due anni</accent> dall’Assemblea dei Soci, tra i soci dell’associazione."
+    }
+  },
+  "people": {
+    "title": "Chi ha fatto crescere la rete",
+    "lead": "Tutte le persone che hanno avuto un incarico in PoliNetwork, dal 2016 a oggi. Ogni elenco segue l’ordine dei mandati: chi è in carica oggi è sempre l’ultimo.",
+    "sections": {
+      "founders": "I fondatori",
+      "guarantors": "I garanti del Consiglio degli Admin, 2016–2022",
+      "arbiters": "Il Collegio dei Probiviri, dal 2023",
+      "areas": "Dalle deleghe ai team, dal 2016",
+      "courseAdmins": "I capi admin dei corsi, 2016–2023"
+    },
+    "areas": {
+      "formerly": "Prima: {names}",
+      "then": "{previous}, poi {next}",
+      "ended": "Area conclusa"
+    },
+    "schools": {
+      "ingegneria": "Ingegneria",
+      "design": "Design",
+      "architettura": "Architettura e Urbanistica"
+    }
+  },
+  "projects": {
+    "title": "Le cose che abbiamo costruito",
+    "lead": "Nel corso degli anni PoliNetwork ha sviluppato e mantenuto un ecosistema di <accent>strumenti gratuiti e open source</accent>, pensati per rispondere ai bisogni concreti degli studenti. Molti sono nati da <accent>idee individuali</accent> di studenti, poi entrate nel network.",
+    "cta": "Scopri tutti i progetti",
+    "devices": "Il sito di PoliNetwork su un MacBook e un iPhone",
+    "featured": {
+      "rankings": {
+        "title": "Graduatorie",
+        "description": "Per consultare le graduatorie degli anni precedenti."
+      },
+      "tol": {
+        "title": "TOL",
+        "description": "Per esercitarsi con prove e simulazioni del TOL."
+      },
+      "poliAule": {
+        "title": "PoliAule",
+        "description": "Per trovare un’aula libera in cui studiare."
+      },
+      "webeepSync": {
+        "title": "WeBeep Sync",
+        "description": "Per rendere più semplice l’accesso ai file dei corsi."
+      }
+    }
+  },
+  "continuation": {
+    "title": "La storia continua",
+    "lead": "Ogni anno qualcuno arriva, qualcuno si laurea e qualcun altro raccoglie il testimone. Nuove persone, nuove idee, nuovi progetti. La missione rimane la stessa: rendere la vita universitaria più semplice, accessibile e umana.",
+    "years": "Dal primo gruppo al prossimo capitolo",
+    "nextChapter": "Il prossimo capitolo",
+    "closing": "Il prossimo capitolo lo scriviamo insieme.",
+    "cta": "Unisciti a noi"
+  }
+}

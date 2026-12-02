@@ -7,15 +7,14 @@ import { ProblemSection } from "@/components/chi-siamo/problem-section"
 import { SupportSection } from "@/components/chi-siamo/support-section"
 import { VisionSection } from "@/components/chi-siamo/vision-section"
 import { PAGE_MAIN } from "@/components/layout/page"
+import { translate } from "@/i18n"
 import { pageMeta, STATIC_PAGE_HEADERS } from "@/lib/seo"
 
 export const Route = createFileRoute("/chi-siamo")({
-  head: () => ({
-    meta: pageMeta({
-      title: "Su di noi",
-      description: "Rendiamo le informazioni sul PoliMi più semplici.",
-    }),
-  }),
+  head: ({ match }) => {
+    const t = translate(match.context, "chiSiamo")
+    return { meta: pageMeta({ title: t("meta.title"), description: t("meta.description") }) }
+  },
   headers: () => STATIC_PAGE_HEADERS,
   component: ChiSiamoPage,
 })
