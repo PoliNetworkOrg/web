@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router"
-import { CONTAINER, PAGE_MAIN } from "@/components/layout/page"
+import { CONTAINER, CONTENT_END, CONTENT_SECTIONS } from "@/components/layout/page"
 import { FAQsPage } from "@/components/matricole/faqs"
 import { MatricoleGuides } from "@/components/matricole/guides"
 import { MatricoleIntro } from "@/components/matricole/intro"
@@ -20,7 +20,7 @@ export const Route = createFileRoute("/matricole/")({
 function MatricolePage() {
   const content = Route.useLoaderData()
   return (
-    <main className={PAGE_MAIN}>
+    <main className={`${CONTENT_SECTIONS} ${CONTENT_END}`}>
       <MatricoleIntro resources={content?.resources ?? []} />
       {content ? (
         <>

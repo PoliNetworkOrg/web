@@ -1,6 +1,5 @@
 import useEmblaCarousel, { type UseEmblaCarouselType } from "embla-carousel-react"
 import * as React from "react"
-import { FiPause, FiPlay } from "react-icons/fi"
 import { cn } from "@/lib/utils"
 
 type CarouselApi = UseEmblaCarouselType[1]
@@ -28,11 +27,6 @@ type CarouselContextProps = {
   canScrollNext: boolean
   selectedIndex: number
   scrollSnaps: number[]
-  /** Autoplay is enabled and motion isn't reduced, so the carousel can move by itself. */
-  canAutoplay: boolean
-  /** Autoplay was turned off by the user (Pause, or a drag) and only resumes when they choose Play. */
-  stopped: boolean
-  toggleAutoplay: () => void
 } & CarouselProps
 
 const CarouselContext = React.createContext<CarouselContextProps | null>(null)
@@ -73,16 +67,12 @@ function Carousel({
   const [canScrollNext, setCanScrollNext] = React.useState(false)
   const [selectedIndex, setSelectedIndex] = React.useState(0)
   const [scrollSnaps, setScrollSnaps] = React.useState<number[]>([])
-  // Autoplay pauses while the pointer or focus is inside, and stops until the user picks Play once they press Pause
-  // or drag the carousel
+  // Autoplay pauses while the pointer or focus is inside, and stops for good once the user drags the carousel
   const [hovered, setHovered] = React.useState(false)
   const [focused, setFocused] = React.useState(false)
   const paused = hovered || focused
   const [stopped, setStopped] = React.useState(false)
   const [reducedMotion, setReducedMotion] = React.useState(false)
-  const canAutoplay = autoplay !== false && !reducedMotion
-
-  const toggleAutoplay = React.useCallback(() => setStopped((stopped) => !stopped), [])
 
   const onSelect = React.useCallback((api: CarouselApi) => {
     if (!api) return
@@ -218,9 +208,6 @@ function Carousel({
         canScrollNext,
         selectedIndex,
         scrollSnaps,
-        canAutoplay,
-        stopped,
-        toggleAutoplay,
       }}
     >
       <section
@@ -236,9 +223,7 @@ function Carousel({
           onPointerLeave?.(event)
         }}
         onFocusCapture={(event) => {
-          // Focus on the Pause/Play control doesn't pause, so Play takes effect at once; anywhere else inside does
-          const target = event.target as Element
-          setFocused(!target.closest('[data-slot="carousel-autoplay-toggle"]'))
+          setFocused(true)
           onFocusCapture?.(event)
         }}
         onBlurCapture={(event) => {
@@ -279,24 +264,12 @@ function CarouselItem({ className, ...props }: React.ComponentProps<"fieldset">)
 }
 
 function CarouselDots({ className, ...props }: React.ComponentProps<"div">) {
-  const { api, scrollSnaps, selectedIndex, canAutoplay, stopped, toggleAutoplay } = useCarousel()
+  const { api, scrollSnaps, selectedIndex } = useCarousel()
 
   if (scrollSnaps.length <= 1) return null
 
   return (
     <div data-slot="carousel-dots" className={cn("flex items-center justify-center gap-1.5", className)} {...props}>
-      {canAutoplay && (
-        <button
-          type="button"
-          data-slot="carousel-autoplay-toggle"
-          aria-label={stopped ? "Avvia lo scorrimento automatico" : "Metti in pausa lo scorrimento automatico"}
-          onClick={toggleAutoplay}
-          // Same height as the current dot; the pseudo-element enlarges the hit area like the dots'
-          className="after:-inset-1.5 relative mr-1.5 flex size-4 shrink-0 items-center justify-center rounded-full text-blue-primary after:absolute after:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-secondary"
-        >
-          {stopped ? <FiPlay aria-hidden className="size-3" /> : <FiPause aria-hidden className="size-3" />}
-        </button>
-      )}
       {scrollSnaps.map((_, index) => (
         <button
           // Snap positions aren't unique (they can repeat with `containScroll: false`); the list is index-addressed anyway

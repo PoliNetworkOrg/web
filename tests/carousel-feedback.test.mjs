@@ -126,8 +126,6 @@ async function mount(file, name, props = {}) {
     shortDrag() { emit("pointerDown"); emit("select"); emit("pointerUp"); render() },
     press() { emit("pointerDown"); render() },
     release() { emit("pointerUp"); render() },
-    toggleAutoplay() { tree.props.value.toggleAutoplay(); render() },
-    navigateNext() { tree.props.value.scrollNext(); render() },
     async copy(reject) { rejectClipboard = reject; await find(tree, "button").props.onClick(); render() },
     unmount() { for (const slot of slots) slot?.cleanup?.() },
     listenerCount: () => listeners.size, timerCount: () => timers.size,
@@ -135,10 +133,9 @@ async function mount(file, name, props = {}) {
 }
 
 const carousel = () => mount("../src/components/ui/carousel.tsx", "Carousel")
-const focusEvent = (inside = false, toggle = false) => ({
+const focusEvent = (inside = false) => ({
   currentTarget: { contains: () => inside },
   relatedTarget: inside ? {} : null,
-  target: { closest: () => toggle ? {} : null },
 })
 
 test("autoplay reacts to reduced motion and cleans up its listener", async () => {
@@ -208,22 +205,6 @@ test("touch pointer entry does not leave autoplay hover-paused", async () => {
   view.event("onPointerEnter", { pointerType: "touch" })
   assert.equal(view.tick(), 1)
   view.event("onPointerLeave", { pointerType: "touch" })
-  assert.equal(view.tick(), 2)
-  view.unmount()
-})
-
-test("Pause persists after focus leaves, allows navigation, and Play resumes from toggle focus", async () => {
-  const view = await carousel()
-  view.event("onFocusCapture", focusEvent(false, true))
-  view.toggleAutoplay()
-  view.event("onBlurCapture", focusEvent())
-  assert.equal(view.tick(), 0)
-  view.navigateNext()
-  assert.equal(view.tick(), 1)
-  view.event("onFocusCapture", focusEvent())
-  assert.equal(view.tick(), 1)
-  view.event("onFocusCapture", focusEvent(true, true))
-  view.toggleAutoplay()
   assert.equal(view.tick(), 2)
   view.unmount()
 })

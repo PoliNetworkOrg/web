@@ -12,7 +12,7 @@ export function AdminSection() {
   return (
     <section id="admin" className={cn(CONTAINER, "flex scroll-mt-36 flex-col gap-20 xl:gap-25")}>
       <div className="grid min-w-0 items-start gap-12.5 xl:grid-cols-2 xl:gap-20">
-        <div className="flex min-w-0 flex-col gap-7.5">
+        <div className="flex min-w-0 flex-col gap-7.5 max-xl:items-center max-xl:text-center">
           <h2 className={SECTION_TITLE}>Diventa Admin</h2>
           <div className={cn(SECTION_LEAD, "flex max-w-200 flex-col gap-6.25")}>
             <p>Un admin è la presenza di PoliNetwork nei gruppi ogni giorno.</p>
@@ -31,7 +31,7 @@ export function AdminSection() {
         <JoinCards cards={adminCards} carousel />
       </div>
       <div className="flex flex-col gap-7.5">
-        <h3 className="typo-title-large sm:typo-headline-medium text-balance text-text-primary">
+        <h3 className="typo-title-large sm:typo-headline-medium text-balance text-text-primary max-lg:text-center">
           Ti interessano questi compiti?
         </h3>
         <ol className="grid gap-7.5 lg:grid-cols-3 lg:gap-15">
@@ -55,7 +55,7 @@ export function AdminSection() {
             </li>
           ))}
         </ol>
-        <div className="flex flex-col items-start gap-7.5 pt-5">
+        <div className="flex flex-col items-start gap-7.5 pt-5 max-lg:items-center max-lg:text-center">
           <p className={cn(SECTION_LEAD, "max-w-200")}>
             Il primo passo è farti conoscere nel <Highlight>gruppo del tuo corso</Highlight>, rispondendo a chi ha
             bisogno. Se vuoi proporti, scrivi al team HR: ti diremo come continuare.

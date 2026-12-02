@@ -84,7 +84,7 @@ export function FaqsTabs({ categories }: { categories: FaqCategory[] }) {
             {tabs.length > 1 && (
               <TabsNavigation
                 items={tabs}
-                className="max-sm:-mx-6 max-sm:w-[calc(100%+3rem)] max-sm:rounded-none max-sm:border-x-0"
+                className="max-sm:-mx-6 max-sm:w-[calc(100%+3rem)] max-sm:max-w-none max-sm:rounded-none max-sm:border-x-0"
               />
             )}
             {tabs.map((tab) => (
@@ -106,13 +106,9 @@ export function FaqsTabs({ categories }: { categories: FaqCategory[] }) {
 
       <CalloutItem
         title="Non trovi ciò che stai cercando?"
-        href="/guide"
-        buttonText={
-          <>
-            <span className="sm:hidden">Guide</span>
-            <span className="hidden sm:inline">Esplora le Guide</span>
-          </>
-        }
+        // The guides are switched off for now (see routes/guide/route.tsx): an unanswered question goes to us
+        href="/contatti"
+        buttonText="Contattaci"
         className="w-full"
       />
     </div>

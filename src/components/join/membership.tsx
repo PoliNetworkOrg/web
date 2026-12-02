@@ -11,7 +11,7 @@ import { membershipSteps } from "./constants"
 export function MembershipSection() {
   return (
     <section id="socio" className={cn(CONTAINER, "grid scroll-mt-36 items-start gap-12.5 xl:grid-cols-2 xl:gap-x-20")}>
-      <div className="flex min-w-0 flex-col gap-7.5 xl:col-start-1">
+      <div className="flex min-w-0 flex-col gap-7.5 max-xl:items-center max-xl:text-center xl:col-start-1">
         <h2 className={SECTION_TITLE}>
           <span className="md:hidden">Diventa Socio</span>
           <span className="hidden md:inline">Diventa Socio di PoliNetwork</span>

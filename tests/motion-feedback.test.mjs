@@ -117,12 +117,14 @@ test("the default visibility threshold still accepts an intersecting edge", asyn
   view.unmount()
 })
 
+// The timed reveal is the one of lines running across: down the page, a line follows the scroll (tested below)
 async function timeline() {
   let current, now = 0, id = 0
   const frames = new Map(), list = {}
   const react = {
     createElement: (type, props, ...children) => ({ type, props: { ...props, children } }),
     useRef: value => current.react.useRef(value),
+    useState: value => current.react.useState(value),
     useEffect: (fn, deps) => current.react.useEffect(fn, deps),
   }
   const { FillLine } = await load("../src/components/fill-line.tsx", {
@@ -136,6 +138,7 @@ async function timeline() {
     performance: { now: () => now },
     requestAnimationFrame: fn => { frames.set(++id, fn); return id },
     cancelAnimationFrame: id => frames.delete(id),
+    matchMedia: () => ({ matches: true, addEventListener() {}, removeEventListener() {} }),
   })
   const flush = async () => { for (let i = 0; i < 6; i++) await Promise.resolve() }
   return {
@@ -144,7 +147,7 @@ async function timeline() {
       view.visible = false
       view.reduced = false
       let progress = 0
-      const render = () => { current = view; return view.render(() => FillLine({ direction: "down" })) }
+      const render = () => { current = view; return view.render(() => FillLine({ direction: "across" })) }
       const node = render()
       node.props.ref.current = { closest: () => list }
       node.props.children[0].props.ref.current = { style: { setProperty: (_name, value) => { progress = Number(value) } } }
@@ -166,6 +169,42 @@ async function timeline() {
     },
   }
 }
+
+test("a line running down fills as the page scrolls through it, and empties on the way back", async () => {
+  const view = hooks()
+  const listeners = {}
+  // A 200px track whose top is at y=500 of the page, in an 1000px viewport: the reading line is at 600
+  let scrollY = 0
+  let progress
+  const { FillLine } = await load("../src/components/fill-line.tsx", {
+    react: view.react,
+    "@/lib/utils": { cn: (...classes) => classes.filter(Boolean).join(" ") },
+    "@/utils/motion": { useInView: () => true, useReducedMotion: () => false },
+  }, {
+    window: {
+      innerHeight: 1000,
+      addEventListener: (type, fn) => { listeners[type] = fn },
+      removeEventListener: (type) => { delete listeners[type] },
+    },
+    // runs the frame at once; 0, as if it had already been delivered
+    requestAnimationFrame: fn => { fn(); return 0 },
+    cancelAnimationFrame() {},
+    matchMedia: () => assert.fail("a line that always runs down needs no media query"),
+  })
+  const render = () => view.render(() => FillLine({ direction: "down" }))
+  const node = render()
+  node.props.ref.current = { getBoundingClientRect: () => ({ top: 500 - scrollY, height: 200 }) }
+  node.props.children[0].props.ref.current = { style: { setProperty: (_name, value) => { progress = Number(value) } } }
+  render()
+  assert.equal(progress, 0.5)
+  scrollY = 200; listeners.scroll()
+  assert.equal(progress, 1)
+  scrollY = -50; listeners.scroll()
+  assert.equal(progress, 0.25)
+  scrollY = -400; listeners.scroll()
+  assert.equal(progress, 0)
+  view.unmount()
+})
 
 test("timeline segments start when seen and stay full, without an offscreen clock", async () => {
   const view = await timeline()
@@ -269,42 +308,6 @@ test("closing accordion answers become inert before the exit animation ends", as
   assert.equal(child.type({ "data-state": "closed" }).props.inert, true)
   assert.equal(child.type({ "data-state": "open" }).props.inert, false)
   assert.equal(child.type({ "data-state": "open", inert: true }).props.inert, true)
-})
-
-test("the path pauses outside the viewport and resumes without clearing completed steps", async () => {
-  const view = hooks()
-  let visible = false, seen = false, id = 0
-  const timers = new Map()
-  const { PathSection } = await load("../src/components/chi-siamo/path-section.tsx", {
-    react: view.react,
-    "motion/react": { MotionConfig: "motion-config", motion: { span: "span" },
-      useInView: (_ref, options) => {
-        if (visible) seen = true
-        return options?.once ? seen : visible
-      },
-    },
-    "react-icons/fi": { FiBook: "book", FiClipboard: "clipboard", FiFileText: "file", FiGift: "gift", FiUser: "user", FiUserCheck: "check" },
-    "@/components/glass": { Glass: "glass" },
-    "@/components/gradient-icon": { GradientIcon: "icon" },
-    "@/components/layout/page": { CONTAINER: "", SECTION_LEAD: "", SECTION_TITLE: "" },
-    "@/lib/utils": { cn: (...classes) => classes.filter(Boolean).join(" ") },
-    "@/utils/motion": { useReducedMotion: () => false },
-  }, {
-    setTimeout: fn => { timers.set(++id, fn); return id },
-    clearTimeout: id => timers.delete(id),
-  })
-  const render = () => view.render(() => PathSection())
-  const tick = () => { const pending = [...timers.values()]; timers.clear(); for (const fn of pending) fn(); render() }
-  const step = () => render().props.children[1].props.children[0].props.children[0].props.children[0]
-    .filter(node => node.props.children[1].props.children[0].props.className.includes("border-white bg-white/70")).length - 1
-  render(); visible = true; render(); tick()
-  assert.equal(step(), 1)
-  visible = false; render(); tick(); tick()
-  assert.equal(step(), 1)
-  assert.equal(timers.size, 0)
-  visible = true; render(); tick()
-  assert.equal(step(), 2)
-  view.unmount()
 })
 
 test("typing preserves manual tab scrolling while a new selection reveals its tab", async () => {

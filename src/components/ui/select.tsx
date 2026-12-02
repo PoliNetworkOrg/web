@@ -56,7 +56,7 @@ function SelectTrigger({
       </Glass>
       {children}
       <SelectPrimitive.Icon asChild>
-        <FiChevronDown className="h-4 w-4 shrink-0 text-text-primary group-data-[state=open]:rotate-180 motion-safe:transition-transform" />
+        <FiChevronDown className="relative z-10 h-4 w-4 shrink-0 text-text-primary group-data-[state=open]:rotate-180 motion-safe:transition-transform" />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   )
@@ -129,7 +129,9 @@ function SelectItem({ className, children, ...props }: React.ComponentProps<type
         "typo-body-medium text-text-primary",
         "outline-none",
         "data-disabled:pointer-events-none data-disabled:opacity-50",
-        "data-highlighted:bg-blue-tertiary/40 data-[state=checked]:font-semibold",
+        // On the glass menu the chosen option is white, like the white buttons (the documents' rows, the filters
+        // themselves), and the one under the pointer or keyboard light blue; no bold
+        "border border-transparent transition-colors data-highlighted:data-[state=checked]:bg-blue-tertiary/40 data-[state=checked]:border-white data-[state=checked]:bg-white/70 data-highlighted:bg-blue-tertiary/40",
         className
       )}
       {...props}

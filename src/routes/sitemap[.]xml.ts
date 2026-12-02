@@ -4,7 +4,7 @@ import { SITE_URL } from "@/lib/site.server"
 /** The pages reachable from the navigation; the per-course pages are listed by their wizards */
 const ROUTES = [
   "/",
-  "/chi-siamo",
+  "/noi",
   "/storia",
   "/ringraziamenti",
   "/struttura",
@@ -18,9 +18,6 @@ const ROUTES = [
   "/matricole",
   "/matricole/guida",
   "/associazioni",
-  "/guide",
-  "/guide/generali",
-  "/guide/corso",
   "/faq",
   "/progetti",
 ]

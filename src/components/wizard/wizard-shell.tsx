@@ -3,8 +3,18 @@ import type { ReactNode } from "react"
 import { FiArrowLeft, FiX } from "react-icons/fi"
 import { ButtonIcon } from "@/components/button-icon"
 import { cn } from "@/lib/utils"
+import { matchesRoutePrefix } from "@/utils/route-match"
+import { useRoutePathname } from "@/utils/use-route-pathname"
 
-const STEPS = ["Scuola", "Triennale/​Magistrale", "Corso"] as const
+/** `short`: the label on phones, where four steps don't leave "TRIENNALE/MAGISTRALE" room for its longest word */
+const STEPS: { label: string; short?: string }[] = [
+  { label: "Scuola" },
+  { label: "Triennale/​Magistrale", short: "Laurea" },
+  { label: "Corso" },
+]
+
+/** The last step, the result the flow leads to: the course's groups, or its guides */
+const resultStep = (pathname: string) => (matchesRoutePrefix(pathname, "/guide") ? "Guide" : "Gruppi")
 
 type WizardShellProps = {
   activeStep: number
@@ -28,6 +38,7 @@ export function WizardShell({
   children,
 }: WizardShellProps) {
   const router = useRouter()
+  const steps = [...STEPS, { label: resultStep(useRoutePathname()) }]
 
   // The card around the step is `WizardFrame`, rendered by the flow's layout so it persists between steps
   return (
@@ -42,20 +53,27 @@ export function WizardShell({
           onClick={() => (backHref ? router.navigate({ href: backHref, replace: true }) : router.history.back())}
         />
 
-        <ol className="flex min-w-0 flex-1 items-end justify-between gap-1 md:gap-4">
-          {STEPS.map((label, index) => (
+        <ol className="flex min-w-0 flex-1 items-end justify-between gap-1 max-[339px]:gap-px md:gap-4">
+          {steps.map(({ label, short }, index) => (
             <li
               key={label}
               aria-current={index === activeStep ? "step" : undefined}
               className={cn(
                 "md:typo-label-large typo-label-medium border-b-5 pb-2 text-center uppercase md:flex-1",
-                // Below 340px "MAGISTRALE" is wider than its column at 12px: 11px without tracking still fits
+                // Below 340px the four labels are wider than the bar at 12px: 11px without tracking still fits
                 "max-[339px]:typo-label-small max-[339px]:tracking-normal",
                 index === 1 ? "min-w-0 flex-1" : "shrink-0 whitespace-nowrap md:whitespace-normal",
                 index <= activeStep ? "border-blue-primary text-blue-primary" : "border-white/40 text-text-secondary"
               )}
             >
-              {label}
+              {short ? (
+                <>
+                  <span className="sm:hidden">{short}</span>
+                  <span className="max-sm:hidden">{label}</span>
+                </>
+              ) : (
+                label
+              )}
             </li>
           ))}
         </ol>
