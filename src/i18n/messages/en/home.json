@@ -5,7 +5,8 @@
   },
   "search": {
     "placeholder": "Course, School, Interests...",
-    "noResults": "No group found"
+    "noResults": "No groups found",
+    "unavailable": "Search isn't available right now. Try again shortly."
   },
   "materials": {
     "title": "Materials",
@@ -27,8 +28,7 @@
     "title": "Projects",
     "description": "Projects and tools built by our community. Here you'll find initiatives started by Politecnico students to make university life easier and drive innovation. Have an idea or a project? Pitch it! You can find collaborators, get support from our team and bring your solution to life.",
     "descriptionShort": "Projects and tools born in the Politecnico community to make university life easier and drive innovation. Have an idea? Pitch it, find collaborators and make it happen.",
-    "cta": "Explore the collection",
-    "featured": "Most loved"
+    "cta": "Explore the collection"
   },
   "aboutUs": {
     "title": "PoliNetwork brings Polimi students together: groups, resources and support, all in one community.",

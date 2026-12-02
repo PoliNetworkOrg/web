@@ -51,7 +51,7 @@ export function ContactSection() {
   }))
   return (
     <section className={CONTAINER}>
-      <h2 className={cn(SECTION_TITLE, "mb-7.5 md:mb-9.25")}>{t("title")}</h2>
+      <h2 className={cn(SECTION_TITLE, "mb-7.5 max-lg:text-center md:mb-9.25")}>{t("title")}</h2>
 
       {/* A row of equal steps from lg (tighter padding until 3xl); stacked below, at Figma's card width */}
       <div className="flex flex-col items-center md:items-start lg:flex-row lg:items-stretch">

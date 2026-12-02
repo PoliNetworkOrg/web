@@ -1,8 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router"
 import { useLocale, useTranslations } from "use-intl"
 import { DocumentCategoryCard } from "@/components/documents/document-category-card"
-import { DocumentCategoryNav } from "@/components/documents/document-category-nav"
-import { CONTAINER, EMPTY_STATE, PAGE_HERO_TOP } from "@/components/layout/page"
+import { CONTAINER, CONTENT_HERO, CONTENT_MAIN, EMPTY_STATE } from "@/components/layout/page"
 import { Hero } from "@/components/ui/hero"
 import { translate } from "@/i18n"
 import { pageMeta } from "@/lib/seo"
@@ -24,10 +23,8 @@ function DocumentsPage() {
   const locale = useLocale()
 
   return (
-    // One block from the hero to the list: Figma leaves 156px under the description (136px on phones), less than the
-    // gap between the sections of the other pages, and nothing else sits on the page
-    <main className="flex w-full flex-col pb-24 md:pb-32 xl:pb-45">
-      <section className={`${CONTAINER} ${PAGE_HERO_TOP} pb-34 md:pb-39`}>
+    <main className={CONTENT_MAIN}>
+      <section className={`${CONTAINER} ${CONTENT_HERO}`}>
         <Hero title={t("meta.title")} description={t("meta.description")} />
         {/* The PDFs are written in Italian only: English visitors learn it before opening one */}
         {locale !== "it" && (
@@ -37,12 +34,7 @@ function DocumentsPage() {
 
       <div className={`${CONTAINER} flex min-w-0 flex-col gap-6`}>
         {categories.length > 0 ? (
-          <>
-            <DocumentCategoryNav categories={categories.map(({ id, title }) => ({ id, title }))} />
-            {categories.map((category) => (
-              <DocumentCategoryCard key={category.id} category={category} />
-            ))}
-          </>
+          categories.map((category) => <DocumentCategoryCard key={category.id} category={category} />)
         ) : (
           // Only what admin published is listed: say why the list is empty instead of showing stand-ins
           <p className={EMPTY_STATE}>{backendUnavailable ? t("empty.unavailable") : t("empty.none")}</p>

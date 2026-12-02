@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router"
 import { useTranslations } from "use-intl"
 import { FaqsTabs } from "@/components/faqs/faqs-tabs"
-import { CONTAINER, PAGE_HERO, PAGE_MAIN } from "@/components/layout/page"
+import { CONTAINER, CONTENT_HERO_GAP, CONTENT_MAIN, PAGE_HERO_TOP } from "@/components/layout/page"
 import { Hero } from "@/components/ui/hero"
 import { translate } from "@/i18n"
 import { pageMeta } from "@/lib/seo"
@@ -22,12 +22,10 @@ function FAQsPage() {
   const t = useTranslations("faq")
 
   return (
-    <main className={PAGE_MAIN}>
-      {/* The same break after the hero as on the other pages (Associazioni, Team…) */}
-      <section className={cn(CONTAINER, PAGE_HERO)}>
+    <main className={CONTENT_MAIN}>
+      {/* The search sits right under the hero, as the group search does on the home */}
+      <section aria-label={t("listLabel")} className={cn(CONTAINER, PAGE_HERO_TOP, CONTENT_HERO_GAP, "flex flex-col")}>
         <Hero title={t("meta.title")} description={t("meta.description")} />
-      </section>
-      <section aria-label={t("listLabel")} className={CONTAINER}>
         <FaqsTabs categories={categories} />
       </section>
     </main>

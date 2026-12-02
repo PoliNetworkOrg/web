@@ -8,8 +8,6 @@
     "unavailable": "I documenti non sono disponibili al momento. Riprova più tardi.",
     "none": "Non ci sono ancora documenti pubblicati."
   },
-  "categoriesLabel": "Categorie dei documenti",
-  "view": "Visualizza {title}",
   "download": "Scarica {title}",
   "backToDocuments": "Torna ai documenti",
   "unavailable": {

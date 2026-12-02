@@ -23,7 +23,7 @@ export function EmailSection() {
     email,
   }))
   return (
-    <section className={`${CONTAINER} flex flex-col gap-6`}>
+    <section className={`${CONTAINER} flex flex-col gap-6 max-lg:items-center max-lg:text-center`}>
       <h2 className={SECTION_TITLE}>{t("title")}</h2>
       <p className={SECTION_LEAD}>
         {t.rich("description", {

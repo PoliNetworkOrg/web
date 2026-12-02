@@ -1,10 +1,10 @@
 import { useTranslations } from "use-intl"
-import externalLink from "@/assets/icons/join/external-link.svg?img"
 import membersPhoto from "@/assets/images/join/members.webp?img"
 import { highlight } from "@/components/collabora/section"
 import { FillLine } from "@/components/fill-line"
 import { Image } from "@/components/image"
 import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
+import { Link } from "@/components/link"
 import { PhotoShapes } from "@/components/shapes"
 import { cn } from "@/lib/utils"
 import { mailto, membershipSteps } from "./constants"
@@ -14,7 +14,7 @@ export function MembershipSection() {
   const subject = t("emailSubject")
   return (
     <section id="socio" className={cn(CONTAINER, "grid scroll-mt-36 items-start gap-12.5 xl:grid-cols-2 xl:gap-x-20")}>
-      <div className="flex min-w-0 flex-col gap-7.5 xl:col-start-1">
+      <div className="flex min-w-0 flex-col gap-7.5 max-xl:items-center max-xl:text-center xl:col-start-1">
         <h2 className={SECTION_TITLE}>
           <span className="md:hidden">{t("titleShort")}</span>
           <span className="hidden md:inline">{t("title")}</span>
@@ -52,7 +52,7 @@ export function MembershipSection() {
               >
                 <h3 className="typo-headline-extrasmall sm:typo-title-large text-pretty text-blue-secondary">
                   {href ? (
-                    <a
+                    <Link
                       href={href}
                       target={external ? "_blank" : undefined}
                       rel={external ? "noopener noreferrer" : undefined}
@@ -60,10 +60,7 @@ export function MembershipSection() {
                       className="rounded-sm outline-none transition-colors duration-200 hover:text-blue-primary focus-visible:ring-2 focus-visible:ring-blue-secondary"
                     >
                       {title}
-                      {external && (
-                        <Image src={externalLink} alt="" className="ml-2 inline-block size-4 align-baseline" />
-                      )}
-                    </a>
+                    </Link>
                   ) : (
                     title
                   )}

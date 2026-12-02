@@ -8,8 +8,6 @@
     "unavailable": "The documents aren't available right now. Please try again later.",
     "none": "No documents have been published yet."
   },
-  "categoriesLabel": "Document categories",
-  "view": "View {title}",
   "download": "Download {title}",
   "backToDocuments": "Back to documents",
   "unavailable": {

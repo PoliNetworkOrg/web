@@ -118,6 +118,8 @@
       "copy": "Copy",
       "copied": "Copied",
       "failed": "Copying didn’t work. Select the tax code and copy it yourself."
-    }
+    },
+    "lead": "You can give us your 5x1000 in your Italian tax return: it’s a share of your income tax (IRPEF) that you’d pay anyway, and choosing us <accent>costs you nothing</accent>.",
+    "noteShort": "It doesn’t replace the 8x1000 or the 2x1000: you can choose all of them."
   }
 }

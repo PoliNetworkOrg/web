@@ -18,12 +18,15 @@ export const Route = createFileRoute("/documenti/view/$slug")({
     if (!document && !backendUnavailable) throw missingPage({ title: translate(context, "documenti")("meta.title") })
     return { document }
   },
-  // The outage page answers 200: keep it out of search results
+  // The outage page answers 200, and unlisted documents open only from their link: keep both out of search results
   head: ({ loaderData, match }) => {
     const t = translate(match.context, "documenti")
     return {
       meta: loaderData
-        ? pageMeta({ title: loaderData.document?.title ?? t("meta.title"), noindex: !loaderData.document })
+        ? pageMeta({
+            title: loaderData.document?.title ?? t("meta.title"),
+            noindex: !loaderData.document || !!loaderData.document.unlisted,
+          })
         : [],
     }
   },

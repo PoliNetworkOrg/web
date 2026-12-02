@@ -8,7 +8,8 @@ import gabriele from "@/assets/images/storia/gabriele-vigano.jpg?img"
 import lorenzo from "@/assets/images/storia/lorenzo-corallo.jpg?img"
 import tommaso from "@/assets/images/storia/tommaso-morganti.jpg?img"
 import type { StaticImage } from "@/components/image"
-import type { RoleKey } from "@/lib/people"
+import type { Messages } from "@/i18n/messages"
+import type { RoleKey, TermKey } from "@/lib/people"
 
 // Contenuti del design Figma “La nostra storia”, nodo 5368:5885.
 export const milestones = [
@@ -28,14 +29,34 @@ export type BoardMember = {
   name: string
   /** In the `people.roles` messages; members without a role in the Direttivo have none */
   role?: RoleKey
-  image: StaticImage
-  crop: string
+  /** The portrait and its crop in the card; without one the card shows the member's initials */
+  image?: StaticImage
+  crop?: string
   /** The member's LinkedIn profile: when set, the portrait links to it */
   linkedin?: string
 }
 
-// Each portrait links to linkedin.com/in/name-surname; when someone's profile has another address, use theirs
+// The Direttivo 4, in office from December 2026. Only Lorenzo Corallo has a portrait yet (from the previous board): the
+// others show their initials until theirs arrive. Each portrait links to linkedin.com/in/name-surname; when someone's
+// profile has another address, use theirs
 export const boardMembers: BoardMember[] = [
+  { name: "Matteo Zenti", role: "president" },
+  {
+    name: "Lorenzo Corallo",
+    role: "vicePresident",
+    image: lorenzo,
+    crop: "-top-[8.82%] left-[-0.03%] h-[127.91%] w-full",
+    linkedin: "https://www.linkedin.com/in/lorenzocorallo/",
+  },
+  { name: "Bianca Ianosel", role: "secretary" },
+  { name: "Aurora Mali", role: "treasurer" },
+  { name: "Raffaele Viglione" },
+  { name: "Raffaele Andolina" },
+  { name: "Eliana Bacila" },
+]
+
+/** The Direttivo 3's portraits (2024 – 2026): its tab in Storia keeps them, as it showed them while in office */
+const thirdBoardMembers: BoardMember[] = [
   {
     name: "Elisabeta Hoxhaj",
     role: "president",
@@ -83,5 +104,14 @@ export const boardMembers: BoardMember[] = [
     linkedin: "https://www.linkedin.com/in/tommaso-morganti",
   },
 ]
+
+/** What a board with portraits focuses on, beside them: its key in `storia.boards.focus` */
+type BoardFocusKey = keyof Messages["storia"]["boards"]["focus"]
+
+/** The boards with portraits, by their title in lib/people: the one in office and the past ones that had them */
+export const boardPortraits: Partial<Record<TermKey, { members: BoardMember[]; focus: BoardFocusKey }>> = {
+  board3: { members: thirdBoardMembers, focus: "board3" },
+  board4: { members: boardMembers, focus: "board4" },
+}
 
 // The portraits above are the board in office; its term and the past boards are in lib/people

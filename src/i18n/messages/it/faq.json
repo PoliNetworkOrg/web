@@ -8,7 +8,13 @@
   "emptyCategory": "Non ci sono ancora domande in questa categoria.",
   "callout": {
     "title": "Non trovi ciò che stai cercando?",
-    "buttonShort": "Guide",
-    "button": "Esplora le Guide"
+    "button": "Contattaci"
+  },
+  "search": {
+    "label": "Cerca nelle domande e nelle risposte",
+    "placeholder": "Cerca nelle FAQ…",
+    "results": "{count, plural, one {# risposta trovata} other {# risposte trovate}}",
+    "none": "Nessuna FAQ corrisponde alla ricerca. Prova con altre parole.",
+    "clear": "Cancella ricerca"
   }
 }

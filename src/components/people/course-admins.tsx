@@ -1,11 +1,12 @@
-import { type AnimationPlaybackControls, animate, useReducedMotion } from "motion/react"
 import { useEffect, useRef } from "react"
 import { useTranslations } from "use-intl"
+import { CardHoverBackground } from "@/components/card-icon/hover-background"
 import TabsNavigation from "@/components/tabs"
 import { Tabs } from "@/components/tabs/tabs"
 import { TabsContent } from "@/components/tabs/tabs-content"
 import { type Course, type Holder, type Term, usePeopleText } from "@/lib/people"
 import { cn } from "@/lib/utils"
+import { useReducedMotion } from "@/utils/motion"
 
 const SCHOOLS = ["ingegneria", "design", "architettura"] as const
 
@@ -41,11 +42,12 @@ function byPerson(course: Course, text: ReturnType<typeof usePeopleText>) {
 function CourseCard({ course }: { course: Course }) {
   const rows = byPerson(course, usePeopleText())
   return (
-    <li className="flex flex-col gap-3 rounded-2xl border border-white/70 bg-white/45 p-4 sm:p-5">
-      <h4 className="typo-title-medium text-balance text-text-primary">{course.name}</h4>
+    <li className="group/card relative isolate flex flex-col gap-3 overflow-hidden rounded-2xl border border-white/70 bg-white/45 p-4 sm:p-5">
+      <CardHoverBackground />
+      <h4 className="typo-title-medium relative z-10 text-balance text-text-primary">{course.name}</h4>
       <ol
         className={cn(
-          "relative flex flex-col gap-2",
+          "relative z-10 flex flex-col gap-2",
           // The line joins the first node to the last, through the gaps between the rows
           rows.length > 1 &&
             "before:absolute before:top-2.5 before:bottom-2.5 before:left-[5px] before:w-0.5 before:rounded-full before:bg-blue-primary/20"
@@ -66,7 +68,7 @@ function CourseCard({ course }: { course: Course }) {
   )
 }
 
-const EASE = [0.22, 1, 0.36, 1] as const
+const EASE = "cubic-bezier(0.22, 1, 0.36, 1)"
 
 /**
  * Courses by school, one tab each. Engineering alone is twenty courses and the other schools a handful, so switching
@@ -81,7 +83,7 @@ export function CourseAdmins({ courses }: { courses: Course[] }) {
   const content = useRef<HTMLDivElement>(null)
   /** From a switch until the box has reached the new panel's height */
   const switching = useRef(false)
-  const running = useRef<AnimationPlaybackControls | null>(null)
+  const running = useRef<Animation | null>(null)
   const fallback = useRef<number | undefined>(undefined)
   // Back to the content's own height, so a resized window or a reflow never leaves it stuck
   const release = useRef(() => {
@@ -101,18 +103,28 @@ export function CourseAdmins({ courses }: { courses: Course[] }) {
       // From wherever the box is, mid-animation too: a quick second switch carries on from there
       const start = el.offsetHeight
       const end = inner.offsetHeight
-      running.current?.stop()
-      const controls = animate(el, { height: [start, end] }, { duration: 0.38, ease: EASE })
-      running.current = controls
-      controls.finished.then(() => {
-        // A later switch owns the box now
-        if (running.current === controls) release()
+      running.current?.cancel()
+      // `fill` holds the end height until `release` hands the box back to its content
+      const animation = el.animate([{ height: `${start}px` }, { height: `${end}px` }], {
+        duration: 380,
+        easing: EASE,
+        fill: "forwards",
       })
+      running.current = animation
+      animation.finished.then(
+        () => {
+          // A later switch owns the box now
+          if (running.current !== animation) return
+          animation.cancel()
+          release()
+        },
+        () => undefined
+      )
     })
     observer.observe(inner)
     return () => {
       observer.disconnect()
-      running.current?.stop()
+      running.current?.cancel()
       window.clearTimeout(fallback.current)
     }
   }, [release])
@@ -125,7 +137,7 @@ export function CourseAdmins({ courses }: { courses: Course[] }) {
         if (!el || reduceMotion) return
         // Held at the height it has now until the new panel is in place: read before stopping a running animation
         const height = el.offsetHeight
-        running.current?.stop()
+        running.current?.cancel()
         running.current = null
         el.style.height = `${height}px`
         el.style.overflow = "hidden"

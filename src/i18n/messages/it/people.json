@@ -26,7 +26,9 @@
     "board3": "Direttivo 3",
     "arbiters1": "Primo Collegio",
     "arbiters2": "Secondo Collegio",
-    "arbiters3": "Terzo Collegio"
+    "arbiters3": "Terzo Collegio",
+    "board4": "Direttivo 4",
+    "arbiters4": "Quarto Collegio"
   },
   "areas": {
     "it": "Team IT",

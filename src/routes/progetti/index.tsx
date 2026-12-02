@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router"
 import { useTranslations } from "use-intl"
-import { CONTAINER, PAGE_HERO, PAGE_MAIN } from "@/components/layout/page"
+import { CONTAINER, CONTENT_HERO, CONTENT_MAIN, CONTENT_SECTIONS } from "@/components/layout/page"
 import { Collection } from "@/components/projects/collection"
 import { CommunityNews } from "@/components/projects/community-news"
 import { Deprecated } from "@/components/projects/deprecated"
@@ -28,14 +28,16 @@ function ProjectsPage() {
   const deprecated = projects.filter((project) => project.category === "deprecated")
 
   return (
-    <main className={PAGE_MAIN}>
-      <section className={`${CONTAINER} ${PAGE_HERO}`}>
+    <main className={CONTENT_MAIN}>
+      <section className={`${CONTAINER} ${CONTENT_HERO}`}>
         <Hero title={t("meta.title")} description={t("meta.description")} />
       </section>
-      <CommunityNews projects={news} />
-      <Collection projects={general} searchable={projects} />
-      <Upload />
-      <Deprecated projects={deprecated} />
+      <div className={CONTENT_SECTIONS}>
+        <CommunityNews projects={news} />
+        <Collection projects={general} searchable={projects} />
+        <Upload />
+        <Deprecated projects={deprecated} />
+      </div>
     </main>
   )
 }

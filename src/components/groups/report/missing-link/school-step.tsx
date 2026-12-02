@@ -16,6 +16,7 @@ export function SchoolStep({ onBack, onSelect }: { onBack: () => void; onSelect:
             key={item.slug}
             title={t(`schools.${item.key}`)}
             icon={SCHOOL_ICONS[item.slug] ?? DEFAULT_SCHOOL_ICON}
+            className="school-card"
             onClick={() => onSelect(item.slug)}
           />
         ))}

@@ -13,11 +13,13 @@
     "comingSoon": "Coming soon"
   },
   "carousel": {
-    "play": "Start automatic scrolling",
-    "pause": "Pause automatic scrolling",
     "goTo": "Go to slide {number}"
   },
   "contactCard": {
     "label": "{title}: write to {email}"
+  },
+  "tabs": {
+    "previous": "Previous tabs",
+    "next": "Next tabs"
   }
 }

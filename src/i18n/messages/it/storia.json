@@ -135,8 +135,11 @@
     "title": "Ogni mandato, un nuovo capitolo",
     "current": {
       "title": "Il Direttivo",
-      "focus": "Si concentra sul rafforzamento della struttura, sull’evoluzione dei servizi e sullo sviluppo di nuovi progetti per la community.",
       "election": "Viene eletto <accent>ogni due anni</accent> dall’Assemblea dei Soci, tra i soci dell’associazione."
+    },
+    "focus": {
+      "board3": "Si concentra sul rafforzamento della struttura, sull’evoluzione dei servizi e sullo sviluppo di nuovi progetti per la community.",
+      "board4": "Si concentra sul proseguire la ristrutturazione dell’associazione, sul far crescere il numero dei membri e sullo sviluppo di nuove partnership."
     }
   },
   "people": {

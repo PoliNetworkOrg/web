@@ -1,6 +1,7 @@
 import * as SelectPrimitive from "@radix-ui/react-select"
 import type * as React from "react"
 import { FiChevronDown, FiChevronUp } from "react-icons/fi"
+import { CardHoverBackground } from "@/components/card-icon/hover-background"
 import { cn } from "@/lib/utils"
 
 function Select(props: React.ComponentProps<typeof SelectPrimitive.Root>) {
@@ -36,10 +37,11 @@ function SelectTrigger({
       data-slot="select-trigger"
       data-size={size}
       className={cn(
-        "press-feedback group inline-flex items-center justify-center gap-1.5 backdrop-blur-md",
+        // A white button, with the shapes clickable cards and tabs show on hover; the menu it opens is the glass
+        "press-feedback group group/card relative isolate inline-flex items-center justify-center gap-1.5 overflow-hidden",
         paddingClass,
         "rounded-buttonsM",
-        "hover:glass-glow border border-white/50 bg-background-blur hover:border-white data-[state=open]:bg-white/70",
+        "border border-white bg-white/70",
         "outline-none focus-visible:ring-2 focus-visible:ring-blue-secondary",
         "typo-body-medium text-text-primary",
         "disabled:cursor-not-allowed disabled:opacity-50",
@@ -47,9 +49,10 @@ function SelectTrigger({
       )}
       {...props}
     >
-      {children}
+      <CardHoverBackground className="group-data-[state=open]:opacity-100" />
+      <span className="relative z-10 flex min-w-0 items-center">{children}</span>
       <SelectPrimitive.Icon asChild>
-        <FiChevronDown className="h-4 w-4 shrink-0 text-text-primary group-data-[state=open]:rotate-180 motion-safe:transition-transform" />
+        <FiChevronDown className="relative z-10 h-4 w-4 shrink-0 text-text-primary group-data-[state=open]:rotate-180 motion-safe:transition-transform" />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   )
@@ -72,7 +75,7 @@ function SelectContent({
           "animate-popover motion-safe:data-[side=top]:[--enter-offset:4px]",
           "relative z-50 max-h-(--radix-select-content-available-height)",
           "origin-(--radix-select-content-transform-origin) overflow-y-auto overflow-x-hidden",
-          "rounded-rectangles border border-white/40",
+          "rounded-rectangles border border-white/50",
           "bg-background-blur shadow-lg backdrop-blur-xl",
           "text-text-primary",
           className
@@ -117,7 +120,9 @@ function SelectItem({ className, children, ...props }: React.ComponentProps<type
         "typo-body-medium text-text-primary",
         "outline-none",
         "data-disabled:pointer-events-none data-disabled:opacity-50",
-        "data-highlighted:bg-blue-tertiary/40 data-[state=checked]:font-semibold",
+        // On the glass menu the chosen option is white, like the white buttons (the documents' rows, the filters
+        // themselves), and the one under the pointer or keyboard light blue; no bold
+        "border border-transparent transition-colors data-highlighted:data-[state=checked]:bg-blue-tertiary/40 data-[state=checked]:border-white data-[state=checked]:bg-white/70 data-highlighted:bg-blue-tertiary/40",
         className
       )}
       {...props}

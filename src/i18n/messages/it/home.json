@@ -5,7 +5,8 @@
   },
   "search": {
     "placeholder": "Corso, Scuola, Interessi...",
-    "noResults": "Nessun gruppo trovato"
+    "noResults": "Nessun gruppo trovato",
+    "unavailable": "Ricerca non disponibile. Riprova tra poco."
   },
   "materials": {
     "title": "Materiali",
@@ -27,8 +28,7 @@
     "title": "Progetti",
     "description": "Progetti e strumenti creati dalla nostra community. Qui trovi le iniziative nate dagli studenti del Politecnico per semplificare la vita universitaria e creare innovazione. Hai un'idea o un progetto? Proponilo! Puoi trovare collaboratori, ricevere supporto dal nostro team e dare vita alla tua soluzione.",
     "descriptionShort": "Progetti e strumenti nati dalla community del Politecnico per semplificare la vita universitaria e promuovere l’innovazione. Hai un’idea? Proponila, trova collaboratori e realizza la tua soluzione.",
-    "cta": "Esplora la raccolta",
-    "featured": "I più amati"
+    "cta": "Esplora la raccolta"
   },
   "aboutUs": {
     "title": "PoliNetwork unisce gli studenti del Polimi: gruppi, risorse e supporto, tutti in un'unica community.",

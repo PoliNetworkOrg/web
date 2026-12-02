@@ -156,9 +156,23 @@ export const pastBoards: Term[] = [
       { name: "Lucrezia Alparone", role: "boardMember" },
     ],
   },
+  {
+    title: "board3",
+    from: "2024-11",
+    to: "2026-12",
+    people: [
+      { name: "Elisabeta Hoxhaj", role: "president" },
+      { name: "Alessandro Gabbini", role: "vicePresident" },
+      { name: "Gabriele Viganò", role: "treasurer" },
+      { name: "Lorenzo Corallo", role: "secretary" },
+      { name: "Elia Falzoni", role: "boardMember" },
+      { name: "Ale He", role: "boardMember" },
+      { name: "Tommaso Morganti", role: "boardMember" },
+    ],
+  },
 ]
 
-export const currentBoard: Term = { title: "board3", from: "2024-11", current: true, people: [] }
+export const currentBoard: Term = { title: "board4", from: "2026-12", current: true, people: [] }
 
 export const arbiters: Term[] = [
   {
@@ -180,13 +194,20 @@ export const arbiters: Term[] = [
     ],
   },
   {
-    // Il sito precedente non riporta la data di inizio
+    // Il sito precedente non riporta la data di inizio. Giulia La Ferla è decaduta prima della fine del mandato
     title: "arbiters3",
-    current: true,
+    to: "2026-12",
     people: [
       { name: "Giacomo Marra", role: "president" },
       { name: "Giulia La Ferla", role: "secretary" },
     ],
+  },
+  {
+    // Eletto con il Direttivo 4. Le cariche interne non sono ancora state comunicate: si aggiungono con `role`
+    title: "arbiters4",
+    from: "2026-12",
+    current: true,
+    people: [{ name: "Nicolò Rovaris" }, { name: "Luca Riva" }, { name: "Giacomo Marra" }],
   },
 ]
 

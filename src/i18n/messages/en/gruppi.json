@@ -16,7 +16,8 @@
         "caption": "Housing, flea market, events, hobbies and everything about student life.",
         "cta": "Explore"
       }
-    }
+    },
+    "description": "Find your course's groups and the ones for making the most of the Politecnico"
   },
   "didattica": {
     "meta": {
@@ -48,7 +49,10 @@
     "steps": {
       "school": "School",
       "level": "Bachelor's/​Master's",
-      "course": "Programme"
+      "course": "Programme",
+      "levelShort": "Degree",
+      "groups": "Groups",
+      "guides": "Guides"
     },
     "back": "Back",
     "close": "Close",

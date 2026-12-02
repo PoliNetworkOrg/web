@@ -16,7 +16,8 @@
         "caption": "Affitti, mercatino, eventi, hobby e tutto ciò che riguarda la vita studentesca.",
         "cta": "Esplora"
       }
-    }
+    },
+    "description": "Trova i gruppi del tuo corso e quelli per vivere al meglio il Politecnico"
   },
   "didattica": {
     "meta": {
@@ -48,7 +49,10 @@
     "steps": {
       "school": "Scuola",
       "level": "Triennale/​Magistrale",
-      "course": "Corso"
+      "course": "Corso",
+      "levelShort": "Laurea",
+      "groups": "Gruppi",
+      "guides": "Guide"
     },
     "back": "Indietro",
     "close": "Chiudi",

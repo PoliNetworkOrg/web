@@ -1,9 +1,6 @@
-import { MotionConfig, motion, useInView, useReducedMotion } from "motion/react"
-import { useEffect, useRef, useState } from "react"
 import { FiBook, FiClipboard, FiFileText, FiGift, FiUser, FiUserCheck } from "react-icons/fi"
 import { useTranslations } from "use-intl"
-import { Glass } from "@/components/glass"
-import { GradientIcon } from "@/components/gradient-icon"
+import { FillLine } from "@/components/fill-line"
 import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
 import { cn } from "@/lib/utils"
 
@@ -17,44 +14,14 @@ const steps = [
 ] as const
 
 const LAST = steps.length - 1
-/** Time between highlighted steps, and the pause at the end (ms). */
-const STEP_EVERY = 1200
-const HOLD_AT_END = 3000
-const EASE_OUT = [0.22, 1, 0.36, 1] as const
 
+/**
+ * The path, drawn like Unisciti's membership steps: an icon per step with the line to the next one 8px from it, the title
+ * in blue and the description under it. Down the page on phones and tablets, where the line follows the scroll; across
+ * from lg, where it reveals on its own (see `FillLine`).
+ */
 export function PathSection() {
   const t = useTranslations("chiSiamo.path")
-  const ref = useRef<HTMLOListElement>(null)
-  const inView = useInView(ref, { amount: 0.4 })
-  const reduceMotion = useReducedMotion()
-  // The highlighted step (-1: not started).
-  const [active, setActive] = useState(-1)
-
-  useEffect(() => {
-    if (!inView) return
-    // Reduced motion: show the complete path.
-    if (reduceMotion) {
-      setActive(LAST)
-      return
-    }
-    let step = 0
-    let timer: ReturnType<typeof setTimeout>
-    const advance = () => {
-      if (step < LAST) {
-        step++
-      } else {
-        step = 0
-      }
-      setActive(step)
-      // Hold the final step longer before restarting.
-      timer = setTimeout(advance, step === LAST ? HOLD_AT_END : STEP_EVERY)
-    }
-    // Start highlighting the steps when the section enters the viewport.
-    setActive(0)
-    timer = setTimeout(advance, STEP_EVERY)
-    return () => clearTimeout(timer)
-  }, [inView, reduceMotion])
-
   return (
     <section className={`${CONTAINER} flex flex-col gap-10 md:gap-14`}>
       <div className="flex flex-col items-center gap-4 text-center">
@@ -64,57 +31,46 @@ export function PathSection() {
         </p>
       </div>
 
-      <MotionConfig reducedMotion="user">
-        <div className="relative">
-          <ol ref={ref} className="grid gap-10 lg:grid-cols-6 lg:gap-6">
-            {steps.map((step, index) => {
-              const reached = index <= active
-              return (
-                <li
-                  key={step.key}
-                  className="relative flex items-start gap-4 lg:flex-col lg:items-center lg:text-center"
-                >
-                  {index < LAST && (
-                    // The line to the next step: down on phones, across from lg.
-                    <span
-                      aria-hidden
-                      className="-bottom-10 absolute top-21 left-10 w-1 overflow-hidden rounded-full bg-blue-primary/25 lg:top-10 lg:bottom-auto lg:left-[calc(50%+2.625rem)] lg:h-1 lg:w-[calc(100%-3.75rem)]"
-                    >
-                      {/* `--fill` grows the bar down on phones and across from lg */}
-                      <motion.span
-                        className="block size-full origin-top scale-x-100 scale-y-(--fill) rounded-full bg-blue-primary lg:origin-left lg:scale-x-(--fill) lg:scale-y-100"
-                        initial={{ "--fill": 0 } as Record<string, number>}
-                        animate={{ "--fill": index < active ? 1 : 0 } as Record<string, number>}
-                        // `MotionConfig reducedMotion` leaves CSS variables alone: with reduced motion the bars just appear
-                        transition={
-                          reduceMotion ? { duration: 0 } : { duration: index < active ? 0.9 : 0.3, ease: EASE_OUT }
-                        }
-                      />
-                    </span>
-                  )}
-                  <div className="relative shrink-0">
-                    <Glass
-                      className={cn(
-                        "flex size-21 items-center justify-center rounded-rectangles border-white/50 bg-background-blur p-0 transition-[background-color,border-color,scale] duration-500 motion-reduce:transition-none",
-                        reached && "border-white bg-white/70",
-                        index === active && "scale-105"
-                      )}
-                    >
-                      <GradientIcon icon={step.icon} className="size-14" />
-                    </Glass>
-                  </div>
-                  <div className="flex flex-col gap-2 pt-2 lg:pt-0">
-                    <h3 className="typo-title-large text-balance bg-linear-to-b from-blue-secondary to-blue-primary bg-clip-text text-transparent">
-                      {t(`steps.${step.key}.title`)}
-                    </h3>
-                    <p className="typo-body-medium">{t(`steps.${step.key}.description`)}</p>
-                  </div>
-                </li>
-              )
-            })}
-          </ol>
-        </div>
-      </MotionConfig>
+      <ol className="mx-auto flex w-full max-w-160 flex-col lg:grid lg:max-w-none lg:grid-cols-6 lg:gap-6">
+        {steps.map((step, index) => (
+          <li key={step.key} className="relative flex min-w-0 items-stretch gap-4 md:gap-6 lg:flex-col lg:items-center">
+            <div className="flex shrink-0 flex-col items-center">
+              {/* The tile of the membership steps' icons: the symbol at about half its size, in blue */}
+              <span className="flex size-12 items-center justify-center rounded-[23.5%] bg-background-blur text-blue-secondary md:size-16">
+                <step.icon aria-hidden className="size-6 md:size-7.5" />
+              </span>
+              {index < LAST && (
+                // Down to the next step, beside the text (below lg)
+                <FillLine
+                  direction="down"
+                  className="my-2 min-h-6 w-1 flex-1 lg:hidden"
+                  fillClassName="bg-linear-to-b from-blue-secondary to-blue-primary"
+                />
+              )}
+            </div>
+            {index < LAST && (
+              // Across to the next icon, 8px from each (from lg): the cell, less the icon and the two gaps, plus the
+              // grid's gap
+              <FillLine
+                direction="across"
+                className="absolute top-[1.875rem] left-[calc(50%+2.5rem)] hidden h-1 w-[calc(100%-3.5rem)] lg:block"
+                fillClassName="bg-linear-to-r from-blue-secondary to-blue-primary"
+              />
+            )}
+            <div
+              className={cn(
+                "flex min-w-0 flex-col gap-3 pt-2 md:pt-3 lg:items-center lg:pt-0 lg:text-center",
+                index < LAST && "pb-10 lg:pb-0"
+              )}
+            >
+              <h3 className="typo-headline-extrasmall sm:typo-title-large text-pretty text-blue-secondary">
+                {t(`steps.${step.key}.title`)}
+              </h3>
+              <p className="typo-body-medium sm:typo-body-large text-pretty">{t(`steps.${step.key}.description`)}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
     </section>
   )
 }

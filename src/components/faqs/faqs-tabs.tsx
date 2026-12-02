@@ -1,14 +1,19 @@
+import { useState } from "react"
 import type { IconType } from "react-icons"
-import { FiBookOpen, FiDollarSign, FiEdit, FiFileText, FiHelpCircle, FiSend } from "react-icons/fi"
+import { FiBookOpen, FiDollarSign, FiEdit, FiFileText, FiHelpCircle, FiSearch, FiSend } from "react-icons/fi"
 import { useLocale, useTranslations } from "use-intl"
 import AccordionList from "@/components/accordion-list"
 import CalloutItem from "@/components/callout-item"
+import { FaqAnswer } from "@/components/faqs/faq-answer"
 import { EMPTY_STATE } from "@/components/layout/page"
 import TabsNavigation from "@/components/tabs"
 import { Tabs } from "@/components/tabs/tabs"
 import { TabsContent } from "@/components/tabs/tabs-content"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
 import { localized } from "@/i18n/localized"
 import type { ApiOutput } from "@/types"
+import { filterFaqCategories } from "./search"
 
 type FaqCategory = ApiOutput["web"]["faqs"]["getAllFaqs"][number]
 
@@ -23,8 +28,11 @@ const ICONS: Record<string, IconType> = {
 export function FaqsTabs({ categories }: { categories: FaqCategory[] }) {
   const t = useTranslations("faq")
   const locale = useLocale()
+  const [query, setQuery] = useState("")
+  const [selected, setSelected] = useState<string | undefined>(undefined)
+  const searching = query.trim().length > 0
   // A category without answers would only open on an empty panel
-  const tabs = categories
+  const tabs = filterFaqCategories(categories, query, locale)
     .filter((category) => category.faqs.length > 0)
     .map((category) => ({
       value: String(category.categoryId),
@@ -33,46 +41,74 @@ export function FaqsTabs({ categories }: { categories: FaqCategory[] }) {
       accordionItems: category.faqs.map((faq) => ({
         value: String(faq.faqId),
         trigger: localized(faq, "title", locale),
-        // Answers are plain text: keep the line breaks the editors typed
-        content: <p className="whitespace-pre-line">{localized(faq, "description", locale)}</p>,
+        content: <FaqAnswer text={localized(faq, "description", locale)} />,
       })),
     }))
-  const defaultTab = tabs[0]
+  const activeTab = tabs.some((tab) => tab.value === selected) ? selected : tabs[0]?.value
+  const resultCount = tabs.reduce((count, tab) => count + tab.accordionItems.length, 0)
 
   return (
     <div className="mx-auto flex w-full max-w-225 flex-col gap-16 md:gap-24">
-      {tabs.length === 0 ? (
-        <p className={EMPTY_STATE}>{t("empty")}</p>
-      ) : (
-        <Tabs defaultValue={defaultTab?.value} className="flex w-full flex-col items-center gap-10 sm:gap-14">
-          {/* With several categories the strip scrolls: on phones it runs to the screen edges */}
-          {tabs.length > 1 && (
-            <TabsNavigation
-              items={tabs}
-              className="max-sm:-mx-6 max-sm:w-[calc(100%+3rem)] max-sm:rounded-none max-sm:border-x-0"
-            />
-          )}
-          {tabs.map((tab) => (
-            <TabsContent value={tab.value} key={tab.value} className="w-full min-w-0">
-              {tab.accordionItems.length > 0 ? (
-                <AccordionList items={tab.accordionItems} defaultValue={tab.accordionItems[0]?.value} />
-              ) : (
-                <p className={EMPTY_STATE}>{t("emptyCategory")}</p>
-              )}
-            </TabsContent>
-          ))}
-        </Tabs>
-      )}
+      {/* Search, categories and answers read as one block right under the hero, as the group search on the home */}
+      <div className="flex w-full flex-col items-center gap-9">
+        <div className="relative mx-auto w-full max-w-lg">
+          <Input
+            type="search"
+            icon={<FiSearch className="size-5" />}
+            aria-label={t("search.label")}
+            placeholder={t("search.placeholder")}
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+          />
+          {/* In the gap under the field, so the categories stay right below the search */}
+          <output className="typo-body-medium absolute inset-x-0 top-full mt-1.5 text-center text-text-secondary">
+            {searching && t("search.results", { count: resultCount })}
+          </output>
+        </div>
+        {tabs.length === 0 ? (
+          <div className={EMPTY_STATE}>
+            <p>{searching ? t("search.none") : t("empty")}</p>
+            {searching && (
+              <Button variant="glass" className="mt-4" onClick={() => setQuery("")}>
+                {t("search.clear")}
+              </Button>
+            )}
+          </div>
+        ) : (
+          <Tabs
+            value={activeTab}
+            onValueChange={setSelected}
+            className="flex w-full flex-col items-center gap-10 sm:gap-14"
+          >
+            {/* With several categories the strip scrolls: on phones it runs to the screen edges */}
+            {tabs.length > 1 && (
+              <TabsNavigation
+                items={tabs}
+                className="max-sm:-mx-6 max-sm:w-[calc(100%+3rem)] max-sm:max-w-none max-sm:rounded-none max-sm:border-x-0"
+              />
+            )}
+            {tabs.map((tab) => (
+              <TabsContent value={tab.value} key={tab.value} className="w-full min-w-0">
+                {tab.accordionItems.length > 0 ? (
+                  <AccordionList
+                    key={query.trim()}
+                    items={tab.accordionItems}
+                    defaultValue={tab.accordionItems[0]?.value}
+                  />
+                ) : (
+                  <p className={EMPTY_STATE}>{t("emptyCategory")}</p>
+                )}
+              </TabsContent>
+            ))}
+          </Tabs>
+        )}
+      </div>
 
       <CalloutItem
         title={t("callout.title")}
-        href="/guide"
-        buttonText={
-          <>
-            <span className="sm:hidden">{t("callout.buttonShort")}</span>
-            <span className="hidden sm:inline">{t("callout.button")}</span>
-          </>
-        }
+        // The guides are switched off for now (see routes/guide/route.tsx): an unanswered question goes to us
+        href="/contatti"
+        buttonText={t("callout.button")}
         className="w-full"
       />
     </div>

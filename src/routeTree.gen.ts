@@ -16,6 +16,8 @@ import { Route as CollaboraRouteImport } from './routes/collabora'
 import { Route as ContattiRouteImport } from './routes/contatti'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as GruppiRouteRouteImport } from './routes/gruppi/route'
+import { Route as GuideRouteRouteImport } from './routes/guide/route'
+import { Route as NoiRouteImport } from './routes/noi'
 import { Route as RingraziamentiRouteImport } from './routes/ringraziamenti'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SegnalaProblemaRouteImport } from './routes/segnala-problema'
@@ -81,6 +83,16 @@ const GruppiRouteRoute = GruppiRouteRouteImport.update({
   path: '/gruppi',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GuideRouteRoute = GuideRouteRouteImport.update({
+  id: '/guide',
+  path: '/guide',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NoiRoute = NoiRouteImport.update({
+  id: '/noi',
+  path: '/noi',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RingraziamentiRoute = RingraziamentiRouteImport.update({
   id: '/ringraziamenti',
   path: '/ringraziamenti',
@@ -142,19 +154,19 @@ const GruppiExtraRoute = GruppiExtraRouteImport.update({
   getParentRoute: () => GruppiRouteRoute,
 } as any)
 const GuideIndexRoute = GuideIndexRouteImport.update({
-  id: '/guide/',
-  path: '/guide/',
-  getParentRoute: () => rootRouteImport,
+  id: '/',
+  path: '/',
+  getParentRoute: () => GuideRouteRoute,
 } as any)
 const GuideCorsoRouteRoute = GuideCorsoRouteRouteImport.update({
-  id: '/guide/corso',
-  path: '/guide/corso',
-  getParentRoute: () => rootRouteImport,
+  id: '/corso',
+  path: '/corso',
+  getParentRoute: () => GuideRouteRoute,
 } as any)
 const GuideGeneraliRoute = GuideGeneraliRouteImport.update({
-  id: '/guide/generali',
-  path: '/guide/generali',
-  getParentRoute: () => rootRouteImport,
+  id: '/generali',
+  path: '/generali',
+  getParentRoute: () => GuideRouteRoute,
 } as any)
 const MatricoleIndexRoute = MatricoleIndexRouteImport.update({
   id: '/matricole/',
@@ -235,11 +247,13 @@ const GuideCorsoSchoolLevelCourseRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/gruppi': typeof GruppiRouteRouteWithChildren
+  '/guide': typeof GuideRouteRouteWithChildren
   '/associazioni': typeof AssociazioniRoute
   '/chi-siamo': typeof ChiSiamoRoute
   '/collabora': typeof CollaboraRoute
   '/contatti': typeof ContattiRoute
   '/faq': typeof FaqRoute
+  '/noi': typeof NoiRoute
   '/ringraziamenti': typeof RingraziamentiRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/segnala-problema': typeof SegnalaProblemaRoute
@@ -277,6 +291,7 @@ export interface FileRoutesByTo {
   '/collabora': typeof CollaboraRoute
   '/contatti': typeof ContattiRoute
   '/faq': typeof FaqRoute
+  '/noi': typeof NoiRoute
   '/ringraziamenti': typeof RingraziamentiRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/segnala-problema': typeof SegnalaProblemaRoute
@@ -309,11 +324,13 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/gruppi': typeof GruppiRouteRouteWithChildren
+  '/guide': typeof GuideRouteRouteWithChildren
   '/associazioni': typeof AssociazioniRoute
   '/chi-siamo': typeof ChiSiamoRoute
   '/collabora': typeof CollaboraRoute
   '/contatti': typeof ContattiRoute
   '/faq': typeof FaqRoute
+  '/noi': typeof NoiRoute
   '/ringraziamenti': typeof RingraziamentiRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/segnala-problema': typeof SegnalaProblemaRoute
@@ -349,11 +366,13 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/gruppi'
+    | '/guide'
     | '/associazioni'
     | '/chi-siamo'
     | '/collabora'
     | '/contatti'
     | '/faq'
+    | '/noi'
     | '/ringraziamenti'
     | '/robots.txt'
     | '/segnala-problema'
@@ -391,6 +410,7 @@ export interface FileRouteTypes {
     | '/collabora'
     | '/contatti'
     | '/faq'
+    | '/noi'
     | '/ringraziamenti'
     | '/robots.txt'
     | '/segnala-problema'
@@ -422,11 +442,13 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/gruppi'
+    | '/guide'
     | '/associazioni'
     | '/chi-siamo'
     | '/collabora'
     | '/contatti'
     | '/faq'
+    | '/noi'
     | '/ringraziamenti'
     | '/robots.txt'
     | '/segnala-problema'
@@ -461,11 +483,13 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   GruppiRouteRoute: typeof GruppiRouteRouteWithChildren
+  GuideRouteRoute: typeof GuideRouteRouteWithChildren
   AssociazioniRoute: typeof AssociazioniRoute
   ChiSiamoRoute: typeof ChiSiamoRoute
   CollaboraRoute: typeof CollaboraRoute
   ContattiRoute: typeof ContattiRoute
   FaqRoute: typeof FaqRoute
+  NoiRoute: typeof NoiRoute
   RingraziamentiRoute: typeof RingraziamentiRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SegnalaProblemaRoute: typeof SegnalaProblemaRoute
@@ -474,12 +498,9 @@ export interface RootRouteChildren {
   StrutturaRoute: typeof StrutturaRoute
   TeamRoute: typeof TeamRoute
   UniscitiRoute: typeof UniscitiRoute
-  GuideCorsoRouteRoute: typeof GuideCorsoRouteRouteWithChildren
-  GuideGeneraliRoute: typeof GuideGeneraliRoute
   MatricoleGuidaRoute: typeof MatricoleGuidaRoute
   ProgettiIdRoute: typeof ProgettiIdRoute
   DocumentiIndexRoute: typeof DocumentiIndexRoute
-  GuideIndexRoute: typeof GuideIndexRoute
   MatricoleIndexRoute: typeof MatricoleIndexRoute
   ProgettiIndexRoute: typeof ProgettiIndexRoute
   DocumentiFileSlugRoute: typeof DocumentiFileSlugRoute
@@ -535,6 +556,20 @@ declare module '@tanstack/react-router' {
       path: '/gruppi'
       fullPath: '/gruppi'
       preLoaderRoute: typeof GruppiRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guide': {
+      id: '/guide'
+      path: '/guide'
+      fullPath: '/guide'
+      preLoaderRoute: typeof GuideRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/noi': {
+      id: '/noi'
+      path: '/noi'
+      fullPath: '/noi'
+      preLoaderRoute: typeof NoiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ringraziamenti': {
@@ -623,24 +658,24 @@ declare module '@tanstack/react-router' {
     }
     '/guide/': {
       id: '/guide/'
-      path: '/guide'
+      path: '/'
       fullPath: '/guide/'
       preLoaderRoute: typeof GuideIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof GuideRouteRoute
     }
     '/guide/corso': {
       id: '/guide/corso'
-      path: '/guide/corso'
+      path: '/corso'
       fullPath: '/guide/corso'
       preLoaderRoute: typeof GuideCorsoRouteRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof GuideRouteRoute
     }
     '/guide/generali': {
       id: '/guide/generali'
-      path: '/guide/generali'
+      path: '/generali'
       fullPath: '/guide/generali'
       preLoaderRoute: typeof GuideGeneraliRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof GuideRouteRoute
     }
     '/matricole/': {
       id: '/matricole/'
@@ -794,14 +829,32 @@ const GuideCorsoRouteRouteWithChildren = GuideCorsoRouteRoute._addFileChildren(
   GuideCorsoRouteRouteChildren,
 )
 
+interface GuideRouteRouteChildren {
+  GuideCorsoRouteRoute: typeof GuideCorsoRouteRouteWithChildren
+  GuideGeneraliRoute: typeof GuideGeneraliRoute
+  GuideIndexRoute: typeof GuideIndexRoute
+}
+
+const GuideRouteRouteChildren: GuideRouteRouteChildren = {
+  GuideCorsoRouteRoute: GuideCorsoRouteRouteWithChildren,
+  GuideGeneraliRoute: GuideGeneraliRoute,
+  GuideIndexRoute: GuideIndexRoute,
+}
+
+const GuideRouteRouteWithChildren = GuideRouteRoute._addFileChildren(
+  GuideRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   GruppiRouteRoute: GruppiRouteRouteWithChildren,
+  GuideRouteRoute: GuideRouteRouteWithChildren,
   AssociazioniRoute: AssociazioniRoute,
   ChiSiamoRoute: ChiSiamoRoute,
   CollaboraRoute: CollaboraRoute,
   ContattiRoute: ContattiRoute,
   FaqRoute: FaqRoute,
+  NoiRoute: NoiRoute,
   RingraziamentiRoute: RingraziamentiRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SegnalaProblemaRoute: SegnalaProblemaRoute,
@@ -810,12 +863,9 @@ const rootRouteChildren: RootRouteChildren = {
   StrutturaRoute: StrutturaRoute,
   TeamRoute: TeamRoute,
   UniscitiRoute: UniscitiRoute,
-  GuideCorsoRouteRoute: GuideCorsoRouteRouteWithChildren,
-  GuideGeneraliRoute: GuideGeneraliRoute,
   MatricoleGuidaRoute: MatricoleGuidaRoute,
   ProgettiIdRoute: ProgettiIdRoute,
   DocumentiIndexRoute: DocumentiIndexRoute,
-  GuideIndexRoute: GuideIndexRoute,
   MatricoleIndexRoute: MatricoleIndexRoute,
   ProgettiIndexRoute: ProgettiIndexRoute,
   DocumentiFileSlugRoute: DocumentiFileSlugRoute,

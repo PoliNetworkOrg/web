@@ -10,8 +10,6 @@ export const headerMenuItems: HeaderMenuItem[] = [
       { key: "projects", href: "/progetti", icon: FiChevronRight },
       // Leaves the site: ↗ instead of ›, as in the rest of the site
       { key: "notes", href: MATERIALS_URL, icon: FiArrowUpRight },
-      { key: "guides", href: "/guide", icon: FiChevronRight },
-      { key: "documents", href: "/documenti", icon: FiChevronRight },
       { key: "faq", href: "/faq", icon: FiChevronRight },
     ],
   },
@@ -26,8 +24,9 @@ export const headerMenuItems: HeaderMenuItem[] = [
   {
     key: "aboutUs",
     menu: [
-      { key: "about", href: "/chi-siamo", icon: FiChevronRight },
+      { key: "about", href: "/noi", icon: FiChevronRight },
       { key: "history", href: "/storia", icon: FiChevronRight },
+      { key: "documents", href: "/documenti", icon: FiChevronRight },
       { key: "acknowledgements", href: "/ringraziamenti", icon: FiChevronRight },
     ],
   },

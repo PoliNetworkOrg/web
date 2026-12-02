@@ -11,7 +11,7 @@ export function Upload() {
     <section id="proponi" aria-labelledby="proponi-title" className={`${CONTAINER} scroll-mt-32`}>
       {/* The text, with the requirements in it, and the contact card beside it from lg */}
       <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-16">
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-6 max-lg:items-center max-lg:text-center">
           <h2 id="proponi-title" className={SECTION_TITLE}>
             {t("title")}
           </h2>

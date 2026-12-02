@@ -24,7 +24,7 @@ export function CollaboraSection() {
   const t = useTranslations("contatti.collabora")
   return (
     <section className={`${CONTAINER} grid items-center gap-12 lg:grid-cols-2 lg:gap-16`}>
-      <div className="flex max-w-3xl flex-col items-start gap-6">
+      <div className="flex max-w-3xl flex-col items-start gap-6 max-lg:mx-auto max-lg:items-center max-lg:text-center">
         <h2 className={SECTION_TITLE}>{t("title")}</h2>
 
         <div className={`${SECTION_LEAD} flex flex-col gap-3`}>

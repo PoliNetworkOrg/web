@@ -135,8 +135,11 @@
     "title": "Every term, a new chapter",
     "current": {
       "title": "The Board",
-      "focus": "It focuses on strengthening the structure, evolving our services and developing new projects for the community.",
       "election": "It is elected <accent>every two years</accent> by the General Assembly, from among the association’s members."
+    },
+    "focus": {
+      "board3": "It focuses on strengthening the structure, evolving our services and developing new projects for the community.",
+      "board4": "It focuses on continuing to restructure the association, growing the number of members and developing new partnerships."
     }
   },
   "people": {

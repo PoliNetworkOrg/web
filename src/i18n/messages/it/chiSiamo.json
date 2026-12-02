@@ -118,6 +118,8 @@
       "copy": "Copia",
       "copied": "Copiato",
       "failed": "Copia non riuscita. Seleziona il codice fiscale e copialo manualmente."
-    }
+    },
+    "lead": "Puoi destinarci il 5x1000 nella dichiarazione dei redditi: è una quota IRPEF che verseresti comunque, e sceglierci <accent>non ti costa nulla</accent>.",
+    "noteShort": "Non sostituisce l’8x1000 o il 2x1000: puoi sceglierli tutti."
   }
 }

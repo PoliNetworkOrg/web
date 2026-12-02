@@ -79,7 +79,7 @@ export function CurrentRoles() {
           )
         })}
       </ul>
-      <Button asChild variant="tertiary" size="lg">
+      <Button asChild size="lg">
         <Link href="/storia#incarichi">
           {t("allRoles")} <FiArrowRight aria-hidden />
         </Link>

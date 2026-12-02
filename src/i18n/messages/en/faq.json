@@ -8,7 +8,13 @@
   "emptyCategory": "There are no questions in this category yet.",
   "callout": {
     "title": "Can't find what you're looking for?",
-    "buttonShort": "Guides",
-    "button": "Explore the Guides"
+    "button": "Contact us"
+  },
+  "search": {
+    "label": "Search the questions and answers",
+    "placeholder": "Search the FAQ…",
+    "results": "{count, plural, one {# answer found} other {# answers found}}",
+    "none": "No FAQs match your search. Try different words.",
+    "clear": "Clear search"
   }
 }

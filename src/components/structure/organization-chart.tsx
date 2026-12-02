@@ -12,7 +12,8 @@ import { teamLeads } from "./constants"
 // Nodes are not links, so they have no hover state
 const TILE = "rounded-rectangles border-white/50 bg-background-blur text-text-primary"
 /** The chart's lines: 4px and rounded in the site's light blue, like the timelines. No arrows */
-const LINE = "rounded-full bg-blue-primary/25"
+// Opaque ink and square joins: translucent rounded segments darkened and bulged where the rails met.
+const LINE = "bg-[color-mix(in_oklab,var(--color-blue-primary)_25%,var(--color-background))]"
 
 /**
  * Every node of the chart: the same size, icon and title whatever its level. Only Membri Team, which gathers the
@@ -23,12 +24,12 @@ function Node({ icon, label, className }: { icon: IconType; label: string; class
     <Glass
       className={cn(
         TILE,
-        "flex h-36 w-full min-w-0 flex-col items-center justify-center gap-3 px-3 py-4 text-center",
+        "flex h-26 w-full min-w-0 flex-col items-center justify-center gap-2 px-3 py-3 text-center xl:h-36 xl:gap-3 xl:py-4",
         className
       )}
     >
-      <GradientIcon icon={icon} className="size-9 shrink-0" />
-      <span className="typo-title-medium text-balance">{label}</span>
+      <GradientIcon icon={icon} className="size-7 shrink-0 xl:size-9" />
+      <span className="typo-title-small xl:typo-title-medium text-balance">{label}</span>
     </Glass>
   )
 }

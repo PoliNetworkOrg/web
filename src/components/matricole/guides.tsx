@@ -15,7 +15,7 @@ export function MatricoleGuides({ content }: { content: FreshmanContent }) {
   const tools = content.resources.filter((card) => card.group === "tools")
   return (
     <section className={cn(CONTAINER, "flex flex-col gap-8 sm:gap-12")}>
-      <h2 className={SECTION_TITLE}>{t("title")}</h2>
+      <h2 className={cn(SECTION_TITLE, "max-lg:text-center")}>{t("title")}</h2>
 
       <div className="flex flex-col gap-16 sm:gap-6">
         {/* 5/12 for the large card: at 1:1 the 2×2 grid next to it squeezed its titles onto two lines */}

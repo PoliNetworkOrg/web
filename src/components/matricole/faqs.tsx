@@ -1,5 +1,6 @@
 import { useLocale, useTranslations } from "use-intl"
 import AccordionList from "@/components/accordion-list"
+import { FaqAnswer } from "@/components/faqs/faq-answer"
 import { CONTAINER, SECTION_TITLE } from "@/components/layout/page"
 import { localized } from "@/i18n/localized"
 import { cn } from "@/lib/utils"
@@ -11,7 +12,7 @@ export function FAQsPage({ faqs }: { faqs: FreshmanContent["faqs"] }) {
   const accordionItems = faqs.map((faq) => ({
     value: String(faq.faqId),
     trigger: localized(faq, "title", locale),
-    content: localized(faq, "description", locale),
+    content: <FaqAnswer text={localized(faq, "description", locale)} />,
   }))
   return (
     <section className={cn(CONTAINER, "flex flex-col items-center gap-10 sm:gap-14")}>

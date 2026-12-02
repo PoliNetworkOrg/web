@@ -10,6 +10,7 @@ import { LanguageList } from "@/components/language/language-switch"
 import { CONTAINER, SECTION_TITLE } from "@/components/layout/page"
 import { Link } from "@/components/link"
 import { Button } from "@/components/ui/button"
+import { documentsHref } from "@/lib/documents"
 import { cn } from "@/lib/utils"
 
 const socials: { label: string; href: string; icon: ReactNode }[] = [
@@ -22,11 +23,10 @@ const socials: { label: string; href: string; icon: ReactNode }[] = [
   { label: "GitHub", href: "https://github.com/PoliNetworkOrg", icon: <FiGithub /> },
 ]
 
-// The privacy policy is published on its own page (polinetwork.github.io/privacy), outside this site: it opens in a new
-// tab. The terms are a page of this site
 const legal = [
-  { label: "privacyLabel", title: "privacy", href: "https://polinetwork.org/privacy/" },
-  { label: "termsLabel", title: "terms", href: "/termini-e-condizioni" },
+  { label: "privacyLabel", title: "privacy", href: documentsHref },
+  // Hidden until /termini-e-condizioni has a page and its text is approved
+  // { label: "termsLabel", title: "terms", href: "/termini-e-condizioni" },
 ] as const
 
 const emails = [
@@ -84,12 +84,14 @@ export function Footer() {
           />
         </div>
 
-        {/* Centred on phones, the two lists side by side from sm and the 5x1000 last; from md two rows: the lists, then the actions */}
+        {/* Centred on phones, the two lists side by side from sm and the 5x1000 last. From md, two columns: "Legale" and the
+            5x1000 on the left, "Talk with us" and the actions on the right. "Talk with us" spans two rows, so the 5x1000
+            starts right under the shorter "Legale" list instead of below the longer contacts */}
         <div className="mx-auto mt-10 grid max-w-6xl gap-x-10 gap-y-10 text-center sm:grid-cols-2 md:mt-12 md:gap-x-16 md:gap-y-10 md:text-left lg:grid-cols-12">
-          {/* Same shape as "Talk with us" on the other side, so the two columns balance */}
+          {/* Same shape as "Talk with us" on the other side */}
           <section
             aria-labelledby="footer-legal"
-            className="flex flex-col items-center gap-5 md:items-start lg:col-span-6"
+            className="flex flex-col items-center gap-5 md:row-start-1 md:items-start lg:col-span-6"
           >
             <h3 id="footer-legal" className={HEADING}>
               {t("legal.title")}
@@ -108,7 +110,7 @@ export function Footer() {
 
           <section
             aria-labelledby="footer-contacts"
-            className="flex flex-col items-center gap-5 md:items-start lg:col-span-5 lg:col-start-8"
+            className="flex flex-col items-center gap-5 md:row-span-2 md:row-start-1 md:items-start lg:col-span-5 lg:col-start-8"
           >
             <h3 id="footer-contacts" lang={english} className={HEADING}>
               {t("contacts.title")}
@@ -127,7 +129,7 @@ export function Footer() {
             </dl>
           </section>
 
-          <div className="grid gap-8 sm:col-span-2 sm:grid-cols-2 md:col-span-1 md:col-start-2 md:row-start-2 md:grid-cols-1 lg:col-span-5 lg:col-start-8 xl:grid-cols-2">
+          <div className="grid gap-8 sm:col-span-2 sm:grid-cols-2 md:col-span-1 md:col-start-2 md:row-start-3 md:grid-cols-1 lg:col-span-5 lg:col-start-8 xl:grid-cols-2">
             <div className="flex flex-col items-center gap-4 md:items-start">
               <h3 className={HEADING}>{t("join.title")}</h3>
               <Button variant="primary" size="lg" className="mt-auto" asChild>
@@ -146,13 +148,13 @@ export function Footer() {
           </div>
 
           {/* A lighter tile, not a second glass layer inside the panel; as wide as its content at every size */}
-          <div className="hover:glass-glow relative flex w-fit flex-col items-center gap-1 self-start justify-self-center rounded-rectangles border border-white/70 bg-white/40 px-5 py-4 transition-colors has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-blue-secondary sm:col-span-2 sm:flex-row sm:gap-8 sm:px-8 sm:text-left md:col-span-1 md:col-start-1 md:row-start-2 md:flex-col md:items-start md:gap-1 md:justify-self-start lg:col-span-6 lg:flex-row lg:items-center lg:gap-8">
+          <div className="hover:glass-glow relative flex w-fit flex-col items-center gap-1 self-start justify-self-center rounded-rectangles border border-white/70 bg-white/40 px-5 py-4 transition-colors has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-blue-secondary sm:col-span-2 sm:flex-row sm:gap-8 sm:px-8 sm:text-left md:col-span-1 md:col-start-1 md:row-span-2 md:row-start-2 md:flex-col md:items-start md:gap-1 md:justify-self-start lg:col-span-6 lg:flex-row lg:items-center lg:gap-8">
             <p className="typo-headline-large sm:typo-display-small bg-linear-to-b from-blue-secondary to-blue-primary bg-clip-text text-transparent">
               5x1000
             </p>
             <div className="flex flex-col gap-0.5">
               <Link
-                href="/chi-siamo#sostienici"
+                href="/noi#sostienici"
                 className="typo-title-large text-text-primary outline-none after:absolute after:inset-0 after:content-['']"
               >
                 {t("support.cta")}

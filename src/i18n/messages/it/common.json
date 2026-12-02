@@ -13,11 +13,13 @@
     "comingSoon": "In attivazione"
   },
   "carousel": {
-    "play": "Avvia lo scorrimento automatico",
-    "pause": "Metti in pausa lo scorrimento automatico",
     "goTo": "Vai alla slide {number}"
   },
   "contactCard": {
     "label": "{title}: scrivi a {email}"
+  },
+  "tabs": {
+    "previous": "Schede precedenti",
+    "next": "Schede successive"
   }
 }

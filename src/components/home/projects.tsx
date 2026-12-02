@@ -15,7 +15,7 @@ export function Projects({ featured }: { featured: Project[] }) {
     <section
       className={cn(
         CONTAINER,
-        "grid grid-cols-1 gap-y-6 py-12 sm:gap-y-8 sm:py-24 xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:gap-x-16 xl:gap-y-10 xl:py-32"
+        "grid grid-cols-1 gap-y-6 py-14 sm:gap-y-8 sm:py-24 xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:gap-x-16 xl:gap-y-10 xl:py-32"
       )}
     >
       <h2 className="typo-display-fluid-extralarge text-center text-gradient-grey xl:col-span-2 xl:text-start">
@@ -34,9 +34,7 @@ export function Projects({ featured }: { featured: Project[] }) {
       </div>
 
       {featured.length > 0 && (
-        // A small heading over the cards: these four are the community's favourites, not the whole collection
         <div className="mx-auto flex w-full min-w-0 max-w-4xl flex-col gap-4 pt-8 xl:max-w-none xl:pt-0">
-          <h3 className="typo-title-large text-center text-blue-secondary sm:text-start">{t("featured")}</h3>
           <ul className="hidden w-full auto-rows-fr gap-6 md:grid md:grid-cols-2">
             {featured.map((project) => (
               <li key={project.id} className="min-w-0">

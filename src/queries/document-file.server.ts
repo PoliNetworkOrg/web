@@ -47,6 +47,8 @@ export async function serveDocumentFile(request: Request, slug: string) {
     "Cache-Control": "no-store",
     "X-Content-Type-Options": "nosniff",
   })
+  // Unlisted documents open only from their link: search engines must not index the PDF either
+  if (document.unlisted) headers.set("X-Robots-Tag", "noindex")
   for (const name of FORWARDED_HEADERS) {
     const value = upstream.headers.get(name)
     if (value) headers.set(name, value)

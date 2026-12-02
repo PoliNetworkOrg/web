@@ -12,7 +12,7 @@ export function Introduction() {
     <section
       className={cn(CONTAINER, "grid items-center gap-x-20 gap-y-12.5 xl:grid-cols-[minmax(0,3fr)_minmax(0,1fr)]")}
     >
-      <div className="flex min-w-0 flex-col gap-7.5">
+      <div className="flex min-w-0 flex-col gap-7.5 max-xl:items-center max-xl:text-center">
         <h2 className={SECTION_TITLE}>{t("title")}</h2>
         <div className={cn(SECTION_LEAD, "flex max-w-200 flex-col gap-6.25")}>
           <p>{t.rich("students", { blue: highlight })}</p>
