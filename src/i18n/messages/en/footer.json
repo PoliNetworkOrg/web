@@ -1,0 +1,29 @@
+{
+  "keepInTouch": "Keep in touch!",
+  "legal": {
+    "title": "Legal",
+    "privacyLabel": "How we handle your data",
+    "privacy": "Privacy & Cookie Policy",
+    "termsLabel": "The rules for using the site",
+    "terms": "Terms and conditions"
+  },
+  "contacts": {
+    "title": "Talk with us",
+    "events": "For partnerships and events",
+    "questions": "For questions and requests"
+  },
+  "join": {
+    "title": "Interested?",
+    "cta": "Join us!"
+  },
+  "report": {
+    "title": "Something wrong?",
+    "cta": "Report it"
+  },
+  "support": {
+    "cta": "Support us!",
+    "taxCode": "Tax code {code}"
+  },
+  "copyright": "© PoliNetwork APS 2016–{year}",
+  "rights": "All rights reserved"
+}

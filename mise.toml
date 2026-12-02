@@ -1,0 +1,5 @@
+# Toolchain for local development: `mise install`, then `pnpm install`.
+# Node follows `engines.node` in package.json, pnpm the `packageManager` field: keep them in sync.
+[tools]
+node = "24"
+pnpm = "10.34.7"

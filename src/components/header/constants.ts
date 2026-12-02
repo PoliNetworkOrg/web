@@ -5,40 +5,40 @@ import type { HeaderMenuItem } from "./types"
 export const MATERIALS_URL = "https://polinetwork.org/it/materials/view/"
 export const headerMenuItems: HeaderMenuItem[] = [
   {
-    title: "Risorse",
+    key: "resources",
     menu: [
-      { title: "Progetti", href: "/progetti", icon: FiChevronRight },
+      { key: "projects", href: "/progetti", icon: FiChevronRight },
       // Leaves the site: ↗ instead of ›, as in the rest of the site
-      { title: "Appunti", href: MATERIALS_URL, icon: FiArrowUpRight },
-      { title: "Guide", href: "/guide", icon: FiChevronRight },
-      { title: "Documenti", href: "/documenti", icon: FiChevronRight },
-      { title: "FAQ", href: "/faq", icon: FiChevronRight },
+      { key: "notes", href: MATERIALS_URL, icon: FiArrowUpRight },
+      { key: "guides", href: "/guide", icon: FiChevronRight },
+      { key: "documents", href: "/documenti", icon: FiChevronRight },
+      { key: "faq", href: "/faq", icon: FiChevronRight },
     ],
   },
   {
-    title: "Comunità",
+    key: "community",
     menu: [
-      { title: "Gruppi", href: "/gruppi", icon: FiChevronRight },
-      { title: "Matricole", href: "/matricole", icon: FiChevronRight },
-      { title: "Associazioni", href: "/associazioni", icon: FiChevronRight },
+      { key: "groups", href: "/gruppi", icon: FiChevronRight },
+      { key: "freshmen", href: "/matricole", icon: FiChevronRight },
+      { key: "associations", href: "/associazioni", icon: FiChevronRight },
     ],
   },
   {
-    title: "Chi siamo",
+    key: "aboutUs",
     menu: [
-      { title: "Su di noi", href: "/chi-siamo", icon: FiChevronRight },
-      { title: "La nostra storia", href: "/storia", icon: FiChevronRight },
-      { title: "Ringraziamenti", href: "/ringraziamenti", icon: FiChevronRight },
+      { key: "about", href: "/chi-siamo", icon: FiChevronRight },
+      { key: "history", href: "/storia", icon: FiChevronRight },
+      { key: "acknowledgements", href: "/ringraziamenti", icon: FiChevronRight },
     ],
   },
   {
-    title: "Collabora",
+    key: "collaborate",
     menu: [
-      { title: "Struttura", href: "/struttura", icon: FiChevronRight },
-      { title: "I team", href: "/team", icon: FiChevronRight },
-      { title: "Unisciti a noi", href: "/unisciti", icon: FiChevronRight },
-      { title: "Collabora", href: "/collabora", icon: FiChevronRight },
-      { title: "Contatti", href: "/contatti", icon: FiChevronRight },
+      { key: "structure", href: "/struttura", icon: FiChevronRight },
+      { key: "teams", href: "/team", icon: FiChevronRight },
+      { key: "join", href: "/unisciti", icon: FiChevronRight },
+      { key: "collaborateWithUs", href: "/collabora", icon: FiChevronRight },
+      { key: "contacts", href: "/contatti", icon: FiChevronRight },
     ],
   },
 ]
