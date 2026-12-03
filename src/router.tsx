@@ -1,6 +1,7 @@
 import { createRouter } from "@tanstack/react-router"
 import { NotFound } from "@/components/not-found"
 import { DEFAULT_LOCALE, localizePath, splitLocalePath } from "@/i18n/config"
+import { isWellFormedPathname, NOT_FOUND_PATH } from "@/utils/request-path"
 import { routeTree } from "./routeTree.gen"
 
 export function getRouter() {
@@ -21,12 +22,22 @@ export function getRouter() {
     rewrite: {
       input: ({ url }) => {
         const { locale, pathname } = splitLocalePath(url.pathname)
+        // Match the request guard so hydration keeps rendering the same 404.
+        if (!isWellFormedPathname(pathname)) {
+          url.pathname = NOT_FOUND_PATH
+          url.search = ""
+          url.hash = ""
+          return url
+        }
         if (locale === DEFAULT_LOCALE) return undefined
         url.pathname = pathname
         return url
       },
       output: ({ url }) => {
-        const { locale } = splitLocalePath(new URL(router.latestLocation.publicHref, url).pathname)
+        const current = new URL(router.latestLocation.publicHref, url)
+        // Keep the address that produced the 404 when the router canonicalizes it on startup.
+        if (url.pathname === NOT_FOUND_PATH && !isWellFormedPathname(current.pathname)) return current
+        const { locale } = splitLocalePath(current.pathname)
         if (locale === DEFAULT_LOCALE) return undefined
         url.pathname = localizePath(url.pathname, locale)
         return url

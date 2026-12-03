@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router"
 import { FiArrowLeft, FiDownload } from "react-icons/fi"
 import { useTranslations } from "use-intl"
 import { CardSplit } from "@/components/card-split"
+import { LanguageToggle } from "@/components/language/language-switch"
 import { CONTAINER } from "@/components/layout/page"
 import { Link } from "@/components/link"
 import { Button } from "@/components/ui/button"
@@ -27,13 +28,15 @@ function GuidaMatricolaPage() {
     // Standalone page (no header or footer, see `HIDDEN_ROUTES`): the content stays centered on screen, with the
     // shared gutters. The vertical padding keeps it off the edges on short landscape screens.
     <main className={cn(CONTAINER, "flex min-h-svh flex-col items-center justify-center gap-10 py-16 sm:gap-12")}>
-      {/* Without header and footer, this is the only way back into the site */}
-      <Link
-        href="/matricole"
-        className="typo-body-medium flex w-fit items-center gap-2 rounded-sm text-blue-secondary underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-blue-secondary"
-      >
-        <FiArrowLeft aria-hidden className="size-4 shrink-0" /> {t("back")}
-      </Link>
+      <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+        <Link
+          href="/matricole"
+          className="typo-body-medium flex w-fit items-center gap-2 rounded-sm text-blue-secondary underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-blue-secondary"
+        >
+          <FiArrowLeft aria-hidden className="size-4 shrink-0" /> {t("back")}
+        </Link>
+        <LanguageToggle />
+      </div>
       {/* Not Hero: this page has no header, and Hero's spacing would push the download below the fold on phones */}
       <div className="flex flex-col items-center gap-4 text-center sm:gap-6">
         <h1 className="typo-display-fluid-extralarge text-balance pb-2 text-gradient-grey">{t("title")}</h1>

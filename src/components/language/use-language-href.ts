@@ -1,12 +1,15 @@
-import { useLocation } from "@tanstack/react-router"
+import { useHydrated, useLocation } from "@tanstack/react-router"
 import type { MouseEvent } from "react"
 import { type Locale, localizePath } from "@/i18n/config"
 import { savePreferredLocale } from "@/i18n/preference"
+import { NOT_FOUND_PATH } from "@/utils/request-path"
 
-/** The page on screen in `locale`, with the same query (`/gruppi/…?lang=en` → `/en/gruppi/…?lang=en`) */
+/** Keep server-rendered links independent of the query string so that HTML can be shared by pathname. */
 export function useLanguageHref(locale: Locale): string {
   const { pathname, searchStr } = useLocation()
-  return `${localizePath(pathname, locale)}${searchStr}`
+  const hydrated = useHydrated()
+  if (pathname === NOT_FOUND_PATH) return localizePath("/", locale)
+  return `${localizePath(pathname, locale)}${hydrated ? searchStr : ""}`
 }
 
 /**
@@ -15,6 +18,5 @@ export function useLanguageHref(locale: Locale): string {
  */
 export function followLanguageLink(event: MouseEvent<HTMLAnchorElement>, locale: Locale) {
   savePreferredLocale(locale)
-  if (window.location.hash)
-    event.currentTarget.href = `${event.currentTarget.href.split("#")[0]}${window.location.hash}`
+  event.currentTarget.hash = window.location.hash
 }
