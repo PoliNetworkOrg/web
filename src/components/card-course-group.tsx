@@ -3,6 +3,7 @@ import type { IconType } from "react-icons"
 import { FaWhatsapp } from "react-icons/fa"
 import { FiFlag } from "react-icons/fi"
 import { LiaTelegramPlane } from "react-icons/lia"
+import { useTranslations } from "use-intl"
 import { ReportFinderDialog } from "@/components/groups/report/finder-dialog"
 import { cn } from "@/lib/utils"
 import { Card, CardAction, CardTitle } from "./ui/card"
@@ -98,6 +99,7 @@ function PlatformAction({
   groupName: string
   actionClassName: string
 }) {
+  const t = useTranslations("gruppi.card")
   if (!link) return null
 
   return (
@@ -106,7 +108,7 @@ function PlatformAction({
         href={link}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`${groupName} su ${platformLabel}`}
+        aria-label={t("open", { group: groupName, platform: platformLabel })}
         className="group/action rounded-full outline-none focus-visible:ring-2 focus-visible:ring-blue-secondary"
       >
         <CardAction gradient={false} className={actionClassName} icon={icon} iconSize="sm" />
@@ -118,7 +120,7 @@ function PlatformAction({
           trigger={
             <button
               type="button"
-              aria-label={`Segnala il link ${platformLabel} di ${groupName} come non funzionante`}
+              aria-label={t("reportBroken", { group: groupName, platform: platformLabel })}
               className="rounded-full text-text-secondary outline-none transition-colors hover:text-text-primary focus-visible:ring-2 focus-visible:ring-blue-secondary"
             >
               <CardAction gradient={false} className="p-2 text-current sm:p-3" icon={FiFlag} iconSize="xs" />

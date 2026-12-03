@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "title": "Contatti",
+    "description": "Contatta PoliNetwork o trova il gruppo del tuo corso al Politecnico di Milano."
+  },
+  "hero": {
+    "title": "Contatti",
+    "description": "Qualunque sia la tua domanda, PoliNetwork è a disposizione."
+  },
+  "groups": {
+    "title": "Hai mille dubbi sul Poli?<br></br>Siamo pronti ad aiutarti!",
+    "description": "Il modo più rapido per ottenere risposte su esami, burocrazia universitaria o sulla vita al Politecnico è <highlight>entrare nel gruppo del tuo corso</highlight>, su Telegram o su WhatsApp, dove gli admin sono presenti ogni giorno.",
+    "cta": "Trova il tuo gruppo",
+    "photoAlt": "Foto di gruppo della community PoliNetwork"
+  },
+  "collabora": {
+    "title": "Vuoi sviluppare un progetto insieme a noi?",
+    "description": "Siamo sempre felici di <highlight>collaborare con aziende o associazioni studentesche</highlight> per portare agli studenti del PoliMi eventi e attività di valore.",
+    "more": "Consulta la pagina dedicata per scoprire come possiamo unire le forze!",
+    "cta": "Collabora con noi",
+    "partners": {
+      "associations": "Associazioni studentesche",
+      "companies": "Aziende"
+    }
+  },
+  "email": {
+    "title": "Hai una richiesta specifica?",
+    "description": "Qui sotto trovi a chi scrivere in base al tipo di richiesta: per tutto il resto, <email>{address}</email>.",
+    "cards": {
+      "it": {
+        "title": "Team IT",
+        "description": "Per segnalare problemi tecnici o proporre progetti IT e miglioramenti ai nostri strumenti e servizi."
+      },
+      "board": {
+        "title": "Consiglio Direttivo",
+        "description": "Per richieste formali, domande sull’associazione e questioni che non rientrano nelle altre categorie."
+      },
+      "applications": {
+        "title": "Candidature",
+        "description": "Se vuoi candidarti come admin o come membro di un team, segui le indicazioni nella pagina <highlight>Unisciti a noi</highlight>."
+      },
+      "partnerships": {
+        "title": "Collaborazioni",
+        "description": "Se sei un'azienda o un'associazione e vuoi proporre una collaborazione, consulta anche la pagina <highlight>Collabora con noi</highlight> per capire cosa offriamo."
+      }
+    }
+  }
+}

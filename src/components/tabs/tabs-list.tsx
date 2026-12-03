@@ -2,6 +2,7 @@ import * as TabsPrimitive from "@radix-ui/react-tabs"
 import type * as React from "react"
 import { useEffect, useRef, useState } from "react"
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi"
+import { useTranslations } from "use-intl"
 
 import { cn } from "@/lib/utils"
 import { Glass } from "../glass"
@@ -16,13 +17,14 @@ const FADE = 24
  * strip is swiped and its faded edges are enough to show there is more
  */
 function ScrollButton({ side, enabled, onClick }: { side: "left" | "right"; enabled: boolean; onClick: () => void }) {
+  const t = useTranslations("common.tabs")
   const Icon = side === "left" ? FiChevronLeft : FiChevronRight
   return (
     <button
       type="button"
       // Mouse affordance only: from the keyboard the arrow keys move between tabs and the strip follows the active one
       tabIndex={-1}
-      aria-label={side === "left" ? "Schede precedenti" : "Schede successive"}
+      aria-label={side === "left" ? t("previous") : t("next")}
       disabled={!enabled}
       onClick={onClick}
       className={cn(

@@ -1,20 +1,24 @@
 import { useRouter } from "@tanstack/react-router"
 import type { ReactNode } from "react"
 import { FiArrowLeft, FiX } from "react-icons/fi"
+import { useTranslations } from "use-intl"
 import { ButtonIcon } from "@/components/button-icon"
+import type { Messages } from "@/i18n/messages"
 import { cn } from "@/lib/utils"
 import { matchesRoutePrefix } from "@/utils/route-match"
 import { useRoutePathname } from "@/utils/use-route-pathname"
 
+type StepKey = keyof Messages["gruppi"]["wizard"]["steps"]
+
 /** `short`: the label on phones, where four steps don't leave "TRIENNALE/MAGISTRALE" room for its longest word */
-const STEPS: { label: string; short?: string }[] = [
-  { label: "Scuola" },
-  { label: "Triennale/​Magistrale", short: "Laurea" },
-  { label: "Corso" },
+const STEPS: { key: StepKey; short?: StepKey }[] = [
+  { key: "school" },
+  { key: "level", short: "levelShort" },
+  { key: "course" },
 ]
 
 /** The last step, the result the flow leads to: the course's groups, or its guides */
-const resultStep = (pathname: string) => (matchesRoutePrefix(pathname, "/guide") ? "Guide" : "Gruppi")
+const resultStep = (pathname: string): StepKey => (matchesRoutePrefix(pathname, "/guide") ? "guides" : "groups")
 
 type WizardShellProps = {
   activeStep: number
@@ -38,7 +42,8 @@ export function WizardShell({
   children,
 }: WizardShellProps) {
   const router = useRouter()
-  const steps = [...STEPS, { label: resultStep(useRoutePathname()) }]
+  const t = useTranslations("gruppi.wizard")
+  const steps = [...STEPS, { key: resultStep(useRoutePathname()) }]
 
   // The card around the step is `WizardFrame`, rendered by the flow's layout so it persists between steps
   return (
@@ -49,14 +54,14 @@ export function WizardShell({
           icon={FiArrowLeft}
           iconClassName="size-5"
           className="md:rounded-full md:bg-white/60 md:backdrop-blur-none"
-          aria-label="Indietro"
+          aria-label={t("back")}
           onClick={() => (backHref ? router.navigate({ href: backHref, replace: true }) : router.history.back())}
         />
 
         <ol className="flex min-w-0 flex-1 items-end justify-between gap-1 max-[339px]:gap-px md:gap-4">
-          {steps.map(({ label, short }, index) => (
+          {steps.map(({ key, short }, index) => (
             <li
-              key={label}
+              key={key}
               aria-current={index === activeStep ? "step" : undefined}
               className={cn(
                 "md:typo-label-large typo-label-medium border-b-5 pb-2 text-center uppercase md:flex-1",
@@ -68,11 +73,11 @@ export function WizardShell({
             >
               {short ? (
                 <>
-                  <span className="sm:hidden">{short}</span>
-                  <span className="max-sm:hidden">{label}</span>
+                  <span className="sm:hidden">{t(`steps.${short}`)}</span>
+                  <span className="max-sm:hidden">{t(`steps.${key}`)}</span>
                 </>
               ) : (
-                label
+                t(`steps.${key}`)
               )}
             </li>
           ))}
@@ -83,7 +88,7 @@ export function WizardShell({
           icon={FiX}
           iconClassName="size-5"
           className="md:rounded-full md:bg-white/60 md:backdrop-blur-none"
-          aria-label="Chiudi"
+          aria-label={t("close")}
           onClick={() => router.navigate({ href: closeHref })}
         />
       </div>

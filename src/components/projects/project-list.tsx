@@ -1,5 +1,6 @@
 import { type ReactNode, useId, useState } from "react"
 import { FiArrowDown, FiArrowUp } from "react-icons/fi"
+import { useTranslations } from "use-intl"
 import { EMPTY_STATE } from "@/components/layout/page"
 import { PeekCarousel } from "../peek-carousel"
 import { Button } from "../ui/button"
@@ -20,6 +21,7 @@ export function ProjectList({
   initialCount?: number
   empty: ReactNode
 }) {
+  const t = useTranslations("progetti.list")
   const [expanded, setExpanded] = useState(false)
   const gridId = useId()
 
@@ -47,7 +49,7 @@ export function ProjectList({
             aria-controls={gridId}
             onClick={() => setExpanded((previous) => !previous)}
           >
-            {expanded ? "Mostra di meno" : `Mostra tutti (${projects.length})`}
+            {expanded ? t("showLess") : t("showAll", { count: projects.length })}
             {expanded ? <FiArrowUp aria-hidden="true" /> : <FiArrowDown aria-hidden="true" />}
           </Button>
         )}

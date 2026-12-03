@@ -1,0 +1,52 @@
+{
+  "period": {
+    "since": "{start} – oggi",
+    "now": "Oggi"
+  },
+  "secret": "Segreto",
+  "roles": {
+    "founderAndCreator": "Ideatore e cofondatore",
+    "cofounder": "Cofondatore",
+    "president": "Presidente",
+    "presidentAndTreasurer": "Presidente e tesoriere",
+    "vicePresident": "Vicepresidente",
+    "treasurer": "Tesoriere",
+    "secretary": "Segretario",
+    "secretaryFirstHalf": "Segretario, prima parte del mandato",
+    "secretarySecondHalf": "Segretario, seconda parte del mandato",
+    "boardMember": "Membro del Direttivo",
+    "delegate": "Delegato",
+    "head": "Capo dipartimento",
+    "deputy": "Vice",
+    "teamLead": "Team lead"
+  },
+  "terms": {
+    "board1": "Direttivo 1",
+    "board2": "Direttivo 2",
+    "board3": "Direttivo 3",
+    "arbiters1": "Primo Collegio",
+    "arbiters2": "Secondo Collegio",
+    "arbiters3": "Terzo Collegio",
+    "board4": "Direttivo 4",
+    "arbiters4": "Quarto Collegio"
+  },
+  "areas": {
+    "it": "Team IT",
+    "eventsPartnership": "Team Events & Partnership",
+    "designMarketing": "Design & Marketing",
+    "hr": "Team HR",
+    "internalCommunication": "Comunicazione interna e crescita",
+    "institutionalRelations": "Relazioni istituzionali",
+    "externalCommunication": "Comunicazione esterna"
+  },
+  "formerNames": {
+    "innovationProjects": "Gestione progetti innovativi e supporto tecnico (IT)",
+    "eventsPartnership": "Eventi e partnership",
+    "social": "Gestione social",
+    "socialMarketing": "Social media management e marketing",
+    "internalManagement": "Gestione interna"
+  },
+  "notes": {
+    "departmentUntilTeams": "Dipartimento fino al passaggio ai quattro team"
+  }
+}

@@ -1,9 +1,11 @@
 import type { IconType } from "react-icons"
 import { FaTiktok, FaXTwitter } from "react-icons/fa6"
 import { FiFacebook, FiGlobe, FiInstagram, FiLinkedin, FiMail, FiMusic, FiSend, FiYoutube } from "react-icons/fi"
+import { useLocale, useTranslations } from "use-intl"
 import AccordionList from "@/components/accordion-list"
 import { Image } from "@/components/image"
 import { EMPTY_STATE } from "@/components/layout/page"
+import { localized } from "@/i18n/localized"
 import type { ApiOutput } from "@/types"
 
 type Association = ApiOutput["web"]["associations"]["getAllAssociations"][number]
@@ -75,9 +77,11 @@ function AssociationLinksList({ links }: { links: { label: string; href: string;
 }
 
 export function AssociationsList({ associations }: { associations: Association[] }) {
+  const t = useTranslations("associazioni")
+  const locale = useLocale()
   if (associations.length === 0) {
     // The query returns an empty list on backend errors too, so the message covers both cases
-    return <p className={EMPTY_STATE}>Le associazioni non sono disponibili al momento. Riprova più tardi.</p>
+    return <p className={EMPTY_STATE}>{t("empty")}</p>
   }
 
   const items = associations.map((association) => {
@@ -85,6 +89,8 @@ export function AssociationsList({ associations }: { associations: Association[]
       const value = association.links[key] as string
       return { label, href: mailto ? `mailto:${value}` : value, icon }
     })
+
+    const description = localized(association, "description", locale)
 
     return {
       value: String(association.id),
@@ -98,7 +104,7 @@ export function AssociationsList({ associations }: { associations: Association[]
       ),
       content: (
         <>
-          {association.descriptionIt && <p>{association.descriptionIt}</p>}
+          {description && <p>{description}</p>}
           {links.length > 0 && <AssociationLinksList links={links} />}
         </>
       ),

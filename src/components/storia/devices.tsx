@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl"
 import siteDesktop from "@/assets/images/storia/site-desktop.webp?img"
 import siteMobile from "@/assets/images/storia/site-mobile.webp?img"
 import { Image } from "@/components/image"
@@ -12,12 +13,9 @@ const PARTS = ["device-stripe", "device-header", "device-sensors", "device-btns"
  * scales as one. The phone stands in front of the laptop's right corner.
  */
 export function Devices({ className }: { className?: string }) {
+  const t = useTranslations("storia.projects")
   return (
-    <div
-      role="img"
-      aria-label="Il sito di PoliNetwork su un MacBook e un iPhone"
-      className={cn("@container mx-auto w-full max-w-2xl", className)}
-    >
+    <div role="img" aria-label={t("devices")} className={cn("@container mx-auto w-full max-w-2xl", className)}>
       <div className="relative h-[4.8em] w-[8.6em] text-[calc(100cqw*100/860)]">
         <div className="device device-macbook-pro absolute top-[0.3em] left-0">
           <div className="device-frame">

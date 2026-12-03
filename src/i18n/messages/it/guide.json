@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "title": "Guide",
+    "description": "Esplora le guide del Politecnico di Milano, da quelle generali a quelle del tuo corso di studi."
+  },
+  "hero": {
+    "title": "Guide",
+    "description": "Una raccolta di guide realizzate dai membri del Network"
+  },
+  "cards": {
+    "general": {
+      "title": "Guide Generali",
+      "caption": "Informazioni utili su segreterie, servizi, immatricolazione e vita al Politecnico.",
+      "cta": "Esplora"
+    },
+    "course": {
+      "title": "Guide del tuo Corso",
+      "caption": "Piani di studio, esami e tutto ciò che riguarda il tuo corso di studi.",
+      "cta": "Inizia"
+    }
+  },
+  "general": {
+    "meta": {
+      "title": "Guide Generali",
+      "description": "Le guide generali del Politecnico di Milano."
+    },
+    "title": "Guide Generali",
+    "empty": "Nessuna guida disponibile al momento."
+  },
+  "course": {
+    "meta": {
+      "title": "Guide del tuo corso",
+      "description": "Trova le guide del tuo corso di studi, partendo dalla tua scuola."
+    },
+    "caption": "Troviamo la tua guida partendo dalla base!",
+    "schoolMeta": {
+      "description": "Trova le guide della {school}."
+    },
+    "levelMeta": {
+      "title": "{level} - {school}",
+      "description": "Trova le guide del tuo corso di {level} alla {school}."
+    },
+    "courseMeta": {
+      "title": "{course} - Guide",
+      "description": "Guide per {course}, {level} alla {school}."
+    },
+    "empty": "Nessuna guida disponibile al momento per questo corso."
+  }
+}

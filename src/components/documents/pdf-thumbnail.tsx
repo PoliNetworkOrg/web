@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import type { DocumentProps } from "react-pdf"
 import { Page } from "react-pdf"
+import { useTranslations } from "use-intl"
 import { cn } from "@/lib/utils"
 
 type PDFDocumentProxy = Parameters<NonNullable<DocumentProps["onLoadSuccess"]>>[0]
@@ -16,6 +17,7 @@ export function PdfThumbnail({
   selected: boolean
   onSelect: (page: number) => void
 }) {
+  const t = useTranslations("documenti.viewer.pages")
   const ref = useRef<HTMLButtonElement>(null)
   const [visible, setVisible] = useState(false)
   useEffect(() => {
@@ -41,7 +43,7 @@ export function PdfThumbnail({
     <button
       ref={ref}
       type="button"
-      aria-label={`Vai a pagina ${number}`}
+      aria-label={t("goTo", { page: number })}
       aria-current={selected ? "page" : undefined}
       onClick={() => onSelect(number)}
       className="mx-auto flex shrink-0 flex-col items-center gap-1 rounded p-1 focus-visible:outline-2"
@@ -62,7 +64,7 @@ export function PdfThumbnail({
             renderAnnotationLayer={false}
             renderTextLayer={false}
             loading=""
-            error={<span className="text-slate-900 text-sm">Anteprima non disponibile</span>}
+            error={<span className="text-slate-900 text-sm">{t("thumbnailError")}</span>}
           />
         )}
       </span>

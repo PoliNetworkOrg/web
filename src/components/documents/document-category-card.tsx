@@ -1,5 +1,6 @@
 import { useId } from "react"
 import { FiDownload, FiEye, FiFile } from "react-icons/fi"
+import { useTranslations } from "use-intl"
 import { CardHoverBackground } from "@/components/card-icon/hover-background"
 import { Glass } from "@/components/glass"
 import { Link } from "@/components/link"
@@ -45,6 +46,7 @@ export function DocumentCategoryCard({ category }: { category: DocumentCategory 
  * isn't nested in it; the download sits above that layer.
  */
 function DocumentRow({ document }: { document: DocumentCategory["documents"][number] }) {
+  const t = useTranslations("documenti")
   const titleId = useId()
   return (
     <div className="group/row relative isolate flex items-center gap-3 overflow-hidden rounded-3xl border border-white bg-white/70 py-3 pr-3 pl-4 transition-[scale] duration-150 ease-out has-[[data-row-link]:active]:scale-[0.99] has-[[data-row-link]:focus-visible]:ring-2 has-[[data-row-link]:focus-visible]:ring-blue-secondary sm:gap-5 sm:py-4 sm:pr-4 sm:pl-5">
@@ -77,7 +79,7 @@ function DocumentRow({ document }: { document: DocumentCategory["documents"][num
       <a
         href={getDocumentFileHref(document)}
         download={getDocumentFileName(document)}
-        aria-label={`Scarica ${document.title}`}
+        aria-label={t("download", { title: document.title })}
         className="press-feedback hover:glass-glow relative z-20 grid size-10 shrink-0 place-items-center rounded-full text-text-primary outline-none transition-colors focus-visible:ring-2 focus-visible:ring-blue-secondary"
       >
         <FiDownload aria-hidden="true" className="size-6" />

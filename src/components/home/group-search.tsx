@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import { FaWhatsapp } from "react-icons/fa"
 import { FiSearch } from "react-icons/fi"
 import { LiaTelegramPlane } from "react-icons/lia"
+import { useTranslations } from "use-intl"
 import { Link } from "@/components/link"
 import { Input } from "@/components/ui/input"
 import { searchGroupsFn } from "@/queries/functions"
@@ -18,6 +19,7 @@ const resultClass =
 export type SearchGroup = ApiOutput["groups"]["search"]["search"]["groups"][number] & { link: string }
 
 export function GroupSearch({ onSelect }: { onSelect?: (group: SearchGroup) => void }) {
+  const t = useTranslations("home.search")
   const [query, setQuery] = useState("")
   const term = query.trim()
   const [result, setResult] = useState<{ term: string; groups: SearchGroup[] | null } | null>(null)
@@ -46,8 +48,8 @@ export function GroupSearch({ onSelect }: { onSelect?: (group: SearchGroup) => v
       <Input
         icon={<FiSearch className="h-5 w-5" />}
         type="text"
-        placeholder="Corso, Scuola, Interessi..."
-        aria-label="Corso, Scuola, Interessi..."
+        placeholder={t("placeholder")}
+        aria-label={t("placeholder")}
         containerClassName="w-full"
         className="typo-body-medium"
         value={query}
@@ -96,9 +98,9 @@ export function GroupSearch({ onSelect }: { onSelect?: (group: SearchGroup) => v
                 {!current ? (
                   <Spinner className="fill-blue-primary text-blue-primary/20" />
                 ) : current.groups === null ? (
-                  "Ricerca non disponibile. Riprova tra poco."
+                  t("unavailable")
                 ) : (
-                  "Nessun gruppo trovato"
+                  t("noResults")
                 )}
               </div>
             )}

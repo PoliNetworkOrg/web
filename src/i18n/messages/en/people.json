@@ -1,0 +1,52 @@
+{
+  "period": {
+    "since": "{start} – present",
+    "now": "Present"
+  },
+  "secret": "Undisclosed",
+  "roles": {
+    "founderAndCreator": "Originator and co-founder",
+    "cofounder": "Co-founder",
+    "president": "President",
+    "presidentAndTreasurer": "President and Treasurer",
+    "vicePresident": "Vice President",
+    "treasurer": "Treasurer",
+    "secretary": "Secretary",
+    "secretaryFirstHalf": "Secretary for the first part of the term",
+    "secretarySecondHalf": "Secretary for the latter part of the term",
+    "boardMember": "Board member",
+    "delegate": "Delegate",
+    "head": "Head of department",
+    "deputy": "Deputy",
+    "teamLead": "Team lead"
+  },
+  "terms": {
+    "board1": "Board 1",
+    "board2": "Board 2",
+    "board3": "Board 3",
+    "arbiters1": "First Arbitration Panel",
+    "arbiters2": "Second Arbitration Panel",
+    "arbiters3": "Third Arbitration Panel",
+    "board4": "Board 4",
+    "arbiters4": "Fourth Arbitration Panel"
+  },
+  "areas": {
+    "it": "IT Team",
+    "eventsPartnership": "Events & Partnership Team",
+    "designMarketing": "Design & Marketing",
+    "hr": "HR Team",
+    "internalCommunication": "Internal communication and growth",
+    "institutionalRelations": "Institutional relations",
+    "externalCommunication": "External communication"
+  },
+  "formerNames": {
+    "innovationProjects": "Management of innovative projects and technical support (IT)",
+    "eventsPartnership": "Events and partnerships",
+    "social": "Social media management",
+    "socialMarketing": "Social media management and marketing",
+    "internalManagement": "Internal management"
+  },
+  "notes": {
+    "departmentUntilTeams": "Remained a department until the four-team structure was introduced"
+  }
+}

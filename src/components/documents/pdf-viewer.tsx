@@ -14,6 +14,7 @@ import {
 } from "react-icons/fi"
 import type { DocumentProps } from "react-pdf"
 import { Document, Page, pdfjs } from "react-pdf"
+import { useTranslations } from "use-intl"
 import { Link } from "@/components/link"
 import "react-pdf/dist/Page/AnnotationLayer.css"
 import "react-pdf/dist/Page/TextLayer.css"
@@ -31,6 +32,7 @@ type PDFDocumentProxy = Parameters<NonNullable<DocumentProps["onLoadSuccess"]>>[
 type Fit = "actual" | "width" | "height"
 
 export default function PdfViewer({ document }: { document: DocumentItem }) {
+  const t = useTranslations("documenti")
   const [pdf, setPdf] = useState<PDFDocumentProxy | null>(null)
   const [zoom, setZoom] = useState(1)
   const [fit, setFit] = useState<Fit>("width")
@@ -162,7 +164,7 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
       <div className="grid grid-cols-[44px_minmax(0,1fr)_44px] items-center gap-x-2 gap-y-5 sm:flex sm:flex-wrap sm:justify-between sm:gap-3 lg:gap-4">
         <div className="order-1 col-span-2 flex min-w-0 flex-1 items-center gap-2 sm:order-none lg:gap-4">
           <Button asChild variant="glass" size="icon-lg" className={controlClass}>
-            <Link href="/documenti" aria-label="Torna ai documenti">
+            <Link href="/documenti" aria-label={t("backToDocuments")}>
               <FiArrowLeft aria-hidden="true" className="size-6" />
             </Link>
           </Button>
@@ -180,7 +182,7 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
             variant="glass"
             size="icon-lg"
             className="size-11 sm:hidden"
-            aria-label="Adattamento della pagina"
+            aria-label={t("viewer.fit.label")}
             aria-expanded={fitOpen}
             aria-controls="pdf-fit-options"
             onClick={() => {
@@ -191,7 +193,7 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
             <FiSliders aria-hidden="true" className="size-5" />
           </Button>
           <fieldset
-            aria-label="Adattamento della pagina"
+            aria-label={t("viewer.fit.label")}
             disabled={!ready}
             className="hidden items-center overflow-hidden rounded-full bg-background-blur sm:flex"
           >
@@ -199,8 +201,8 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
               variant="glass"
               size="icon-lg"
               className={cn(controlClass, groupedControlClass, "aria-pressed:bg-white/40")}
-              title="Dimensione reale"
-              aria-label="Dimensione reale"
+              title={t("viewer.fit.actual")}
+              aria-label={t("viewer.fit.actual")}
               aria-pressed={fit === "actual"}
               onClick={() => changeFit("actual")}
             >
@@ -213,8 +215,8 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
               variant="glass"
               size="icon-lg"
               className={cn(controlClass, groupedControlClass, "aria-pressed:bg-white/40")}
-              title="Adatta alla larghezza"
-              aria-label="Adatta alla larghezza"
+              title={t("viewer.fit.width")}
+              aria-label={t("viewer.fit.width")}
               aria-pressed={fit === "width"}
               onClick={() => changeFit("width")}
             >
@@ -224,8 +226,8 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
               variant="glass"
               size="icon-lg"
               className={cn(controlClass, groupedControlClass, "aria-pressed:bg-white/40")}
-              title="Adatta alla pagina"
-              aria-label="Adatta alla pagina"
+              title={t("viewer.fit.height")}
+              aria-label={t("viewer.fit.height")}
               aria-pressed={fit === "height"}
               onClick={() => changeFit("height")}
             >
@@ -233,7 +235,7 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
             </Button>
           </fieldset>
           <fieldset
-            aria-label="Zoom"
+            aria-label={t("viewer.zoom.label")}
             disabled={!ready}
             className="flex items-center overflow-hidden rounded-full bg-background-blur"
           >
@@ -241,7 +243,7 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
               variant="glass"
               size="icon-lg"
               className={cn(controlClass, groupedControlClass)}
-              aria-label="Aumenta zoom"
+              aria-label={t("viewer.zoom.in")}
               disabled={zoom >= 3}
               onClick={() => {
                 setZoom(Math.min(3, zoom + 0.25))
@@ -253,7 +255,7 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
             <Button
               variant="glass"
               className={cn("h-11 min-w-11 px-2 tabular-nums lg:h-14 lg:min-w-14", groupedControlClass)}
-              aria-label="Ripristina lo zoom"
+              aria-label={t("viewer.zoom.reset")}
               onClick={() => {
                 setZoom(1)
                 setPageError(false)
@@ -265,7 +267,7 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
               variant="glass"
               size="icon-lg"
               className={cn(controlClass, groupedControlClass)}
-              aria-label="Riduci zoom"
+              aria-label={t("viewer.zoom.out")}
               disabled={zoom <= 0.25}
               onClick={() => {
                 setZoom(Math.max(0.25, zoom - 0.25))
@@ -279,7 +281,7 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
             variant="glass"
             size="icon-lg"
             className="size-11 lg:hidden"
-            aria-label="Miniature delle pagine"
+            aria-label={t("viewer.pages.toggle")}
             aria-expanded={sidebar}
             aria-controls="pdf-pages"
             onClick={() => setSidebar(!sidebar)}
@@ -290,7 +292,7 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
             variant="glass"
             size="icon-lg"
             className="size-11 sm:hidden"
-            aria-label="Cerca nel documento"
+            aria-label={t("viewer.search.label")}
             aria-expanded={searchOpen}
             aria-controls="pdf-search-form"
             onClick={() => {
@@ -305,17 +307,11 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
         {fitOpen && (
           <fieldset
             id="pdf-fit-options"
-            aria-label="Adattamento della pagina"
+            aria-label={t("viewer.fit.label")}
             disabled={!ready}
             className="order-4 col-span-3 grid grid-cols-3 gap-1 rounded-full bg-background-blur p-1 sm:hidden"
           >
-            {(
-              [
-                { value: "actual", label: "Reale" },
-                { value: "width", label: "Larghezza" },
-                { value: "height", label: "Pagina intera" },
-              ] as const
-            ).map(({ value, label }) => (
+            {(["actual", "width", "height"] as const).map((value) => (
               <Button
                 key={value}
                 variant="glass"
@@ -327,7 +323,7 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
                   fitToggle.current?.focus()
                 }}
               >
-                {label}
+                {t(`viewer.fit.short.${value}`)}
               </Button>
             ))}
           </fieldset>
@@ -345,7 +341,7 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
         >
           <FiSearch aria-hidden="true" className="pointer-events-none absolute left-4 size-5" />
           <input
-            aria-label="Cerca nel documento"
+            aria-label={t("viewer.search.label")}
             type="search"
             value={query}
             disabled={!ready}
@@ -357,14 +353,18 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
               setMatches([])
               setSearchError(false)
             }}
-            placeholder="Cerca nel documento"
+            placeholder={t("viewer.search.label")}
             spellCheck={false}
             autoComplete="off"
             className="h-11 w-full min-w-0 rounded-buttonsL bg-transparent pr-3 pl-12 text-base outline-offset-2 focus-visible:outline-2 lg:h-14"
           />
         </form>
         <Button asChild variant="glass" size="icon-lg" className={cn(controlClass, "order-2 sm:order-none")}>
-          <a href={fileHref} download={getDocumentFileName(document)} aria-label={`Scarica ${document.title}`}>
+          <a
+            href={fileHref}
+            download={getDocumentFileName(document)}
+            aria-label={t("download", { title: document.title })}
+          >
             <FiDownload aria-hidden="true" className="size-6" />
           </a>
         </Button>
@@ -372,18 +372,26 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
       {searched && (
         <div className="typo-body-medium flex flex-wrap items-center gap-2" aria-live="polite">
           {searching
-            ? "Ricerca in corso…"
+            ? t("viewer.search.searching")
             : searchError
-              ? "Impossibile cercare nel documento. Riprova."
+              ? t("viewer.search.error")
               : matches.length
-                ? `${matchIndex >= 0 ? matchIndex + 1 : "–"} di ${matches.length} pagine con risultati`
-                : "Nessun risultato. I PDF scansionati potrebbero non contenere testo ricercabile."}
+                ? t("viewer.search.results", {
+                    current: matchIndex >= 0 ? matchIndex + 1 : "–",
+                    total: matches.length,
+                  })
+                : t("viewer.search.none")}
           {!searching && matches.length > 0 && (
             <>
-              <Button variant="glass" size="icon" aria-label="Risultato precedente" onClick={() => nextMatch(-1)}>
+              <Button
+                variant="glass"
+                size="icon"
+                aria-label={t("viewer.search.previous")}
+                onClick={() => nextMatch(-1)}
+              >
                 <FiChevronLeft aria-hidden="true" />
               </Button>
-              <Button variant="glass" size="icon" aria-label="Risultato successivo" onClick={() => nextMatch(1)}>
+              <Button variant="glass" size="icon" aria-label={t("viewer.search.next")} onClick={() => nextMatch(1)}>
                 <FiChevronRight aria-hidden="true" />
               </Button>
             </>
@@ -393,30 +401,30 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
       <div className="flex min-h-0 flex-1 gap-4 lg:gap-12">
         <aside
           id="pdf-pages"
-          aria-label="Pagine del documento"
+          aria-label={t("viewer.pages.label")}
           className={cn(
             "w-36 shrink-0 flex-col gap-6 overflow-auto rounded-t-rectangles bg-background-blur p-3 lg:flex lg:w-58 lg:p-6",
             sidebar ? "flex" : "hidden"
           )}
         >
           <div className="sticky top-0 z-10 flex flex-wrap items-center justify-center gap-1 rounded-rectangles bg-background-blur p-1 backdrop-blur-md">
-            <span className="typo-body-medium">Pagine</span>
+            <span className="typo-body-medium">{t("viewer.pages.title")}</span>
             <Button
               variant="glass"
               size="icon-sm"
-              aria-label="Pagina precedente"
+              aria-label={t("viewer.pages.previous")}
               disabled={!ready || page <= 1}
               onClick={() => goToPage(page - 1)}
             >
               <FiChevronLeft aria-hidden="true" />
             </Button>
             <output className="typo-body-medium tabular-nums">
-              {page} di {pageCount || "–"}
+              {t("viewer.pages.count", { page, total: pageCount || "–" })}
             </output>
             <Button
               variant="glass"
               size="icon-sm"
-              aria-label="Pagina successiva"
+              aria-label={t("viewer.pages.next")}
               disabled={!ready || page >= pageCount}
               onClick={() => goToPage(page + 1)}
             >
@@ -432,7 +440,7 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
         <section
           ref={viewport}
           className="min-h-0 min-w-0 flex-1 overflow-auto rounded-t-rectangles bg-background-blur"
-          aria-label="Anteprima PDF"
+          aria-label={t("viewer.preview")}
           // biome-ignore lint/a11y/noNoninteractiveTabindex: The PDF viewport must support keyboard scrolling.
           tabIndex={0}
         >
@@ -453,10 +461,10 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
                 setPage(pageNumber)
                 viewport.current?.scrollTo(0, 0)
               }}
-              loading={<output className="typo-body-large p-4">Caricamento del PDF…</output>}
+              loading={<output className="typo-body-large p-4">{t("viewer.loadingDocument")}</output>}
               error={
                 <p role="alert" className="typo-body-large p-4">
-                  Impossibile visualizzare il PDF. Puoi scaricarlo con il pulsante in alto.
+                  {t("viewer.documentError")}
                 </p>
               }
               className="flex min-w-full p-4 lg:pt-6"
@@ -487,10 +495,10 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
                 onRenderError={() => setPageError(true)}
                 onRenderSuccess={() => setPageError(false)}
                 customTextRenderer={({ str }) => highlightPdfText(str, searched)}
-                loading={<output className="typo-body-large p-4">Caricamento della pagina…</output>}
+                loading={<output className="typo-body-large p-4">{t("viewer.loadingPage")}</output>}
                 error={
                   <p role="alert" className="typo-body-large p-4">
-                    Impossibile visualizzare questa pagina. Puoi scaricare il PDF con il pulsante in alto.
+                    {t("viewer.pageError")}
                   </p>
                 }
                 className="mx-auto shrink-0 shadow-sm"
@@ -501,26 +509,24 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
       </div>
       {pageError && (
         <p role="alert" className="typo-body-medium text-center">
-          Impossibile visualizzare questa pagina a questo zoom. Prova a ridurre lo zoom o scaricare il PDF.
+          {t("viewer.zoom.error")}
         </p>
       )}
       <div className="flex items-center justify-center gap-3 lg:hidden">
         <Button
           variant="glass"
           size="icon"
-          aria-label="Pagina precedente"
+          aria-label={t("viewer.pages.previous")}
           disabled={!ready || page <= 1}
           onClick={() => goToPage(page - 1)}
         >
           <FiChevronLeft aria-hidden="true" />
         </Button>
-        <output className="typo-body-medium">
-          Pagina {page} di {pageCount || "–"}
-        </output>
+        <output className="typo-body-medium">{t("viewer.pages.countLong", { page, total: pageCount || "–" })}</output>
         <Button
           variant="glass"
           size="icon"
-          aria-label="Pagina successiva"
+          aria-label={t("viewer.pages.next")}
           disabled={!ready || page >= pageCount}
           onClick={() => goToPage(page + 1)}
         >

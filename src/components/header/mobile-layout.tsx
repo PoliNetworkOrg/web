@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react"
 import { FiMenu, FiX } from "react-icons/fi"
+import { useTranslations } from "use-intl"
 import { Glass } from "@/components/glass"
+import { LanguageList } from "@/components/language/language-switch"
 import { Link } from "@/components/link"
 import { cn } from "@/lib/utils"
 import { useRoutePathname } from "@/utils/use-route-pathname"
@@ -8,6 +10,7 @@ import { headerMenuItems, isActiveHref } from "./constants"
 import { Logo } from "./logo"
 
 export const MobileLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
+  const t = useTranslations("header")
   const pathname = useRoutePathname()
   const [openOn, setOpenOn] = useState<string | null>(null)
   // The links are mounted the first time the menu opens, then kept: hydrating a page doesn't pay for a closed menu
@@ -72,7 +75,7 @@ export const MobileLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
               setOpenOn(mobileMenuOpen ? null : pathname)
             }}
             className="press-feedback group -m-2 hover:glass-glow ml-auto grid size-11 place-items-center rounded-full text-text-primary outline-none focus-visible:ring-2 focus-visible:ring-blue-secondary"
-            aria-label={mobileMenuOpen ? "Chiudi il menu" : "Apri il menu"}
+            aria-label={mobileMenuOpen ? t("closeMenu") : t("openMenu")}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-menu"
           >
@@ -96,20 +99,20 @@ export const MobileLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
             <nav
               ref={navRef}
               id="mobile-menu"
-              aria-label="Menu principale"
+              aria-label={t("mainMenu")}
               className="max-h-[calc(100dvh-var(--nav-top)*2-5rem)] min-h-0 overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
               {headerMenuItems.map((item) => (
-                <div key={item.title} className="mt-5">
+                <div key={item.key} className="mt-5">
                   {/* As in Figma, a larger title in the blue gradient: Figma's title/large, a little smaller (20px) */}
-                  <p className="typo-title-large w-fit text-[1.25rem] text-gradient-blue">{item.title}</p>
+                  <p className="typo-title-large w-fit text-[1.25rem] text-gradient-blue">{t(`menu.${item.key}`)}</p>
                   {"menu" in item && item.menu && (
                     <ul className="mt-1 flex flex-col">
                       {item.menu.map((subItem) => {
                         const active = isActiveHref(pathname, subItem.href)
                         const Icon = subItem.icon
                         return (
-                          <li key={subItem.title}>
+                          <li key={subItem.key}>
                             <Link
                               href={subItem.href}
                               aria-current={active ? "page" : undefined}
@@ -118,7 +121,7 @@ export const MobileLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
                                 active && "underline"
                               )}
                             >
-                              {subItem.title}
+                              {t(`menu.${subItem.key}`)}
                               <Icon size={18} className="text-text-secondary" aria-hidden />
                             </Link>
                           </li>
@@ -128,6 +131,7 @@ export const MobileLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
                   )}
                 </div>
               ))}
+              <LanguageList className="typo-body-large mt-5 border-white/60 border-t pt-4 text-text-primary" />
             </nav>
           )}
         </div>
