@@ -1,17 +1,17 @@
 {
   "meta": {
     "title": "Partner with us",
-    "description": "We put our infrastructure and our talent at the service of anyone with good ideas for PoliMi students"
+    "description": "We make our infrastructure and expertise available to anyone with good ideas for PoliMi students"
   },
   "hero": {
     "title": "Partner with us",
-    "description": "We put our infrastructure and our talent at the service of anyone with good ideas for PoliMi students"
+    "description": "We make our infrastructure and expertise available to anyone with good ideas for PoliMi students"
   },
   "about": {
     "title": "Who are we?",
-    "infrastructure": "PoliNetwork is <blue>the student communication infrastructure</blue> of Politecnico di Milano.",
-    "groups": "We run <blue>over 500 Telegram and WhatsApp groups</blue>, a growing social media presence and digital tools used every year by tens of thousands of engineering, architecture and design students.",
-    "reach": "Sooner or later, everyone who starts at PoliMi <blue>comes across PoliNetwork</blue>: even secondary school students and students from other universities.",
+    "infrastructure": "PoliNetwork is <blue>the communications network for students</blue> at Politecnico di Milano.",
+    "groups": "We run <blue>more than 500 Telegram and WhatsApp groups</blue>, have a growing presence on social media, and maintain digital tools used every year by tens of thousands of engineering, architecture and design students.",
+    "reach": "Everyone who starts at PoliMi <blue>comes across PoliNetwork</blue> sooner or later. We even reach secondary school students and students at other universities.",
     "story": "Discover our story",
     "figures": {
       "telegram": {
@@ -34,19 +34,19 @@
   },
   "collaboration": {
     "title": "What can we do together?",
-    "community": "Working with us means <blue>reaching this community directly</blue>. We are not an advertising channel and we don’t accept generic commercial promotions: every collaboration is assessed on its <blue>concrete value for Politecnico students</blue> and in line with the values set out in our statute.",
+    "community": "Working with us means <blue>reaching this community directly</blue>. We don’t offer advertising or accept generic commercial promotions. We assess each partnership for its <blue>practical benefit to Politecnico di Milano students</blue> and its fit with the values in our Statute.",
     "together": "If the project makes sense for our community, we’re happy to build it together!"
   },
   "association": {
     "titleShort": "Are you an association?",
     "title": "Are you a student association?",
-    "proposals": "If you’re part of the university ecosystem at Politecnico di Milano or another university, we can look into collaborating on <blue>joint events, cross-promotion on our channels or initiatives for students</blue>.",
-    "experience": "Our most successful collaborations have come from student groups that shared some of our goals: <blue>making university life less complicated and richer for everyone who studies at the Politecnico.</blue>"
+    "proposals": "If you’re part of the community at Politecnico di Milano or another university, we can explore <blue>joint events, ways to promote each other through our channels, or initiatives for students</blue>.",
+    "experience": "Our most successful collaborations have been with student groups that share some of our goals, including <blue>making university life easier and more rewarding for Politecnico di Milano students.</blue>"
   },
   "company": {
     "title": "Are you a company?",
     "access": "PoliNetwork is a direct gateway to the student community of Politecnico di Milano: thousands of students on technical and design programmes, from all over Italy, in every year of study. If you have <blue>an initiative that brings real value to students</blue>, we’re happy to consider it.",
-    "proposals": "We’re open to proposals for <blue>events, recruiting initiatives or visibility projects</blue>. Every proposal is discussed with our independence in mind: we don’t do anything that would undermine the trust students place in us."
+    "proposals": "We’re open to proposals for <blue>events, recruitment initiatives or projects that raise your profile</blue>. We consider every proposal in light of our independence and the trust students place in us. We won’t take on anything that would undermine that trust."
   },
   "photos": {
     "label": "Our collaborations in photos",

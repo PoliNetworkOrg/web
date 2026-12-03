@@ -22,7 +22,7 @@
   },
   "support": {
     "cta": "Support us!",
-    "taxCode": "Tax code {code}"
+    "taxCode": "Tax identification number {code}"
   },
   "copyright": "© PoliNetwork APS 2016–{year}",
   "rights": "All rights reserved"

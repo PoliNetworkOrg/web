@@ -1,32 +1,32 @@
 {
   "meta": {
     "title": "Groups",
-    "description": "Explore the groups of Politecnico di Milano, from course groups to extracurricular ones."
+    "description": "Explore Politecnico di Milano student groups, from degree programme groups to groups for life outside class."
   },
   "home": {
     "title": "Groups",
     "cards": {
       "didattica": {
-        "title": "Course Groups",
-        "caption": "Engineering, Architecture, Design, and every group of your degree programme.",
+        "title": "Degree programme groups",
+        "caption": "Find groups for your degree programme in engineering, architecture or design.",
         "cta": "Start"
       },
       "extra": {
-        "title": "Extra Groups",
-        "caption": "Housing, flea market, events, hobbies and everything about student life.",
+        "title": "Student life groups",
+        "caption": "Rentals, buying and selling second-hand items, events, hobbies and more about student life.",
         "cta": "Explore"
       }
     },
-    "description": "Find your course's groups and the ones for making the most of the Politecnico"
+    "description": "Find groups for your degree programme and for life outside class at PoliMi."
   },
   "didattica": {
     "meta": {
-      "title": "Course Groups",
-      "description": "Find the Telegram and WhatsApp groups of your degree programme, starting from your School."
+      "title": "Degree programme groups",
+      "description": "Find Telegram and WhatsApp groups for your degree programme. Start by choosing your school."
     },
-    "caption": "Let's find your group, starting from the basics!",
+    "caption": "Let’s find your group. Start by choosing your school!",
     "schoolMeta": {
-      "description": "Find the Telegram and WhatsApp groups of the {school}."
+      "description": "Find Telegram and WhatsApp groups for students at the {school}."
     },
     "levelMeta": {
       "title": "{level} - {school}",
@@ -39,16 +39,16 @@
   },
   "extra": {
     "meta": {
-      "title": "Extra Groups",
-      "description": "Housing, flea market, events, hobbies and everything about student life."
+      "title": "Student life groups",
+      "description": "Rentals, buying and selling second-hand items, events, hobbies and more about student life."
     },
-    "title": "Extra Groups",
-    "empty": "No extra groups available at the moment."
+    "title": "Student life groups",
+    "empty": "No student life groups are available at the moment."
   },
   "wizard": {
     "steps": {
       "school": "School",
-      "level": "Bachelor's/​Master's",
+      "level": "Degree level",
       "course": "Programme",
       "levelShort": "Degree",
       "groups": "Groups",
@@ -57,15 +57,15 @@
     "back": "Back",
     "close": "Close",
     "school": {
-      "title": "Choose your School"
+      "title": "Choose your school"
     },
     "level": {
-      "title": "Where are you in your studies?",
-      "caption": "Great, {school}!"
+      "title": "Which type of degree are you studying for?",
+      "caption": "You’ve selected the {school}."
     },
     "course": {
       "title": "Which programme are you in?",
-      "caption": "Perfect, let's look through the {level} programmes!",
+      "caption": "Now choose your programme from the {level} options.",
       "empty": "No programmes available at the moment."
     },
     "filters": {
@@ -75,7 +75,7 @@
   },
   "schools": {
     "industriale": "School of Industrial and Information Engineering",
-    "auic": "School of Architecture, Urban Planning, Construction Engineering",
+    "auic": "School of Architecture Urban Planning Construction Engineering",
     "civile": "School of Civil, Environmental and Land Management Engineering",
     "design": "School of Design"
   },
@@ -121,7 +121,7 @@
   },
   "card": {
     "open": "{group} on {platform}",
-    "reportBroken": "Report the {platform} link of {group} as broken"
+    "reportBroken": "Report a broken {platform} link for {group}"
   },
   "report": {
     "open": "Report a group or a link",
@@ -138,29 +138,29 @@
     "confirm": {
       "title": "Confirm report",
       "description": "Check the details before sending it.",
-      "summary": "The {platform} link of “{group}” doesn't work."
+      "summary": "The {platform} link for “{group}” doesn’t work."
     },
     "error": "We couldn't send the report. Please try again in a few minutes.",
     "send": "Send report",
     "sending": "Sending…",
     "broken": {
       "title": "Report a broken link",
-      "description": "Search for the group the report is about."
+      "description": "Search for the group with the broken link."
     },
     "missing": {
       "title": "Report a missing link",
       "category": "What kind of group is missing?",
-      "didattica": "Courses",
-      "extra": "Extra",
-      "school": "Which School do you want to start from?",
+      "didattica": "Degree programme group",
+      "extra": "Student life group",
+      "school": "Which school is the group for?",
       "noCourses": "No programmes available at the moment.",
       "specify": "Describe the missing group"
     },
     "details": {
       "title": "What's missing?",
       "label": "Describe the missing group or link",
-      "placeholderExtra": "For example: the Telegram group of the second-hand market is missing...",
-      "placeholderCourse": "For example: the Telegram group of the course is missing..."
+      "placeholderExtra": "For example: The Telegram group for buying and selling second-hand items is missing…",
+      "placeholderCourse": "For example: The Telegram group for my degree programme is missing…"
     }
   }
 }

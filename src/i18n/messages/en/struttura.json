@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Structure",
-    "description": "An organisation built to last: explore PoliNetwork APS’s organisation chart, its Board, its governing bodies and its roles."
+    "description": "Explore the organisation chart, Board, governing bodies and roles that make PoliNetwork APS an organisation built to last."
   },
   "hero": {
     "title": "Structure",
@@ -16,10 +16,10 @@
   },
   "chart": {
     "label": "PoliNetwork’s organisation chart",
-    "description": "The Board coordinates the head admins and the teams. The head admins coordinate the admins. The teams are led by the {teams} team leads, each with their own members.",
+    "description": "The Board coordinates the Lead Admins and the teams. Lead Admins coordinate the group admins. Each team ({teams}) has its own lead and team members.",
     "nodes": {
       "board": "Board",
-      "headAdmins": "Head admins",
+      "headAdmins": "Lead Admins",
       "admins": "Admins",
       "teams": "Teams",
       "teamMembers": "Team members"
@@ -33,7 +33,7 @@
     },
     "members": {
       "title": "Members",
-      "text": "Being a member is <blue>compatible with any role</blue> in PoliNetwork, and anyone can hold <blue>several roles at once</blue>."
+      "text": "You can <blue>hold any role as an association member</blue> at PoliNetwork, and one person can hold <blue>several roles at once</blue>."
     }
   },
   "boardMember": {
@@ -41,21 +41,21 @@
   },
   "currentRoles": {
     "arbiters": "Arbitration Panel",
-    "teamLink": "{team}: discover the team",
-    "allRoles": "Every role since 2016"
+    "teamLink": "{team}: meet the team",
+    "allRoles": "See all officeholders since 2016"
   },
   "bodies": {
     "assembly": {
       "title": "General Assembly",
-      "description": "It is PoliNetwork’s <blue>sovereign body</blue>. It meets at least once a year to approve the annual accounts and, every two years, to <blue>elect the Board and the Arbitration Panel</blue>. It approves any changes to the Statute. Every member has a vote and can stand directly for both bodies."
+      "description": "It is PoliNetwork’s <blue>highest decision-making body</blue>. It meets at least once a year to approve the annual accounts and <blue>elects the Board and Arbitration Panel</blue> every two years. It also approves any amendments to the Statute. Every member can vote and stand for election to either body."
     },
     "board": {
       "title": "Board",
-      "description": "It is the association’s <blue>executive and oversight body</blue>. It watches over PoliNetwork’s activities to uphold the values of the Statute, manages the finances and institutional relations with external partners, and issues the internal regulations. It approves or rejects the plans the teams put forward, without running their day-to-day work."
+      "description": "It is the association’s <blue>executive and oversight body</blue>. It oversees PoliNetwork’s activities to uphold the values in its Statute, manages finances and institutional relations with external partners, and sets internal regulations. It approves or rejects the teams’ proposed plans without managing their day-to-day work."
     },
     "arbiters": {
       "title": "Arbitration Panel",
-      "description": "It is the <blue>internal oversight body</blue>, independent of the Board. It steps in when disputes arise between members or bodies of the association, or when elections are challenged, and ensures the Statute and regulations are respected when the Board’s own impartiality is at stake. It is elected by the General Assembly for the same two-year term as the Board."
+      "description": "It is the association’s <blue>internal oversight body</blue>, independent of the Board. It handles disputes between members or governing bodies and intervenes when elections are challenged. When the Board’s impartiality is at stake, the Panel checks that the Statute and regulations are followed. The General Assembly elects it for the same two-year term as the Board."
     },
     "teams": {
       "title": "The teams",
@@ -69,21 +69,21 @@
     },
     "members": {
       "title": "Members",
-      "description": "Members <blue>formally belong</blue> to the association. They vote in the Assembly, elect the Board and the Arbitration Panel and can stand for both bodies."
+      "description": "Members are <blue>formally admitted</blue> to the association. They vote in the General Assembly, elect the Board and Arbitration Panel, and can stand for election to either body."
     },
     "admins": {
       "title": "Admin network",
-      "description": "Admins are the <blue>groups’ moderation network</blue>, organised by degree programme and campus. Each area has a Head Admin who coordinates the admins and is the go-to person for trickier situations."
+      "description": "Admins form the <blue>network that moderates the groups</blue>, organised by degree programme and campus. Each area has a Lead Admin who coordinates the other admins and helps with more complicated cases."
     }
   },
   "legal": {
     "title": "Legal status",
-    "text": "Like every Third Sector organisation, PoliNetwork has a statute and regulations that set out how it works. They are public: you can read them whenever you like, along with the association’s other documents.",
+    "text": "Like other third sector organisations, PoliNetwork has a Statute and regulations that set out how it operates. They’re public, and you can read them alongside the association’s other documents.",
     "documents": "Our documents",
     "facts": {
       "aps": {
         "title": "Social promotion association",
-        "description": "PoliNetwork is incorporated as <blue>PoliNetwork APS</blue> (Associazione di Promozione Sociale), a Third Sector organisation."
+        "description": "<blue>PoliNetwork APS</blue> is a social promotion association (Associazione di Promozione Sociale), a type of Italian third sector organisation."
       },
       "seat": {
         "title": "Registered office",

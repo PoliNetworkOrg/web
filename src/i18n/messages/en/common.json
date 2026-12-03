@@ -16,7 +16,7 @@
     "goTo": "Go to slide {number}"
   },
   "contactCard": {
-    "label": "{title}: write to {email}"
+    "label": "{title}: email {email}"
   },
   "tabs": {
     "previous": "Previous tabs",

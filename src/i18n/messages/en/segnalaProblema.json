@@ -25,8 +25,8 @@
     },
     "description": {
       "label": "Describe what happens",
-      "placeholder": "Which page does it happen on? What were you doing and what did you expect? If you can, tell us your device and browser too.",
-      "help": "From 20 to 5000 characters. Don’t include passwords or other confidential data."
+      "placeholder": "Which page were you on? What were you doing, and what did you expect to happen? If you can, include your device and browser.",
+      "help": "Use 20 to 5,000 characters. Don’t include passwords or other confidential information."
     },
     "recipient": "Your message will be sent to <email>{address}</email>. Read the <privacy>privacy policy</privacy>.",
     "checkFields": "Check the highlighted fields and try again.",
@@ -35,11 +35,11 @@
   },
   "errors": {
     "emailInvalid": "Enter a valid email address.",
-    "subjectTooShort": "Write a subject of at least 5 characters.",
-    "subjectTooLong": "Use 120 characters at most.",
-    "subjectOneLine": "The subject must fit on a single line.",
+    "subjectTooShort": "Enter a subject with at least 5 characters.",
+    "subjectTooLong": "Use no more than 120 characters.",
+    "subjectOneLine": "Keep the subject on one line.",
     "descriptionTooShort": "Describe the problem in at least 20 characters.",
-    "descriptionTooLong": "Use 5000 characters at most.",
+    "descriptionTooLong": "Use no more than 5,000 characters.",
     "tooManyReports": "You’ve sent too many reports. Wait a few minutes and try again.",
     "sendFailed": "We couldn’t send your report. Your details are still here: try again shortly or write to {address}."
   }

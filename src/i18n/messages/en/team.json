@@ -5,14 +5,14 @@
   },
   "hero": {
     "title": "Our teams",
-    "description": "PoliNetwork runs on four distinct operational teams, each led by its own head of department."
+    "description": "Four teams keep PoliNetwork running, each with its own department head."
   },
   "closing": {
     "title": "Want to make a difference?",
-    "lead": "PoliNetwork’s doors are open to every student at Politecnico di Milano. Follow our socials so you don’t miss the official recruiting periods… but if you have talent and drive, don’t wait: we consider spontaneous applications all year round."
+    "lead": "PoliNetwork is open to all Politecnico di Milano students. Follow us on social media for official recruitment announcements. If you have the skills and motivation, feel free to apply at any time of year."
   },
   "join": "Join us",
-  "rolesLabel": "{team} specialisms",
+  "rolesLabel": "Areas of specialisation in {team}",
   "leadsLabel": "{team} leads",
   "application": {
     "subject": "PoliNetwork application",
@@ -25,7 +25,7 @@
     },
     "designMarketing": {
       "title": "Design & Marketing",
-      "description": "The Design & Marketing team builds PoliNetwork’s visual identity and communication, showcasing the association’s projects and making them recognisable both online and at events."
+      "description": "The Design & Marketing team develops PoliNetwork’s visual identity and shapes how we communicate. It showcases the association’s projects and makes them recognisable online and at events."
     },
     "hr": {
       "title": "HR Team",
@@ -33,7 +33,7 @@
     },
     "eventsPartnership": {
       "title": "Events & Partnership Team",
-      "description": "The Events & Partnership team organises PoliNetwork’s events and builds partnerships with companies, associations and organisations across the university world, creating valuable opportunities for the Politecnico community."
+      "description": "The Events & Partnership team organises PoliNetwork’s events and works with companies, associations and other organisations in higher education to create opportunities for the PoliMi community."
     }
   },
   "roles": {

@@ -1,22 +1,22 @@
 {
   "meta": {
-    "title": "Contacts",
-    "description": "Get in touch with PoliNetwork or find the group for your course at Politecnico di Milano."
+    "title": "Contact us",
+    "description": "Get in touch with PoliNetwork or find the group for your degree programme at Politecnico di Milano."
   },
   "hero": {
-    "title": "Contacts",
+    "title": "Contact us",
     "description": "Whatever your question, PoliNetwork is here to help."
   },
   "groups": {
-    "title": "Lots of questions about the Poli?<br></br>We’re here to help!",
-    "description": "The quickest way to get answers about exams, university red tape or life at Politecnico is to <highlight>join the group for your course</highlight>, on Telegram or WhatsApp, where the admins are around every day.",
+    "title": "Questions about life at PoliMi?<br></br>We’re here to help!",
+    "description": "For quick answers about exams, university procedures or life at PoliMi, <highlight>join your degree programme’s group</highlight> on Telegram or WhatsApp. The admins are there every day.",
     "cta": "Find your group",
     "photoAlt": "Group photo of the PoliNetwork community"
   },
   "collabora": {
     "title": "Want to build a project with us?",
     "description": "We’re always happy to <highlight>partner with companies or student associations</highlight> to bring PoliMi students worthwhile events and activities.",
-    "more": "Visit the dedicated page to find out how we can join forces!",
+    "more": "Visit our partnership page to find out what we can do together!",
     "cta": "Partner with us",
     "partners": {
       "associations": "Student associations",
@@ -25,7 +25,7 @@
   },
   "email": {
     "title": "Got a specific request?",
-    "description": "Below you’ll find who to write to for each kind of request: for anything else, <email>{address}</email>.",
+    "description": "Find the right contact for your request below. For anything else, email <email>{address}</email>.",
     "cards": {
       "it": {
         "title": "IT team",

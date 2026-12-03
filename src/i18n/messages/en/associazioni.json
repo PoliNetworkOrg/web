@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Associations",
-    "description": "Discover the student associations of Politecnico"
+    "description": "Discover the student associations at Politecnico di Milano"
   },
   "listLabel": "List of associations",
   "empty": "The associations aren't available right now. Please try again later."

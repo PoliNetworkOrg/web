@@ -5,16 +5,16 @@
   },
   "hero": {
     "title": "Guides",
-    "description": "A collection of guides written by members of the Network"
+    "description": "A collection of guides written by PoliNetwork members"
   },
   "cards": {
     "general": {
       "title": "General Guides",
-      "caption": "Useful information on student offices, services, enrolment and life at Politecnico.",
+      "caption": "Useful information about student administration offices, services, enrolment and life at PoliMi.",
       "cta": "Explore"
     },
     "course": {
-      "title": "Guides for your Programme",
+      "title": "Guides for your programme",
       "caption": "Study plans, exams and everything about your degree programme.",
       "cta": "Start"
     }
@@ -30,11 +30,11 @@
   "course": {
     "meta": {
       "title": "Guides for your programme",
-      "description": "Find the guides for your degree programme, starting from your School."
+      "description": "Find guides for your degree programme. Start by choosing your school."
     },
-    "caption": "Let's find your guide, starting from the basics!",
+    "caption": "Let’s find your guide. Start by choosing your school!",
     "schoolMeta": {
-      "description": "Find the guides of the {school}."
+      "description": "Find guides for students at the {school}."
     },
     "levelMeta": {
       "title": "{level} - {school}",

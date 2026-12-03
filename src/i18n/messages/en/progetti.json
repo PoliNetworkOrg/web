@@ -4,9 +4,9 @@
     "description": "Explore and contribute to student projects"
   },
   "news": {
-    "title": "New from the community",
-    "lead": "Keep up with the ideas Politecnico students have just shared.",
-    "empty": "Nothing new right now. Got an idea? <highlight>Propose it</highlight> below."
+    "title": "Latest from the community",
+    "lead": "See the latest ideas shared by Politecnico di Milano students.",
+    "empty": "Nothing new right now. Got an idea? <highlight>Share it with us</highlight> below."
   },
   "collection": {
     "title": "Explore the full collection of projects",
@@ -14,17 +14,17 @@
     "searchLabel": "Search for a project by name or description",
     "results": "{count, plural, one {# project found} other {# projects found}}",
     "noMatch": "No project matches “{query}”.",
-    "empty": "The collection is empty for now: <highlight>propose the first project</highlight> below."
+    "empty": "There are no projects here yet. <highlight>Suggest the first one</highlight> below."
   },
   "upload": {
     "title": "Got an idea?",
-    "lead": "Propose a new project or an improvement to the site: the PoliNetwork team will help you build it and, if it's <highlight>open source, useful to the community and non-profit</highlight>, publish it here.",
-    "contacts": "Contacts"
+    "lead": "Suggest a new project or a website improvement. The PoliNetwork team will help you build it and publish it here if it’s <highlight>open source, useful to the community and not run for profit</highlight>.",
+    "contacts": "Contact us"
   },
   "deprecated": {
-    "title": "Deprecated projects",
-    "lead": "Here we collect the projects that are no longer updated or active. You can help bring them back to life, improve them or use them as a starting point for new ideas.",
-    "empty": "No deprecated projects right now."
+    "title": "Inactive projects",
+    "lead": "Here you’ll find projects that are no longer active or updated. You can help revive them, improve them or use them as a starting point for new ideas.",
+    "empty": "There are no inactive projects at the moment."
   },
   "list": {
     "showLess": "Show less",
@@ -76,7 +76,7 @@
     "notFound": "Project not found",
     "allProjects": "All projects",
     "categories": {
-      "news": "New from the community",
+      "news": "New community project",
       "general": "Community project",
       "deprecated": "No longer maintained"
     },
@@ -86,7 +86,7 @@
       "leadOne": "Open the project and follow the instructions to get started."
     },
     "more": {
-      "title": "Discover the other projects",
+      "title": "Explore more projects",
       "lead": "Tools and apps made by Politecnico students, for Politecnico students."
     }
   }

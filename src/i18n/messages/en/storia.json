@@ -10,24 +10,24 @@
   "today": "Today",
   "origin": {
     "title": "A simple question, a big idea",
-    "start": "It all began in 2016, when a future student was looking for a place to get in touch with their classmates and find answers to their first questions about university life.",
+    "start": "It all began in 2016, when an incoming student was looking for somewhere to meet their future classmates and get answers to their first questions about university life.",
     "growth": "That need gave rise to a shared project, which over time grew into a <accent>far-reaching network built by students, for students</accent>."
   },
   "firstQuestion": {
     "messages": {
-      "question": "Hi! Does anyone know where I can find the others on my course?",
+      "question": "Hi! Does anyone know where I can find other students on my programme?",
       "notYet": "There’s no place like that yet…",
       "letsCreate": "Then let’s make one ourselves!"
     },
-    "born": "2016 · The first group is born"
+    "born": "2016 · The first group starts"
   },
   "timeline": {
     "title": "Our journey",
     "lead": "From a simple group to a network built by students, for students.",
     "milestones": {
-      "firstGroup": "The first group is born to meet a simple need: finding information and talking to coursemates.",
-      "groupsMultiply": "Groups multiply on Telegram and WhatsApp, and we start covering every degree programme.",
-      "association": "PoliNetwork becomes an APS-ETS, with an elected Board and an even more democratic structure.",
+      "firstGroup": "The first group starts with a simple purpose: to help students find information and talk to others on their programme.",
+      "groupsMultiply": "More groups spring up on Telegram and WhatsApp, and we start covering every degree programme.",
+      "association": "PoliNetwork becomes a social promotion association (APS) in Italy’s third sector, with an elected Board and an even more democratic structure.",
       "today": "Over 200 volunteer admins and a community that supports thousands of Politecnico di Milano students every day."
     }
   },
@@ -36,11 +36,11 @@
     "network": {
       "title": "Building the network",
       "subtitle": "From the first group to a network for every programme.",
-      "description": "The first group becomes the base for creating more. The first admins and volunteers arrive, and the model is tested on Computer Science, with groups split by class section. The test works and, from the following December, the structure is extended to every programme, on Telegram and WhatsApp, months before lectures begin.",
+      "description": "We use the first group as a model for others. The first admins and volunteers join, and we test the model with Computer Science students, setting up a separate group for each class section. The trial works. From the following December, months before lectures begin, we roll it out to every programme on Telegram and WhatsApp.",
       "steps": {
         "firstGroup": "The first group",
         "firstAdmins": "The first admins and volunteers",
-        "trial": "Trial on Computer Science",
+        "trial": "Trial with Computer Science students",
         "allCourses": "Every programme"
       }
     },
@@ -57,24 +57,24 @@
     "council": {
       "title": "The Admin Council",
       "subtitle": "From five people to a representative structure.",
-      "description": "At first, five people coordinate the network. After about a year the Admin Council is born, with one representative for each programme and two guarantors. Over time the Council changes four times: the structure stays, the people pass on the baton. This is also where the first roles dedicated to IT, communication, events and people management appear.",
+      "description": "At first, five people coordinate the network. After about a year, the Admin Council is set up with one representative from each programme and two people responsible for oversight. The Council’s membership changes four times, but the structure stays in place. The Council also creates the first dedicated roles in IT, communications, events and people management.",
       "steps": {
         "people": "people",
         "representatives": "representatives",
-        "compositions": "line-ups"
+        "compositions": "successive groups of members"
       }
     },
     "teams": {
       "title": "From departments to teams",
       "subtitle": "From people doing everything to people working together.",
-      "description": "As we grow, the first departments appear: IT, HR, events, internal management, social media and marketing. More structured processes arrive, along with recruiting and new events. The network passes 200 active admins, and the departments become the basis of today’s teams.",
+      "description": "As we grow, we set up our first departments: IT, HR, events, internal management, social media and marketing. We introduce more formal processes, start recruiting and organise new events. The network grows to more than 200 active admins, and the departments become the basis for today’s teams.",
       "before": {
         "title": "The first departments",
         "items": {
           "events": "Events",
           "hr": "HR",
           "it": "IT",
-          "social": "Social",
+          "social": "Social media",
           "management": "Management"
         }
       },
@@ -91,12 +91,12 @@
     "association": {
       "title": "2022: the association",
       "subtitle": "The network becomes an association.",
-      "description": "After about a year of work on the Statute, PoliNetwork APS is founded in July 2022 and entered in the RUNTS as a Third Sector organisation. The Admin Council gives way to the Board, the Arbitration Panel is created, and the rules that used to depend on people become part of the structure.",
+      "description": "After about a year of work on its Statute, PoliNetwork APS is founded in July 2022 and registered as a third sector organisation in Italy’s national register (RUNTS). The Board replaces the Admin Council, an Arbitration Panel is set up, and the rules that used to depend on individuals become part of the association’s structure.",
       "before": {
         "title": "Before",
         "items": {
           "adminCouncil": "Admin Council",
-          "guarantors": "Guarantors",
+          "guarantors": "Oversight representatives",
           "coordination": "Coordination"
         }
       },
@@ -110,9 +110,9 @@
       }
     },
     "register": {
-      "title": "The register, still",
-      "subtitle": "A goal that remains open.",
-      "description": "PoliNetwork is an APS-ETS entered in the RUNTS, but it is not yet on the Politecnico’s register of student associations: the University’s regulations don’t provide for the legal form we chose. It is a goal still to be reached.",
+      "title": "Still seeking a place on the student association register",
+      "subtitle": "An ambition we’re still working towards.",
+      "description": "PoliNetwork is a social promotion association (APS) listed in Italy’s national register of third sector organisations (RUNTS). We are still working towards a place on PoliMi’s student association register. The university’s rules do not provide for the legal form we chose.",
       "reached": "Achieved",
       "notReached": "Not achieved yet",
       "items": {
@@ -122,10 +122,10 @@
         },
         "runts": {
           "title": "RUNTS",
-          "status": "Registered as an ETS"
+          "status": "Registered as a third sector organisation"
         },
         "albo": {
-          "title": "PoliMi register",
+          "title": "PoliMi student association register",
           "status": "Not reached yet"
         }
       }
@@ -135,27 +135,27 @@
     "title": "Every term, a new chapter",
     "current": {
       "title": "The Board",
-      "election": "It is elected <accent>every two years</accent> by the General Assembly, from among the association’s members."
+      "election": "The General Assembly elects the Board <accent>every two years</accent> from among the association’s members."
     },
     "focus": {
-      "board3": "It focuses on strengthening the structure, evolving our services and developing new projects for the community.",
-      "board4": "It focuses on continuing to restructure the association, growing the number of members and developing new partnerships."
+      "board3": "Its priorities are strengthening the organisation, improving its services and developing new projects for the community.",
+      "board4": "Its priorities are continuing to restructure the association, increasing membership and developing new partnerships."
     }
   },
   "people": {
-    "title": "Who made the network grow",
-    "lead": "Everyone who has held a role in PoliNetwork, from 2016 to today. Each list follows the order of the terms: whoever is in office today always comes last.",
+    "title": "The people who helped the network grow",
+    "lead": "Everyone who has held a role at PoliNetwork since 2016. Each list is ordered by term of office, with current role holders listed last.",
     "sections": {
       "founders": "The founders",
-      "guarantors": "The Admin Council’s guarantors, 2016–2022",
+      "guarantors": "The Admin Council’s oversight representatives, 2016–2022",
       "arbiters": "The Arbitration Panel, since 2023",
       "areas": "From delegated roles to teams, since 2016",
-      "courseAdmins": "The programmes’ head admins, 2016–2023"
+      "courseAdmins": "Lead Admins for each programme, 2016–2023"
     },
     "areas": {
       "formerly": "Formerly: {names}",
       "then": "{previous}, then {next}",
-      "ended": "Area closed"
+      "ended": "Area no longer active"
     },
     "schools": {
       "ingegneria": "Engineering",
@@ -171,11 +171,11 @@
     "featured": {
       "rankings": {
         "title": "Rankings",
-        "description": "To look up the rankings of previous years."
+        "description": "Look up admissions rankings from previous years."
       },
       "tol": {
         "title": "TOL",
-        "description": "To practise with TOL tests and simulations."
+        "description": "Practise for the TOL with sample questions and mock tests."
       },
       "poliAule": {
         "title": "PoliAule",
@@ -183,7 +183,7 @@
       },
       "webeepSync": {
         "title": "WeBeep Sync",
-        "description": "To make course files easier to get to."
+        "description": "Access course files more easily."
       }
     }
   },

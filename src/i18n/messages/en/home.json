@@ -1,33 +1,33 @@
 {
   "hero": {
-    "title": "Find groups, resources and support among Polimi students",
+    "title": "Find groups, resources and support from fellow PoliMi students",
     "moreGroups": "More groups"
   },
   "search": {
-    "placeholder": "Course, School, Interests...",
+    "placeholder": "Programme, school, interests…",
     "noResults": "No groups found",
     "unavailable": "Search isn't available right now. Try again shortly."
   },
   "materials": {
     "title": "Materials",
-    "description": "The largest study archive made by students for students of Politecnico di Milano. Search thousands of notes, lecture handouts, past exams and much more. Upload your files to help the community grow and find everything you need, organised by degree programme.",
-    "descriptionShort": "The largest study archive by Politecnico students. Find notes, handouts and past exams, or upload your files to help the community grow.",
+    "description": "The largest study materials archive built by and for students at Politecnico di Milano. Search thousands of notes, handouts, past exam papers and more, organised by degree programme. Upload your own files to help the community grow.",
+    "descriptionShort": "The largest study materials archive built by PoliMi students. Find notes, handouts and past exam papers, or upload your own files to help the community grow.",
     "cta": "Learn more",
     "cards": {
       "upload": {
         "title": "Upload",
-        "description": "Got notes, handouts or past exams you want to share? Upload them here! Your contribution helps thousands of fellow students with up-to-date material!"
+        "description": "Have notes, handouts or past exam papers to share? Upload them here! Your contribution helps thousands of fellow students find up-to-date materials."
       },
       "browse": {
         "title": "Browse",
-        "description": "Find what you need for your next exam: handouts, past exams and notes, sorted by degree programme and shared by students like you."
+        "description": "Find what you need for your next exam. Browse handouts, past exam papers and notes shared by fellow students and organised by degree programme."
       }
     }
   },
   "projects": {
     "title": "Projects",
     "description": "Projects and tools built by our community. Here you'll find initiatives started by Politecnico students to make university life easier and drive innovation. Have an idea or a project? Pitch it! You can find collaborators, get support from our team and bring your solution to life.",
-    "descriptionShort": "Projects and tools born in the Politecnico community to make university life easier and drive innovation. Have an idea? Pitch it, find collaborators and make it happen.",
+    "descriptionShort": "Projects and tools built by the PoliMi community to make university life easier and encourage innovation. Have an idea? Pitch it, find collaborators and make it happen.",
     "cta": "Explore the collection"
   },
   "aboutUs": {

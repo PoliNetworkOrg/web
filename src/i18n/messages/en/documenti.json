@@ -23,7 +23,7 @@
       "width": "Fit to width",
       "height": "Fit to page",
       "short": {
-        "actual": "Actual",
+        "actual": "Actual size",
         "width": "Width",
         "height": "Whole page"
       }
@@ -39,7 +39,7 @@
       "label": "Search the document",
       "searching": "Searching…",
       "error": "The document couldn't be searched. Please try again.",
-      "results": "{current} of {total, plural, one {# page} other {# pages}} with results",
+      "results": "Matching page {current} of {total}",
       "none": "No results. Scanned PDFs may not contain searchable text.",
       "previous": "Previous result",
       "next": "Next result"
