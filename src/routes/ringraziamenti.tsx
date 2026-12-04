@@ -50,9 +50,7 @@ const photoShapes: PhotoShapesLayout = {
 }
 
 type Acknowledgements = ApiOutput["web"]["acknowledgements"]["getAll"]
-/** The English title and detail are read loosely: the backend SDK in use may predate them. */
-type Credit = Acknowledgements["projects"][number] & { detailEn?: string | null }
-type Group = Acknowledgements["website"][number] & { titleEn?: string }
+type Credit = Acknowledgements["projects"][number]
 
 /** The backend's role group icons, drawn as in the Figma frames. */
 const groupIcons = {
@@ -68,8 +66,8 @@ function CreditList({ credits, className }: { credits: readonly Credit[]; classN
   const locale = useLocale()
   return (
     <ul className={cn("grid list-disc gap-x-6 gap-y-4 pl-4", className)}>
-      {credits.map(({ id, name, ...credit }) => {
-        const detail = inLocale(credit.detail, credit.detailEn, locale)
+      {credits.map(({ id, name, detail: detailIt, detailEn }) => {
+        const detail = inLocale(detailIt, detailEn, locale)
         return (
           <li key={id} className="min-w-0 pl-0.5 marker:text-blue-secondary dark:marker:text-sky-300">
             <span className="typo-title-medium wrap-break-word block">{name}</span>
@@ -88,7 +86,7 @@ function AcknowledgementsPage() {
   const locale = useLocale()
   const acknowledgements = Route.useLoaderData()
   // A group or a section without people is not shown.
-  const websiteGroups: Group[] = acknowledgements.website.filter((group) => group.entries.length > 0)
+  const websiteGroups = acknowledgements.website.filter((group) => group.entries.length > 0)
   const projectCredits = acknowledgements.projects
 
   return (

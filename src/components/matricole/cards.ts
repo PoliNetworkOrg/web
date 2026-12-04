@@ -37,11 +37,8 @@ const icons: Record<FreshmanCard["icon"], IconType> = {
   home: FiHome,
 }
 
-/** A card in `locale`. The English texts are read loosely: the backend SDK in use may predate them. */
-export function freshmanCardProps(
-  card: FreshmanCard & { titleEn?: string; descriptionEn?: string },
-  locale: Locale
-): CardIconProps {
+/** A card in `locale`: its English texts, else the Italian ones while they are not translated. */
+export function freshmanCardProps(card: FreshmanCard, locale: Locale): CardIconProps {
   return {
     title: inLocale(card.title, card.titleEn, locale),
     description: inLocale(card.description, card.descriptionEn, locale),

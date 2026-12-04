@@ -15,7 +15,11 @@ export function localized<Field extends string>(record: Localized<Field>, field:
  * The same choice for a text whose Italian field has no suffix (`title` with `titleEn`): the English one in English,
  * else the Italian one.
  */
-export function inLocale(italian: string | null | undefined, english: string | null | undefined, locale: Locale) {
+export function inLocale(
+  italian: string | null | undefined,
+  english: string | null | undefined,
+  locale: Locale
+): string {
   if (locale === "it") return italian ?? ""
   return english || (italian ?? "")
 }
