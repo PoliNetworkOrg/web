@@ -132,13 +132,17 @@ const RecaptureContext = createContext<() => void>(() => {})
  */
 export const useGlassRecapture = () => useContext(RecaptureContext)
 
-/** Captures the page for the 3D glass, again on every navigation: the page under the header is a new one */
+/**
+ * Captures the page for the 3D glass, again on every navigation (the page under the header is a new one) and when the
+ * theme changes: the capture keeps the colors it was taken with.
+ */
 export function GlassRoot({ children }: { children: ReactNode }) {
   const pathname = useRoutePathname()
+  const { resolvedTheme } = useTheme()
   const [settled, setSettled] = useState(0)
   return (
     <RecaptureContext value={() => setSettled((count) => count + 1)}>
-      <GlassProvider deps={[pathname, settled]}>{children}</GlassProvider>
+      <GlassProvider deps={[pathname, settled, resolvedTheme]}>{children}</GlassProvider>
     </RecaptureContext>
   )
 }

@@ -1,5 +1,5 @@
 import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router"
-import { type ReactNode, useEffect } from "react"
+import { type ReactNode, useEffect, useState } from "react"
 import dmSans from "@/assets/fonts/dm-sans-latin.woff2?url"
 import poppins from "@/assets/fonts/poppins-400-latin.woff2?url"
 import redHatText from "@/assets/fonts/red-hat-text-latin.woff2?url"
@@ -121,7 +121,8 @@ function PageTransition({ children }: { children: ReactNode }) {
  * elements inside it (the groups report button), and would shift the page while the router scrolls to a `#hash` target.
  */
 function FadeIn({ children }: { children: ReactNode }) {
-  const animate = session.navigated
+  // Read once: the first page must not start fading in when it renders again
+  const [fading, setFading] = useState(() => session.navigated)
   const recaptureGlass = useGlassRecapture()
   useEffect(() => {
     session.navigated = true
@@ -129,10 +130,15 @@ function FadeIn({ children }: { children: ReactNode }) {
 
   return (
     <div
-      // The 3D glass captured the page as it started to fade in, still transparent
-      onAnimationEnd={animate ? (event) => event.target === event.currentTarget && recaptureGlass() : undefined}
+      // The 3D glass captured the page as it started to fade in, still transparent. The class is dropped with the
+      // recapture: the capture copies it, and its animation would start over from opacity 0
+      onAnimationEnd={(event) => {
+        if (!fading || event.target !== event.currentTarget) return
+        setFading(false)
+        recaptureGlass()
+      }}
       className={
-        animate
+        fading
           ? "flex w-full flex-col items-center [--fade-duration:0.5s] motion-safe:animate-fade-in"
           : "flex w-full flex-col items-center"
       }
