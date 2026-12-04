@@ -1,33 +1,33 @@
 import assert from "node:assert/strict"
 import test from "node:test"
 
-import { getProjectResources } from "../src/components/projects/resources.ts"
+import { getProjectResources, resourceTitle } from "../src/components/projects/resources.ts"
 
 const project = { id: 1, title: "PoliAule", link: null }
 
 test("a project's page shows its resources from the backend, in their order", () => {
   const resources = [
-    { id: 7, kind: "android", url: "https://play.google.com/store/apps/details?id=org.polinetwork.aule" },
-    { id: 3, kind: "telegram", url: "https://t.me/PoliAuleBot" },
+    { id: 7, kind: "android", labelIt: null, labelEn: null, url: "https://play.google.com/store/apps/details?id=org.polinetwork.aule" },
+    { id: 3, kind: "telegram", labelIt: null, labelEn: null, url: "https://t.me/PoliAuleBot" },
   ]
-  assert.deepEqual(getProjectResources({ ...project, link: "https://aule.polinetwork.org", resources }), [
-    { key: "7", kind: "android", href: "https://play.google.com/store/apps/details?id=org.polinetwork.aule" },
-    { key: "3", kind: "telegram", href: "https://t.me/PoliAuleBot" },
+  assert.deepEqual(getProjectResources({ ...project, link: "https://aule.polinetwork.org", resources }, "it"), [
+    { key: "7", kind: "android", label: null, href: "https://play.google.com/store/apps/details?id=org.polinetwork.aule" },
+    { key: "3", kind: "telegram", label: null, href: "https://t.me/PoliAuleBot" },
   ])
 })
 
-test("each resource keeps its own key and an absolute address", () => {
+test("each resource keeps its own key, its label in English (else the Italian one) and an absolute address", () => {
   const resources = [
-    { id: 1, kind: "windows", url: "https://example.org/setup.exe" },
-    { id: 2, kind: "windows", url: "https://example.org/setup.exe" },
-    { id: 3, kind: "linux", url: "https:downloads.example.org/app" },
-    { id: 4, kind: "web", url: "HTTPS://Example.org" },
+    { id: 1, kind: "windows", labelIt: "x64", labelEn: null, url: "https://example.org/setup.exe" },
+    { id: 2, kind: "windows", labelIt: "ARM64, nuovi portatili", labelEn: "ARM64, newer laptops", url: "https://example.org/setup.exe" },
+    { id: 3, kind: "linux", labelIt: null, labelEn: null, url: "https:downloads.example.org/app" },
+    { id: 4, kind: "web", labelIt: null, labelEn: null, url: "HTTPS://Example.org" },
   ]
-  assert.deepEqual(getProjectResources({ ...project, resources }), [
-    { key: "1", kind: "windows", href: "https://example.org/setup.exe" },
-    { key: "2", kind: "windows", href: "https://example.org/setup.exe" },
-    { key: "3", kind: "linux", href: "https://downloads.example.org/app" },
-    { key: "4", kind: "web", href: "https://example.org/" },
+  assert.deepEqual(getProjectResources({ ...project, resources }, "en"), [
+    { key: "1", kind: "windows", label: "x64", href: "https://example.org/setup.exe" },
+    { key: "2", kind: "windows", label: "ARM64, newer laptops", href: "https://example.org/setup.exe" },
+    { key: "3", kind: "linux", label: null, href: "https://downloads.example.org/app" },
+    { key: "4", kind: "web", label: null, href: "https://example.org/" },
   ])
 })
 
@@ -39,9 +39,22 @@ test("without resources, the project's link stands in, classified by its host", 
     ["https://aule.polinetwork.org", "web"],
   ]
   for (const [link, kind] of cases) {
-    const expected = [{ key: "link", kind, href: link }]
-    assert.deepEqual(getProjectResources({ ...project, link, resources: [] }), expected, link)
-    assert.deepEqual(getProjectResources({ ...project, link }), expected, `${link} from the list`)
+    const expected = [{ key: "link", kind, label: null, href: link }]
+    assert.deepEqual(getProjectResources({ ...project, link, resources: [] }, "it"), expected, link)
+    assert.deepEqual(getProjectResources({ ...project, link }, "it"), expected, `${link} from the list`)
   }
-  assert.deepEqual(getProjectResources({ ...project, resources: [] }), [])
+  assert.deepEqual(getProjectResources({ ...project, resources: [] }, "it"), [])
+})
+
+test("two downloads for the same platform are told apart by their labels", () => {
+  const resource = (label) => ({ key: "1", kind: "windows", label, href: "https://example.org/setup.exe" })
+  assert.equal(resourceTitle("Windows", resource("ARM64")), "Windows · ARM64")
+  assert.equal(resourceTitle("Windows", resource(null)), "Windows")
+})
+
+test("the Italian page shows the Italian label", () => {
+  const resources = [
+    { id: 1, kind: "windows", labelIt: "ARM64, nuovi portatili", labelEn: "ARM64, newer laptops", url: "https://example.org/a.exe" },
+  ]
+  assert.equal(getProjectResources({ ...project, resources }, "it")[0].label, "ARM64, nuovi portatili")
 })

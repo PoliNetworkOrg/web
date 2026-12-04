@@ -7,7 +7,7 @@ import { Image } from "@/components/image"
 import { ClosingCta } from "@/components/layout/closing-cta"
 import { CONTAINER, PAGE_HERO, PAGE_MAIN, SECTION_LEAD, SECTION_STACK, SECTION_TITLE } from "@/components/layout/page"
 import { Link } from "@/components/link"
-import { getProjectResources, resourceIcons } from "@/components/projects/resources"
+import { getProjectResources, resourceIcons, resourceTitle } from "@/components/projects/resources"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardTitle } from "@/components/ui/card"
 import { translate } from "@/i18n"
@@ -38,7 +38,7 @@ function ProjectPage() {
   const project = Route.useLoaderData()
   const t = useTranslations("progetti")
   const locale = useLocale()
-  const resources = getProjectResources(project)
+  const resources = getProjectResources(project, locale)
 
   return (
     <main className={PAGE_MAIN}>
@@ -108,7 +108,7 @@ function ProjectPage() {
                       <GradientIcon icon={Icon} className="size-10 shrink-0" />
                       <div className="flex min-w-0 flex-col gap-2">
                         <CardTitle className="typo-headline-small text-balance">
-                          {t(`resources.${resource.kind}.title`)}
+                          {resourceTitle(t(`resources.${resource.kind}.title`), resource)}
                         </CardTitle>
                         <CardContent className="typo-body-large text-pretty">
                           {t(`resources.${resource.kind}.description`)}
@@ -125,7 +125,9 @@ function ProjectPage() {
                         target={external ? "_blank" : undefined}
                         rel={external ? "noopener noreferrer" : undefined}
                       >
-                        {t(`resources.${resource.kind}.cta`)}
+                        {resource.label
+                          ? `${t(`resources.${resource.kind}.cta`)} (${resource.label})`
+                          : t(`resources.${resource.kind}.cta`)}
                         <FiArrowUpRight aria-hidden />
                       </a>
                     </Button>
