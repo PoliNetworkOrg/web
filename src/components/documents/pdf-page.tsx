@@ -62,7 +62,7 @@ export const PdfPage = memo(function PdfPage({
     >
       {/* Its size is set, so what is drawn inside never lays out or repaints anything outside it */}
       <div
-        className="relative h-fit overflow-hidden rounded-md bg-white shadow-sm contain-strict"
+        className="relative h-fit overflow-hidden rounded-[calc(var(--pdf-control-radius)-8px)] bg-white shadow-sm contain-strict"
         style={{ width, height, left: shift || undefined }}
       >
         {previous !== null && (
