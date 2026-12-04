@@ -77,7 +77,17 @@
       "standLavagna": "The PoliNetwork staff at the stand with the sticky-note board",
       "assembleaRelazione": "A staff member presenting their team’s work",
       "welcomeCornice": "Three students posing in PoliNetwork’s “You are connected” frame",
-      "assembleaPubblico": "PoliNetwork’s members following the assembly"
+      "assembleaPubblico": "PoliNetwork’s members following the assembly",
+      "assembleaProgetto": "A board member presenting a project at the assembly",
+      "assembleaMicrofono": "A member speaking into the microphone at the assembly",
+      "assembleaApp": "The free classrooms app presented at the assembly",
+      "assembleaApplausi": "Members applauding a speech at the assembly",
+      "openDayStaff": "The PoliNetwork staff in front of the Politecnico di Milano",
+      "festivalTechLab": "The Tech Lab stand at the Festival Universitario 2026",
+      "apematricoleChiacchiere": "Students chatting at ApeMatricole",
+      "apematricoleCoppie": "A pairing game under the PoliNetwork sign at ApeMatricole",
+      "riunioneProposte": "PoliNetwork’s board presenting proposals to the members",
+      "riunioneDirettivo": "PoliNetwork’s board posing after the assembly"
     }
   },
   "contact": {

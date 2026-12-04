@@ -2,10 +2,17 @@ import { FiUser, FiUserCheck, FiUsers } from "react-icons/fi"
 import telegram from "@/assets/icons/telegram-gradient.svg?img"
 import ale from "@/assets/images/storia/ale-he.jpg?img"
 import alessandro from "@/assets/images/storia/alessandro-gabbini.jpg?img"
+import aurora from "@/assets/images/storia/aurora-mali.jpg?img"
+import bianca from "@/assets/images/storia/bianca-ianosel.jpg?img"
 import elia from "@/assets/images/storia/elia-falzoni.jpg?img"
+import eliana from "@/assets/images/storia/eliana-bacila.jpg?img"
 import elisabeta from "@/assets/images/storia/elisabeta-hoxhaj.jpg?img"
 import gabriele from "@/assets/images/storia/gabriele-vigano.jpg?img"
 import lorenzo from "@/assets/images/storia/lorenzo-corallo.jpg?img"
+import lorenzo2026 from "@/assets/images/storia/lorenzo-corallo-2026.jpg?img"
+import matteo from "@/assets/images/storia/matteo-zenti.jpg?img"
+import raffaeleAndolina from "@/assets/images/storia/raffaele-andolina.jpg?img"
+import raffaeleViglione from "@/assets/images/storia/raffaele-viglione.jpg?img"
 import tommaso from "@/assets/images/storia/tommaso-morganti.jpg?img"
 import type { StaticImage } from "@/components/image"
 import type { Messages } from "@/i18n/messages"
@@ -36,23 +43,58 @@ export type BoardMember = {
   linkedin?: string
 }
 
-// The Direttivo 4, in office from December 2026. Only Lorenzo Corallo has a portrait yet (from the previous board): the
-// others show their initials until theirs arrive. Each portrait links to linkedin.com/in/name-surname; when someone's
-// profile has another address, use theirs
+/** How the Direttivo 4's portraits, all cut at 2:3 around the face, sit in the card */
+const BOARD4_CROP = "-top-[8%] left-0 h-[127.43%] w-full"
+
+// The Direttivo 4, in office from December 2026, photographed at the assembly that elected it. Each portrait links to
+// the member's LinkedIn profile
 export const boardMembers: BoardMember[] = [
-  { name: "Matteo Zenti", role: "president" },
+  {
+    name: "Matteo Zenti",
+    role: "president",
+    image: matteo,
+    crop: BOARD4_CROP,
+    linkedin: "https://www.linkedin.com/in/matteo-zenti-926551383/",
+  },
   {
     name: "Lorenzo Corallo",
     role: "vicePresident",
-    image: lorenzo,
-    crop: "-top-[8.82%] left-[-0.03%] h-[127.91%] w-full",
+    image: lorenzo2026,
+    crop: BOARD4_CROP,
     linkedin: "https://www.linkedin.com/in/lorenzocorallo/",
   },
-  { name: "Bianca Ianosel", role: "secretary" },
-  { name: "Aurora Mali", role: "treasurer" },
-  { name: "Raffaele Viglione" },
-  { name: "Raffaele Andolina" },
-  { name: "Eliana Bacila" },
+  {
+    name: "Bianca Ianosel",
+    role: "secretary",
+    image: bianca,
+    crop: BOARD4_CROP,
+    linkedin: "https://www.linkedin.com/in/bianca-roberta-ianosel/",
+  },
+  {
+    name: "Aurora Mali",
+    role: "treasurer",
+    image: aurora,
+    crop: BOARD4_CROP,
+    linkedin: "https://www.linkedin.com/in/aurora-mali-616224424/",
+  },
+  {
+    name: "Raffaele Viglione",
+    image: raffaeleViglione,
+    crop: BOARD4_CROP,
+    linkedin: "https://www.linkedin.com/in/raffaele-viglione/",
+  },
+  {
+    name: "Raffaele Andolina",
+    image: raffaeleAndolina,
+    crop: BOARD4_CROP,
+    linkedin: "https://www.linkedin.com/in/raffaele-tiziano-andolina/",
+  },
+  {
+    name: "Eliana Bacila",
+    image: eliana,
+    crop: BOARD4_CROP,
+    linkedin: "https://www.linkedin.com/in/eliana-bacila-315368368/",
+  },
 ]
 
 /** The Direttivo 3's portraits (2024 – 2026): its tab in Storia keeps them, as it showed them while in office */
