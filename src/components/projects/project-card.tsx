@@ -15,7 +15,8 @@ import {
 /**
  * A project in the lists: opens the project page, and names the first way to use or get it, when it has one, or the
  * platform when it downloads for several systems of it (`projectSummary`).
- * `hideLogo` leaves out the project's own logo only, keeping the way to use it and the arrow.
+ * The way to use it always has its icon (a monitor for desktop, a globe for the web…). `hideIcons` leaves out the
+ * project's own logo and the arrow, `hideLogo` the logo only.
  */
 export function ProjectCard({
   project,
@@ -30,9 +31,7 @@ export function ProjectCard({
   const locale = useLocale()
   const summary = projectSummary(getProjectResources(project, locale))
   const Icon =
-    !hideIcons &&
-    summary &&
-    ("platform" in summary ? platformIcons[summary.platform] : resourceIcons[summary.resource.kind])
+    summary && ("platform" in summary ? platformIcons[summary.platform] : resourceIcons[summary.resource.kind])
 
   return (
     <CardCaption
