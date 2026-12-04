@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Materials",
-    "description": "Notes, handouts and past exam papers shared by students, organised by degree programme. Pick your programme to open its archive on GitLab."
+    "description": "Notes and past exams shared by students. Pick your programme to open its archive."
   },
   "listLabel": "Materials archives by degree programme",
   "courses": {

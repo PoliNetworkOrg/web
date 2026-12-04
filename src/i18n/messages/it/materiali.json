@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Materiali",
-    "description": "Appunti, dispense e temi d’esame condivisi dagli studenti, divisi per corso di studi. Scegli il tuo corso per aprirne l’archivio su GitLab."
+    "description": "Appunti e temi d’esame condivisi dagli studenti. Scegli il tuo corso per aprirne l’archivio."
   },
   "listLabel": "Archivi dei materiali per corso di studi",
   "courses": {
