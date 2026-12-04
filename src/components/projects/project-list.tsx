@@ -36,7 +36,7 @@ export function ProjectList({
         <ul id={gridId} className="grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,16rem),1fr))] gap-6">
           {visible.map((project) => (
             <li key={project.id} className="min-w-0">
-              <ProjectCard project={project} />
+              <ProjectCard project={project} hideIcons />
             </li>
           ))}
         </ul>
@@ -58,7 +58,7 @@ export function ProjectList({
       <PeekCarousel
         items={projects}
         getKey={(project) => project.id}
-        render={(project) => <ProjectCard project={project} />}
+        render={(project) => <ProjectCard project={project} hideIcons />}
         className="md:hidden"
       />
     </>
