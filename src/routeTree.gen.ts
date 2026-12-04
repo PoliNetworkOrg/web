@@ -24,6 +24,7 @@ import { Route as NoiRouteImport } from './routes/noi'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RingraziamentiRouteImport } from './routes/ringraziamenti'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as RulesRouteImport } from './routes/rules'
 import { Route as SegnalaProblemaRouteImport } from './routes/segnala-problema'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StoriaRouteImport } from './routes/storia'
@@ -125,6 +126,11 @@ const RingraziamentiRoute = RingraziamentiRouteImport.update({
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
   id: '/robots.txt',
   path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RulesRoute = RulesRouteImport.update({
+  id: '/rules',
+  path: '/rules',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SegnalaProblemaRoute = SegnalaProblemaRouteImport.update({
@@ -284,6 +290,7 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/ringraziamenti': typeof RingraziamentiRoute
   '/robots.txt': typeof RobotsDottxtRoute
+  '/rules': typeof RulesRoute
   '/segnala-problema': typeof SegnalaProblemaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/storia': typeof StoriaRoute
@@ -325,6 +332,7 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/ringraziamenti': typeof RingraziamentiRoute
   '/robots.txt': typeof RobotsDottxtRoute
+  '/rules': typeof RulesRoute
   '/segnala-problema': typeof SegnalaProblemaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/storia': typeof StoriaRoute
@@ -368,6 +376,7 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/ringraziamenti': typeof RingraziamentiRoute
   '/robots.txt': typeof RobotsDottxtRoute
+  '/rules': typeof RulesRoute
   '/segnala-problema': typeof SegnalaProblemaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/storia': typeof StoriaRoute
@@ -414,6 +423,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/ringraziamenti'
     | '/robots.txt'
+    | '/rules'
     | '/segnala-problema'
     | '/sitemap.xml'
     | '/storia'
@@ -455,6 +465,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/ringraziamenti'
     | '/robots.txt'
+    | '/rules'
     | '/segnala-problema'
     | '/sitemap.xml'
     | '/storia'
@@ -497,6 +508,7 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/ringraziamenti'
     | '/robots.txt'
+    | '/rules'
     | '/segnala-problema'
     | '/sitemap.xml'
     | '/storia'
@@ -542,6 +554,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   RingraziamentiRoute: typeof RingraziamentiRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
+  RulesRoute: typeof RulesRoute
   SegnalaProblemaRoute: typeof SegnalaProblemaRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StoriaRoute: typeof StoriaRoute
@@ -659,6 +672,13 @@ declare module '@tanstack/react-router' {
       path: '/robots.txt'
       fullPath: '/robots.txt'
       preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rules': {
+      id: '/rules'
+      path: '/rules'
+      fullPath: '/rules'
+      preLoaderRoute: typeof RulesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/segnala-problema': {
@@ -952,6 +972,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   RingraziamentiRoute: RingraziamentiRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
+  RulesRoute: RulesRoute,
   SegnalaProblemaRoute: SegnalaProblemaRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StoriaRoute: StoriaRoute,
