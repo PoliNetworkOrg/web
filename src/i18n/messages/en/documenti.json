@@ -39,7 +39,7 @@
       "label": "Search the document",
       "searching": "Searching…",
       "error": "The document couldn't be searched. Please try again.",
-      "results": "Matching page {current} of {total}",
+      "results": "{current} of {total} results",
       "none": "No results. Scanned PDFs may not contain searchable text.",
       "previous": "Previous result",
       "next": "Next result"

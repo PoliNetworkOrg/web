@@ -23,7 +23,7 @@ import { Button } from "@/components/ui/button"
 import { Tooltip } from "@/components/ui/tooltip"
 import { cn } from "@/lib/utils"
 import { PdfPage } from "./pdf-page"
-import { highlightPdfText } from "./pdf-search"
+import { countPdfMatches, highlightPdfText } from "./pdf-search"
 import { PdfThumbnail } from "./pdf-thumbnail"
 import type { DocumentItem } from "./types"
 import { fitsTwoPages, getDocumentFileHref, getDocumentFileName, prefersSideTools } from "./utils"
@@ -122,7 +122,10 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
   const [searchOpen, setSearchOpen] = useState(false)
   const [query, setQuery] = useState("")
   const [searched, setSearched] = useState("")
+  /** The page of each match, one entry per match: a page with three matches is listed three times */
   const [matches, setMatches] = useState<number[]>([])
+  /** The match last moved to with the arrows */
+  const [chosenMatch, setChosenMatch] = useState(0)
   const [searching, setSearching] = useState(false)
   const [searchError, setSearchError] = useState(false)
   const searchRun = useRef(0)
@@ -394,9 +397,10 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
         const content = await loaded.getTextContent()
         if (run !== searchRun.current) return
         const text = content.items.map((item) => ("str" in item ? item.str + (item.hasEOL ? "\n" : "") : "")).join("")
-        if (text.toLocaleLowerCase().includes(term.toLocaleLowerCase())) found.push(number)
+        for (let count = countPdfMatches(text, term); count > 0; count--) found.push(number)
       }
       setMatches(found)
+      setChosenMatch(0)
       if (found[0]) goToPage(found[0])
     } catch {
       if (run === searchRun.current) setSearchError(true)
@@ -406,7 +410,8 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
     if (run === searchRun.current) setSearching(false)
   }
 
-  const matchIndex = matches.indexOf(page)
+  // The match moved to, while its page is the one being read; otherwise the first match of that page
+  const matchIndex = matches[chosenMatch] === page ? chosenMatch : matches.indexOf(page)
   function nextMatch(direction: number) {
     const index =
       matchIndex < 0
@@ -414,7 +419,17 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
           ? 0
           : matches.length - 1
         : (matchIndex + direction + matches.length) % matches.length
-    if (matches[index]) goToPage(matches[index])
+    const number = matches[index]
+    if (!number) return
+    setChosenMatch(index)
+    // Within the page, to the match itself when its text is already there; otherwise to the top of its page
+    const mark = viewport.current?.querySelectorAll(`[data-page-number="${number}"] mark`)[
+      index - matches.indexOf(number)
+    ]
+    if (mark) {
+      mark.scrollIntoView({ block: "center", behavior: "instant" })
+      setPage(number)
+    } else if (number !== page) goToPage(number)
   }
 
   const fitButtons = (vertical: boolean) => (
