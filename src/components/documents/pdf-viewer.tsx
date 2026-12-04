@@ -690,10 +690,10 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
       </span>
       {!searching && matches.length > 0 && (
         <div className="flex shrink-0 items-center gap-1">
-          <Button variant="glass" size="icon-sm" aria-label={t("viewer.search.previous")} onClick={() => nextMatch(-1)}>
+          <Button variant="glass" size="icon" aria-label={t("viewer.search.previous")} onClick={() => nextMatch(-1)}>
             <FiChevronLeft aria-hidden="true" />
           </Button>
-          <Button variant="glass" size="icon-sm" aria-label={t("viewer.search.next")} onClick={() => nextMatch(1)}>
+          <Button variant="glass" size="icon" aria-label={t("viewer.search.next")} onClick={() => nextMatch(1)}>
             <FiChevronRight aria-hidden="true" />
           </Button>
         </div>
@@ -761,7 +761,7 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
       id="pdf-pages"
       aria-label={t("viewer.pages.label")}
       className={cn(
-        "w-32 shrink-0 flex-col overflow-hidden rounded-xl bg-background-blur backdrop-blur-md lg:w-56",
+        "w-32 shrink-0 flex-col overflow-hidden rounded-[var(--pdf-control-radius)] bg-background-blur backdrop-blur-md [--pdf-thumbnail-radius:calc(var(--pdf-control-radius)-8px)] lg:w-56",
         sidebar ? "flex" : "hidden"
       )}
     >
@@ -815,7 +815,7 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
       aria-label={t("viewer.pages.label")}
       inert={!sidebar}
       className={cn(
-        "absolute top-13 bottom-2 left-2 z-10 flex w-56 origin-top-left flex-col overflow-hidden rounded-xl bg-background-blur shadow-lg ring-1 ring-black/5 backdrop-blur-md transition-[opacity,translate,scale,visibility] motion-reduce:transition-none dark:ring-white/10",
+        "absolute top-13 bottom-2 left-2 z-10 flex w-56 origin-top-left flex-col overflow-hidden rounded-[calc(var(--pdf-control-radius)-8px)] bg-background-blur shadow-lg ring-1 ring-black/5 backdrop-blur-md transition-[opacity,translate,scale,visibility] [--pdf-thumbnail-radius:calc(var(--pdf-control-radius)-16px)] motion-reduce:transition-none dark:ring-white/10",
         drawerMotionClass,
         !sidebar && "-translate-x-3 invisible scale-[0.98] opacity-0"
       )}
@@ -903,7 +903,7 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
           <section
             ref={viewport}
             onScroll={onScroll}
-            className="scrollbar-glass min-h-0 min-w-0 flex-1 overflow-auto rounded-lg bg-slate-900/5 dark:bg-black/20"
+            className="scrollbar-glass min-h-0 min-w-0 flex-1 overflow-auto rounded-[var(--pdf-control-radius)] bg-slate-900/5 dark:bg-black/20"
             aria-label={t("viewer.preview")}
             // biome-ignore lint/a11y/noNoninteractiveTabindex: The PDF viewport must support keyboard scrolling.
             tabIndex={0}
@@ -967,8 +967,9 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
             )}
           </section>
           {sideTools && searchOpen && (
-            // Clear of the page's scrollbar: its 12px track, then the same 8px as the other edges
-            <div className="absolute top-2 right-5 z-10 flex w-80 flex-col gap-1 rounded-3xl bg-background-blur p-1.5 shadow-lg ring-1 ring-black/5 backdrop-blur-md dark:ring-white/10">
+            // Clear of the page's scrollbar: its 12px track, then the same 8px as the other edges. Concentric with the
+            // round field and buttons 6px in
+            <div className="absolute top-2 right-5 z-10 flex w-80 flex-col gap-1 rounded-[calc(var(--pdf-control-radius)+6px)] bg-background-blur p-1.5 shadow-lg ring-1 ring-black/5 backdrop-blur-md dark:ring-white/10">
               {searchForm("flex")}
               {searchStatus}
             </div>

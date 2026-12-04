@@ -62,13 +62,13 @@ export const PdfThumbnail = memo(function PdfThumbnail({
       aria-label={t("goTo", { page: number })}
       aria-current={selected ? "page" : undefined}
       onClick={() => onSelect(number)}
-      className="relative block w-full shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2"
+      className="relative block w-full shrink-0 rounded-[var(--pdf-thumbnail-radius)] focus-visible:outline-2 focus-visible:outline-offset-2"
     >
       <span
         ref={frame}
         style={{ aspectRatio: aspect }}
         className={cn(
-          "block w-full overflow-hidden rounded-md border-2 bg-white shadow-sm",
+          "block w-full overflow-hidden rounded-[var(--pdf-thumbnail-radius)] border-2 bg-white shadow-sm",
           selected ? "border-text-secondary" : "border-transparent"
         )}
       >

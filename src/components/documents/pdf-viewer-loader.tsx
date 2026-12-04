@@ -30,14 +30,16 @@ export function PdfViewerDialog({ document }: { document: DocumentItem }) {
     <DialogPrimitive.Root open onOpenChange={(open) => !open && close()}>
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay className="fixed inset-0 z-50 animate-popover bg-slate-900/15 backdrop-blur-md [--enter-offset:0px] [--enter-scale:1] [--exit-offset:0px] [--exit-scale:1] dark:bg-black/40" />
-        {/* The whole screen but an even margin on every side: the page gets most of its height, the title its margin */}
+        {/* The whole screen but an even margin on every side: the page gets most of its height, the title its margin.
+            Its corners are concentric with what sits in them, 9px in (its border and the viewer's padding): the round
+            buttons, half as tall as they are, and the page's area, as round as they are */}
         <DialogPrimitive.Content
           aria-describedby={undefined}
           // Escape in the search field leaves the search, which handles it itself
           onEscapeKeyDown={(event) => {
             if (event.target instanceof HTMLInputElement && event.target.type === "search") event.preventDefault()
           }}
-          className="fixed inset-2 z-50 flex animate-popover flex-col overflow-hidden rounded-rectangles border border-white/60 bg-background-blur shadow-xl outline-none backdrop-blur-2xl sm:inset-4 motion-safe:[--enter-offset:8px] motion-safe:[--exit-offset:4px]"
+          className="fixed inset-2 z-50 flex animate-popover flex-col overflow-hidden rounded-[calc(var(--pdf-control-radius)+9px)] border border-white/60 bg-background-blur shadow-xl outline-none backdrop-blur-2xl [--pdf-control-radius:20px] sm:inset-4 motion-safe:[--enter-offset:8px] motion-safe:[--exit-offset:4px] sm:[--pdf-control-radius:18px]"
         >
           <ClientOnly fallback={loading}>
             <Suspense fallback={loading}>
