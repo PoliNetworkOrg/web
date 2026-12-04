@@ -32,6 +32,8 @@ export type SharedCardProps = {
   className?: string
   /** Overrides the title's type size from `size`, e.g. a smaller title on phones. */
   titleClassName?: string
+  /** With `align="inline"`: the icon on a light blue tile (the default), or alone in the blue gradient of the title. */
+  inlineIcon?: "tile" | "gradient"
 }
 
 export type CardIconProps = SharedCardProps & {
