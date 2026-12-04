@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { FiExternalLink, FiMail, FiSearch } from "react-icons/fi"
+import { FiSearch } from "react-icons/fi"
 import { useTranslations } from "use-intl"
 import AccordionList from "@/components/accordion-list"
 import { EMPTY_STATE } from "@/components/layout/page"
@@ -10,11 +10,9 @@ import { useEasedHeight } from "@/components/tabs/use-eased-height"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
-import { type Council, councils, SCHOOL_PAGES, SCHOOLS } from "./constants"
+import { type Council, councils, SCHOOLS } from "./constants"
+import { EmailLink, Marker, PeopleList } from "./people"
 import { filterCouncils, nameMatches, searchWords } from "./search"
-
-const CONTACT =
-  "typo-label-large flex w-fit min-w-0 max-w-full items-center gap-2 rounded-sm text-blue-secondary decoration-1 underline-offset-4 outline-none transition-colors duration-200 hover:text-blue-primary hover:underline focus-visible:underline focus-visible:ring-2 focus-visible:ring-blue-secondary"
 
 /** A council's row while closed: the course, and how many represent it */
 function CouncilTrigger({ council, course }: { council: Council; course: string }) {
@@ -30,58 +28,46 @@ function CouncilTrigger({ council, course }: { council: Council; course: string 
 }
 
 /**
- * A council once opened: its names on the dots of /storia's course cards, in as many columns as fit, then the mailbox
- * that reaches all of them (or the School's page, where the School gives none). The names a search found stand out.
+ * A council once opened, from what one does most to least: the mailbox that reaches all its representatives, where the
+ * School gives one, then its people, PoliNetwork's admins first and marked by its logo, each with their own email
+ * under the name where it is published, then the professor who chairs it. The names a search found stand out.
  */
 function CouncilDetails({ council, course, words }: { council: Council; course: string; words: string[] }) {
   const t = useTranslations("rappresentanti.councils")
+  const { coordinator } = council
   return (
-    <div className="flex flex-col gap-5">
-      <ul className="grid gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
-        {council.people.map((name) => {
-          const found = nameMatches(name, words)
-          return (
-            <li key={name} className="grid grid-cols-[0.75rem_minmax(0,1fr)] items-start gap-x-3">
+    // The row above keeps only pb-1 while open (see `triggerClassName`): the mailbox sits right under its count, and
+    // without one the names take back the row's usual space. A link can't go inside the row's button itself.
+    <div className={cn("flex flex-col gap-6", !council.email && "pt-3 sm:pt-4")}>
+      {/* The mailbox that reaches them all */}
+      {council.email && <EmailLink label={t("emailLabel", { course, email: council.email })} email={council.email} />}
+      <PeopleList
+        people={council.people}
+        // The marker centred on the name; the email under the name, past the marker (4) and the gap (2.5)
+        item={(person) => (
+          <>
+            <span className="flex items-center gap-2.5">
+              <Marker name={person.name} />
               <span
-                aria-hidden
                 className={cn(
-                  "mt-1.5 size-3 rounded-full border-[3px] border-blue-primary/35 bg-white",
-                  found && "border-blue-secondary"
-                )}
-              />
-              <span
-                className={cn(
-                  "typo-body-medium text-pretty text-text-primary",
-                  found && "font-semibold text-blue-secondary"
+                  // The same size as the names of the university bodies above
+                  "typo-title-medium text-pretty text-text-primary",
+                  nameMatches(person.name, words) && "font-semibold text-blue-secondary"
                 )}
               >
-                {name}
+                {person.name}
               </span>
-            </li>
-          )
-        })}
-      </ul>
-      {council.email ? (
-        <a
-          href={`mailto:${council.email}`}
-          aria-label={t("emailLabel", { course, email: council.email })}
-          className={CONTACT}
-        >
-          <FiMail aria-hidden className="size-4 shrink-0" />
-          <span className="truncate">{council.email}</span>
-        </a>
-      ) : (
-        <a
-          href={SCHOOL_PAGES[council.school]}
-          aria-label={t("noEmailLabel", { course })}
-          target="_blank"
-          rel="noreferrer"
-          className={CONTACT}
-        >
-          <FiExternalLink aria-hidden className="size-4 shrink-0" />
-          <span className="truncate">{t("noEmail")}</span>
-        </a>
-      )}
+            </span>
+            {person.email && <EmailLink name={person.name} email={person.email} className="mt-0.5 pl-6.5" />}
+          </>
+        )}
+      />
+      {/* Three lines: what it is, who, and their email */}
+      <div className="flex flex-col">
+        <p className="typo-label-medium text-text-secondary uppercase">{t("coordinator")}</p>
+        <p className="typo-title-medium mt-1 text-text-primary">{coordinator.name}</p>
+        {coordinator.email && <EmailLink name={coordinator.name} email={coordinator.email} className="mt-0.5" />}
+      </div>
     </div>
   )
 }
@@ -148,28 +134,27 @@ export function Councils() {
               </div>
             ) : (
               schools.map((entry) => (
-                <TabsContent
-                  key={entry.school}
-                  value={entry.school}
-                  className="flex flex-col gap-6 focus-visible:ring-inset"
-                >
-                  <h3 className="typo-headline-extrasmall text-balance text-text-primary max-lg:text-center">
-                    {t(`schools.${entry.school}`)}
-                  </h3>
-                  <AccordionList
-                    // A new search opens its first council afresh
-                    key={words.join(" ")}
-                    defaultValue={words.length > 0 ? entry.councils[0]?.key : undefined}
-                    // Twenty rows for a School: closer together than the site's other lists
-                    className="gap-3"
-                    triggerClassName="py-4 sm:py-5"
-                    contentClassName="max-w-none"
-                    items={entry.councils.map((council) => ({
-                      value: council.key,
-                      trigger: <CouncilTrigger council={council} course={course(council)} />,
-                      content: <CouncilDetails council={council} course={course(council)} words={words} />,
-                    }))}
-                  />
+                <TabsContent key={entry.school} value={entry.school} className="focus-visible:ring-inset">
+                  {/* TabsContent wraps its children in the box that rises in: the gap goes on a box of their own */}
+                  <div className="flex flex-col gap-6">
+                    <h3 className="typo-headline-extrasmall text-balance text-text-primary max-lg:text-center">
+                      {t(`schools.${entry.school}`)}
+                    </h3>
+                    <AccordionList
+                      // A new search opens its first council afresh
+                      key={words.join(" ")}
+                      defaultValue={words.length > 0 ? entry.councils[0]?.key : undefined}
+                      // Twenty rows for a School: closer together than the site's other lists
+                      className="gap-3"
+                      triggerClassName="py-4 data-[state=open]:pb-1 sm:py-5 sm:data-[state=open]:pb-1"
+                      contentClassName="max-w-none"
+                      items={entry.councils.map((council) => ({
+                        value: council.key,
+                        trigger: <CouncilTrigger council={council} course={course(council)} />,
+                        content: <CouncilDetails council={council} course={course(council)} words={words} />,
+                      }))}
+                    />
+                  </div>
                 </TabsContent>
               ))
             )}

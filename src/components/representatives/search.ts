@@ -21,6 +21,8 @@ export function filterCouncils(councils: Council[], words: string[], course: (co
   if (!words.length) return councils
   return councils.filter((council) => {
     const text = normalize(course(council))
-    return words.every((word) => text.includes(word)) || council.people.some((name) => nameMatches(name, words))
+    return (
+      words.every((word) => text.includes(word)) || council.people.some((person) => nameMatches(person.name, words))
+    )
   })
 }

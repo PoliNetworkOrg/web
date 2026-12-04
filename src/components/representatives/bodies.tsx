@@ -1,23 +1,32 @@
 import { useTranslations } from "use-intl"
 import AccordionList from "@/components/accordion-list"
+import { cn } from "@/lib/utils"
 import { bodies, campuses, LISTS, type Member } from "./constants"
+import { Marker, PeopleList } from "./people"
 
 const NAME = "typo-title-medium wrap-break-word block text-text-primary"
-const DETAIL = "typo-label-medium wrap-break-word mt-0.5 block text-blue-secondary uppercase dark:text-sky-300"
-const ITEM = "min-w-0 pl-0.5 marker:text-blue-secondary dark:marker:text-sky-300"
-const LIST = "grid list-disc gap-x-6 gap-y-4 pl-4 sm:grid-cols-2 lg:grid-cols-3"
+// Grey and small: the name is what one reads, the list a detail of it
+const DETAIL = "typo-label-small wrap-break-word mt-0.5 block text-text-secondary uppercase"
 
-/** Names with the list they were elected on, as the credits of /ringraziamenti show a name and what it did */
-function MemberList({ members }: { members: Member[] }) {
+/**
+ * Names with what they stand for underneath (the list they were elected on, or their campus), as the credits of
+ * /ringraziamenti show a name and what it did
+ */
+function NameList<T extends { name: string }>({ people, detail }: { people: T[]; detail: (person: T) => string }) {
   return (
-    <ul className={LIST}>
-      {members.map((member) => (
-        <li key={member.name} className={ITEM}>
-          <span className={NAME}>{member.name}</span>
-          <span className={DETAIL}>{LISTS[member.list]}</span>
-        </li>
-      ))}
-    </ul>
+    <PeopleList
+      people={people}
+      // The marker centred on the name; the detail under the name, past the marker (4) and the gap (2.5)
+      item={(person) => (
+        <>
+          <span className="flex items-center gap-2.5">
+            <Marker name={person.name} />
+            <span className={NAME}>{person.name}</span>
+          </span>
+          <span className={cn(DETAIL, "pl-6.5")}>{detail(person)}</span>
+        </>
+      )}
+    />
   )
 }
 
@@ -30,25 +39,23 @@ export function Bodies() {
   return (
     <AccordionList
       className="mx-auto w-full max-w-225"
+      // The Academic Senate, the body most students look for, is open from the start
+      defaultValue="senate"
       contentClassName="max-w-none"
       items={[
         ...bodies.map((body) => ({
           value: body.key,
           trigger: t(`bodies.names.${body.key}`),
-          content: <MemberList members={body.members} />,
+          content: <NameList people={body.members} detail={(member: Member) => LISTS[member.list]} />,
         })),
         {
           value: "campuses",
           trigger: t("campuses.title"),
           content: (
-            <ul className={LIST}>
-              {campuses.map((campus) => (
-                <li key={campus.key} className={ITEM}>
-                  <span className={NAME}>{campus.people.join(", ")}</span>
-                  <span className={DETAIL}>{t(`campuses.names.${campus.key}`)}</span>
-                </li>
-              ))}
-            </ul>
+            <NameList
+              people={campuses.flatMap((campus) => campus.people.map((name) => ({ name, campus: campus.key })))}
+              detail={(person) => t(`campuses.names.${person.campus}`)}
+            />
           ),
         },
       ]}

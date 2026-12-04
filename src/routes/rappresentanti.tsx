@@ -39,16 +39,6 @@ function RepresentativesPage() {
       </section>
 
       <div className={CONTENT_SECTIONS}>
-        <section aria-labelledby="consigli" className={SECTION_STACK}>
-          <div className="flex flex-col gap-6">
-            <h2 id="consigli" className={sectionTitle}>
-              {t("councils.title")}
-            </h2>
-            <p className={sectionLead}>{t("councils.lead")}</p>
-          </div>
-          <Councils />
-        </section>
-
         <section aria-labelledby="organi" className={SECTION_STACK}>
           <div className="flex flex-col gap-6">
             <h2 id="organi" className={sectionTitle}>
@@ -57,6 +47,16 @@ function RepresentativesPage() {
             <p className={sectionLead}>{t("bodies.lead")}</p>
           </div>
           <Bodies />
+        </section>
+        <section aria-labelledby="consigli" className={SECTION_STACK}>
+          <div className="flex flex-col gap-6">
+            <h2 id="consigli" className={sectionTitle}>
+              {t("councils.title")}
+            </h2>
+            <p className={sectionLead}>{t("councils.lead")}</p>
+          </div>
+          <Councils />
+          {/* At the foot of the page: where every name above comes from */}
           <p className="typo-body-medium max-w-200 text-pretty text-text-secondary max-sm:text-center">
             {t.rich("source", {
               decree: (chunks) => (

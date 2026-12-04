@@ -18,8 +18,8 @@ async function load(path, globals = {}) {
 const { filterCouncils, nameMatches, searchWords } = await load("../src/components/representatives/search.ts")
 
 const councils = [
-  { key: "informatica", school: "ingindinf", email: null, people: ["Niccolò Papini", "Elia Falzoni"] },
-  { key: "pda", school: "auic", email: null, people: ["Zi Wei Matteo Zhan"] },
+  { key: "informatica", school: "ingindinf", email: null, people: [{ name: "Niccolò Papini" }, { name: "Elia Falzoni" }] },
+  { key: "pda", school: "auic", email: null, people: [{ name: "Zi Wei Matteo Zhan" }] },
 ]
 const names = { informatica: "Ingegneria Informatica", pda: "Progettazione dell’Architettura" }
 const course = (council) => names[council.key]

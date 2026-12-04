@@ -9,8 +9,7 @@
     "schoolsLabel": "Politecnico’s Schools",
     "count": "{count, plural, one {# representative} other {# representatives}}",
     "emailLabel": "Write to the {course} representatives: {email}",
-    "noEmail": "Contacts on the School’s website",
-    "noEmailLabel": "Contacts of the {course} representatives on the School’s website",
+    "coordinator": "Programme coordinator",
     "names": {
       "elettrica": "Electrical Engineering",
       "nucleare": "Nuclear Engineering",
@@ -98,5 +97,7 @@
       "piacenza": "Piacenza"
     }
   },
-  "source": "Names from the <decree>decree proclaiming the elected students</decree> of 28 May 2025. When someone steps down, the next candidate takes the seat: your School’s website has the latest changes."
+  "source": "Names from the <decree>decree proclaiming the elected students</decree> of 28 May 2025. When someone steps down, the next candidate takes the seat: your School’s website has the latest changes.",
+  "personEmailLabel": "Write to {name}: {email}",
+  "admin": "PoliNetwork admin"
 }

@@ -9,8 +9,7 @@
     "schoolsLabel": "Scuole del Politecnico",
     "count": "{count, plural, one {# rappresentante} other {# rappresentanti}}",
     "emailLabel": "Scrivi ai rappresentanti di {course}: {email}",
-    "noEmail": "Contatti sul sito della Scuola",
-    "noEmailLabel": "Contatti dei rappresentanti di {course} sul sito della Scuola",
+    "coordinator": "Coordinatore del corso",
     "names": {
       "elettrica": "Ingegneria Elettrica",
       "nucleare": "Ingegneria Nucleare",
@@ -98,5 +97,7 @@
       "piacenza": "Piacenza"
     }
   },
-  "source": "Nomi dal <decree>decreto di proclamazione degli eletti</decree> del 28 maggio 2025. Dopo eventuali dimissioni il posto passa al primo dei non eletti: per i cambi più recenti fa fede il sito della tua Scuola."
+  "source": "Nomi dal <decree>decreto di proclamazione degli eletti</decree> del 28 maggio 2025. Dopo eventuali dimissioni il posto passa al primo dei non eletti: per i cambi più recenti fa fede il sito della tua Scuola.",
+  "personEmailLabel": "Scrivi a {name}: {email}",
+  "admin": "Admin di PoliNetwork"
 }
