@@ -69,7 +69,9 @@ Italian is the source: the English files must have exactly the same keys (`pnpm 
 - A page's `<title>` and description: `head: ({ match }) => { const t = translate(match.context, "storia") … }`, with
   `translate` from `@/i18n`.
 - What the backend stores in both languages (`descriptionIt`, `descriptionEn`): `localized(record, "description",
-  locale)` from `@/i18n/localized`. What it stores only in Italian (group names, documents) is shown as it is.
+  locale)` from `@/i18n/localized`; where the Italian field has no suffix (the freshman cards' `title` and `titleEn`,
+  the acknowledgements' `detail` and `detailEn`), `inLocale(italian, english, locale)`. What it stores only in Italian
+  (group names, documents) is shown as it is.
 - Dates and numbers: `useFormatter()` in components, never `Intl.*("it-IT")` with a hard-coded language.
 - Links inside the site use `Link` with the Italian path (`/team`): on English pages it adds the `/en` by itself.
 - Names (PoliNetwork, Politecnico di Milano, PoliMi, names of people and associations) stay as they are.

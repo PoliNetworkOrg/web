@@ -16,6 +16,8 @@ import {
   FiUsers,
 } from "react-icons/fi"
 import type { CardIconProps } from "@/components/card-icon/types"
+import type { Locale } from "@/i18n/config"
+import { inLocale } from "@/i18n/localized"
 import type { FreshmanCard } from "@/queries/types"
 
 const icons: Record<FreshmanCard["icon"], IconType> = {
@@ -35,10 +37,14 @@ const icons: Record<FreshmanCard["icon"], IconType> = {
   home: FiHome,
 }
 
-export function freshmanCardProps(card: FreshmanCard): CardIconProps {
+/** A card in `locale`. The English texts are read loosely: the backend SDK in use may predate them. */
+export function freshmanCardProps(
+  card: FreshmanCard & { titleEn?: string; descriptionEn?: string },
+  locale: Locale
+): CardIconProps {
   return {
-    title: card.title,
-    description: card.description,
+    title: inLocale(card.title, card.titleEn, locale),
+    description: inLocale(card.description, card.descriptionEn, locale),
     icon: icons[card.icon],
     href: card.href || undefined,
   }
