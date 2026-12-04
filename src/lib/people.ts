@@ -14,6 +14,8 @@ import type { Messages } from "@/i18n/messages"
 
 /** Anno e mese, "AAAA-MM" */
 type Month = `${number}-${"01" | "02" | "03" | "04" | "05" | "06" | "07" | "08" | "09" | "10" | "11" | "12"}`
+/** Anno e mese, o solo l'anno ("AAAA") quando il mese non è noto */
+type When = Month | `${number}`
 
 // Every text of the register lives in the `people` messages: the data holds the keys, `usePeopleText` reads them
 type PeopleMessages = Messages["people"]
@@ -27,16 +29,30 @@ export type NoteKey = keyof PeopleMessages["notes"]
 export type Holder = { name?: string; role?: RoleKey }
 
 export type Term = {
-  /** Nome del mandato, quando ne ha uno (es. "Primo Collegio"): its key in `people.terms` */
+  /** Nome del mandato, quando ne ha uno (es. "Direttivo 1"): its key in `people.terms` */
   title?: TermKey
-  from?: Month
-  to?: Month
+  from?: When
+  to?: When
   /** Il sito precedente riporta solo il mese di nomina, senza fine */
   appointedOnly?: boolean
   /** Anno accademico del mandato, "2026/27": per i team, che cambiano ad annate. Si mostra "2026 – 2027" */
   academicYear?: `${number}/${number}`
   current?: boolean
   people: Holder[]
+}
+
+/** Un incarico di una persona: la carica (senza, non ancora comunicata) e quando l'ha avuta */
+export type Office = {
+  role?: RoleKey
+  from?: When
+  to?: When
+  current?: boolean
+}
+
+/** Una persona in un organo, dalla nomina alla fine del mandato, con gli incarichi che ha avuto in ordine */
+export type Tenure = {
+  name: string
+  offices: Office[]
 }
 
 export type Area = {
@@ -54,7 +70,7 @@ export type Area = {
 /** A degree programme and its admin leads. Programme names are proper names: they stay as they are */
 export type Course = { name: string; terms: Term[] }
 
-const year = (month: Month) => month.slice(0, 4)
+const year = (when: When) => when.slice(0, 4)
 
 /** How a term still in office reads: from a year ("2024 – oggi"), or alone when its start is unknown ("Oggi") */
 export type PresentWords = { since: (start: string) => string; now: string }
@@ -174,42 +190,40 @@ export const pastBoards: Term[] = [
 
 export const currentBoard: Term = { title: "board4", from: "2026-12", current: true, people: [] }
 
-export const arbiters: Term[] = [
+/**
+ * Chi è stato nel Collegio dei Probiviri, in ordine di nomina. Il Collegio non ha mandati numerati: ogni componente ha
+ * il suo, dalla nomina alla fine, e lo si segna qui con gli incarichi che ha avuto in ordine. Quando una carica cambia,
+ * chiudi l'incarico con `to` e aggiungine uno nuovo; un componente nuovo va in fondo.
+ */
+export const arbiters: Tenure[] = [
+  { name: "Federico Armellini", offices: [{ role: "president", from: "2023-03", to: "2023-06" }] },
   {
-    title: "arbiters1",
-    from: "2023-03",
-    to: "2023-06",
-    people: [
-      { name: "Federico Armellini", role: "president" },
-      { name: "Fabrizio Vasconi", role: "secretary" },
+    name: "Fabrizio Vasconi",
+    offices: [
+      { role: "secretary", from: "2023-03", to: "2023-06" },
+      { role: "president", from: "2023-06", to: "2024-07" },
     ],
   },
+  { name: "Luca Cattaneo", offices: [{ role: "secretary", from: "2023-06", to: "2024-07" }] },
+  // Dei componenti che seguono si sa solo l'anno di nomina e di fine
   {
-    title: "arbiters2",
-    from: "2023-06",
-    to: "2024-07",
-    people: [
-      { name: "Fabrizio Vasconi", role: "president" },
-      { name: "Luca Cattaneo", role: "secretary" },
+    name: "Giulia La Ferla",
+    offices: [
+      { from: "2023", to: "2024" },
+      { role: "secretary", from: "2024", to: "2026" },
     ],
   },
-  {
-    // Il sito precedente non riporta la data di inizio. Giulia La Ferla è decaduta prima della fine del mandato
-    title: "arbiters3",
-    to: "2026-12",
-    people: [
-      { name: "Giacomo Marra", role: "president" },
-      { name: "Giulia La Ferla", role: "secretary" },
-    ],
-  },
-  {
-    // Eletto con il Direttivo 4. Le cariche interne non sono ancora state comunicate: si aggiungono con `role`
-    title: "arbiters4",
-    from: "2026-12",
-    current: true,
-    people: [{ name: "Nicolò Rovaris" }, { name: "Luca Riva" }, { name: "Giacomo Marra" }],
-  },
+  { name: "Giacomo Marra", offices: [{ role: "president", from: "2024", current: true }] },
+  // Le loro cariche interne non sono state comunicate: si aggiungono con `role`
+  { name: "Nicolò Rovaris", offices: [{ from: "2024", current: true }] },
+  { name: "Luca Riva", offices: [{ from: "2024", current: true }] },
 ]
+
+/** Chi è nel Collegio oggi, con la carica che ha */
+export const currentArbiters: Holder[] = arbiters.flatMap(({ name, offices }) => {
+  const last = offices.at(-1)
+  return last?.current ? [{ name, role: last.role }] : []
+})
 
 /* -------------------------------------------------------------------------------------------------------------- */
 /* Deleghe, dipartimenti e team                                                                                   */

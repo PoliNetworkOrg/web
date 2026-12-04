@@ -6,6 +6,7 @@ import collabora from "./en/collabora.json" with { type: "json" }
 import common from "./en/common.json" with { type: "json" }
 import contatti from "./en/contatti.json" with { type: "json" }
 import documenti from "./en/documenti.json" with { type: "json" }
+import easterEgg from "./en/easterEgg.json" with { type: "json" }
 import faq from "./en/faq.json" with { type: "json" }
 import footer from "./en/footer.json" with { type: "json" }
 import gruppi from "./en/gruppi.json" with { type: "json" }
@@ -13,6 +14,7 @@ import guide from "./en/guide.json" with { type: "json" }
 import header from "./en/header.json" with { type: "json" }
 import home from "./en/home.json" with { type: "json" }
 import language from "./en/language.json" with { type: "json" }
+import materiali from "./en/materiali.json" with { type: "json" }
 import matricole from "./en/matricole.json" with { type: "json" }
 import notFound from "./en/notFound.json" with { type: "json" }
 import people from "./en/people.json" with { type: "json" }
@@ -44,8 +46,10 @@ const messages: Messages = {
   collabora,
   contatti,
   gruppi,
+  easterEgg,
   guide,
   matricole,
+  materiali,
   associazioni,
   faq,
   progetti,

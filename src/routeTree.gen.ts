@@ -15,9 +15,11 @@ import { Route as ChiSiamoRouteImport } from './routes/chi-siamo'
 import { Route as CollaboraRouteImport } from './routes/collabora'
 import { Route as ContattiRouteImport } from './routes/contatti'
 import { Route as DocumentiRouteRouteImport } from './routes/documenti/route'
+import { Route as EggRouteImport } from './routes/egg'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as GruppiRouteRouteImport } from './routes/gruppi/route'
 import { Route as GuideRouteRouteImport } from './routes/guide/route'
+import { Route as MaterialiRouteImport } from './routes/materiali'
 import { Route as NoiRouteImport } from './routes/noi'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RingraziamentiRouteImport } from './routes/ringraziamenti'
@@ -80,6 +82,11 @@ const DocumentiRouteRoute = DocumentiRouteRouteImport.update({
   path: '/documenti',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EggRoute = EggRouteImport.update({
+  id: '/egg',
+  path: '/egg',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
@@ -93,6 +100,11 @@ const GruppiRouteRoute = GruppiRouteRouteImport.update({
 const GuideRouteRoute = GuideRouteRouteImport.update({
   id: '/guide',
   path: '/guide',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MaterialiRoute = MaterialiRouteImport.update({
+  id: '/materiali',
+  path: '/materiali',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NoiRoute = NoiRouteImport.update({
@@ -265,7 +277,9 @@ export interface FileRoutesByFullPath {
   '/chi-siamo': typeof ChiSiamoRoute
   '/collabora': typeof CollaboraRoute
   '/contatti': typeof ContattiRoute
+  '/egg': typeof EggRoute
   '/faq': typeof FaqRoute
+  '/materiali': typeof MaterialiRoute
   '/noi': typeof NoiRoute
   '/privacy': typeof PrivacyRoute
   '/ringraziamenti': typeof RingraziamentiRoute
@@ -304,7 +318,9 @@ export interface FileRoutesByTo {
   '/chi-siamo': typeof ChiSiamoRoute
   '/collabora': typeof CollaboraRoute
   '/contatti': typeof ContattiRoute
+  '/egg': typeof EggRoute
   '/faq': typeof FaqRoute
+  '/materiali': typeof MaterialiRoute
   '/noi': typeof NoiRoute
   '/privacy': typeof PrivacyRoute
   '/ringraziamenti': typeof RingraziamentiRoute
@@ -345,7 +361,9 @@ export interface FileRoutesById {
   '/chi-siamo': typeof ChiSiamoRoute
   '/collabora': typeof CollaboraRoute
   '/contatti': typeof ContattiRoute
+  '/egg': typeof EggRoute
   '/faq': typeof FaqRoute
+  '/materiali': typeof MaterialiRoute
   '/noi': typeof NoiRoute
   '/privacy': typeof PrivacyRoute
   '/ringraziamenti': typeof RingraziamentiRoute
@@ -389,7 +407,9 @@ export interface FileRouteTypes {
     | '/chi-siamo'
     | '/collabora'
     | '/contatti'
+    | '/egg'
     | '/faq'
+    | '/materiali'
     | '/noi'
     | '/privacy'
     | '/ringraziamenti'
@@ -428,7 +448,9 @@ export interface FileRouteTypes {
     | '/chi-siamo'
     | '/collabora'
     | '/contatti'
+    | '/egg'
     | '/faq'
+    | '/materiali'
     | '/noi'
     | '/privacy'
     | '/ringraziamenti'
@@ -468,7 +490,9 @@ export interface FileRouteTypes {
     | '/chi-siamo'
     | '/collabora'
     | '/contatti'
+    | '/egg'
     | '/faq'
+    | '/materiali'
     | '/noi'
     | '/privacy'
     | '/ringraziamenti'
@@ -511,7 +535,9 @@ export interface RootRouteChildren {
   ChiSiamoRoute: typeof ChiSiamoRoute
   CollaboraRoute: typeof CollaboraRoute
   ContattiRoute: typeof ContattiRoute
+  EggRoute: typeof EggRoute
   FaqRoute: typeof FaqRoute
+  MaterialiRoute: typeof MaterialiRoute
   NoiRoute: typeof NoiRoute
   PrivacyRoute: typeof PrivacyRoute
   RingraziamentiRoute: typeof RingraziamentiRoute
@@ -572,6 +598,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocumentiRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/egg': {
+      id: '/egg'
+      path: '/egg'
+      fullPath: '/egg'
+      preLoaderRoute: typeof EggRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/faq': {
       id: '/faq'
       path: '/faq'
@@ -591,6 +624,13 @@ declare module '@tanstack/react-router' {
       path: '/guide'
       fullPath: '/guide'
       preLoaderRoute: typeof GuideRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/materiali': {
+      id: '/materiali'
+      path: '/materiali'
+      fullPath: '/materiali'
+      preLoaderRoute: typeof MaterialiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/noi': {
@@ -905,7 +945,9 @@ const rootRouteChildren: RootRouteChildren = {
   ChiSiamoRoute: ChiSiamoRoute,
   CollaboraRoute: CollaboraRoute,
   ContattiRoute: ContattiRoute,
+  EggRoute: EggRoute,
   FaqRoute: FaqRoute,
+  MaterialiRoute: MaterialiRoute,
   NoiRoute: NoiRoute,
   PrivacyRoute: PrivacyRoute,
   RingraziamentiRoute: RingraziamentiRoute,

@@ -8,7 +8,18 @@ type Localized<Field extends string> = { [K in `${Field}It`]: string | null } & 
  */
 export function localized<Field extends string>(record: Localized<Field>, field: Field, locale: Locale): string {
   const texts = record as Record<string, string | null | undefined>
-  const italian = texts[`${field}It`] ?? ""
-  if (locale === "it") return italian
-  return texts[`${field}En`] || italian
+  return inLocale(texts[`${field}It`], texts[`${field}En`], locale)
+}
+
+/**
+ * The same choice for a text whose Italian field has no suffix (`title` with `titleEn`): the English one in English,
+ * else the Italian one.
+ */
+export function inLocale(
+  italian: string | null | undefined,
+  english: string | null | undefined,
+  locale: Locale
+): string {
+  if (locale === "it") return italian ?? ""
+  return english || (italian ?? "")
 }

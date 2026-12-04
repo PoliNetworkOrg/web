@@ -4,7 +4,7 @@ import { BiCodeAlt, BiPalette } from "react-icons/bi"
 import { FiSettings, FiSmile, FiUsers } from "react-icons/fi"
 import { GoLaw } from "react-icons/go"
 import { LuMegaphone } from "react-icons/lu"
-import { useTranslations } from "use-intl"
+import { useLocale, useTranslations } from "use-intl"
 import groupPhoto from "@/assets/images/ringraziamenti.webp?img"
 import { Glass } from "@/components/glass"
 import { Image } from "@/components/image"
@@ -12,6 +12,7 @@ import { CONTAINER, PAGE_HERO, PAGE_MAIN, SECTION_LEAD, SECTION_STACK, SECTION_T
 import { PhotoShapes, type PhotoShapesLayout } from "@/components/shapes"
 import { Hero } from "@/components/ui/hero"
 import { translate } from "@/i18n"
+import { inLocale } from "@/i18n/localized"
 import { pageMeta } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 import { fetchAcknowledgements } from "@/queries/functions"
@@ -62,22 +63,27 @@ const groupIcons = {
 } satisfies Record<Acknowledgements["website"][number]["icon"], IconType>
 
 function CreditList({ credits, className }: { credits: readonly Credit[]; className: string }) {
+  const locale = useLocale()
   return (
     <ul className={cn("grid list-disc gap-x-6 gap-y-4 pl-4", className)}>
-      {credits.map(({ id, name, detail }) => (
-        <li key={id} className="min-w-0 pl-0.5 marker:text-blue-secondary dark:marker:text-sky-300">
-          <span className="typo-title-medium wrap-break-word block">{name}</span>
-          {detail && (
-            <span className={cn("typo-label-medium wrap-break-word mt-0.5 block uppercase", accent)}>{detail}</span>
-          )}
-        </li>
-      ))}
+      {credits.map(({ id, name, detail: detailIt, detailEn }) => {
+        const detail = inLocale(detailIt, detailEn, locale)
+        return (
+          <li key={id} className="min-w-0 pl-0.5 marker:text-blue-secondary dark:marker:text-sky-300">
+            <span className="typo-title-medium wrap-break-word block">{name}</span>
+            {detail && (
+              <span className={cn("typo-label-medium wrap-break-word mt-0.5 block uppercase", accent)}>{detail}</span>
+            )}
+          </li>
+        )
+      })}
     </ul>
   )
 }
 
 function AcknowledgementsPage() {
   const t = useTranslations("ringraziamenti")
+  const locale = useLocale()
   const acknowledgements = Route.useLoaderData()
   // A group or a section without people is not shown.
   const websiteGroups = acknowledgements.website.filter((group) => group.entries.length > 0)
@@ -122,13 +128,13 @@ function AcknowledgementsPage() {
             <p className={cn(sectionLead, "max-w-200")}>{t("website.lead")}</p>
           </div>
           <Glass className={cn(glassPanel, "flex flex-col gap-10")}>
-            {websiteGroups.map(({ id, title, icon, entries }) => {
+            {websiteGroups.map(({ id, title, titleEn, icon, entries }) => {
               const Icon = groupIcons[icon] ?? FiSmile
               return (
                 <div key={id} className="flex flex-col gap-4">
                   <h3 className={cn("typo-title-large flex items-center gap-2.5 uppercase", accent)}>
                     <Icon className="size-5 shrink-0" aria-hidden />
-                    {title}
+                    {inLocale(title, titleEn, locale)}
                   </h3>
                   <CreditList credits={entries} className="grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5" />
                 </div>

@@ -54,7 +54,7 @@ export function LanguageToggle({ className }: { className?: string }) {
   )
 }
 
-/** Every language by name, the current one marked: for the mobile menu and the footer. A labelled list, not a `nav`: it sits inside the menu's. */
+/** A labelled list of languages for the mobile menu, with the current language marked. */
 export function LanguageList({ className }: { className?: string }) {
   const t = useTranslations("language")
   const current = useLocale()

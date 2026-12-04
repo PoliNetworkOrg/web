@@ -3,11 +3,10 @@ import { FiArrowLeft, FiArrowUpRight } from "react-icons/fi"
 import { useLocale, useTranslations } from "use-intl"
 import { Glass } from "@/components/glass"
 import { GradientIcon } from "@/components/gradient-icon"
-import { Image } from "@/components/image"
 import { ClosingCta } from "@/components/layout/closing-cta"
 import { CONTAINER, PAGE_HERO, PAGE_MAIN, SECTION_LEAD, SECTION_STACK, SECTION_TITLE } from "@/components/layout/page"
 import { Link } from "@/components/link"
-import { getProjectResources, resourceIcons } from "@/components/projects/resources"
+import { getProjectResources, resourceIcons, resourceTitle } from "@/components/projects/resources"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardTitle } from "@/components/ui/card"
 import { translate } from "@/i18n"
@@ -38,7 +37,7 @@ function ProjectPage() {
   const project = Route.useLoaderData()
   const t = useTranslations("progetti")
   const locale = useLocale()
-  const resources = getProjectResources(project)
+  const resources = getProjectResources(project, locale)
 
   return (
     <main className={PAGE_MAIN}>
@@ -49,23 +48,7 @@ function ProjectPage() {
         >
           <FiArrowLeft aria-hidden className="size-4 shrink-0" /> {t("project.allProjects")}
         </Link>
-        <Glass
-          className={cn(
-            "grid items-center gap-8 rounded-rectangles border-white/50 bg-background-blur p-6 text-center sm:p-12 md:gap-12 md:text-start",
-            project.logo && "md:grid-cols-[auto_minmax(0,1fr)]"
-          )}
-        >
-          {project.logo && (
-            // Project logos are app icons with their own background and corners: shown as they are, not framed
-            <Image
-              src={project.logo}
-              alt=""
-              width={160}
-              height={160}
-              sizes="(min-width: 768px) 160px, 112px"
-              className="mx-auto size-28 object-contain md:size-40"
-            />
-          )}
+        <Glass className="rounded-rectangles border-white/50 bg-background-blur p-6 text-center sm:p-12 md:text-start">
           <div className="flex min-w-0 flex-col gap-4">
             {CATEGORIES.includes(project.category) && (
               <p className="typo-label-large text-blue-secondary">{t(`project.categories.${project.category}`)}</p>
@@ -97,7 +80,7 @@ function ProjectPage() {
               const Icon = resourceIcons[resource.kind]
               const external = resource.href.startsWith("http")
               return (
-                <li key={`${resource.kind}-${resource.href}`} className="min-w-0">
+                <li key={resource.key} className="min-w-0">
                   <Card
                     className={cn(
                       "h-full w-full gap-6 border-white/50 p-6 md:p-8",
@@ -108,7 +91,7 @@ function ProjectPage() {
                       <GradientIcon icon={Icon} className="size-10 shrink-0" />
                       <div className="flex min-w-0 flex-col gap-2">
                         <CardTitle className="typo-headline-small text-balance">
-                          {t(`resources.${resource.kind}.title`)}
+                          {resourceTitle(t(`resources.${resource.kind}.title`), resource)}
                         </CardTitle>
                         <CardContent className="typo-body-large text-pretty">
                           {t(`resources.${resource.kind}.description`)}
@@ -125,7 +108,9 @@ function ProjectPage() {
                         target={external ? "_blank" : undefined}
                         rel={external ? "noopener noreferrer" : undefined}
                       >
-                        {t(`resources.${resource.kind}.cta`)}
+                        {resource.label
+                          ? `${t(`resources.${resource.kind}.cta`)} (${resource.label})`
+                          : t(`resources.${resource.kind}.cta`)}
                         <FiArrowUpRight aria-hidden />
                       </a>
                     </Button>
