@@ -47,14 +47,13 @@
     "pages": {
       "label": "Document pages",
       "toggle": "Page thumbnails",
-      "title": "Pages",
       "previous": "Previous page",
       "next": "Next page",
-      "count": "{page} of {total}",
       "countLong": "Page {page} of {total}",
       "goTo": "Go to page {page}",
       "thumbnailError": "Preview unavailable"
     },
+    "twoPages": "Two-page view",
     "preview": "PDF preview",
     "loadingDocument": "Loading the PDF…",
     "documentError": "The PDF can't be shown. You can download it with the button at the top.",

@@ -5,7 +5,3 @@
 export function matchesRoutePrefix(pathname: string, prefix: string): boolean {
   return pathname === prefix || pathname.startsWith(`${prefix}/`)
 }
-
-export function matchesAnyRoutePrefix(pathname: string, prefixes: string[]): boolean {
-  return prefixes.some((prefix) => matchesRoutePrefix(pathname, prefix))
-}

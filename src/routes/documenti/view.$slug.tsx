@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router"
 import { useLocale, useTranslations } from "use-intl"
-import { PdfViewerLoader } from "@/components/documents/pdf-viewer-loader"
+import { PdfViewerDialog } from "@/components/documents/pdf-viewer-loader"
 import { Glass } from "@/components/glass"
 import { CONTAINER } from "@/components/layout/page"
 import { Link } from "@/components/link"
@@ -16,7 +16,7 @@ export const Route = createFileRoute("/documenti/view/$slug")({
     const { document, backendUnavailable } = await fetchDocument({ data: { slug: params.slug } })
     // A backend outage is not a missing document: the page says so and offers a retry instead of a 404
     if (!document && !backendUnavailable) throw missingPage({ title: translate(context, "documenti")("meta.title") })
-    return { document }
+    return { document, backendUnavailable }
   },
   // The outage page answers 200, and unlisted documents open only from their link: keep both out of search results
   head: ({ loaderData, match }) => {
@@ -37,13 +37,8 @@ function DocumentViewerPage() {
   const { slug } = Route.useParams()
   const { document } = Route.useLoaderData()
   if (!document) return <DocumentsUnavailable slug={slug} />
-
-  return (
-    // On phones the viewer takes nearly the whole screen: 12px gutters and less room above, so the page is readable
-    <main className={`${CONTAINER} pt-28 pb-6 max-sm:px-3 sm:pt-40 sm:pb-10`}>
-      <PdfViewerLoader document={document} />
-    </main>
-  )
+  // A dialog over the list of documents, which the /documenti layout keeps behind it, blurred
+  return <PdfViewerDialog document={document} />
 }
 
 function DocumentsUnavailable({ slug }: { slug: string }) {

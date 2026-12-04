@@ -12,6 +12,21 @@ const SETTLE = 300
 /** The intro only plays once, on the first page load: later pages are rendered on the client, directly in place */
 let introStart: number | undefined
 
+/** How many layers are holding the background still */
+let holds = 0
+
+/**
+ * Freezes the background where it is until the returned function is called, once. For a layer that blurs the whole page (the
+ * PDF viewer's dialog): shapes moving under it would have the blur computed again on every frame, for a motion nobody
+ * can see through it.
+ */
+export function holdBackgroundMotion() {
+  holds++
+  return () => {
+    holds--
+  }
+}
+
 const wave = (t: number, period: number, phase: number) => Math.sin(2 * Math.PI * (t / period + phase))
 const smoothstep = (x: number) => {
   const c = Math.min(1, Math.max(0, x))
@@ -73,8 +88,15 @@ export function animateScene(scene: HTMLElement, getShapes: () => SceneShape[]) 
   const mutations = new MutationObserver(sync)
   mutations.observe(scene, { childList: true })
 
+  /** Time (ms) spent held: taken out of the animation's clock, so the shapes resume from where they stopped */
+  let held = 0
   const tick = (now: number) => {
     frame = requestAnimationFrame(tick)
+    if (holds > 0) {
+      held += now - last
+      last = now
+      return
+    }
     const dt = Math.min(0.1, (now - last) / 1000)
     last = now
     if (now - start < SETTLE) scroll = window.scrollY
@@ -82,8 +104,8 @@ export function animateScene(scene: HTMLElement, getShapes: () => SceneShape[]) 
     if (active.size === 0) return
 
     const shapes = getShapes()
-    const t = now / 1000
-    const intro = smoothstep((now - introFrom) / INTRO)
+    const t = (now - held) / 1000
+    const intro = smoothstep((now - held - introFrom) / INTRO)
     const viewport = window.innerHeight
     const scrollOffset = window.scrollY - scroll
     // Read every nearby layout box before updating any animated child: interleaving them would force a style flush

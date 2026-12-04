@@ -72,6 +72,8 @@ function DocumentRow({ document }: { document: DocumentCategory["documents"][num
       </span>
       <Link
         href={getDocumentViewerHref(document)}
+        // The viewer opens over the list, which stays where it was scrolled
+        resetScroll={false}
         aria-labelledby={titleId}
         data-row-link
         className="absolute inset-0 z-10 rounded-3xl outline-none"

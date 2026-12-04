@@ -27,7 +27,7 @@ registerHooks({
 
 const { getDocumentCatalog, findDocument } = await import("../src/queries/documents.server.ts")
 const { serveDocumentFile } = await import("../src/queries/document-file.server.ts")
-const { getCategoryAnchor, getCategoryHeadingId, getPdfPixelRatio } = await import("../src/components/documents/utils.ts")
+const { getCategoryAnchor, getCategoryHeadingId, getPdfPixelRatio, prefersSideTools, fitsTwoPages } = await import("../src/components/documents/utils.ts")
 const category = (slug = "statuto") => [{
   slug: "associazione", title: "Associazione", description: "Documenti ufficiali",
   documents: [{ slug, title: "Statuto caricato", description: null,
@@ -189,4 +189,25 @@ test("canvas resolution respects both dimensions at high zoom on retina displays
     assert.ok(ratio > 0 && ratio <= 2)
   }
   assert.equal(getPdfPixelRatio(300, 424, 1), 1)
+})
+
+test("the viewer's tools go beside the page when that shows it bigger than a row above it", () => {
+  const a4 = { width: 595, height: 842 }
+  const landscape = { width: 842, height: 595 }
+  // A portrait page on a laptop or a landscape tablet runs out of height first: the column frees it
+  assert.equal(prefersSideTools({ width: 1390, height: 850 }, a4), true)
+  assert.equal(prefersSideTools({ width: 974, height: 718 }, a4), true)
+  // A landscape page there runs out of width first: the row costs it nothing
+  assert.equal(prefersSideTools({ width: 974, height: 718 }, landscape), false)
+  // A portrait screen, where even a portrait page runs out of width first
+  assert.equal(prefersSideTools({ width: 800, height: 1200 }, a4), false)
+})
+
+test("two pages side by side are offered only where each stays nearly as big as a page alone", () => {
+  const a4 = { width: 595, height: 842 }
+  assert.equal(fitsTwoPages({ width: 1390, height: 850 }, a4), true)
+  assert.equal(fitsTwoPages({ width: 1870, height: 1030 }, a4), true)
+  assert.equal(fitsTwoPages({ width: 800, height: 718 }, a4), false)
+  // Landscape pages, already wider than tall, don't pair up on a laptop
+  assert.equal(fitsTwoPages({ width: 1390, height: 850 }, { width: 842, height: 595 }), false)
 })

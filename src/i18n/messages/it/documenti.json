@@ -47,14 +47,13 @@
     "pages": {
       "label": "Pagine del documento",
       "toggle": "Miniature delle pagine",
-      "title": "Pagine",
       "previous": "Pagina precedente",
       "next": "Pagina successiva",
-      "count": "{page} di {total}",
       "countLong": "Pagina {page} di {total}",
       "goTo": "Vai a pagina {page}",
       "thumbnailError": "Anteprima non disponibile"
     },
+    "twoPages": "Due pagine affiancate",
     "preview": "Anteprima PDF",
     "loadingDocument": "Caricamento del PDF…",
     "documentError": "Impossibile visualizzare il PDF. Puoi scaricarlo con il pulsante in alto.",
