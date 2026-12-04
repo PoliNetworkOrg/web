@@ -1,5 +1,5 @@
-import { AnimatePresence, MotionConfig, motion, useInView } from "motion/react"
-import { useEffect, useRef, useState } from "react"
+import { AnimatePresence, MotionConfig, motion } from "motion/react"
+import { useEffect, useRef, useState, useSyncExternalStore } from "react"
 import {
   FiBook,
   FiCalendar,
@@ -15,7 +15,7 @@ import { useTranslations } from "use-intl"
 import { GradientIcon } from "@/components/gradient-icon"
 import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
 import { cn } from "@/lib/utils"
-import { useReducedMotion } from "@/utils/motion"
+import { useInView, useReducedMotion } from "@/utils/motion"
 
 const questions = [
   { key: "courseGroup", icon: FiUsers },
@@ -38,68 +38,140 @@ const questions = [
   { key: "studySpots", icon: FiBook },
 ] as const
 
-const SLOTS = 8
-/**
- * On phones only the first four slots are shown, scattered across the screen's whole width and running past its edges:
- * fewer bubbles in less height than a column of them. From sm they line up in two columns
- */
-const PHONE_SLOTS = [
-  "max-sm:top-0 max-sm:left-[-12%]",
-  "max-sm:top-[4.5rem] max-sm:left-[40%]",
-  "max-sm:top-[9rem] max-sm:left-[-6%]",
-  "max-sm:top-[13.5rem] max-sm:left-[30%]",
-]
-/**
- * One bubble changes every SWAP_EVERY ms, in an order that hops between rows and columns, so neighbours never change one
- * after the other; the phone's four slots (0–3) come every other turn
- */
-const SWAP_EVERY = 1200
-const SWAP_ORDER = [0, 5, 2, 7, 1, 4, 3, 6]
-const ENTRANCE_STAGGER = 0.08
-/** The site's UI curves (`--ease-ui-out` and `--ease-ui-in` in animations.css) */
-const EASE_UI_OUT = [0.2, 0.8, 0.2, 1] as const
-const EASE_UI_IN = [0.4, 0, 1, 1] as const
+type Layout = "wide" | "narrow"
 
-type Bubble = { slot: number; question: number; id: number; offset: number; top: number }
+/**
+ * Where the bubbles sit: a fixed, balanced cloud, so the field always looks full and ordered, never bunched up. `top` and
+ * `x` (the bubble's centre) are in % of the field. The bubble at each spot keeps changing: it fades out, and a moment
+ * later another question pops up in its place, nudged by a little `JITTER` so the cloud never looks quite the same.
+ *
+ * From xl a bubble stays on one line (at most ~470px, 41% of the field): rows 96px apart, alternating two bubbles
+ * 46% apart (at least ~55px between them) and one in the middle. Below xl it wraps within 85% of the field, one per
+ * row, leaning left and right in turn like the messages of a chat.
+ */
+type Spot = { top: number; x: number }
+const SPOTS: Record<Layout, Spot[]> = {
+  wide: [
+    { top: 0, x: 28 },
+    { top: 0, x: 74 },
+    { top: 20, x: 50 },
+    { top: 40, x: 24 },
+    { top: 40, x: 70 },
+    { top: 60, x: 52 },
+    { top: 80, x: 30 },
+    { top: 80, x: 76 },
+  ],
+  narrow: [
+    { top: 0, x: 44 },
+    { top: 20, x: 56 },
+    { top: 40, x: 44 },
+    { top: 60, x: 56 },
+    { top: 80, x: 44 },
+  ],
+}
+/** How far, in % of the field, a bubble can stray from its spot: sideways, and down */
+const JITTER: Record<Layout, { x: number; top: number }> = { wide: { x: 2, top: 1.5 }, narrow: { x: 1.5, top: 1 } }
+
+const WIDE = "(min-width: 80rem)"
+const subscribeWide = (onChange: () => void) => {
+  const media = matchMedia(WIDE)
+  media.addEventListener("change", onChange)
+  return () => media.removeEventListener("change", onChange)
+}
+
+type Bubble = { id: number; layout: Layout; spot: number; question: number; x: number; top: number }
+
+const random = (min: number, max: number) => min + Math.random() * (max - min)
+const shuffled = <T,>(items: T[]) => [...items].sort(() => Math.random() - 0.5)
+const pick = <T,>(items: T[]) => items[Math.floor(Math.random() * items.length)] as T
 
 export function ProblemSection() {
   const t = useTranslations("chiSiamo.problem")
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { amount: 0.3 })
   const reduceMotion = useReducedMotion()
-  const [shown, setShown] = useState<Bubble[]>(() =>
-    Array.from({ length: SLOTS }, (_, i) => ({ slot: i, question: i, id: i, offset: (i * 7) % 15, top: (i * 5) % 13 }))
+  const wide = useSyncExternalStore(
+    subscribeWide,
+    () => matchMedia(WIDE).matches,
+    () => false
   )
-  const sequence = useRef(SLOTS)
-  // False until the section is first seen: the bubbles then pop in, instead of already being there
-  const [entered, setEntered] = useState(false)
+  const layout: Layout = wide ? "wide" : "narrow"
+  const [bubbles, setBubbles] = useState<Bubble[]>([])
+  // The bubbles as last set, for the timers to decide what comes next without waiting for a render
+  const latest = useRef<Bubble[]>([])
+  const sequence = useRef(0)
 
   useEffect(() => {
-    if (inView) setEntered(true)
-  }, [inView])
+    const spots = SPOTS[layout]
+    const show = (next: Bubble[]) => {
+      latest.current = next
+      setBubbles(next)
+    }
+    const bubbleAt = (spot: number, question: number, still = false): Bubble => ({
+      id: sequence.current++,
+      layout,
+      spot,
+      question,
+      x: still ? 0 : random(-JITTER[layout].x, JITTER[layout].x),
+      top: still ? 0 : random(0, JITTER[layout].top),
+    })
+    // With reduced motion the first questions sit still, one per spot, from the start
+    if (reduceMotion) {
+      show(spots.map((_, i) => bubbleAt(i, i, true)))
+      return
+    }
+    // A layout change moves every spot: start again from an empty field
+    if (latest.current.some((bubble) => bubble.layout !== layout)) show([])
+    // Paused off screen
+    if (!inView) return
 
-  useEffect(() => {
-    // Cycles only while visible, and not at all with reduced motion: the first questions stay put
-    if (!inView || reduceMotion) return
-    let tick = 0
-    const id = setInterval(() => {
-      const slot = SWAP_ORDER[tick++ % SWAP_ORDER.length] ?? 0
-      const bubbleId = sequence.current++
-      const offset = Math.random() * 16
-      const top = Math.random() * 12
-      const candidate = Math.floor(Math.random() * questions.length)
-      setShown((current) => {
-        let next = candidate
-        while (current.some((bubble) => bubble.question === next)) next = (next + 1) % questions.length
-        return current.map((bubble, i) =>
-          i === slot
-            ? { ...bubble, question: next, id: bubbleId, offset: (bubble.offset + 5 + (offset % 6)) % 16, top }
-            : bubble
-        )
-      })
-    }, SWAP_EVERY)
-    return () => clearInterval(id)
-  }, [inView, reduceMotion])
+    const timers = new Set<ReturnType<typeof setTimeout>>()
+    const later = (run: () => void, delay: number) => {
+      const timer = setTimeout(() => {
+        timers.delete(timer)
+        run()
+      }, delay)
+      timers.add(timer)
+    }
+    /** Spots waiting for their next bubble: not picked to empty again meanwhile */
+    const refilling = new Set<number>()
+    const fill = (spot: number) => {
+      refilling.delete(spot)
+      const current = latest.current
+      if (current.some((bubble) => bubble.spot === spot)) return
+      const unused = questions.map((_, i) => i).filter((i) => !current.some((bubble) => bubble.question === i))
+      show([...current, bubbleAt(spot, pick(unused))])
+    }
+
+    // Empty spots first fill one after the other, in a random order, quickly
+    const empty = spots.map((_, i) => i).filter((i) => !latest.current.some((bubble) => bubble.spot === i))
+    let filled = 150
+    for (const spot of shuffled(empty)) {
+      refilling.add(spot)
+      later(() => fill(spot), filled)
+      filled += random(180, 320)
+    }
+
+    // Then, every second or so, one or two bubbles fade out, and each comes back with a new question a moment later
+    const cycle = () => {
+      const settled = latest.current.filter((bubble) => !refilling.has(bubble.spot))
+      const gone = shuffled(settled).slice(0, Math.random() < 0.4 ? 2 : 1)
+      if (gone.length) {
+        show(latest.current.filter((bubble) => !gone.includes(bubble)))
+        for (const bubble of gone) {
+          refilling.add(bubble.spot)
+          later(() => fill(bubble.spot), random(350, 1100))
+        }
+      }
+      later(cycle, random(800, 1600))
+    }
+    // The first change follows the last bubble in, with no pause in between
+    later(cycle, filled + 250)
+
+    return () => {
+      for (const timer of timers) clearTimeout(timer)
+    }
+  }, [inView, reduceMotion, layout])
 
   return (
     <section className={`${CONTAINER} flex flex-col items-center gap-10 md:gap-14`}>
@@ -115,68 +187,46 @@ export function ProblemSection() {
         ))}
       </ul>
       <MotionConfig reducedMotion="user">
-        <div
-          ref={ref}
-          aria-hidden
-          // On phones it spans the screen, past the page's gutters, so the bubbles can run off its edges
-          className="max-sm:-mx-6 relative h-72 w-[calc(100%+3rem)] sm:grid sm:h-auto sm:w-full sm:max-w-6xl sm:grid-cols-2 sm:gap-x-6 sm:gap-y-2"
-        >
-          {shown.map((bubble, i) => {
-            const question = questions[bubble.question] ?? questions[0]
-            // The first question of each slot waits for the ones above it; the later ones swap in at once
-            const delay = bubble.id < SLOTS ? i * ENTRANCE_STAGGER : 0
-            return (
-              // A fixed-height slot: a question wrapping onto two lines doesn't push the others
-              <div
-                key={bubble.slot}
-                className={cn(
-                  "min-w-0 items-start max-sm:absolute sm:flex sm:h-24",
-                  i < PHONE_SLOTS.length ? cn("flex", PHONE_SLOTS[i]) : "hidden"
-                )}
-              >
-                <AnimatePresence mode="wait">
-                  {(entered || reduceMotion) && (
-                    <motion.div
-                      key={bubble.id}
-                      // The sideways jitter is for the columns from sm: on phones the slot already places the bubble
-                      style={{ "--offset": `${bubble.offset}%`, marginTop: bubble.top } as React.CSSProperties}
-                      // Like the page's other entrances (`animate-hero-enter`): rising a few pixels as it fades in, on
-                      // the site's curve, then fading out a little upwards before the next question takes the slot
-                      initial={reduceMotion ? false : { opacity: 0, scale: 0.97, y: 10 }}
-                      animate={{
-                        opacity: 1,
-                        scale: 1,
-                        y: 0,
-                        transition: { duration: 0.45, ease: EASE_UI_OUT, delay },
-                      }}
-                      exit={{ opacity: 0, scale: 0.98, y: -6, transition: { duration: 0.28, ease: EASE_UI_IN } }}
-                      className="sm:ml-(--offset) sm:max-w-[calc(100%-var(--offset))]"
-                    >
-                      {/* Each bubble bobs gently, out of step with the others */}
-                      <motion.div
-                        // Only while the section is on screen: off screen it would keep animating for nothing
-                        animate={reduceMotion || !inView ? { y: 0 } : { y: [0, -3, 0] }}
-                        transition={
-                          reduceMotion || !inView
-                            ? { duration: 0.3 }
-                            : { duration: 4 + i * 0.7, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }
-                        }
-                        // No backdrop blur, as on the accordions: blurred bubbles that bob and fade were re-blurred on
-                        // every frame, which made them flicker. A denser fill keeps the glass look over the shapes
-                        className="flex items-center gap-4 rounded-rectangles border border-white/50 bg-white/55 px-5 py-4"
-                      >
-                        <GradientIcon icon={question.icon} className="size-6 shrink-0" />
-                        {/* One line on phones, however long: the bubble runs off the screen rather than wrapping */}
-                        <span className="typo-body-medium sm:typo-body-large max-sm:whitespace-nowrap sm:text-pretty">
-                          {t(`questions.${question.key}`)}
-                        </span>
-                      </motion.div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            )
-          })}
+        <div ref={ref} aria-hidden className="relative h-104 w-full max-w-xl xl:h-120 xl:max-w-6xl">
+          <AnimatePresence>
+            {bubbles.map((bubble) => {
+              const question = questions[bubble.question] ?? questions[0]
+              const spot = SPOTS[bubble.layout][bubble.spot]
+              if (!spot) return null
+              // A speech bubble: the corner on the side it leans to is the tail, and it grows out of it
+              const leansLeft = spot.x < 50
+              return (
+                // The row, across the whole field: the bubble is centred on its spot within it
+                <motion.div
+                  key={bubble.id}
+                  style={{ top: `${spot.top + bubble.top}%` }}
+                  exit={{ opacity: 0, transition: { duration: 0.25, ease: "easeIn" } }}
+                  className="absolute inset-x-0 flex justify-center"
+                >
+                  <motion.div
+                    style={{ left: `${spot.x - 50 + bubble.x}%` }}
+                    initial={{ opacity: 0, scale: 0.6, y: 12 }}
+                    animate={{
+                      opacity: 1,
+                      scale: 1,
+                      y: 0,
+                      transition: { type: "spring", bounce: 0.35, duration: 0.5 },
+                    }}
+                    exit={{ scale: 0.9, transition: { duration: 0.25, ease: "easeIn" } }}
+                    className={cn(
+                      "relative flex max-w-[85%] items-center gap-3 rounded-rectangles border border-white/50 bg-white/55 px-4 py-3 xl:max-w-none xl:gap-4 xl:px-5 xl:py-4",
+                      leansLeft ? "origin-bottom-left rounded-bl-md" : "origin-bottom-right rounded-br-md"
+                    )}
+                  >
+                    <GradientIcon icon={question.icon} className="size-5 shrink-0 xl:size-6" />
+                    <span className="typo-body-medium xl:typo-body-large xl:whitespace-nowrap">
+                      {t(`questions.${question.key}`)}
+                    </span>
+                  </motion.div>
+                </motion.div>
+              )
+            })}
+          </AnimatePresence>
         </div>
       </MotionConfig>
     </section>
