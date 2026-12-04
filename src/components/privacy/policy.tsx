@@ -217,7 +217,7 @@ export function PrivacyPolicy() {
       <div className={cn(CONTAINER, "grid gap-12 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-16 xl:gap-24")}>
         {/* Beside the text from lg, following it while it scrolls; above it on smaller screens */}
         <nav aria-labelledby="privacy-contents" className="lg:sticky lg:top-32 lg:self-start">
-          <Glass className="rounded-rectangles border-white/50 bg-background-blur p-6">
+          <Glass className="rounded-rectangles p-6">
             <h2 id="privacy-contents" className="typo-title-large">
               {t("contents")}
             </h2>

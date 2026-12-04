@@ -1,5 +1,5 @@
 import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router"
-import { type ReactNode, useEffect } from "react"
+import { type ReactNode, useEffect, useState } from "react"
 import { IntlProvider } from "use-intl"
 import dmSans from "@/assets/fonts/dm-sans-latin.woff2?url"
 import poppins from "@/assets/fonts/poppins-400-latin.woff2?url"
@@ -8,6 +8,7 @@ import { Background, SceneMeasure } from "@/components/background"
 import { ConditionalFooter } from "@/components/conditional-footer"
 import { ForgottenManTrigger } from "@/components/easter-egg/trigger"
 import { Footer } from "@/components/footer"
+import { GlassRoot, useGlassRecapture } from "@/components/glass"
 import { Header } from "@/components/header/header"
 import { LanguageBanner } from "@/components/language/language-banner"
 import { NotFound } from "@/components/not-found"
@@ -116,17 +117,19 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
             disableTransitionOnChange
           >
             <ForgottenManTrigger />
-            {/* Outside the page wrapper: inside it, Chromium did not blur the content behind the fixed header's glass */}
-            <Header />
-            <div className="relative isolate flex min-h-screen w-full flex-col items-center justify-start overflow-clip">
-              <Background />
-              <PageTransition>{children}</PageTransition>
-              <ConditionalFooter>
-                <Footer />
-              </ConditionalFooter>
-              <SceneMeasure />
-            </div>
-            <LanguageBanner />
+            <GlassRoot>
+              {/* Outside the page wrapper: inside it, Chromium did not blur the content behind the fixed header's glass */}
+              <Header />
+              <div className="relative isolate flex min-h-screen w-full flex-col items-center justify-start overflow-clip">
+                <Background />
+                <PageTransition>{children}</PageTransition>
+                <ConditionalFooter>
+                  <Footer />
+                </ConditionalFooter>
+                <SceneMeasure />
+              </div>
+              <LanguageBanner />
+            </GlassRoot>
           </ThemeProvider>
         </IntlProvider>
         <Scripts />
@@ -156,15 +159,24 @@ function PageTransition({ children }: { children: ReactNode }) {
  * elements inside it (the groups report button), and would shift the page while the router scrolls to a `#hash` target.
  */
 function FadeIn({ children }: { children: ReactNode }) {
-  const animate = session.navigated
+  // Read once: the first page must not start fading in when it renders again
+  const [fading, setFading] = useState(() => session.navigated)
+  const recaptureGlass = useGlassRecapture()
   useEffect(() => {
     session.navigated = true
   }, [])
 
   return (
     <div
+      // The 3D glass captured the page as it started to fade in, still transparent. The class is dropped with the
+      // recapture: the capture copies it, and its animation would start over from opacity 0
+      onAnimationEnd={(event) => {
+        if (!fading || event.target !== event.currentTarget) return
+        setFading(false)
+        recaptureGlass()
+      }}
       className={
-        animate
+        fading
           ? "flex w-full flex-col items-center [--fade-duration:0.5s] motion-safe:animate-fade-in"
           : "flex w-full flex-col items-center"
       }

@@ -18,7 +18,7 @@ export function DocumentCategoryCard({ category }: { category: DocumentCategory 
   const headingId = getCategoryHeadingId(category.id)
   return (
     <section id={anchor} aria-labelledby={headingId} className="scroll-mt-36">
-      <Glass className="grid min-w-0 gap-6 hyphens-auto break-words rounded-rectangles border-white/50 bg-background-blur p-5 sm:gap-8 sm:p-8 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:gap-12 lg:p-10">
+      <Glass className="grid min-w-0 gap-6 hyphens-auto break-words rounded-rectangles p-5 sm:gap-8 sm:p-8 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:gap-12 lg:p-10">
         <div className="flex min-w-0 flex-col gap-3">
           <h2 id={headingId} className="typo-headline-medium sm:typo-display-small text-text-primary">
             {category.title}

@@ -56,7 +56,7 @@ function ProjectPage() {
         >
           <FiArrowLeft aria-hidden className="size-4 shrink-0" /> {t("project.allProjects")}
         </Link>
-        <Glass className="rounded-rectangles border-white/50 bg-background-blur p-6 text-center sm:p-12 md:text-start">
+        <Glass className="rounded-rectangles p-6 text-center sm:p-12 md:text-start">
           <div className="flex min-w-0 flex-col gap-4">
             {CATEGORIES.includes(project.category) && (
               <p className="typo-label-large text-blue-secondary">{t(`project.categories.${project.category}`)}</p>
