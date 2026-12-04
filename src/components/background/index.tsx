@@ -66,6 +66,17 @@ function Scene({ pathname, footer, shared }: { pathname: string; footer: boolean
     session.navigated = true
   }, [])
 
+  // The first page's scene fades in from CSS (`data-measured="parse"`), often before hydration, so no event tells when it
+  // is done. The capture copies the attribute too, and the fade would start over from opacity 0 in it
+  useEffect(() => {
+    const el = ref.current
+    if (el?.dataset.measured !== "parse") return
+    void Promise.allSettled(el.getAnimations().map((animation) => animation.finished)).then(() => {
+      el.dataset.measured = "1"
+      recaptureGlass()
+    })
+  }, [recaptureGlass])
+
   // a layout effect, so the shapes are placed by the measured footer before the new page is painted. On the first
   // page the inline script (`SceneMeasure`) already measured it before the first paint: this finds the same values.
   useLayoutEffect(() => {
