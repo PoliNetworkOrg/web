@@ -40,7 +40,7 @@
       "searching": "Ricerca in corso…",
       "error": "Impossibile cercare nel documento. Riprova.",
       "results": "{current} di {total} risultati",
-      "none": "Nessun risultato. I PDF scansionati potrebbero non contenere testo ricercabile.",
+      "none": "Nessun risultato",
       "previous": "Risultato precedente",
       "next": "Risultato successivo",
       "close": "Chiudi la ricerca"
