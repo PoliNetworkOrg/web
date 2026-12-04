@@ -23,6 +23,7 @@ export function CardIcon(props: CardIconProps) {
     align = "center",
     className,
     titleClassName,
+    inlineIcon = "tile",
   } = props
   const description = "description" in props ? props.description : undefined
   const cta = "cta" in props ? props.cta : undefined
@@ -58,7 +59,7 @@ export function CardIcon(props: CardIconProps) {
         {isInlineAligned ? (
           <div className="relative z-10 flex flex-col gap-2">
             <div className="flex flex-wrap items-center gap-2">
-              <InlineCardMedia icon={icon} size={size} />
+              <InlineCardMedia icon={icon} size={size} style={inlineIcon} />
               <h3
                 className={cn(
                   getTitleSizeClasses(size),
