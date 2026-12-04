@@ -1,8 +1,8 @@
-"use client"
-
-import Link from "next/link"
 import { FiChevronDown } from "react-icons/fi"
+import { useTranslations } from "use-intl"
 import { Glass } from "@/components/glass"
+import { LanguageToggle } from "@/components/language/language-switch"
+import { Link } from "@/components/link"
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -12,13 +12,18 @@ import {
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu"
 import { cn } from "@/lib/utils"
-import { headerMenuItems } from "./constants"
-import { IconButtonsDesktop } from "./icon-buttons"
+import { useRoutePathname } from "@/utils/use-route-pathname"
+import { headerMenuItems, isActiveHref } from "./constants"
 import { Logo } from "./logo"
 
 export const DesktopLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
+  const t = useTranslations("header.menu")
+  const pathname = useRoutePathname()
   const removeDefaultHoverEffectClass = "hover:bg-transparent focus:bg-transparent bg-transparent!"
-  const customHoverEffectClass = "hover:underline focus-visible:underline decoration-1 decoration-blue-secondary "
+  const customHoverEffectClass =
+    "hover:underline decoration-1 decoration-blue-secondary focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-blue-secondary"
+  // The current page, and the section that contains it, keep the hover underline
+  const activeClass = "underline decoration-1 decoration-blue-secondary underline-offset-4"
 
   return (
     <div className="fixed inset-x-6 top-10 z-20 mx-auto box-border max-w-261.25 rounded-full">
@@ -30,7 +35,7 @@ export const DesktopLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
       >
         <NavigationMenuList className={cn("flex w-full", logoOnly ? "justify-center" : "justify-between")}>
           {logoOnly ? (
-            <Logo href="https://polinetwork.org" />
+            <Logo />
           ) : (
             <NavigationMenuLink asChild className={cn("p-0 py-0.75", removeDefaultHoverEffectClass)}>
               <Logo />
@@ -39,14 +44,15 @@ export const DesktopLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
 
           {!logoOnly &&
             headerMenuItems.map((item) => (
-              <NavigationMenuItem key={item.title}>
-                {"menu" in item && item.menu ? (
+              <NavigationMenuItem key={item.key}>
+                {"menu" in item ? (
                   <>
                     <NavigationMenuTrigger
                       className={cn(
                         "typo-body-medium group h-fit p-0 font-red-hat text-text-primary [&_.lucide-chevron-down]:hidden",
                         removeDefaultHoverEffectClass,
-                        customHoverEffectClass
+                        customHoverEffectClass,
+                        item.menu.some((subItem) => isActiveHref(pathname, subItem.href)) && activeClass
                       )}
                       hideChevron
                       onPointerEnter={(e) => e.preventDefault()}
@@ -54,57 +60,60 @@ export const DesktopLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
                       onPointerMove={(e) => e.preventDefault()}
                     >
                       <div className="flex flex-col gap-1">
-                        <span className="typo-body-medium font-red-hat text-text-primary">{item.title}</span>
+                        <span className="typo-body-medium font-red-hat text-text-primary">{t(item.key)}</span>
                       </div>
                       <FiChevronDown
                         size={16}
-                        className="relative top-px ml-1 text-text-primary transition duration-300 group-data-[state=open]:rotate-180"
+                        className="relative top-px ml-1 text-text-primary ease-(--ease-ui-out) group-data-[state=open]:rotate-180 motion-safe:transition-transform"
                       />
                     </NavigationMenuTrigger>
 
-                    <NavigationMenuContent className="-translate-x-1/2 left-1/2 mt-8.5! border-none bg-transparent p-0 shadow-none! data-[state=closed]:bg-transparent data-[state=open]:bg-transparent">
-                      <ul className="w-fit text-nowrap">
-                        <Glass>
-                          {"menu" in item &&
-                            item.menu.map((subItem) => {
-                              const Icon = subItem.icon
-                              return (
-                                <li key={subItem.title}>
-                                  <NavigationMenuLink
-                                    asChild
-                                    className={cn(
-                                      "flex shrink-0 flex-row flex-nowrap items-center justify-between",
-                                      removeDefaultHoverEffectClass,
-                                      customHoverEffectClass
-                                    )}
-                                  >
-                                    <Link href={subItem.href || "#"}>
-                                      <div className="flex flex-col gap-1">
-                                        <span className="typo-body-medium font-red-hat text-text-primary">
-                                          {subItem.title}
-                                        </span>
-                                      </div>
-                                      <Icon size={24} className="text-text-primary" />
-                                    </Link>
-                                  </NavigationMenuLink>
-                                </li>
-                              )
-                            })}
-                        </Glass>
-                      </ul>
+                    <NavigationMenuContent className="-translate-x-1/2 overflow-visible! group/menu left-1/2 mt-8.5! rounded-none! border-none bg-transparent p-0 shadow-none! data-[state=closed]:animate-menu-out! data-[state=open]:animate-menu-in! data-[state=closed]:bg-transparent data-[state=open]:bg-transparent">
+                      {/* Stronger blur than the header pill: the panel opens over the page titles */}
+                      {/* Same rounding as the site's other glass panels (tabs, accordions), not Glass's default */}
+                      <Glass className="w-fit text-nowrap rounded-3xl border-white/50 p-3 backdrop-blur-xl group-data-[state=closed]/menu:animate-fade-out group-data-[state=open]/menu:animate-fade-in">
+                        <ul className="flex flex-col gap-1">
+                          {item.menu.map((subItem) => {
+                            const Icon = subItem.icon
+                            const active = isActiveHref(pathname, subItem.href)
+                            return (
+                              <li key={subItem.key}>
+                                <NavigationMenuLink
+                                  asChild
+                                  active={active}
+                                  className={cn(
+                                    "flex shrink-0 flex-row flex-nowrap items-center justify-between gap-6 px-3 py-2",
+                                    removeDefaultHoverEffectClass,
+                                    customHoverEffectClass,
+                                    active && activeClass
+                                  )}
+                                >
+                                  <Link href={subItem.href}>
+                                    <span className="typo-body-medium font-red-hat text-text-primary">
+                                      {t(subItem.key)}
+                                    </span>
+                                    <Icon size={20} className="text-text-primary" aria-hidden />
+                                  </Link>
+                                </NavigationMenuLink>
+                              </li>
+                            )
+                          })}
+                        </ul>
+                      </Glass>
                     </NavigationMenuContent>
                   </>
                 ) : (
-                  <NavigationMenuLink asChild>
+                  <NavigationMenuLink asChild active={isActiveHref(pathname, item.href)}>
                     <Link
-                      href={"href" in item ? item.href || "#" : "#"}
+                      href={item.href}
                       className={cn(
                         "typo-body-medium font-red-hat text-text-primary",
                         removeDefaultHoverEffectClass,
-                        customHoverEffectClass
+                        customHoverEffectClass,
+                        isActiveHref(pathname, item.href) && activeClass
                       )}
                     >
-                      {item.title}
+                      {t(item.key)}
                     </Link>
                   </NavigationMenuLink>
                 )}
@@ -112,8 +121,8 @@ export const DesktopLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
             ))}
 
           {!logoOnly && (
-            <NavigationMenuItem className="flex items-center gap-5">
-              <IconButtonsDesktop removeHoverClass={removeDefaultHoverEffectClass} />
+            <NavigationMenuItem>
+              <LanguageToggle className="py-0.75" />
             </NavigationMenuItem>
           )}
         </NavigationMenuList>

@@ -1,3 +1,4 @@
+import type { Messages } from "@/i18n/messages"
 import { matchesRoutePrefix } from "@/utils/route-match"
 import type { DialogueStep, NavCategory } from "./types"
 
@@ -9,7 +10,7 @@ export const OBTAINED_STORAGE_KEY = "polinetwork:forgotten-man-egg"
 export const RECEIVED_STORAGE_KEY = "polinetwork:forgotten-man-egg-received"
 
 const HOME_PATH = "/"
-const GROUPS_PREFIX = "/groups"
+const GROUPS_PREFIX = "/gruppi"
 
 export function getCategory(pathname: string): NavCategory {
   if (pathname === HOME_PATH) return "home"
@@ -53,28 +54,34 @@ export const ABRUPT_EXIT_DELAY = 1000
 // quanto resta a schermo l'ultima riga, già scritta, prima del buio
 export const EXIT_LINE_HOLD = 500
 
-export const DIALOGUE: DialogueStep[] = [
-  "(C'è qualcuno dietro l'albero.)",
-  "Ciao.",
-  "Ti ho visto. Avanti e indietro. Avanti e indietro.",
-  "Anch'io facevo così, una volta.",
-  "Poi, un giorno, la pagina non si è più caricata.",
-  "E adesso sono qui.",
-  "Ho un uovo.",
-  {
-    text: "Vuoi l'uovo?",
-    choices: [
-      { label: "Sì", reply: ["Bene.", { text: "(Hai ricevuto un Uovo.)", event: "receive-egg" }] },
-      { label: "No", reply: [{ text: "...", exit: "abrupt", typeDelay: 500 }] },
-    ],
-  },
-]
+export type TranslateScript = (key: keyof Messages["easterEgg"]["script"]) => string
 
-// ciò che compare interagendo di nuovo dopo la fine del dialogo: rispondendo "No" si resta, e alla prossima interazione lo richiede
-export const EPILOGUE: DialogueStep[] = [
-  "(Non c'è nessuno dietro l'albero.)",
-  {
-    text: "(Vuoi tornare indietro?)",
-    choices: [{ label: "Sì", exit: "instant" }, { label: "No" }],
-  },
-]
+export function dialogue(t: TranslateScript): DialogueStep[] {
+  return [
+    t("someone"),
+    t("hello"),
+    t("backAndForth"),
+    t("usedTo"),
+    t("pageStopped"),
+    t("nowHere"),
+    t("haveEgg"),
+    {
+      text: t("wantEgg"),
+      choices: [
+        { label: t("yes"), reply: [t("good"), { text: t("receivedEgg"), event: "receive-egg" }] },
+        { label: t("no"), reply: [{ text: t("silence"), exit: "abrupt", typeDelay: 500 }] },
+      ],
+    },
+  ]
+}
+
+// Rispondendo "No" si resta, e alla prossima interazione lo richiede.
+export function epilogue(t: TranslateScript): DialogueStep[] {
+  return [
+    t("nobody"),
+    {
+      text: t("goBack"),
+      choices: [{ label: t("yes"), exit: "instant" }, { label: t("no") }],
+    },
+  ]
+}

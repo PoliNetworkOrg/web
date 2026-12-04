@@ -1,38 +1,47 @@
 import { FiChevronRight } from "react-icons/fi"
 import type { HeaderMenuItem } from "./types"
 
+/** The materials archives, one per degree programme (the old site's `/materials/view/`). */
+export const MATERIALS_URL = "/materiali"
 export const headerMenuItems: HeaderMenuItem[] = [
   {
-    title: "Resources",
+    key: "resources",
     menu: [
-      { title: "Progetti", href: "/projects", icon: FiChevronRight },
-      { title: "Appunti", href: "https://polinetwork.org/it/materials/view/", icon: FiChevronRight },
-      { title: "Guide", href: "/guides", icon: FiChevronRight },
-      { title: "FAQs", href: "/faqs", icon: FiChevronRight },
+      { key: "projects", href: "/progetti", icon: FiChevronRight },
+      { key: "notes", href: MATERIALS_URL, icon: FiChevronRight },
+      { key: "faq", href: "/faq", icon: FiChevronRight },
     ],
   },
   {
-    title: "Community",
+    key: "community",
     menu: [
-      { title: "Gruppi", href: "/groups", icon: FiChevronRight },
-      { title: "Matricole", href: "/matricole", icon: FiChevronRight },
-      { title: "Associazioni", href: "/associations", icon: FiChevronRight },
+      { key: "groups", href: "/gruppi", icon: FiChevronRight },
+      { key: "freshmen", href: "/matricole", icon: FiChevronRight },
+      { key: "associations", href: "/associazioni", icon: FiChevronRight },
     ],
   },
   {
-    title: "Chi siamo",
+    key: "aboutUs",
     menu: [
-      { title: "Su di noi", href: "/chi-siamo", icon: FiChevronRight },
-      { title: "La nostra storia", href: "/storia", icon: FiChevronRight },
+      { key: "about", href: "/noi", icon: FiChevronRight },
+      { key: "history", href: "/storia", icon: FiChevronRight },
+      { key: "documents", href: "/documenti", icon: FiChevronRight },
+      { key: "acknowledgements", href: "/ringraziamenti", icon: FiChevronRight },
     ],
   },
   {
-    title: "Collabora",
+    key: "collaborate",
     menu: [
-      { title: "Struttura", href: "/about", icon: FiChevronRight },
-      { title: "I team", href: "/team", icon: FiChevronRight },
-      { title: "Unisciti", href: "/join", icon: FiChevronRight },
-      { title: "Collabora", href: "/collabora", icon: FiChevronRight },
+      { key: "structure", href: "/struttura", icon: FiChevronRight },
+      { key: "teams", href: "/team", icon: FiChevronRight },
+      { key: "join", href: "/unisciti", icon: FiChevronRight },
+      { key: "collaborateWithUs", href: "/collabora", icon: FiChevronRight },
+      { key: "contacts", href: "/contatti", icon: FiChevronRight },
     ],
   },
 ]
+
+/** The page is the item itself or one of its subpages (e.g. a project under `/progetti`). */
+export function isActiveHref(pathname: string, href: string) {
+  return href.startsWith("/") && (pathname === href || pathname.startsWith(`${href}/`))
+}

@@ -1,82 +1,74 @@
-import Link from "next/link"
-import { FiArrowUpRight, FiBook, FiBookOpen, FiClipboard, FiFileText, FiUploadCloud } from "react-icons/fi"
+import { Fragment } from "react"
+import type { IconType } from "react-icons"
+import { FiArrowUpRight, FiBookOpen, FiUploadCloud } from "react-icons/fi"
+import { useTranslations } from "use-intl"
 import { CardIcon } from "@/components/card-icon"
+import { MATERIALS_URL } from "@/components/header/constants"
+import { CONTAINER } from "@/components/layout/page"
+import { Link } from "@/components/link"
 import { Button } from "@/components/ui/button"
+import type { Messages } from "@/i18n/messages"
+import { cn } from "@/lib/utils"
 import { CardCaption } from "../card-caption"
 
-const featuredCards = [
-  {
-    title: "Carica",
-    description:
-      "Hai appunti, dispense o temi d'esame che vuoi condividere? Caricali qui! Il tuo contributo é prezioso per aiutare migliaia di colleghi con materiale aggiornato!",
-    icon: FiUploadCloud,
-    size: "lg",
-    href: "#",
-  },
-  {
-    title: "Visualizza",
-    description:
-      "Cerca cio che ti serve per il tuo prossimo esame. Naviga tra i corsi di studio e trova facilmente appunti, esercizi e dispense condivisi da altri studenti come te.",
-    icon: FiBookOpen,
-    size: "lg",
-    href: "#",
-  },
-] as const
-
-const quickLinks = [
-  { title: "Dispense", icon: FiBook, size: { base: "xs", sm: "sm" }, href: "#" },
-  { title: "Esami", icon: FiFileText, size: { base: "xs", sm: "sm" }, href: "#" },
-  {
-    title: "Appunti",
-    icon: FiClipboard,
-    size: { base: "xs", sm: "sm" },
-    href: "https://polinetwork.org/it/materials/view/",
-  },
-] as const
+// Uploading isn't live yet: its card says so and leads nowhere until it is.
+const featuredCards: {
+  key: keyof Messages["home"]["materials"]["cards"]
+  icon: IconType
+  href?: string
+  comingSoon?: boolean
+}[] = [
+  { key: "upload", icon: FiUploadCloud, comingSoon: true },
+  { key: "browse", icon: FiBookOpen, href: MATERIALS_URL },
+]
 
 export function Materials() {
+  const t = useTranslations("home.materials")
+  const tStatus = useTranslations("common.status")
   return (
-    <section className="mx-auto flex max-w-400 flex-col-reverse gap-24 p-11 py-28 sm:px-20 2xl:flex-row 2xl:items-start 2xl:gap-32">
-      <div className="flex grow flex-col gap-4 sm:gap-6 2xl:gap-8 2xl:pt-44">
-        {/* Desktop Cards */}
-        <div className="hidden gap-4 sm:grid sm:grid-cols-2 sm:gap-12 2xl:gap-20">
-          {featuredCards.map((card) => (
-            <CardIcon key={card.title} {...card} className="h-full" />
-          ))}
-        </div>
-        {/* Mobile Cards */}
-        <div className="flex flex-col items-center gap-4 sm:hidden">
-          {featuredCards.map((card) => (
-            <CardCaption key={card.title} {...card} caption={card.description} className="h-full w-fit" />
-          ))}
-        </div>
+    <section
+      className={cn(
+        CONTAINER,
+        "grid grid-cols-1 gap-y-6 py-14 sm:gap-y-8 sm:py-24 xl:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] xl:gap-x-16 xl:gap-y-10 xl:py-32"
+      )}
+    >
+      <h2 className="typo-display-fluid-extralarge text-center text-gradient-grey xl:col-start-2 xl:text-start">
+        {t("title")}
+      </h2>
 
-        <div className="grid grid-cols-3 gap-4 sm:gap-12 2xl:gap-20">
-          {quickLinks.map((card) => (
-            <CardIcon key={card.title} {...card} className="h-full" />
-          ))}
-        </div>
-      </div>
-
-      <div className="flex flex-col items-center gap-8 text-center sm:ml-auto sm:items-start sm:text-start">
-        <h2 className="typo-display-large sm:typo-display-extralarge bg-linear-to-b from-text-primary to-text-secondary bg-clip-text text-transparent sm:py-4">
-          Materials
-        </h2>
-        <p className="typo-body-large hidden max-w-lg sm:block">
-          Il piu grande archivio didattico creato dagli studenti per gli studenti del Politecnico di Milano. Cerca tra
-          migliaia di appunti, dispense, temi d'esame e molto altro. Carica i tuoi file per far crescere la community e
-          trova tutto cio che ti serve, organizzato per corso di studi.
-        </p>
-        <p className="typo-body-large max-w-lg sm:hidden">
-          Il più grande archivio didattico degli studenti del Politecnico. Trova appunti, dispense ed esami, oppure
-          carica i tuoi file per far crescere la community.
-        </p>
+      <div className="flex flex-col items-center gap-8 text-center xl:col-start-2 xl:row-start-2 xl:items-start xl:text-start">
+        <p className="typo-body-large hidden max-w-xl sm:block">{t("description")}</p>
+        <p className="typo-body-large max-w-lg sm:hidden">{t("descriptionShort")}</p>
         <Button variant="primary" size="lg" className="w-fit" asChild>
-          <Link href="https://polinetwork.org/it/materials/view/" className="flex items-center gap-2">
-            Scopri di più
+          <Link href={MATERIALS_URL}>
+            {t("cta")}
             <FiArrowUpRight />
           </Link>
         </Button>
+      </div>
+
+      <div className="mx-auto grid w-full max-w-4xl gap-4 pt-6 sm:grid-cols-2 sm:gap-6 sm:pt-8 xl:col-start-1 xl:row-start-2 xl:max-w-none xl:pt-0">
+        {featuredCards.map((card) => (
+          <Fragment key={card.key}>
+            <CardCaption
+              title={t(`cards.${card.key}.title`)}
+              caption={t(`cards.${card.key}.description`)}
+              badge={card.comingSoon ? tStatus("comingSoon") : undefined}
+              icon={card.icon}
+              href={card.href}
+              className="h-auto w-full p-6 xl:hidden"
+            />
+            <CardIcon
+              title={t(`cards.${card.key}.title`)}
+              description={t(`cards.${card.key}.description`)}
+              badge={card.comingSoon ? tStatus("comingSoon") : undefined}
+              icon={card.icon}
+              href={card.href}
+              size="md"
+              className="hidden h-full xl:block"
+            />
+          </Fragment>
+        ))}
       </div>
     </section>
   )

@@ -1,7 +1,6 @@
-"use client"
-
 import { type ReactNode, useRef, useState } from "react"
 import { FiAlertCircle, FiCheckCircle, FiLink } from "react-icons/fi"
+import { useTranslations } from "use-intl"
 import { ButtonIcon } from "@/components/button-icon"
 import { ReportBrokenLinkFlow } from "@/components/groups/report/broken-link-flow"
 import { ReportMissingLinkFlow } from "@/components/groups/report/missing-link"
@@ -17,7 +16,7 @@ import {
   DialogHeader,
   DialogTrigger,
 } from "@/components/ui/dialog"
-import { reportGroupLink } from "@/queries/groups"
+import { reportGroupLinkFn } from "@/queries/functions"
 import type { BrokenGroupLinkReportInput, MissingGroupLinkReportInput } from "@/queries/types"
 
 type View = "problem" | "broken" | "missing" | "confirmation" | "done"
@@ -33,6 +32,7 @@ export function ReportFinderDialog({
   selectedGroupName?: string
   missingLinkTarget?: MissingLinkTarget
 }) {
+  const t = useTranslations("gruppi.report")
   const [open, setOpen] = useState(false)
   const [view, setView] = useState<View>("problem")
   const [report, setReport] = useState<BrokenGroupLinkReportInput | null>(null)
@@ -53,8 +53,14 @@ export function ReportFinderDialog({
   function handleOpenChange(next: boolean) {
     setOpen(next)
     if (!next) {
-      reset()
-    } else if (selectedReport && selectedGroupName) {
+      // Keep the current screen in place while Radix plays the exit animation.
+      requestIdRef.current++
+      inFlightRef.current = false
+      return
+    }
+
+    reset()
+    if (selectedReport && selectedGroupName) {
       setReport(selectedReport)
       setGroupName(selectedGroupName)
       setView("confirmation")
@@ -67,7 +73,7 @@ export function ReportFinderDialog({
     const requestId = ++requestIdRef.current
 
     setStatus("submitting")
-    const result = await reportGroupLink(input)
+    const result = await reportGroupLinkFn({ data: input })
     if (requestId !== requestIdRef.current) return // dialog was reset/closed meanwhile
 
     inFlightRef.current = false
@@ -86,41 +92,41 @@ export function ReportFinderDialog({
       <DialogContent className={view === "broken" ? "overflow-visible" : undefined}>
         {view === "done" ? (
           <>
-            <DialogHeader title="Segnalazione inviata">
-              <DialogDescription>Grazie, la verificheremo al più presto.</DialogDescription>
+            <DialogHeader title={t("done.title")}>
+              <DialogDescription>{t("done.description")}</DialogDescription>
             </DialogHeader>
             <DialogFooter className="w-full flex-row justify-start sm:justify-start">
               <Button variant="primary" onClick={() => handleOpenChange(false)}>
-                Chiudi
+                {t("done.close")}
               </Button>
             </DialogFooter>
           </>
         ) : view === "confirmation" && report ? (
           <>
             <DialogHeader
-              title="Conferma segnalazione"
+              title={t("confirm.title")}
               onBack={() => {
                 setView("broken")
                 setStatus("idle")
               }}
             >
-              <DialogDescription>Controlla i dettagli prima di inviarla.</DialogDescription>
+              <DialogDescription>{t("confirm.description")}</DialogDescription>
             </DialogHeader>
             <Card className="h-auto w-full flex-row items-center gap-3 px-5 py-4">
               <CardAction icon={FiAlertCircle} iconSize="sm" gradient={false} className="static shrink-0" />
               <CardContent className="typo-body-medium min-w-0 text-text-primary">
-                Il link {report.type === "tg" ? "Telegram" : "WhatsApp"} di “{groupName}” non funziona.
+                {t("confirm.summary", { platform: report.type === "tg" ? "Telegram" : "WhatsApp", group: groupName })}
               </CardContent>
             </Card>
             {status === "error" && (
               <p aria-live="polite" className="typo-body-small text-red-600">
-                Non è stato possibile inviare la segnalazione. Riprova tra qualche minuto.
+                {t("error")}
               </p>
             )}
             <DialogFooter>
               <ButtonIcon
                 icon={FiCheckCircle}
-                text={status === "submitting" ? "Invio…" : "Invia segnalazione"}
+                text={status === "submitting" ? t("sending") : t("send")}
                 disabled={status === "submitting"}
                 onClick={() => void submit(report)}
               />
@@ -144,10 +150,10 @@ export function ReportFinderDialog({
           />
         ) : (
           <>
-            <DialogHeader title="Quale problema vuoi segnalare?" titleClassName="typo-title-large" />
+            <DialogHeader title={t("choose.title")} titleClassName="typo-title-large" />
             <div className="grid grid-cols-2 gap-3">
-              <SelectableCardIcon title="Link non funzionante" icon={FiLink} onClick={() => setView("broken")} />
-              <SelectableCardIcon title="Link mancante" icon={FiAlertCircle} onClick={() => setView("missing")} />
+              <SelectableCardIcon title={t("choose.broken")} icon={FiLink} onClick={() => setView("broken")} />
+              <SelectableCardIcon title={t("choose.missing")} icon={FiAlertCircle} onClick={() => setView("missing")} />
             </div>
           </>
         )}

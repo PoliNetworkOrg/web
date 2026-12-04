@@ -1,40 +1,40 @@
-import Image from "next/image"
-import Link from "next/link"
 import { FiArrowUpRight } from "react-icons/fi"
+import { useTranslations } from "use-intl"
+import groupPhoto from "@/assets/images/contact/group.png?img"
+import { Highlight } from "@/components/collabora/section"
+import { Image } from "@/components/image"
+import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
+import { Link } from "@/components/link"
 import { Button } from "@/components/ui/button"
 
 export function GroupsSection() {
+  const t = useTranslations("contatti.groups")
   return (
-    <section className="flex w-full flex-col items-center gap-21 px-6 min-[1616px]:flex-row min-[1616px]:items-end min-[1616px]:px-36">
-      <div className="flex flex-col gap-6 text-center min-[1616px]:min-w-158 min-[1616px]:flex-1 min-[1616px]:text-start">
-        <h2 className="typo-headline-medium md:typo-display-medium text-center min-[1616px]:text-start">
-          Hai mille dubbi sul Poli?
-          <br />
-          Siamo pronti ad aiutarti!
-        </h2>
+    <section className={`${CONTAINER} grid items-center gap-10 xl:grid-cols-2 xl:gap-16`}>
+      <div className="flex flex-col items-center gap-6 text-center xl:items-start xl:text-start">
+        <h2 className={SECTION_TITLE}>{t.rich("title", { br: () => <br /> })}</h2>
 
-        <p className="typo-body-large md:typo-headline-small pb-6 text-center min-[1616px]:text-start">
-          Il modo più rapido per ottenere risposte su esami, burocrazia universitaria o sulla vita al Politecnico è{" "}
-          <Link href="/groups" className="text-blue-secondary hover:underline focus-visible:underline">
-            entrare nel gruppo del tuo corso
-          </Link>
-          , su Telegram o su WhatsApp, dove gli admin sono presenti ogni giorno.
+        <p className={`${SECTION_LEAD} max-w-2xl`}>
+          {t.rich("description", { highlight: (chunks) => <Highlight>{chunks}</Highlight> })}
         </p>
-        <Button variant="primary" size="lg" className="w-fit gap-2 self-center min-[1616px]:self-start">
-          Trova il tuo gruppo
-          <FiArrowUpRight />
+
+        <Button variant="primary" size="lg" className="mt-2" asChild>
+          <Link href="/gruppi">
+            {t("cta")}
+            <FiArrowUpRight />
+          </Link>
         </Button>
       </div>
 
-      <div className="flex w-full items-center justify-center min-[1616px]:w-auto min-[1616px]:flex-1">
-        <Image
-          src="/contact-group.png"
-          alt="Foto di gruppo della community PoliNetwork"
-          width={721}
-          height={342}
-          className="h-auto w-full max-w-180.25 rounded-rectangles object-cover min-[1616px]:min-w-180.25"
-        />
-      </div>
+      <Image
+        src={groupPhoto}
+        alt={t("photoAlt")}
+        width={512}
+        height={246}
+        sizes="(min-width: 80rem) 600px, (min-width: 42rem) 672px, 100vw"
+        // The source is only 512px wide: capped at 672px so it never stretches past ~1.3x
+        className="mx-auto h-auto w-full max-w-2xl rounded-rectangles xl:max-w-none"
+      />
     </section>
   )
 }

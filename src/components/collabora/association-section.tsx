@@ -1,16 +1,18 @@
-import associationsImage from "@/assets/images/collabora_associations.jpg"
+import { useTranslations } from "use-intl"
+import associationsImage from "@/assets/images/collabora_associations.jpg?img"
 import { PhotoShapes } from "@/components/shapes"
 import { PhotoSection } from "./photo-section"
-import { Highlight } from "./section"
+import { highlight } from "./section"
 
 export function AssociationSection() {
+  const t = useTranslations("collabora.association")
   return (
     <PhotoSection
       title={
         <>
           {/* The 402px Figma frame shortens the title to fit one line */}
-          <span className="md:hidden">Sei un’associazione?</span>
-          <span className="max-md:hidden">Sei un’associazione studentesca?</span>
+          <span className="md:hidden">{t("titleShort")}</span>
+          <span className="max-md:hidden">{t("title")}</span>
         </>
       }
       image={associationsImage}
@@ -39,21 +41,9 @@ export function AssociationSection() {
           }}
         />
       }
-      className="py-30 md:py-37.5"
     >
-      <p>
-        Se fai parte dell'ecosistema universitario del Politecnico di Milano o di un'altra università, possiamo valutare
-        collaborazioni su{" "}
-        <Highlight>eventi congiunti, visibilità reciproca sui canali o iniziative rivolte agli studenti</Highlight>.
-      </p>
-      <p>
-        Le collaborazioni più efficaci che abbiamo avuto nel tempo sono nate da gruppi studenteschi che condividevano
-        <br className="hidden min-[1728px]:inline" /> una parte degli obiettivi che perseguiamo:{" "}
-        <Highlight>
-          rendere la vita universitaria meno complicata e più ricca per chi studia
-          <br className="hidden min-[1728px]:inline" /> al Politecnico.
-        </Highlight>
-      </p>
+      <p>{t.rich("proposals", { blue: highlight })}</p>
+      <p>{t.rich("experience", { blue: highlight })}</p>
     </PhotoSection>
   )
 }

@@ -1,33 +1,29 @@
-import Link from "next/link"
-import { FiNavigation, FiUserPlus } from "react-icons/fi"
+import { FiNavigation } from "react-icons/fi"
+import { useTranslations } from "use-intl"
+import { Link } from "@/components/link"
 import { Button } from "../ui/button"
 import { GroupSearch } from "./group-search"
 
 export function Hero() {
+  const t = useTranslations("home.hero")
   return (
-    <section className="flex min-h-screen flex-col gap-10 px-6 pt-67 pb-15 sm:px-12">
-      <div className="flex flex-1 flex-col items-center justify-center gap-17.5 text-center">
-        <h1 className="typo-display-small sm:typo-display-medium md:typo-display-large w-fit max-w-4xl bg-linear-to-b from-text-primary to-text-secondary bg-clip-text text-transparent">
-          Trova gruppi, risorse e supporto tra gli studenti del Polimi
+    // Full screen from sm; on phones it ends after the buttons, so the projects follow at the site's section rhythm
+    <section className="flex min-h-svh w-full flex-col items-center justify-center px-6 pt-36 pb-14 sm:px-10 sm:py-36">
+      <div className="flex w-full max-w-6xl flex-col items-center gap-10 text-center sm:gap-14">
+        <h1 className="typo-display-fluid-large text-balance text-gradient-grey motion-safe:animate-hero-enter">
+          {t("title")}
         </h1>
 
-        <GroupSearch />
+        <div className="flex w-full flex-col items-center gap-6">
+          <GroupSearch />
 
-        <Button variant="primary" size="lg" asChild>
-          <Link href="/groups" className="flex items-center gap-2">
-            More groups
-            <FiNavigation />
-          </Link>
-        </Button>
-      </div>
-
-      <div className="mt-auto flex justify-end">
-        <Button variant="tertiaryBlur" size="lg" className="text-blue-secondary" asChild>
-          <Link href="/matricole">
-            <FiUserPlus />
-            Sei una matricola?
-          </Link>
-        </Button>
+          <Button variant="primary" size="lg" className="[animation-delay:45ms] motion-safe:animate-hero-enter" asChild>
+            <Link href="/gruppi">
+              {t("moreGroups")}
+              <FiNavigation />
+            </Link>
+          </Button>
+        </div>
       </div>
     </section>
   )

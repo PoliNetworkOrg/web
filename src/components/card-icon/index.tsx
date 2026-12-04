@@ -1,4 +1,7 @@
+import { Link } from "@tanstack/react-router"
+import type { ElementType } from "react"
 import { Glass } from "@/components/glass"
+import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { BasicCardMedia } from "./basic-card-media"
@@ -9,10 +12,22 @@ import type { CardIconProps } from "./types"
 import { getAlignmentClasses, getCardPaddingClasses, getContentGapClasses, getTitleSizeClasses } from "./utils"
 
 export function CardIcon(props: CardIconProps) {
-  const { title, icon, size = "md", href, hoverEffect = false, align = "center", className } = props
+  const {
+    title,
+    badge,
+    icon,
+    size = "md",
+    href,
+    onClick,
+    hoverEffect = Boolean(href || onClick),
+    align = "center",
+    className,
+    titleClassName,
+  } = props
   const description = "description" in props ? props.description : undefined
   const cta = "cta" in props ? props.cta : undefined
-  const Root = href ? "a" : "div"
+  // Internal links go through the router: a plain <a> reloaded the page, redrawing the background and the header
+  const Root: ElementType = href ? (href.startsWith("/") ? Link : "a") : onClick ? "button" : "div"
   const isDescriptionCard = Boolean(description)
   const isInlineAligned = align === "inline"
   const isCompactDescriptionCard = isDescriptionCard && size === "compact"
@@ -22,13 +37,19 @@ export function CardIcon(props: CardIconProps) {
     <Glass
       className={cn(
         "w-full overflow-hidden rounded-rectangles border-white/50 bg-background-blur p-0 text-card-foreground",
+        (href || onClick) &&
+          "transition-transform duration-150 ease-out has-[>a:active]:scale-[0.98] has-[>button:active]:scale-[0.98] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-blue-secondary",
         className
       )}
     >
       <Root
         href={href}
+        type={onClick && !href ? "button" : undefined}
+        onClick={onClick}
+        aria-label={onClick && !href ? title : undefined}
         className={cn(
-          "group/card relative flex h-full flex-col text-left",
+          "group/card relative flex h-full w-full flex-col text-left outline-none",
+          (href || onClick) && "press-feedback",
           getCardPaddingClasses(size, isDescriptionCard)
         )}
       >
@@ -36,16 +57,18 @@ export function CardIcon(props: CardIconProps) {
 
         {isInlineAligned ? (
           <div className="relative z-10 flex flex-col gap-2">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <InlineCardMedia icon={icon} size={size} />
               <h3
                 className={cn(
                   getTitleSizeClasses(size),
+                  titleClassName,
                   "bg-linear-to-b from-blue-secondary to-blue-primary bg-clip-text text-transparent"
                 )}
               >
                 {title}
               </h3>
+              {badge && <Badge>{badge}</Badge>}
             </div>
             {description && (
               <p className="typo-body-small sm:typo-body-large text-left text-text-primary">{description}</p>
@@ -62,15 +85,24 @@ export function CardIcon(props: CardIconProps) {
             </div>
 
             <div className={cn("flex flex-col", textClass)}>
-              <h3
+              <div
                 className={cn(
-                  getTitleSizeClasses(size),
-                  "bg-linear-to-b from-blue-secondary to-blue-primary bg-clip-text text-transparent",
-                  isDescriptionCard || align === "start" ? "text-left" : "text-center"
+                  "flex flex-wrap items-center gap-x-3 gap-y-1",
+                  !isDescriptionCard && align !== "start" && "justify-center"
                 )}
               >
-                {title}
-              </h3>
+                <h3
+                  className={cn(
+                    getTitleSizeClasses(size),
+                    titleClassName,
+                    "bg-linear-to-b from-blue-secondary to-blue-primary bg-clip-text text-transparent",
+                    isDescriptionCard || align === "start" ? "text-left" : "text-center"
+                  )}
+                >
+                  {title}
+                </h3>
+                {badge && <Badge>{badge}</Badge>}
+              </div>
               {description && (
                 <p
                   className={cn(

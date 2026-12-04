@@ -1,57 +1,37 @@
 import { FiMail } from "react-icons/fi"
+import { useTranslations } from "use-intl"
 import { CardCaption } from "../card-caption"
+import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "../layout/page"
 
-const cards = [
-  {
-    title: "Contatti",
-    caption: (
-      <div className="flex flex-col gap-2">
-        <span className="flex items-center gap-2">
-          <FiMail /> info@polinetwork.org
-        </span>
-      </div>
-    ),
-  },
-  {
-    title: "Requisiti",
-    caption: (
-      <ul className="list-disc pl-4">
-        <li>opensource</li>
-        <li>utile alla community</li>
-        <li>senza scopo di lucro</li>
-      </ul>
-    ),
-  },
-]
+const EMAIL = "it@polinetwork.org"
 
 export function Upload() {
+  const t = useTranslations("progetti.upload")
   return (
-    <section className="mx-auto flex min-h-screen max-w-300 flex-col items-center justify-center gap-12 px-4 py-16 md:flex-row md:gap-24 md:px-12 lg:gap-48">
-      <div className="flex max-w-xs flex-col items-start gap-8">
-        <div className="flex flex-col gap-2">
-          <h2 className="typo-headline-medium md:typo-display-medium">Hai un'idea?</h2>
-          <p className="typo-title-large md:typo-headline-medium text-blue-primary">Proponila qui!</p>
-        </div>
-        <div className="flex flex-col gap-4">
-          <p className="typo-body-large">
-            Qui puoi proporre nuovi progetti o suggerire migliorie al sito. Il team di PoliNetwork può aiutarti a
-            sviluppare la tua idea e, se rispetta i requisiti, pubblicarla qui.
-          </p>
-          <p className="typo-body-large">
-            Dopo l'invio riceverai una risposta dai nostri admin con le istruzioni per proseguire.
+    <section id="proponi" aria-labelledby="proponi-title" className={`${CONTAINER} scroll-mt-32`}>
+      {/* The text, with the requirements in it, and the contact card beside it from lg */}
+      <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-16">
+        <div className="flex flex-col gap-6 max-lg:items-center max-lg:text-center">
+          <h2 id="proponi-title" className={SECTION_TITLE}>
+            {t("title")}
+          </h2>
+          <p className={`${SECTION_LEAD} max-w-2xl`}>
+            {t.rich("lead", { highlight: (chunks) => <span className="text-blue-secondary">{chunks}</span> })}
           </p>
         </div>
-        <div className="flex flex-col gap-4">
-          <p className="typo-body-medium text-text-secondary">
-            I diritti dei progetti rimangono tutti dei rispettivi progettisti, PoliNetwork non si assume responsabilità.
-          </p>
-        </div>
-      </div>
 
-      <div className="flex flex-col gap-6">
-        {cards.map((card) => (
-          <CardCaption key={card.title} {...card} className="h-auto" />
-        ))}
+        <CardCaption
+          title={t("contacts")}
+          caption={
+            <a
+              href={`mailto:${EMAIL}`}
+              className="typo-body-large flex w-fit items-center gap-2 whitespace-nowrap underline-offset-4 hover:underline focus-visible:underline"
+            >
+              <FiMail aria-hidden className="shrink-0" /> {EMAIL}
+            </a>
+          }
+          className="h-auto w-full p-6"
+        />
       </div>
     </section>
   )

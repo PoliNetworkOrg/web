@@ -1,0 +1,58 @@
+import {
+  problemReportSchema,
+  type ReportErrorKey,
+  type ReportState,
+  type ReportValues,
+} from "@/components/problem-report/schema"
+import { translate } from "@/i18n"
+import type { Locale } from "@/i18n/config"
+import { loadMessages } from "@/i18n/messages"
+import { sendProblemReport } from "@/lib/backend.server"
+
+const IT_EMAIL = "it@polinetwork.org"
+
+/** Checks a submitted report and sends it to the IT team through the backend. Messages are in `locale`. */
+export async function submitProblemReport(formData: FormData, locale: Locale): Promise<ReportState> {
+  // This field stays empty for people; automated fills are discarded without sending mail.
+  if (formData.get("website")) return { status: "success" }
+  const messages = await loadMessages(locale)
+  const t = translate({ locale, messages }, "segnalaProblema")
+  const values: ReportValues = {
+    email: text(formData.get("email")),
+    subject: text(formData.get("subject")),
+    description: text(formData.get("description")),
+  }
+  const parsed = problemReportSchema.safeParse(values)
+  if (!parsed.success) {
+    // The schema's messages are keys of `segnalaProblema.errors`
+    const known = (key: string): key is ReportErrorKey => key in messages.segnalaProblema.errors
+    const word = (keys: string[] | undefined) => keys?.map((key) => (known(key) ? t(`errors.${key}`) : key))
+    const { email, subject, description } = parsed.error.flatten().fieldErrors
+    return {
+      status: "error",
+      errors: { email: word(email), subject: word(subject), description: word(description) },
+      values,
+    }
+  }
+  try {
+    const status = await sendProblemReport(parsed.data)
+    if (status === 204) return { status: "success" }
+    if (status === 429)
+      return {
+        status: "error",
+        message: t("errors.tooManyReports"),
+        values,
+      }
+  } catch {
+    // Delivery may have failed or timed out. Keep the form so the person can retry.
+  }
+  return {
+    status: "error",
+    message: t("errors.sendFailed", { address: IT_EMAIL }),
+    values,
+  }
+}
+
+function text(value: FormDataEntryValue | null) {
+  return typeof value === "string" ? value : ""
+}

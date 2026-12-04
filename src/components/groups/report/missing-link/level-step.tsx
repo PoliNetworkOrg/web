@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl"
 import { CardPathSelection } from "@/components/card-path-selection"
 import { Button } from "@/components/ui/button"
 import { DialogDescription, DialogFooter, DialogHeader } from "@/components/ui/dialog"
@@ -16,9 +17,10 @@ export function LevelStep({
   onSelectLevel: (levelSlug: string) => void
   onSpecifyMissing: () => void
 }) {
+  const t = useTranslations("gruppi")
   return (
     <>
-      <DialogHeader title="Segnala link mancante" onBack={onBack}>
+      <DialogHeader title={t("report.missing.title")} onBack={onBack}>
         <DialogDescription>{schoolName}</DialogDescription>
       </DialogHeader>
       <div className="flex flex-col gap-3">
@@ -29,13 +31,13 @@ export function LevelStep({
             className="rounded-rectangles text-left focus-visible:ring-2 focus-visible:ring-blue-primary"
             onClick={() => onSelectLevel(item.slug)}
           >
-            <CardPathSelection caption={item.name} className="w-full px-5 py-4" />
+            <CardPathSelection caption={t(`levels.${item.key}.name`)} className="w-full px-5 py-4" icon={item.icon} />
           </button>
         ))}
       </div>
       <DialogFooter>
         <Button variant="primary" onClick={onSpecifyMissing}>
-          Specifica il gruppo mancante
+          {t("report.missing.specify")}
         </Button>
       </DialogFooter>
     </>

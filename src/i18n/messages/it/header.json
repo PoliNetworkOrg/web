@@ -1,0 +1,27 @@
+{
+  "menu": {
+    "resources": "Risorse",
+    "projects": "Progetti",
+    "notes": "Appunti",
+    "guides": "Guide",
+    "documents": "Documenti",
+    "faq": "FAQ",
+    "community": "Comunità",
+    "groups": "Gruppi",
+    "freshmen": "Matricole",
+    "associations": "Associazioni",
+    "aboutUs": "Chi siamo",
+    "about": "Su di noi",
+    "history": "La nostra storia",
+    "acknowledgements": "Ringraziamenti",
+    "collaborate": "Collabora",
+    "structure": "Struttura",
+    "teams": "I team",
+    "join": "Unisciti a noi",
+    "collaborateWithUs": "Collabora",
+    "contacts": "Contatti"
+  },
+  "openMenu": "Apri il menu",
+  "closeMenu": "Chiudi il menu",
+  "mainMenu": "Menu principale"
+}

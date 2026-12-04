@@ -1,0 +1,198 @@
+{
+  "meta": {
+    "title": "Our story",
+    "description": "From a Telegram group to a network built by students, for students. Discover the story of PoliNetwork, from 2016 to today."
+  },
+  "hero": {
+    "title": "Our story",
+    "description": "From a Telegram group to a network built by students, for students."
+  },
+  "today": "Today",
+  "origin": {
+    "title": "A simple question, a big idea",
+    "start": "It all began in 2016, when an incoming student was looking for somewhere to meet their future classmates and get answers to their first questions about university life.",
+    "growth": "That need gave rise to a shared project, which over time grew into a <accent>far-reaching network built by students, for students</accent>."
+  },
+  "firstQuestion": {
+    "messages": {
+      "question": "Hi! Does anyone know where I can find other students on my programme?",
+      "notYet": "There’s no place like that yet…",
+      "letsCreate": "Then let’s make one ourselves!"
+    },
+    "born": "2016 · The first group starts"
+  },
+  "timeline": {
+    "title": "Our journey",
+    "lead": "From a simple group to a network built by students, for students.",
+    "milestones": {
+      "firstGroup": "The first group starts with a simple purpose: to help students find information and talk to others on their programme.",
+      "groupsMultiply": "More groups spring up on Telegram and WhatsApp, and we start covering every degree programme.",
+      "association": "PoliNetwork becomes a social promotion association (APS) in Italy’s third sector, with an elected Board and an even more democratic structure.",
+      "today": "Over 200 volunteer admins and a community that supports thousands of Politecnico di Milano students every day."
+    }
+  },
+  "chapters": {
+    "label": "Our full story",
+    "network": {
+      "title": "Building the network",
+      "subtitle": "From the first group to a network for every programme.",
+      "description": "We use the first group as a model for others. The first admins and volunteers join, and we test the model with Computer Science students, setting up a separate group for each class section. The trial works. From the following December, months before lectures begin, we roll it out to every programme on Telegram and WhatsApp.",
+      "steps": {
+        "firstGroup": "The first group",
+        "firstAdmins": "The first admins and volunteers",
+        "trial": "Trial with Computer Science students",
+        "allCourses": "Every programme"
+      }
+    },
+    "space": {
+      "title": "Finding our place",
+      "subtitle": "Growing without losing who we are.",
+      "description": "At first PoliNetwork is small and looks to work with the communities already active at the Politecnico. As the network grows, those agreements become less and less necessary, and clearer internal rules take shape.",
+      "steps": {
+        "rules": "Internal rules",
+        "selectedNews": "Selected announcements",
+        "independent": "An independent community"
+      }
+    },
+    "council": {
+      "title": "The Admin Council",
+      "subtitle": "From five people to a representative structure.",
+      "description": "At first, five people coordinate the network. After about a year, the Admin Council is set up with one representative from each programme and two people responsible for oversight. The Council’s membership changes four times, but the structure stays in place. The Council also creates the first dedicated roles in IT, communications, events and people management.",
+      "steps": {
+        "people": "people",
+        "representatives": "representatives",
+        "compositions": "successive groups of members"
+      }
+    },
+    "teams": {
+      "title": "From departments to teams",
+      "subtitle": "From people doing everything to people working together.",
+      "description": "As we grow, we set up our first departments: IT, HR, events, internal management, social media and marketing. We introduce more formal processes, start recruiting and organise new events. The network grows to more than 200 active admins, and the departments become the basis for today’s teams.",
+      "before": {
+        "title": "The first departments",
+        "items": {
+          "events": "Events",
+          "hr": "HR",
+          "it": "IT",
+          "social": "Social media",
+          "management": "Management"
+        }
+      },
+      "after": {
+        "title": "Today’s teams",
+        "items": {
+          "it": "IT",
+          "designMarketing": "Design & Marketing",
+          "hr": "HR",
+          "eventsPartnership": "Events & Partnership"
+        }
+      }
+    },
+    "association": {
+      "title": "2022: the association",
+      "subtitle": "The network becomes an association.",
+      "description": "After about a year of work on its Statute, PoliNetwork APS is founded in July 2022 and registered as a third sector organisation in Italy’s national register (RUNTS). The Board replaces the Admin Council, an Arbitration Panel is set up, and the rules that used to depend on individuals become part of the association’s structure.",
+      "before": {
+        "title": "Before",
+        "items": {
+          "adminCouncil": "Admin Council",
+          "guarantors": "Oversight representatives",
+          "coordination": "Coordination"
+        }
+      },
+      "after": {
+        "title": "Since 2022",
+        "items": {
+          "board": "Board",
+          "arbiters": "Arbitration Panel",
+          "statute": "Statute and regulations"
+        }
+      }
+    },
+    "register": {
+      "title": "Still seeking a place on the student association register",
+      "subtitle": "An ambition we’re still working towards.",
+      "description": "PoliNetwork is a social promotion association (APS) listed in Italy’s national register of third sector organisations (RUNTS). We are still working towards a place on PoliMi’s student association register. The university’s rules do not provide for the legal form we chose.",
+      "reached": "Achieved",
+      "notReached": "Not achieved yet",
+      "items": {
+        "apsEts": {
+          "title": "APS-ETS",
+          "status": "Recognised by the State"
+        },
+        "runts": {
+          "title": "RUNTS",
+          "status": "Registered as a third sector organisation"
+        },
+        "albo": {
+          "title": "PoliMi student association register",
+          "status": "Not reached yet"
+        }
+      }
+    }
+  },
+  "boards": {
+    "title": "Every term, a new chapter",
+    "current": {
+      "title": "The Board",
+      "election": "The General Assembly elects the Board <accent>every two years</accent> from among the association’s members."
+    },
+    "focus": {
+      "board3": "Its priorities are strengthening the organisation, improving its services and developing new projects for the community.",
+      "board4": "Its priorities are continuing to restructure the association, increasing membership and developing new partnerships."
+    }
+  },
+  "people": {
+    "title": "The people who helped the network grow",
+    "lead": "Everyone who has held a role at PoliNetwork since 2016. Each list is ordered by term of office, with current role holders listed last.",
+    "sections": {
+      "founders": "The founders",
+      "guarantors": "The Admin Council’s oversight representatives, 2016–2022",
+      "arbiters": "The Arbitration Panel, since 2023",
+      "areas": "From delegated roles to teams, since 2016",
+      "courseAdmins": "Lead Admins for each programme, 2016–2023"
+    },
+    "areas": {
+      "formerly": "Formerly: {names}",
+      "then": "{previous}, then {next}",
+      "ended": "Area no longer active"
+    },
+    "schools": {
+      "ingegneria": "Engineering",
+      "design": "Design",
+      "architettura": "Architecture and Urban Planning"
+    }
+  },
+  "projects": {
+    "title": "What we’ve built",
+    "lead": "Over the years PoliNetwork has built and maintained an ecosystem of <accent>free, open-source tools</accent>, designed to meet students’ real needs. Many started as <accent>individual ideas</accent> from students and later became part of the network.",
+    "cta": "See all projects",
+    "devices": "The PoliNetwork website on a MacBook and an iPhone",
+    "featured": {
+      "rankings": {
+        "title": "Rankings",
+        "description": "Look up admissions rankings from previous years."
+      },
+      "tol": {
+        "title": "TOL",
+        "description": "Practise for the TOL with sample questions and mock tests."
+      },
+      "poliAule": {
+        "title": "PoliAule",
+        "description": "To find a free classroom to study in."
+      },
+      "webeepSync": {
+        "title": "WeBeep Sync",
+        "description": "Access course files more easily."
+      }
+    }
+  },
+  "continuation": {
+    "title": "The story continues",
+    "lead": "Every year someone arrives, someone graduates and someone else takes up the baton. New people, new ideas, new projects. The mission stays the same: making university life simpler, more accessible and more human.",
+    "years": "From the first group to the next chapter",
+    "nextChapter": "The next chapter",
+    "closing": "We’ll write the next chapter together.",
+    "cta": "Join us"
+  }
+}

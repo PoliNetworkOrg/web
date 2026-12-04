@@ -1,10 +1,9 @@
-"use client"
-
-import Image from "next/image"
-import { useRouter } from "next/navigation"
+import { useRouter } from "@tanstack/react-router"
 import type { CSSProperties } from "react"
-import { useEffect, useReducer, useRef, useSyncExternalStore } from "react"
-import NotFound from "@/app/not-found"
+import { useEffect, useReducer, useRef } from "react"
+import { createPortal } from "react-dom"
+import { useTranslations } from "use-intl"
+import { Image } from "@/components/image"
 import {
   ABRUPT_EXIT_DELAY,
   COLORS,
@@ -31,7 +30,7 @@ import {
   stepTypeDelay,
 } from "./dialogue"
 import { DialogueBox } from "./dialogue-box"
-import { getRoomReturnPath, hasRoomTicket, markEggReceived, subscribeRoomTicket } from "./storage"
+import { getRoomReturnPath, markEggReceived } from "./storage"
 
 // la stanza è larga ~8 tile e alta ~9.5: scala a multipli interi finché ci sta nello schermo
 const ROOM_PX = "max(1px, round(down, min(100vw / 170, 100svh / 190), 1px))"
@@ -55,16 +54,13 @@ const MOVE_KEYS = new Set(["ArrowLeft", "ArrowRight", "a", "A", "d", "D"])
 const LEAVE_KEYS = new Set(["Escape"])
 
 export function ForgottenManRoom() {
-  // null durante l'SSR/idratazione, poi true solo se ci si arriva dal trigger in navigazione
-  const allowed = useSyncExternalStore(subscribeRoomTicket, hasRoomTicket, () => null)
-
-  if (allowed === null) return <div className="fixed inset-0 z-10000 bg-black" />
-  if (!allowed) return <NotFound />
-  return <Room />
+  // La stanza si raggiunge solo dal client e copre anche l'header fisso e il banner della lingua.
+  return createPortal(<Room />, document.body)
 }
 
 function Room() {
-  const [state, dispatch] = useReducer(dialogueReducer, initialDialogueState)
+  const t = useTranslations("easterEgg.script")
+  const [state, dispatch] = useReducer((current, action) => dialogueReducer(current, action, t), initialDialogueState)
   const { open, exit } = state
   const soundsRef = useRoomAudio()
   const router = useRouter()
@@ -108,7 +104,7 @@ function Room() {
 
   useEffect(() => {
     if (!exit) return
-    const leave = () => router.replace(getRoomReturnPath())
+    const leave = () => void router.navigate({ href: getRoomReturnPath(), replace: true })
     if (exit === "instant") {
       leave()
       return

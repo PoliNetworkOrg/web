@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "description": "The online community of Politecnico di Milano, run by students for students",
+    "logoAlt": "PoliNetwork logo"
+  },
+  "actions": {
+    "back": "Back",
+    "close": "Close",
+    "select": "Select"
+  },
+  "status": {
+    "loading": "Loading…",
+    "comingSoon": "Coming soon"
+  },
+  "carousel": {
+    "goTo": "Go to slide {number}"
+  },
+  "contactCard": {
+    "label": "{title}: email {email}"
+  },
+  "tabs": {
+    "previous": "Previous tabs",
+    "next": "Next tabs"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "???",
+  "dialogueLabel": "Dialogo",
+  "script": {
+    "someone": "(C'è qualcuno dietro l'albero.)",
+    "hello": "Ciao.",
+    "backAndForth": "Ti ho visto. Avanti e indietro. Avanti e indietro.",
+    "usedTo": "Anch'io facevo così, una volta.",
+    "pageStopped": "Poi, un giorno, la pagina non si è più caricata.",
+    "nowHere": "E adesso sono qui.",
+    "haveEgg": "Ho un uovo.",
+    "wantEgg": "Vuoi l'uovo?",
+    "yes": "Sì",
+    "no": "No",
+    "good": "Bene.",
+    "receivedEgg": "(Hai ricevuto un Uovo.)",
+    "silence": "...",
+    "nobody": "(Non c'è nessuno dietro l'albero.)",
+    "goBack": "(Vuoi tornare indietro?)"
+  }
+}

@@ -1,9 +1,10 @@
+import "@fontsource/press-start-2p/latin-400.css"
 import type { CSSProperties, Dispatch, ReactNode } from "react"
+import { useTranslations } from "use-intl"
 import { cn } from "@/lib/utils"
 import { COLORS } from "./constants"
 import type { DialogueAction, DialogueState } from "./dialogue"
 import { stepChoices, stepText } from "./dialogue"
-import { pixelFont } from "./font"
 import { PixelSprite } from "./pixel-sprite"
 import { CORNER_OFFSET, CORNER_PALETTE, CORNER_ROWS, CORNER_SIZE, SOUL_PALETTE, SOUL_ROWS } from "./sprites"
 
@@ -49,6 +50,7 @@ function TypedText({ text, typed }: { text: string; typed: number }) {
 }
 
 export function DialogueBox({ state, dispatch }: { state: DialogueState; dispatch: Dispatch<DialogueAction> }) {
+  const t = useTranslations("easterEgg")
   const { open } = state
   if (!open) return null
 
@@ -57,8 +59,8 @@ export function DialogueBox({ state, dispatch }: { state: DialogueState; dispatc
 
   return (
     <section
-      aria-label="Dialogo"
-      className={cn(pixelFont.className, "-translate-x-1/2 absolute left-1/2 bg-black text-white")}
+      aria-label={t("dialogueLabel")}
+      className="-translate-x-1/2 absolute left-1/2 bg-black text-white"
       style={
         {
           "--px": BOX_PX,
@@ -69,6 +71,7 @@ export function DialogueBox({ state, dispatch }: { state: DialogueState; dispatc
           boxShadow: `inset 0 0 0 ${px(1)} ${COLORS.borderInner}`,
           padding: `${px(10)} ${px(4)} ${px(10)} ${px(11)}`,
           fontSize: px(8),
+          fontFamily: '"Press Start 2P", monospace',
           lineHeight: px(LINE_HEIGHT),
         } as CSSProperties
       }

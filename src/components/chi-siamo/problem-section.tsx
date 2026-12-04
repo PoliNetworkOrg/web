@@ -1,31 +1,184 @@
-import { FiEdit, FiFileText, FiUsers } from "react-icons/fi"
-import { Card, CardAction, CardContent } from "@/components/ui/card"
+import { AnimatePresence, MotionConfig, motion, useInView } from "motion/react"
+import { useEffect, useRef, useState } from "react"
+import {
+  FiBook,
+  FiCalendar,
+  FiClipboard,
+  FiDollarSign,
+  FiEdit,
+  FiFileText,
+  FiGlobe,
+  FiRepeat,
+  FiUsers,
+} from "react-icons/fi"
+import { useTranslations } from "use-intl"
+import { GradientIcon } from "@/components/gradient-icon"
+import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
+import { cn } from "@/lib/utils"
+import { useReducedMotion } from "@/utils/motion"
 
 const questions = [
-  { text: "Dove trovo il gruppo del mio corso?", icon: FiUsers },
-  { text: "Come funziona il piano degli studi?", icon: FiFileText },
-  { text: "Cosa succede se non passo l’OFA di inglese?", icon: FiEdit },
+  { key: "courseGroup", icon: FiUsers },
+  { key: "studyPlan", icon: FiFileText },
+  { key: "englishOfa", icon: FiEdit },
+  { key: "tolRankings", icon: FiClipboard },
+  { key: "examSignUp", icon: FiCalendar },
+  { key: "notes", icon: FiBook },
+  { key: "fees", icon: FiDollarSign },
+  { key: "switchCourse", icon: FiRepeat },
+  { key: "erasmus", icon: FiGlobe },
+  { key: "classroom", icon: FiBook },
+  { key: "editStudyPlan", icon: FiFileText },
+  { key: "isee", icon: FiClipboard },
+  { key: "freshmenGroups", icon: FiUsers },
+  { key: "examRecognition", icon: FiEdit },
+  { key: "semesterDeadline", icon: FiCalendar },
+  { key: "officeHours", icon: FiUsers },
+  { key: "scholarship", icon: FiDollarSign },
+  { key: "studySpots", icon: FiBook },
 ] as const
 
+const SLOTS = 8
+/**
+ * On phones only the first four slots are shown, scattered across the screen's whole width and running past its edges:
+ * fewer bubbles in less height than a column of them. From sm they line up in two columns
+ */
+const PHONE_SLOTS = [
+  "max-sm:top-0 max-sm:left-[-12%]",
+  "max-sm:top-[4.5rem] max-sm:left-[40%]",
+  "max-sm:top-[9rem] max-sm:left-[-6%]",
+  "max-sm:top-[13.5rem] max-sm:left-[30%]",
+]
+/**
+ * One bubble changes every SWAP_EVERY ms, in an order that hops between rows and columns, so neighbours never change one
+ * after the other; the phone's four slots (0–3) come every other turn
+ */
+const SWAP_EVERY = 1200
+const SWAP_ORDER = [0, 5, 2, 7, 1, 4, 3, 6]
+const ENTRANCE_STAGGER = 0.08
+/** The site's UI curves (`--ease-ui-out` and `--ease-ui-in` in animations.css) */
+const EASE_UI_OUT = [0.2, 0.8, 0.2, 1] as const
+const EASE_UI_IN = [0.4, 0, 1, 1] as const
+
+type Bubble = { slot: number; question: number; id: number; offset: number; top: number }
+
 export function ProblemSection() {
+  const t = useTranslations("chiSiamo.problem")
+  const ref = useRef<HTMLDivElement>(null)
+  const inView = useInView(ref, { amount: 0.3 })
+  const reduceMotion = useReducedMotion()
+  const [shown, setShown] = useState<Bubble[]>(() =>
+    Array.from({ length: SLOTS }, (_, i) => ({ slot: i, question: i, id: i, offset: (i * 7) % 15, top: (i * 5) % 13 }))
+  )
+  const sequence = useRef(SLOTS)
+  // False until the section is first seen: the bubbles then pop in, instead of already being there
+  const [entered, setEntered] = useState(false)
+
+  useEffect(() => {
+    if (inView) setEntered(true)
+  }, [inView])
+
+  useEffect(() => {
+    // Cycles only while visible, and not at all with reduced motion: the first questions stay put
+    if (!inView || reduceMotion) return
+    let tick = 0
+    const id = setInterval(() => {
+      const slot = SWAP_ORDER[tick++ % SWAP_ORDER.length] ?? 0
+      const bubbleId = sequence.current++
+      const offset = Math.random() * 16
+      const top = Math.random() * 12
+      const candidate = Math.floor(Math.random() * questions.length)
+      setShown((current) => {
+        let next = candidate
+        while (current.some((bubble) => bubble.question === next)) next = (next + 1) % questions.length
+        return current.map((bubble, i) =>
+          i === slot
+            ? { ...bubble, question: next, id: bubbleId, offset: (bubble.offset + 5 + (offset % 6)) % 16, top }
+            : bubble
+        )
+      })
+    }, SWAP_EVERY)
+    return () => clearInterval(id)
+  }, [inView, reduceMotion])
+
   return (
-    <section className="mx-auto grid w-full max-w-330 items-center gap-10 px-6 lg:grid-cols-2 lg:gap-16">
-      <div className="flex min-w-0 flex-col gap-6">
-        <h2 className="typo-headline-medium sm:typo-display-medium text-balance bg-linear-to-b from-text-primary to-text-secondary bg-clip-text text-transparent">
-          Il problema
-        </h2>
-        <p className="typo-body-large sm:typo-headline-extrasmall text-pretty">
-          Il PoliMi è complesso. Le informazioni non dovrebbero esserlo.
-        </p>
+    <section className={`${CONTAINER} flex flex-col items-center gap-10 md:gap-14`}>
+      <div className="flex flex-col items-center gap-4 text-center">
+        <h2 className={SECTION_TITLE}>{t("title")}</h2>
+        <p className={cn(SECTION_LEAD, "max-w-180 text-balance")}>{t("lead")}</p>
       </div>
-      <div className="grid min-w-0 gap-4">
+
+      {/* The questions students ask, popping up and fading away. Screen readers get them as a plain list */}
+      <ul className="sr-only">
         {questions.map((question) => (
-          <Card key={question.text} className="h-auto w-full flex-row items-center justify-between gap-6 p-6">
-            <CardContent className="typo-body-large text-pretty">{question.text}</CardContent>
-            <CardAction icon={question.icon} className="shrink-0" />
-          </Card>
+          <li key={question.key}>{t(`questions.${question.key}`)}</li>
         ))}
-      </div>
+      </ul>
+      <MotionConfig reducedMotion="user">
+        <div
+          ref={ref}
+          aria-hidden
+          // On phones it spans the screen, past the page's gutters, so the bubbles can run off its edges
+          className="max-sm:-mx-6 relative h-72 w-[calc(100%+3rem)] sm:grid sm:h-auto sm:w-full sm:max-w-6xl sm:grid-cols-2 sm:gap-x-6 sm:gap-y-2"
+        >
+          {shown.map((bubble, i) => {
+            const question = questions[bubble.question] ?? questions[0]
+            // The first question of each slot waits for the ones above it; the later ones swap in at once
+            const delay = bubble.id < SLOTS ? i * ENTRANCE_STAGGER : 0
+            return (
+              // A fixed-height slot: a question wrapping onto two lines doesn't push the others
+              <div
+                key={bubble.slot}
+                className={cn(
+                  "min-w-0 items-start max-sm:absolute sm:flex sm:h-24",
+                  i < PHONE_SLOTS.length ? cn("flex", PHONE_SLOTS[i]) : "hidden"
+                )}
+              >
+                <AnimatePresence mode="wait">
+                  {(entered || reduceMotion) && (
+                    <motion.div
+                      key={bubble.id}
+                      // The sideways jitter is for the columns from sm: on phones the slot already places the bubble
+                      style={{ "--offset": `${bubble.offset}%`, marginTop: bubble.top } as React.CSSProperties}
+                      // Like the page's other entrances (`animate-hero-enter`): rising a few pixels as it fades in, on
+                      // the site's curve, then fading out a little upwards before the next question takes the slot
+                      initial={reduceMotion ? false : { opacity: 0, scale: 0.97, y: 10 }}
+                      animate={{
+                        opacity: 1,
+                        scale: 1,
+                        y: 0,
+                        transition: { duration: 0.45, ease: EASE_UI_OUT, delay },
+                      }}
+                      exit={{ opacity: 0, scale: 0.98, y: -6, transition: { duration: 0.28, ease: EASE_UI_IN } }}
+                      className="sm:ml-(--offset) sm:max-w-[calc(100%-var(--offset))]"
+                    >
+                      {/* Each bubble bobs gently, out of step with the others */}
+                      <motion.div
+                        // Only while the section is on screen: off screen it would keep animating for nothing
+                        animate={reduceMotion || !inView ? { y: 0 } : { y: [0, -3, 0] }}
+                        transition={
+                          reduceMotion || !inView
+                            ? { duration: 0.3 }
+                            : { duration: 4 + i * 0.7, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }
+                        }
+                        // No backdrop blur, as on the accordions: blurred bubbles that bob and fade were re-blurred on
+                        // every frame, which made them flicker. A denser fill keeps the glass look over the shapes
+                        className="flex items-center gap-4 rounded-rectangles border border-white/50 bg-white/55 px-5 py-4"
+                      >
+                        <GradientIcon icon={question.icon} className="size-6 shrink-0" />
+                        {/* One line on phones, however long: the bubble runs off the screen rather than wrapping */}
+                        <span className="typo-body-medium sm:typo-body-large max-sm:whitespace-nowrap sm:text-pretty">
+                          {t(`questions.${question.key}`)}
+                        </span>
+                      </motion.div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            )
+          })}
+        </div>
+      </MotionConfig>
     </section>
   )
 }

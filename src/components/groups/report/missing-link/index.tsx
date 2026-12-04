@@ -1,8 +1,7 @@
-"use client"
-
 import { useEffect, useRef, useState } from "react"
+import { useTranslations } from "use-intl"
 import { getLevel, getSchool } from "@/components/wizard/constants"
-import { getCoursesForLevel } from "@/queries/groups"
+import { fetchCourseSlugs } from "@/queries/functions"
 import type { MissingGroupLinkReportInput } from "@/queries/types"
 import { courseLabel, humanizeSlug, levelLabel, schoolLabel } from "@/utils/labels"
 import { CategoryStep } from "./category-step"
@@ -28,6 +27,7 @@ export function ReportMissingLinkFlow({
   status: "idle" | "submitting" | "error"
   target?: MissingLinkTarget
 }) {
+  const t = useTranslations("gruppi")
   const [step, setStep] = useState<ReportMissingLinkStep>(target ? "details" : "category")
   const [category, setCategory] = useState<ReportMissingLinkCategory | null>(target?.category ?? null)
   const [selection, setSelection] = useState<ReportMissingLinkSelection>({ school: null, level: null, course: null })
@@ -41,7 +41,7 @@ export function ReportMissingLinkFlow({
 
     const request = ++courseRequest.current
     setCourses(null)
-    void getCoursesForLevel(selection.school, selection.level)
+    void fetchCourseSlugs({ data: { school: selection.school, level: selection.level } })
       .then((result) => {
         if (request === courseRequest.current) setCourses(result)
       })
@@ -50,15 +50,19 @@ export function ReportMissingLinkFlow({
       })
   }, [selection.level, selection.school])
 
-  const school = selection.school ? getSchool(selection.school) : undefined
-  const level = selection.school && selection.level ? getLevel(selection.school, selection.level) : undefined
-  const selectedPath =
-    category === "extra"
-      ? "Gruppi Extra"
-      : [school?.name, level?.name, selection.course ? humanizeSlug(selection.course) : undefined]
+  // What the report is about, in the page's language: the page's target, read from its label
+  // (`didattica.<school>.<level>.<course>`), or what the visitor picked
+  const [, targetSchool, targetLevel, targetCourse] = target?.category === "didattica" ? target.label.split(".") : []
+  const where = target ? { school: targetSchool, level: targetLevel, course: targetCourse } : selection
+  const school = where.school ? getSchool(where.school) : undefined
+  const level = where.school && where.level ? getLevel(where.school, where.level) : undefined
+  const schoolName = school && t(`schools.${school.key}`)
+  const path =
+    (target?.category ?? category) === "extra"
+      ? t("extra.title")
+      : [schoolName, level && t(`levels.${level.key}.name`), where.course ? humanizeSlug(where.course) : undefined]
           .filter(Boolean)
           .join(" · ")
-  const path = target?.path ?? selectedPath
 
   function selectCategory(next: ReportMissingLinkCategory) {
     setCategory(next)
@@ -159,7 +163,7 @@ export function ReportMissingLinkFlow({
   if (step === "level" && selection.school) {
     return (
       <LevelStep
-        schoolName={school?.name}
+        schoolName={schoolName}
         schoolSlug={selection.school}
         onBack={goBack}
         onSelectLevel={selectLevel}

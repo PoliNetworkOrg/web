@@ -1,0 +1,152 @@
+import { useEffect, useRef, useState } from "react"
+import { cn } from "@/lib/utils"
+import { useInView, useReducedMotion } from "@/utils/motion"
+
+type Direction = "down" | "across" | "down-then-across" | "down-then-across-sm"
+const SCALE: Record<Direction, string> = {
+  down: "origin-top scale-x-100 scale-y-(--fill)",
+  across: "origin-left scale-x-(--fill) scale-y-100",
+  "down-then-across": "origin-top scale-x-100 scale-y-(--fill) lg:origin-left lg:scale-x-(--fill) lg:scale-y-100",
+  "down-then-across-sm": "origin-top scale-x-100 scale-y-(--fill) sm:origin-left sm:scale-x-(--fill) sm:scale-y-100",
+}
+
+/** Lines that become visible together fill in reading order, within their own list. */
+const queues = new WeakMap<Element, Promise<void>>()
+
+/** The width from which a line of each direction runs across instead of down (`null`: it never does) */
+const ACROSS_FROM: Record<Direction, string | null> = {
+  down: null,
+  across: "(min-width: 0px)",
+  "down-then-across": "(min-width: 64rem)",
+  "down-then-across-sm": "(min-width: 40rem)",
+}
+/** A line running down is full where it has scrolled past this fraction of the viewport's height */
+const READING_LINE = 0.6
+
+/** Whether the line runs down the page now: then it follows the scroll. `null` until measured, after the first render */
+function useRunsDown(direction: Direction) {
+  const [down, setDown] = useState<boolean | null>(null)
+  useEffect(() => {
+    const query = ACROSS_FROM[direction]
+    if (!query) return setDown(true)
+    const media = matchMedia(query)
+    const sync = () => setDown(!media.matches)
+    sync()
+    media.addEventListener("change", sync)
+    return () => media.removeEventListener("change", sync)
+  }, [direction])
+  return down
+}
+
+/**
+ * The common timeline behavior. A line running down the page follows the scroll: it fills as the reading line moves
+ * through it, and empties again on the way back up. A line running across can't follow a vertical scroll: it reveals
+ * once when visible, then stays full; each visible segment waits for the previous visible segment of its list, and
+ * offscreen segments pause and keep their progress until they return. With reduced motion every line is full.
+ */
+export function FillLine({
+  direction,
+  className,
+  fillClassName,
+}: {
+  direction: Direction
+  step?: number
+  steps?: number
+  className?: string
+  fillClassName?: string
+}) {
+  const track = useRef<HTMLSpanElement>(null)
+  const fill = useRef<HTMLSpanElement>(null)
+  const progress = useRef(0)
+  const inView = useInView(track)
+  const reduceMotion = useReducedMotion()
+  const runsDown = useRunsDown(direction)
+
+  // Down: the fill is where the reading line is along the track, written on every scroll frame
+  useEffect(() => {
+    const el = fill.current
+    const line = track.current
+    if (!runsDown || reduceMotion || !el || !line) return
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const box = line.getBoundingClientRect()
+      // A hidden track (another layout's line) has no height: it is left alone
+      if (!box.height) return
+      progress.current = Math.min(1, Math.max(0, (window.innerHeight * READING_LINE - box.top) / box.height))
+      el.style.setProperty("--fill", String(progress.current))
+    }
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener("scroll", schedule, { passive: true })
+    window.addEventListener("resize", schedule)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener("scroll", schedule)
+      window.removeEventListener("resize", schedule)
+    }
+  }, [runsDown, reduceMotion])
+
+  // Across: reveal once in reading order (see above)
+  useEffect(() => {
+    const el = fill.current
+    if (!el || runsDown !== false) {
+      if (el && reduceMotion) el.style.setProperty("--fill", "1")
+      return
+    }
+    if (reduceMotion || progress.current === 1) {
+      progress.current = 1
+      el.style.setProperty("--fill", "1")
+      return
+    }
+    if (!inView) return
+    const list = track.current?.closest("ol") ?? el
+    const run: { cancelled: boolean } = { cancelled: false }
+    let frame = 0
+    let finish: (() => void) | undefined
+    const done = (queues.get(list) ?? Promise.resolve()).then(() => {
+      if (run.cancelled) return
+      return new Promise<void>((resolve) => {
+        finish = resolve
+        const start = performance.now()
+        const from = progress.current
+        const update = (now: number) => {
+          const elapsed = Math.min(1, (now - start) / 600)
+          progress.current = from + (1 - from) * (1 - (1 - elapsed) ** 3)
+          el.style.setProperty("--fill", String(progress.current))
+          if (elapsed < 1) frame = requestAnimationFrame(update)
+          else resolve()
+        }
+        frame = requestAnimationFrame(update)
+      })
+    })
+    queues.set(list, done)
+    return () => {
+      run.cancelled = true
+      cancelAnimationFrame(frame)
+      finish?.()
+    }
+  }, [inView, reduceMotion, runsDown])
+
+  return (
+    <span
+      ref={track}
+      aria-hidden
+      data-fill-line
+      className={cn("overflow-hidden rounded-full bg-blue-primary/25", className)}
+    >
+      <span
+        ref={fill}
+        className={cn("block size-full rounded-full bg-blue-primary", SCALE[direction], fillClassName)}
+        style={{ "--fill": reduceMotion ? 1 : 0 } as React.CSSProperties}
+      />
+    </span>
+  )
+}
+
+/** The people lists use the same reveal policy as all the other timelines. */
+export function RevealFillLine({ className }: { className?: string }) {
+  return <FillLine direction="down" className={className} />
+}

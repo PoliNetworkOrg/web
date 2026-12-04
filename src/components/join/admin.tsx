@@ -1,57 +1,73 @@
-import Image from "next/image"
-import connectorFirst from "@/assets/icons/join/connector-first.svg"
-import connectorSecond from "@/assets/icons/join/connector-second.svg"
+import { FiMail } from "react-icons/fi"
+import { useTranslations } from "use-intl"
 import { InfoCard } from "@/components/collabora/info-card"
-import { Highlight, SectionTitle } from "@/components/collabora/section"
+import { highlight } from "@/components/collabora/section"
+import { FillLine } from "@/components/fill-line"
+import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
+import { Button } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 import { JoinCards } from "./cards"
-import { adminCards, adminSteps } from "./constants"
-
-const connectors = [connectorFirst, connectorSecond]
+import { ADMIN_APPLICATION_ADDRESS, adminCards, adminSteps, mailto } from "./constants"
 
 export function AdminSection() {
+  const t = useTranslations("unisciti.admin")
+  const cards = adminCards.map(({ key, ...card }) => ({
+    ...card,
+    title: t(`cards.${key}.title`),
+    description: t(`cards.${key}.description`),
+  }))
+  const steps = adminSteps.map(({ key, ...card }) => ({
+    ...card,
+    title: t(`steps.${key}.title`),
+    description: t(`steps.${key}.description`),
+  }))
   return (
-    <section id="admin" className={"mx-auto flex w-full max-w-330 scroll-mt-36 flex-col gap-12 px-6"}>
-      <div className="grid min-w-0 items-start gap-10 xl:grid-cols-2 xl:gap-16">
-        <div className="flex min-w-0 flex-col gap-6 text-center md:text-start">
-          <SectionTitle>Diventa Admin</SectionTitle>
-          <div className="typo-body-large sm:typo-headline-extrasmall flex flex-col gap-5 text-pretty">
-            <p>Un admin è la presenza di PoliNetwork nei gruppi ogni giorno.</p>
-            <p>
-              Non servono competenze specifiche ma solamente{" "}
-              <Highlight>conoscenza del Politecnico, disponibilità a rispondere e pazienza</Highlight> con le domande
-              che si ripetono ogni anno.
-            </p>
-            <p>
-              Chi diventa admin entra a far parte di una community di centinaia di studenti distribuiti su tutti i corsi
-              e tutte le sedi del PoliMi, con cui{" "}
-              <Highlight>condivide l’esperienza di tenere in piedi qualcosa di concreto e utile</Highlight>.
-            </p>
+    <section id="admin" className={cn(CONTAINER, "flex scroll-mt-36 flex-col gap-20 xl:gap-25")}>
+      <div className="grid min-w-0 items-start gap-12.5 xl:grid-cols-2 xl:gap-20">
+        <div className="flex min-w-0 flex-col gap-7.5 max-xl:items-center max-xl:text-center">
+          <h2 className={SECTION_TITLE}>{t("title")}</h2>
+          <div className={cn(SECTION_LEAD, "flex max-w-200 flex-col gap-6.25")}>
+            <p>{t("presence")}</p>
+            <p>{t.rich("skills", { blue: highlight })}</p>
+            <p>{t.rich("community", { blue: highlight })}</p>
           </div>
         </div>
-        <JoinCards cards={adminCards} carousel />
+        <JoinCards cards={cards} carousel />
       </div>
-      <div className="flex flex-col gap-6">
-        <h3 className="typo-title-large sm:typo-headline-medium text-balance bg-linear-to-b from-text-accent-lightbg to-[#41496b] bg-clip-text text-center text-transparent md:text-start">
-          Ti interessano questi compiti?
+      <div className="flex flex-col gap-7.5">
+        <h3 className="typo-title-large sm:typo-headline-medium text-balance text-text-primary max-lg:text-center">
+          {t("stepsTitle")}
         </h3>
-        <ol className="grid gap-6 lg:grid-cols-3 lg:gap-12">
-          {adminSteps.map((card, index) => (
+        <ol className="grid gap-7.5 lg:grid-cols-3 lg:gap-15">
+          {steps.map((card, index) => (
             <li key={card.title} className="relative min-w-0">
               <InfoCard
                 card={card}
-                className="[&_h3]:typo-title-large h-full md:p-8 [&_h3]:whitespace-normal [&_h3]:text-balance"
+                className="h-full md:p-8"
+                titleClassName="md:typo-title-large md:whitespace-normal text-balance"
               />
-              {index < connectors.length && (
-                <Image
-                  src={connectors[index]}
-                  alt=""
-                  aria-hidden
-                  className="-translate-y-1/2 absolute top-1/2 left-full hidden h-1 w-12 max-w-none lg:block"
+              {index < steps.length - 1 && (
+                // The line to the next card from lg, filling with blue one after the other
+                <FillLine
+                  direction="across"
+                  step={index}
+                  steps={steps.length - 1}
+                  className="-translate-y-1/2 absolute top-1/2 left-full hidden h-1 w-15 lg:block"
+                  fillClassName="bg-linear-to-r from-blue-secondary to-blue-primary"
                 />
               )}
             </li>
           ))}
         </ol>
+        <div className="flex flex-col items-start gap-7.5 pt-5 max-lg:items-center max-lg:text-center">
+          <p className={cn(SECTION_LEAD, "max-w-200")}>{t.rich("firstStep", { blue: highlight })}</p>
+          <Button asChild size="lg">
+            <a href={mailto(ADMIN_APPLICATION_ADDRESS, t("emailSubject"))}>
+              {t("contact")}
+              <FiMail aria-hidden />
+            </a>
+          </Button>
+        </div>
       </div>
     </section>
   )

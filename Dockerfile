@@ -1,53 +1,36 @@
 FROM node:24-alpine AS base
 
-FROM base AS deps
-# Check https://github.com/nodejs/docker-node/tree/b4117f9333da4138b03a546ec926ef50a31506c3#nodealpine 
-# to understand why libc6-compat might be needed.
-RUN apk add --no-cache libc6-compat
+# Install the dependencies and build the site. The build output is plain JavaScript and static files, the same for
+# every architecture, so this stage always runs on the architecture of the machine that builds (no emulation) and
+# runs once however many platforms the image is built for.
+FROM --platform=$BUILDPLATFORM node:24-alpine AS builder
 WORKDIR /app
-
-# Install dependencies based on the preferred package manager
-COPY package.json pnpm-lock.yaml* .npmrc* ./
-RUN corepack enable pnpm && pnpm i --frozen-lockfile
-
-# Rebuild the source code only when needed
-FROM base AS builder
-WORKDIR /app
-COPY --from=deps /app/node_modules ./node_modules
+# The user the server runs as. Created here because the runner stage runs no command, so that building it for
+# another architecture needs no emulation: it copies the account files, which are the same on every architecture.
+RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 web
+RUN corepack enable pnpm
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm i --frozen-lockfile
 COPY . .
+RUN pnpm run build
 
-# Next.js collects completely anonymous telemetry data about general usage.
-# Learn more here: https://nextjs.org/telemetry
-# Uncomment the following line in case you want to disable telemetry during the build.
-# ENV NEXT_TELEMETRY_DISABLED=1
-ENV SKIP_ENV_VALIDATION=true
-
-RUN corepack enable pnpm && pnpm run build
-
-# Production image, copy all the files and run next
+# Production image: the build output bundles the server and the dependencies it needs at runtime,
+# so the image holds neither node_modules nor the sources
 FROM base AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
-# Uncomment the following line in case you want to disable telemetry during runtime.
-# ENV NEXT_TELEMETRY_DISABLED=1
+# Public origin for absolute URLs in metadata, robots.txt and the sitemap, read when the server starts; empty falls
+# back to https://polinetwork.org. Still accepted as a build argument, so existing build commands keep working.
+ARG SITE_URL
+ENV SITE_URL=${SITE_URL}
 
-RUN addgroup --system --gid 1001 nodejs
-RUN adduser --system --uid 1001 nextjs
+COPY --from=builder /etc/passwd /etc/group /etc/
+COPY --from=builder --chown=1001:1001 /app/.output ./.output
 
-COPY --from=builder /app/public ./public
-
-# Automatically leverage output traces to reduce image size
-# https://nextjs.org/docs/advanced-features/output-file-tracing
-COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
-COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
-
-USER nextjs
+USER web
 
 EXPOSE 3000
 ENV PORT=3000
-
-# server.js is created by next build from the standalone output
-# https://nextjs.org/docs/pages/api-reference/config/next-config-js/output
-ENV HOSTNAME="0.0.0.0"
-CMD ["node", "server.js"]
+ENV HOST="0.0.0.0"
+CMD ["node", ".output/server/index.mjs"]

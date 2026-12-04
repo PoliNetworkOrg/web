@@ -1,3 +1,179 @@
+:root {
+  --ease-ui-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-ui-in: cubic-bezier(0.4, 0, 1, 1);
+}
+
+@keyframes school-icon-hover {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(2deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .school-card:is(:hover, :focus-within) [data-card-media] {
+    animation: school-icon-hover 1800ms ease-in-out infinite;
+  }
+}
+
+@utility glass-glow {
+  background-color: color-mix(in oklab, var(--color-blue-tertiary) 30%, transparent);
+  background-image: radial-gradient(
+    ellipse at 50% 100%,
+    color-mix(in oklab, var(--color-blue-primary) 45%, transparent),
+    transparent 80%
+  );
+}
+
+@keyframes ui-enter {
+  from {
+    opacity: var(--enter-opacity, 0);
+    transform: translateY(var(--enter-offset, 0px)) scale(var(--enter-scale, 1));
+  }
+}
+
+@keyframes ui-exit {
+  to {
+    opacity: 0;
+    transform: translateY(var(--exit-offset, 0px)) scale(var(--exit-scale, 1));
+  }
+}
+
+@utility animate-hero-enter {
+  --enter-opacity: 0.65;
+  --enter-offset: 10px;
+  animation: ui-enter 420ms var(--ease-ui-out) backwards;
+}
+
+/* A tab's panel rising in when picked; with reduced motion it only fades */
+@utility animate-tab-enter {
+  animation: ui-enter 350ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  @media (prefers-reduced-motion: no-preference) {
+    --enter-offset: 12px;
+  }
+}
+
+@utility animate-content-enter {
+  --enter-opacity: 0.7;
+  animation: ui-enter 200ms var(--ease-ui-out);
+
+  @media (prefers-reduced-motion: no-preference) {
+    --enter-offset: 6px;
+  }
+}
+
+@utility animate-popover {
+  @media (prefers-reduced-motion: no-preference) {
+    --enter-scale: 0.98;
+    --enter-offset: -4px;
+    --exit-scale: 0.99;
+    --exit-offset: -2px;
+  }
+
+  &[data-state="open"] {
+    animation: ui-enter 180ms var(--ease-ui-out);
+  }
+
+  &[data-state="closed"] {
+    animation: ui-exit 100ms var(--ease-ui-in) both;
+    pointer-events: none;
+  }
+}
+
+@utility press-feedback {
+  transition:
+    background-color 140ms var(--ease-ui-out),
+    color 140ms var(--ease-ui-out),
+    scale 140ms var(--ease-ui-out);
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:active:not(:disabled):not([aria-disabled="true"]) {
+      scale: 0.97;
+    }
+  }
+}
+
+/*
+  Mobile menu. The panel grows from 0 to its content's height (grid rows, so no height has to be measured): that only
+  lays out the header, which is its own layout root (`contain`). The links fade and slide in on the compositor.
+*/
+@layer components {
+  .mobile-menu-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      grid-template-rows 180ms var(--ease-ui-out),
+      opacity 120ms var(--ease-ui-out),
+      visibility 0s 180ms;
+  }
+
+  .mobile-menu-panel > * {
+    translate: 0 -6px;
+    transition: translate 180ms var(--ease-ui-out);
+  }
+
+  .mobile-menu-panel[data-state="open"] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    transition-duration: 240ms, 160ms, 0s;
+    transition-delay: 0s;
+  }
+
+  .mobile-menu-panel[data-state="open"] > * {
+    translate: none;
+    transition-duration: 240ms;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @starting-style {
+      .mobile-menu-panel[data-state="open"] > * {
+        translate: 0 -6px;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-menu-panel,
+    .mobile-menu-panel[data-state="open"],
+    .mobile-menu-panel > * {
+      transition: none;
+      translate: none;
+    }
+  }
+}
+
+:is(a, button):focus-visible .card-hover-background,
+[data-slot="card"]:has(:focus-visible) .card-hover-background {
+  opacity: 1;
+}
+
+/*
+  While a card shows its hover shapes, its semi-transparent white border would sit on them as a white rim: it goes.
+  The card is the one holding the shapes, or the parent of the link that does (CardIcon); an accordion lights up from
+  its trigger, a document row from its viewer link.
+*/
+@media (hover: hover) {
+  .group\/card:hover:has(> .card-hover-background),
+  :has(> .group\/card:hover > .card-hover-background),
+  .group\/accordion:has([data-slot="accordion-trigger"]:hover),
+  .group\/accordion:has([data-slot="accordion-trigger"]:hover) > :has(> .card-hover-background),
+  .group\/row:has([data-row-link]:hover) {
+    border-color: transparent;
+  }
+}
+
+/* A filter keeps its shapes while its menu is open (`SelectTrigger`), on any screen: and no rim with them */
+[data-slot="select-trigger"][data-state="open"] {
+  border-color: transparent;
+}
+
 @keyframes accordion-down {
   from {
     height: 0;
@@ -21,9 +197,122 @@
 }
 
 @utility animate-accordion-down {
-  animation: accordion-down 0.2s ease-out;
+  animation: accordion-down 300ms var(--ease-ui-out);
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: ui-enter 120ms var(--ease-ui-out);
+  }
 }
 
 @utility animate-accordion-up {
-  animation: accordion-up 0.2s ease-out;
+  animation: accordion-up 300ms var(--ease-ui-out) both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/*
+  Header dropdown. Radix waits for the closing animation of the content to end before unmounting it, so CSS keyframes
+  give the panel an exit too. The content only moves (`transform` composes with its centering, which uses the separate
+  `translate` property); the glass inside fades: opacity on an ancestor would cut the glass off from the page behind,
+  so the blur would only appear once the fade ended.
+*/
+@keyframes menu-in {
+  from {
+    transform: translateY(-8px) scale(0.96);
+  }
+}
+
+@keyframes menu-out {
+  to {
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+
+@keyframes hold {
+  to {
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@utility animate-menu-in {
+  transform-origin: top center;
+  animation: menu-in 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Reduced motion: the glass still fades, the panel doesn't move */
+  @media (prefers-reduced-motion: reduce) {
+    animation-name: none;
+  }
+}
+
+@utility animate-menu-out {
+  transform-origin: top center;
+  animation: menu-out 0.15s ease-in forwards;
+
+  /* Reduced motion: a keyframe that doesn't move, so Radix still waits for the glass to fade out */
+  @media (prefers-reduced-motion: reduce) {
+    animation-name: hold;
+  }
+}
+
+@utility animate-fade-in {
+  animation: fade-in var(--fade-duration, 0.25s) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@utility animate-fade-out {
+  animation: fade-out 0.15s ease-in forwards;
+}
+
+/*
+  The chat on /storia: hidden until the list is in view, then each message pops in 0.5s after the previous one with a
+  slight overshoot. With reduced motion they only fade in.
+*/
+@keyframes chat-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.9);
+  }
+}
+
+@keyframes chat-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.chat-reveal > li {
+  opacity: 0;
+}
+
+.chat-reveal[data-shown] > li {
+  opacity: 1;
+  animation: chat-pop 500ms linear(0, 0.18 7%, 0.55 17%, 0.88 28%, 1.04 38%, 1.07 45%, 1.05 54%, 1.01 66%, 0.995 80%, 1)
+    both;
+  animation-delay: calc(100ms + var(--i) * 500ms);
+}
+
+.chat-reveal[data-shown] > .chat-reveal-badge {
+  animation-name: chat-rise;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-reveal[data-shown] > li,
+  .chat-reveal[data-shown] > .chat-reveal-badge {
+    animation-name: fade-in;
+  }
 }

@@ -1,8 +1,8 @@
 import * as SelectPrimitive from "@radix-ui/react-select"
 import type * as React from "react"
 import { FiChevronDown, FiChevronUp } from "react-icons/fi"
+import { CardHoverBackground } from "@/components/card-icon/hover-background"
 import { cn } from "@/lib/utils"
-import { Glass } from "../glass"
 
 function Select(props: React.ComponentProps<typeof SelectPrimitive.Root>) {
   return <SelectPrimitive.Root data-slot="select" {...props} />
@@ -33,23 +33,27 @@ function SelectTrigger({
   const paddingClass = size === "sm" ? "px-4 py-2" : "px-5 py-2.5"
 
   return (
-    <SelectPrimitive.Trigger data-slot="select-trigger" data-size={size} asChild {...props}>
-      <Glass
-        className={cn(
-          "group inline-flex items-center justify-center gap-1.5",
-          paddingClass,
-          "rounded-buttonsM",
-          "border border-white/50 bg-background-blur",
-          "typo-body-medium text-text-primary",
-          "disabled:cursor-not-allowed disabled:opacity-50",
-          className
-        )}
-      >
-        {children}
-        <SelectPrimitive.Icon asChild>
-          <FiChevronDown className="h-4 w-4 text-text-primary transition-transform duration-300 group-data-[state=open]:rotate-180" />
-        </SelectPrimitive.Icon>
-      </Glass>
+    <SelectPrimitive.Trigger
+      data-slot="select-trigger"
+      data-size={size}
+      className={cn(
+        // A white button, with the shapes clickable cards and tabs show on hover; the menu it opens is the glass
+        "press-feedback group group/card relative isolate inline-flex items-center justify-center gap-1.5 overflow-hidden",
+        paddingClass,
+        "rounded-buttonsM",
+        "border border-white bg-white/70",
+        "outline-none focus-visible:ring-2 focus-visible:ring-blue-secondary",
+        "typo-body-medium text-text-primary",
+        "disabled:cursor-not-allowed disabled:opacity-50",
+        className
+      )}
+      {...props}
+    >
+      <CardHoverBackground className="group-data-[state=open]:opacity-100" />
+      <span className="relative z-10 flex min-w-0 items-center">{children}</span>
+      <SelectPrimitive.Icon asChild>
+        <FiChevronDown className="relative z-10 h-4 w-4 shrink-0 text-text-primary group-data-[state=open]:rotate-180 motion-safe:transition-transform" />
+      </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
   )
 }
@@ -68,15 +72,10 @@ function SelectContent({
         data-slot="select-content"
         sideOffset={sideOffset}
         className={cn(
-          "data-[state=closed]:animate-out data-[state=open]:animate-in",
-          "data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
-          "data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
-          "data-[side=bottom]:slide-in-from-top-2 data-[side=top]:slide-in-from-bottom-2",
-          "data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2",
-
+          "animate-popover motion-safe:data-[side=top]:[--enter-offset:4px]",
           "relative z-50 max-h-(--radix-select-content-available-height)",
           "origin-(--radix-select-content-transform-origin) overflow-y-auto overflow-x-hidden",
-          "rounded-rectangles border border-white/40",
+          "rounded-rectangles border border-white/50",
           "bg-background-blur shadow-lg backdrop-blur-xl",
           "text-text-primary",
           className
@@ -121,7 +120,9 @@ function SelectItem({ className, children, ...props }: React.ComponentProps<type
         "typo-body-medium text-text-primary",
         "outline-none",
         "data-disabled:pointer-events-none data-disabled:opacity-50",
-        "data-highlighted:bg-blue-tertiary/10",
+        // On the glass menu the chosen option is white, like the white buttons (the documents' rows, the filters
+        // themselves), and the one under the pointer or keyboard light blue; no bold
+        "border border-transparent transition-colors data-highlighted:data-[state=checked]:bg-blue-tertiary/40 data-[state=checked]:border-white data-[state=checked]:bg-white/70 data-highlighted:bg-blue-tertiary/40",
         className
       )}
       {...props}

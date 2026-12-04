@@ -1,12 +1,14 @@
+import { useTranslations } from "use-intl"
 import { cn } from "@/lib/utils"
 
 export function Spinner({ className }: React.HtmlHTMLAttributes<SVGElement>) {
+  const t = useTranslations("common.status")
   return (
     // biome-ignore lint/a11y/useSemanticElements: incorrect change suggestion
     <div role="status">
       <svg
         aria-hidden="true"
-        className={cn("h-8 w-8 animate-spin fill-white text-accent", className)}
+        className={cn("h-8 w-8 fill-white text-accent motion-safe:animate-spin", className)}
         viewBox="0 0 100 101"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
@@ -20,7 +22,7 @@ export function Spinner({ className }: React.HtmlHTMLAttributes<SVGElement>) {
           fill="currentFill"
         />
       </svg>
-      <span className="sr-only">Loading...</span>
+      <span className="sr-only">{t("loading")}</span>
     </div>
   )
 }

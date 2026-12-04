@@ -1,4 +1,4 @@
-import { DIALOGUE, EPILOGUE } from "./constants"
+import { dialogue, epilogue, type TranslateScript } from "./constants"
 import type { DialogueExit, DialogueStep } from "./types"
 
 type OpenDialogue = { step: DialogueStep; queue: DialogueStep[]; typed: number; selected: number }
@@ -49,7 +49,7 @@ export function isTyped(open: OpenDialogue): boolean {
   return open.typed >= stepText(open.step).length
 }
 
-export function dialogueReducer(state: DialogueState, action: DialogueAction): DialogueState {
+export function dialogueReducer(state: DialogueState, action: DialogueAction, t: TranslateScript): DialogueState {
   const { open } = state
 
   // una volta deciso di andarsene non succede più nulla
@@ -57,9 +57,9 @@ export function dialogueReducer(state: DialogueState, action: DialogueAction): D
   if (action.type === "leave") return { ...state, open: null, exit: action.exit }
 
   if (!open) {
-    if (action.type === "start" && !state.finished) return { ...state, open: openNext(DIALOGUE) }
+    if (action.type === "start" && !state.finished) return { ...state, open: openNext(dialogue(t)) }
     // a dialogo finito, interagire di nuovo mostra l'epilogo
-    if (action.type === "confirm" && state.finished) return { ...state, open: openNext(EPILOGUE) }
+    if (action.type === "confirm" && state.finished) return { ...state, open: openNext(epilogue(t)) }
     return state
   }
 
@@ -84,8 +84,8 @@ export function dialogueReducer(state: DialogueState, action: DialogueAction): D
       return { ...state, open: next, finished: state.finished || !next }
     }
     case "confirm": {
-      if (!isTyped(open)) return dialogueReducer(state, { type: "skip" })
-      if (choices) return dialogueReducer(state, { type: "choose", option: open.selected })
+      if (!isTyped(open)) return dialogueReducer(state, { type: "skip" }, t)
+      if (choices) return dialogueReducer(state, { type: "choose", option: open.selected }, t)
       // una riga d'uscita già scritta resta a schermo finché non scade la pausa (gestita dalla stanza)
       if (stepExit(open.step)) return state
       const next = openNext(open.queue)

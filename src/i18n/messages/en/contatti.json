@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "title": "Contact us",
+    "description": "Get in touch with PoliNetwork or find the group for your degree programme at Politecnico di Milano."
+  },
+  "hero": {
+    "title": "Contact us",
+    "description": "Whatever your question, PoliNetwork is here to help."
+  },
+  "groups": {
+    "title": "Questions about life at PoliMi?<br></br>We’re here to help!",
+    "description": "For quick answers about exams, university procedures or life at PoliMi, <highlight>join your degree programme’s group</highlight> on Telegram or WhatsApp. The admins are there every day.",
+    "cta": "Find your group",
+    "photoAlt": "Group photo of the PoliNetwork community"
+  },
+  "collabora": {
+    "title": "Want to build a project with us?",
+    "description": "We’re always happy to <highlight>partner with companies or student associations</highlight> to bring PoliMi students worthwhile events and activities.",
+    "more": "Visit our partnership page to find out what we can do together!",
+    "cta": "Partner with us",
+    "partners": {
+      "associations": "Student associations",
+      "companies": "Companies"
+    }
+  },
+  "email": {
+    "title": "Got a specific request?",
+    "description": "Find the right contact for your request below. For anything else, email <email>{address}</email>.",
+    "cards": {
+      "it": {
+        "title": "IT team",
+        "description": "To report technical problems or propose IT projects and improvements to our tools and services."
+      },
+      "board": {
+        "title": "Board",
+        "description": "For formal requests, questions about the association and anything that doesn’t fit the other categories."
+      },
+      "applications": {
+        "title": "Applications",
+        "description": "If you want to apply as an admin or as a team member, follow the steps on the <highlight>Join us</highlight> page."
+      },
+      "partnerships": {
+        "title": "Partnerships",
+        "description": "If you’re a company or an association and want to propose a partnership, also check the <highlight>Partner with us</highlight> page to see what we offer."
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "description": "La community online del Politecnico di Milano, gestita dagli studenti per gli studenti",
+    "logoAlt": "Logo di PoliNetwork"
+  },
+  "actions": {
+    "back": "Indietro",
+    "close": "Chiudi",
+    "select": "Seleziona"
+  },
+  "status": {
+    "loading": "Caricamento…",
+    "comingSoon": "Presto disponibile"
+  },
+  "carousel": {
+    "goTo": "Vai alla slide {number}"
+  },
+  "contactCard": {
+    "label": "{title}: scrivi a {email}"
+  },
+  "tabs": {
+    "previous": "Schede precedenti",
+    "next": "Schede successive"
+  }
+}

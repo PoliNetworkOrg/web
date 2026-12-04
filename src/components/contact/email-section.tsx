@@ -1,67 +1,57 @@
-import Link from "next/link"
-import { ContactCard, type ContactCardData } from "../contact-card"
+import { useTranslations } from "use-intl"
+import type { Messages } from "@/i18n/messages"
+import { Highlight } from "../collabora/section"
+import { ContactCard } from "../contact-card"
+import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "../layout/page"
+import { PeekCarousel } from "../peek-carousel"
 
-const contactCards: ContactCardData[] = [
-  {
-    title: "Informazioni Generali",
-    description: "Per qualsiasi domanda su PoliNetwork, sui nostri strumenti o servizi.",
-    email: "info@polinetwork.org",
-  },
-  {
-    title: "Consiglio Direttivo",
-    description: "Per richieste formali, segnalazioni di problemi o questioni che non rientrano nelle categorie sopra.",
-    email: "direttivo@polinetwork.org",
-  },
-  {
-    title: "Candidature",
-    description: (
-      <>
-        Se vuoi candidarti come admin o come membro di un team, ti consigliamo di passare dal form disponibile nella
-        pagina{" "}
-        <Link href="/join" className="text-blue-secondary underline underline-offset-2">
-          Struttura
-        </Link>
-        .
-      </>
-    ),
-    email: "hr@polinetwork.org",
-  },
-  {
-    title: "Collaborazioni",
-    description: (
-      <>
-        Se sei un&apos;azienda o associazione e vuoi proporre una collaborazione, puoi anche consultare la pagina{" "}
-        <Link href="/collabora" className="text-blue-secondary underline underline-offset-2">
-          Collabora con Noi
-        </Link>{" "}
-        per capire cosa offriamo.
-      </>
-    ),
-    email: "events@polinetwork.org",
-  },
+/** Where to write for anything the cards don't cover */
+const GENERAL_EMAIL = "direttivo@polinetwork.org"
+
+const contactCards: { key: keyof Messages["contatti"]["email"]["cards"]; email: string }[] = [
+  { key: "it", email: "it@polinetwork.org" },
+  { key: "board", email: "direttivo@polinetwork.org" },
+  { key: "applications", email: "hr@polinetwork.org" },
+  { key: "partnerships", email: "events@polinetwork.org" },
 ]
 
 export function EmailSection() {
+  const t = useTranslations("contatti.email")
+  const cards = contactCards.map(({ key, email }) => ({
+    title: t(`cards.${key}.title`),
+    description: t.rich(`cards.${key}.description`, { highlight: (chunks) => <Highlight>{chunks}</Highlight> }),
+    email,
+  }))
   return (
-    <section className="flex w-full flex-col gap-6 px-6 min-[1616px]:px-36">
-      <h2 className="typo-headline-medium md:typo-display-medium bg-linear-to-b from-text-primary to-text-secondary bg-clip-text text-center text-transparent min-[1616px]:text-start">
-        Hai una richiesta specifica?
-      </h2>
-      <p className="typo-body-large md:typo-headline-small pb-6 text-center text-text-primary min-[1616px]:text-start">
-        Per tutto il resto,{" "}
-        <a href="mailto:info@polinetwork.org" className="text-blue-secondary hover:underline focus-visible:underline">
-          puoi scriverci direttamente
-        </a>
-        .
-        <br />
-        Qui sotto trovi i contatti in base al tipo di richiesta.
+    <section className={`${CONTAINER} flex flex-col gap-6 max-lg:items-center max-lg:text-center`}>
+      <h2 className={SECTION_TITLE}>{t("title")}</h2>
+      <p className={SECTION_LEAD}>
+        {t.rich("description", {
+          address: GENERAL_EMAIL,
+          email: (chunks) => (
+            <a
+              href={`mailto:${GENERAL_EMAIL}`}
+              className="rounded-sm text-blue-secondary decoration-1 underline-offset-4 outline-none transition-colors duration-200 hover:text-blue-primary hover:underline focus-visible:underline focus-visible:ring-2 focus-visible:ring-blue-secondary"
+            >
+              {chunks}
+            </a>
+          ),
+        })}
       </p>
 
-      <div className="flex w-full flex-wrap justify-center gap-12 xl:gap-16 min-[1616px]:justify-start">
-        {contactCards.map((card) => (
+      {/* 2×2 between one and four columns, so no card is left alone on a row */}
+      <div className="mt-4 hidden gap-6 md:grid md:grid-cols-2 xl:grid-cols-4">
+        {cards.map((card) => (
           <ContactCard key={card.email} {...card} />
         ))}
       </div>
+      {/* Phones: a carousel instead of four stacked cards */}
+      <PeekCarousel
+        items={cards}
+        getKey={(card) => card.email}
+        render={(card) => <ContactCard {...card} />}
+        className="mt-4 md:hidden"
+      />
     </section>
   )
 }

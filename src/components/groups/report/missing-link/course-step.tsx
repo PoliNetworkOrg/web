@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl"
 import { CardCourse } from "@/components/card-course"
 import { Spinner } from "@/components/spinner"
 import { Button } from "@/components/ui/button"
@@ -17,9 +18,10 @@ export function CourseStep({
   onSelectCourse: (course: string) => void
   onSpecifyMissing: () => void
 }) {
+  const t = useTranslations("gruppi.report.missing")
   return (
     <>
-      <DialogHeader title="Segnala link mancante" onBack={onBack}>
+      <DialogHeader title={t("title")} onBack={onBack}>
         <DialogDescription>{path}</DialogDescription>
       </DialogHeader>
       <div className="flex max-h-68 flex-col gap-3 overflow-y-auto pr-1">
@@ -29,14 +31,15 @@ export function CourseStep({
               <button
                 key={course}
                 type="button"
-                className="rounded-rectangles text-left focus-visible:ring-2 focus-visible:ring-blue-primary"
+                data-course-option
+                className="press-feedback rounded-rectangles text-left focus-visible:ring-2 focus-visible:ring-blue-primary"
                 onClick={() => onSelectCourse(course)}
               >
                 <CardCourse courseName={humanizeSlug(course)} />
               </button>
             ))
           ) : (
-            <p className="typo-body-medium text-text-secondary">Nessun corso disponibile al momento.</p>
+            <p className="typo-body-medium text-text-secondary">{t("noCourses")}</p>
           )
         ) : (
           <div className="flex justify-center py-8">
@@ -46,7 +49,7 @@ export function CourseStep({
       </div>
       <DialogFooter>
         <Button variant="primary" onClick={onSpecifyMissing}>
-          Specifica il gruppo mancante
+          {t("specify")}
         </Button>
       </DialogFooter>
     </>

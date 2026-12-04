@@ -1,7 +1,7 @@
-import Link from "next/link"
-import { notFound } from "next/navigation"
-import { FiBook } from "react-icons/fi"
+import { notFound } from "@tanstack/react-router"
+import { useTranslations } from "use-intl"
 import { CardPathSelection } from "@/components/card-path-selection"
+import { Link } from "@/components/link"
 import { getLevelsForSchool, getSchool } from "@/components/wizard/constants"
 import { WizardShell } from "@/components/wizard/wizard-shell"
 import { cn } from "@/lib/utils"
@@ -16,16 +16,18 @@ export function LevelStep({
   landingHref: string
   stepHref: StepHrefBuilder
 }) {
+  const t = useTranslations("gruppi")
   const school = getSchool(schoolSlug)
-  if (!school) notFound()
+  // The route's loader has already answered 404 for an unknown school
+  if (!school) throw notFound()
 
   const levels = getLevelsForSchool(schoolSlug)
 
   return (
     <WizardShell
       activeStep={1}
-      title="A che punto del percorso sei?"
-      caption={`Ottimo, ${school.name}!`}
+      title={t("wizard.level.title")}
+      caption={t("wizard.level.caption", { school: t(`schools.${school.key}`) })}
       captionPosition="above"
       backHref={stepHref({})}
       closeHref={landingHref}
@@ -37,9 +39,13 @@ export function LevelStep({
             <Link
               key={level.slug}
               href={stepHref({ school: schoolSlug, level: level.slug })}
-              className={cn("block", isLastOdd && "md:col-span-2")}
+              className={cn(
+                // Pressed, the card shrinks a little like the site's other clickable cards
+                "press-feedback block rounded-rectangles outline-none focus-visible:ring-2 focus-visible:ring-blue-secondary",
+                isLastOdd && "md:col-span-2"
+              )}
             >
-              <CardPathSelection caption={level.name} className="w-full" icon={FiBook} />
+              <CardPathSelection caption={t(`levels.${level.key}.name`)} className="w-full" icon={level.icon} />
             </Link>
           )
         })}

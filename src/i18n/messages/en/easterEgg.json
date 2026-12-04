@@ -1,0 +1,21 @@
+{
+  "title": "???",
+  "dialogueLabel": "Dialogue",
+  "script": {
+    "someone": "(There's someone behind the tree.)",
+    "hello": "Hello.",
+    "backAndForth": "I saw you. Back and forth. Back and forth.",
+    "usedTo": "I used to do that, too.",
+    "pageStopped": "Then one day the page stopped loading.",
+    "nowHere": "And now I'm here.",
+    "haveEgg": "I have an egg.",
+    "wantEgg": "Do you want the egg?",
+    "yes": "Yes",
+    "no": "No",
+    "good": "Good.",
+    "receivedEgg": "(You received an egg.)",
+    "silence": "...",
+    "nobody": "(There's no one behind the tree.)",
+    "goBack": "(Do you want to go back?)"
+  }
+}

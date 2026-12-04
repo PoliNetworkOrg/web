@@ -1,53 +1,65 @@
-import Link from "next/link"
 import { FiArrowUpRight } from "react-icons/fi"
+import { useTranslations } from "use-intl"
+import { FillLine } from "@/components/fill-line"
 import { Glass } from "@/components/glass"
+import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
+import { Link } from "@/components/link"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
+/** `null`: today */
+const years = ["2016", "2022", null] as const
+
+// The years on the same line as the other timelines: glass tiles on a 4px line that fills up to today. The next chapter
+// is an open, dashed tile at the end of a dashed stretch: it hasn't been written yet.
 export function Continuation() {
+  const t = useTranslations("storia")
   return (
-    <section className="mx-auto w-full max-w-330 px-6" aria-labelledby="continua-title">
-      <Glass className="grid items-center gap-10 rounded-rectangles border-white/50 bg-linear-to-br from-background-blur to-blue-tertiary/30 p-6 sm:p-12 lg:grid-cols-2 lg:gap-16">
-        <div className="flex min-w-0 flex-col items-start gap-6">
-          <h2
-            id="continua-title"
-            className="typo-headline-medium sm:typo-display-medium text-balance bg-linear-to-b from-text-primary to-text-secondary bg-clip-text text-transparent"
-          >
-            La storia continua.
-          </h2>
-          <p className="typo-body-large sm:typo-headline-extrasmall text-pretty">
-            Ogni anno qualcuno arriva, qualcuno si laurea e qualcun altro raccoglie il testimone. La missione rimane la
-            stessa: rendere la vita universitaria più semplice, accessibile e umana.
-          </p>
-          <Button asChild size="lg">
-            <Link href="/collabora">
-              Unisciti a noi <FiArrowUpRight aria-hidden />
-            </Link>
-          </Button>
-        </div>
-        <div className="flex min-w-0 flex-col gap-6">
-          <ol className="grid grid-cols-4 gap-3" aria-label="Dal primo gruppo al prossimo capitolo">
-            {["2016", "2022", "2026", "?"].map((year) => (
-              <li key={year} className="min-w-0">
-                <Glass
-                  className={cn(
-                    "typo-body-medium sm:typo-headline-small flex h-14 items-center justify-center rounded-rectangles border-white/50 p-0 sm:h-18",
-                    year === "?"
-                      ? "bg-button-primary text-text-accent-lightbg"
-                      : "bg-background-blur text-blue-secondary"
-                  )}
-                >
-                  {year}
-                </Glass>
-              </li>
-            ))}
-          </ol>
-          <p className="typo-body-large text-pretty text-text-secondary">Nuove persone, nuove idee, nuovi progetti.</p>
-          <p className="typo-title-large sm:typo-headline-medium text-balance text-blue-secondary">
-            Il prossimo capitolo lo scriviamo insieme.
-          </p>
-        </div>
-      </Glass>
+    <section
+      className={`${CONTAINER} grid items-center gap-12 xl:grid-cols-2 xl:gap-16`}
+      aria-labelledby="continua-title"
+    >
+      <div className="flex min-w-0 flex-col items-start gap-6 max-xl:items-center max-xl:text-center">
+        <h2 id="continua-title" className={SECTION_TITLE}>
+          {t("continuation.title")}
+        </h2>
+        <p className={cn(SECTION_LEAD, "max-w-145")}>{t("continuation.lead")}</p>
+      </div>
+
+      <div className="flex min-w-0 flex-col items-center gap-8">
+        <ol className="flex w-full max-w-130 items-center" aria-label={t("continuation.years")}>
+          {years.map((year, index) => (
+            <li key={year ?? "today"} className={cn("flex items-center", index > 0 && "flex-1")}>
+              {index > 0 && (
+                <FillLine
+                  direction="across"
+                  step={index - 1}
+                  steps={years.length - 1}
+                  className="mx-2 h-1 flex-1 sm:mx-3"
+                />
+              )}
+              <Glass className="typo-title-medium sm:typo-title-large flex h-14 min-w-16 items-center justify-center rounded-rectangles border-white bg-white/70 px-3 py-0 text-blue-secondary sm:h-18 sm:min-w-20">
+                {year ?? t("today")}
+              </Glass>
+            </li>
+          ))}
+          <li className="flex flex-1 items-center">
+            <span aria-hidden className="mx-2 h-0 flex-1 border-blue-primary/50 border-t-4 border-dashed sm:mx-3" />
+            <span className="typo-title-medium sm:typo-title-large flex h-14 min-w-16 items-center justify-center rounded-rectangles border-2 border-blue-primary/60 border-dashed px-3 text-blue-secondary sm:h-18 sm:min-w-20">
+              <span aria-hidden>?</span>
+              <span className="sr-only">{t("continuation.nextChapter")}</span>
+            </span>
+          </li>
+        </ol>
+        <p className="typo-title-large sm:typo-headline-medium text-balance text-center text-blue-secondary">
+          {t("continuation.closing")}
+        </p>
+        <Button asChild size="lg">
+          <Link href="/unisciti">
+            {t("continuation.cta")} <FiArrowUpRight aria-hidden />
+          </Link>
+        </Button>
+      </div>
     </section>
   )
 }

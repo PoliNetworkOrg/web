@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "title": "Partner with us",
+    "description": "We make our infrastructure and expertise available to anyone with good ideas for PoliMi students"
+  },
+  "hero": {
+    "title": "Partner with us",
+    "description": "We make our infrastructure and expertise available to anyone with good ideas for PoliMi students"
+  },
+  "about": {
+    "title": "Who are we?",
+    "infrastructure": "PoliNetwork is <blue>the communications network for students</blue> at Politecnico di Milano.",
+    "groups": "We run <blue>more than 500 Telegram and WhatsApp groups</blue>, have a growing presence on social media, and maintain digital tools used every year by tens of thousands of engineering, architecture and design students.",
+    "reach": "Everyone who starts at PoliMi <blue>comes across PoliNetwork</blue> sooner or later. We even reach secondary school students and students at other universities.",
+    "story": "Discover our story",
+    "figures": {
+      "telegram": {
+        "description": "<blue>Members</blue> of our main Telegram group",
+        "mobile": "Members of our Telegram group"
+      },
+      "students": {
+        "description": "<blue>Students</blue> reached by PoliNetwork every year",
+        "mobile": "Students reached every year"
+      },
+      "event": {
+        "description": "<blue>People</blue> at our biggest event",
+        "mobile": "People at our biggest event"
+      },
+      "teams": {
+        "description": "<blue>Operational teams</blue> ready to collaborate",
+        "mobile": "Operational teams ready to collaborate"
+      }
+    }
+  },
+  "collaboration": {
+    "title": "What can we do together?",
+    "community": "Working with us means <blue>reaching this community directly</blue>. We don’t offer advertising or accept generic commercial promotions. We assess each partnership for its <blue>practical benefit to Politecnico di Milano students</blue> and its fit with the values in our Statute.",
+    "together": "If the project makes sense for our community, we’re happy to build it together!"
+  },
+  "association": {
+    "titleShort": "Are you an association?",
+    "title": "Are you a student association?",
+    "proposals": "If you’re part of the community at Politecnico di Milano or another university, we can explore <blue>joint events, ways to promote each other through our channels, or initiatives for students</blue>.",
+    "experience": "Our most successful collaborations have been with student groups that share some of our goals, including <blue>making university life easier and more rewarding for Politecnico di Milano students.</blue>"
+  },
+  "company": {
+    "title": "Are you a company?",
+    "access": "PoliNetwork is a direct gateway to the student community of Politecnico di Milano: thousands of students on technical and design programmes, from all over Italy, in every year of study. If you have <blue>an initiative that brings real value to students</blue>, we’re happy to consider it.",
+    "proposals": "We’re open to proposals for <blue>events, recruitment initiatives or projects that raise your profile</blue>. We consider every proposal in light of our independence and the trust students place in us. We won’t take on anything that would undermine that trust."
+  },
+  "photos": {
+    "label": "Our collaborations in photos",
+    "comingSoon": "Photo coming soon",
+    "alt": {
+      "event": "Photo of a PoliNetwork event",
+      "association": "Photo of a collaboration with an association",
+      "company": "Photo of an event with a company",
+      "community": "Photo of the PoliNetwork community",
+      "staff": "Photo of the PoliNetwork staff"
+    }
+  },
+  "contact": {
+    "title": "How to reach us",
+    "steps": {
+      "email": {
+        "description": "Email us describing who you are and what you’d like to do",
+        "mobile": "Email us explaining who you are and what you’d like to do"
+      },
+      "vision": {
+        "title": "Share your vision",
+        "description": "What value does your project bring to Politecnico students?",
+        "mobile": "What value does the project bring to Poli students?"
+      },
+      "feedback": {
+        "title": "Get our feedback",
+        "description": "We reply as soon as we can<br></br>to every request",
+        "mobile": "We reply as soon as we can to every request!"
+      }
+    }
+  }
+}

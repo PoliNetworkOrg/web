@@ -1,56 +1,93 @@
+import { useLocale, useTranslations } from "use-intl"
 import { CardIcon } from "@/components/card-icon"
+import { CONTAINER, SECTION_TITLE } from "@/components/layout/page"
+import { PeekCarousel } from "@/components/peek-carousel"
+import { cn } from "@/lib/utils"
+import type { FreshmanContent } from "@/queries/types"
 import { CardGroup } from "../card-group"
-import { guides, hub, materiali, techTools } from "./constants"
+import { FEATURED_CARD, freshmanCardProps } from "./cards"
+import { techTools } from "./constants"
 
-export function MatricoleGuides() {
+export function MatricoleGuides({ content }: { content: FreshmanContent }) {
+  const t = useTranslations("matricole.guides")
+  const locale = useLocale()
+  const guides = content.resources.filter((card) => card.group === "guides")
+  const materials = content.resources.filter((card) => card.group === "materials")
+  const tools = content.resources.filter((card) => card.group === "tools")
   return (
-    <section className="flex w-full flex-col items-center px-6 sm:px-10">
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 text-start sm:gap-13">
-        <h3 className="typo-title-large sm:typo-display-medium">Guide e Utility</h3>
+    <section className={cn(CONTAINER, "flex flex-col gap-8 sm:gap-12")}>
+      <h2 className={cn(SECTION_TITLE, "max-lg:text-center")}>{t("title")}</h2>
 
-        <div className="grid w-full gap-6 sm:grid-cols-2">
-          {/* Hidden in mobile */}
-          <CardIcon
-            key={guides[0].title}
-            {...guides[0]}
-            align="start"
-            className="hidden h-full sm:block"
-            size="compact"
-          />
-          <div className="grid w-full gap-3 sm:gap-6 lg:grid-cols-2">
+      <div className="flex flex-col gap-16 sm:gap-6">
+        {/* 5/12 for the large card: at 1:1 the 2×2 grid next to it squeezed its titles onto two lines */}
+        <div className="grid w-full gap-6 xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          {/* The first guide joins the carousel below md; desktop shows it as a featured card */}
+          {guides.slice(0, 1).map((guide) => (
+            <CardIcon
+              key={guide.id}
+              {...freshmanCardProps(guide, locale)}
+              {...FEATURED_CARD}
+              className={cn(FEATURED_CARD.className, "hidden md:block")}
+            />
+          ))}
+          <div className="hidden w-full gap-6 md:grid md:grid-cols-2">
             {guides.slice(1).map((guide) => (
-              <CardIcon key={guide.title} {...guide} align="inline" className="h-full" size="inline" />
+              <CardIcon
+                key={guide.id}
+                {...freshmanCardProps(guide, locale)}
+                align="inline"
+                className="h-full"
+                size="inline-sm"
+              />
             ))}
           </div>
+          {/* Phones and small tablets: a carousel instead of stacked cards */}
+          <PeekCarousel
+            items={guides}
+            getKey={(guide) => guide.id}
+            render={(guide) => (
+              <CardIcon {...freshmanCardProps(guide, locale)} align="inline" className="h-full" size="inline-sm" />
+            )}
+            className="md:hidden"
+          />
         </div>
 
-        <CardGroup title={hub.title} description={hub.description} className="mt-18 w-full sm:mt-0">
-          <div className="grid w-full grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {hub.cards.map((card) => (
-              <CardIcon key={card.title} {...card} align="inline" size="inline" />
+        <CardGroup title={t("hub.title")} description={t("hub.description")}>
+          <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-6 xl:grid-cols-4">
+            {content.telegram.map((card) => (
+              <CardIcon key={card.id} {...freshmanCardProps(card, locale)} align="inline" size="inline" />
             ))}
           </div>
         </CardGroup>
 
-        <div className="grid w-full gap-6 sm:grid-cols-2">
-          {/* hidden in mobile */}
-          <CardIcon
-            key={materiali.title}
-            {...materiali}
-            align="start"
-            className="hidden h-full sm:block"
-            size="compact"
-          />
+        <div className="grid w-full gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          {/* Large from sm up; on phones the same resource as a compact card */}
+          {materials.map((material) => (
+            <CardIcon
+              key={material.id}
+              {...freshmanCardProps(material, locale)}
+              {...FEATURED_CARD}
+              className={cn(FEATURED_CARD.className, "hidden sm:block")}
+            />
+          ))}
+          {materials.map((material) => (
+            <CardIcon
+              key={`${material.id}-compact`}
+              {...freshmanCardProps(material, locale)}
+              align="inline"
+              size="inline"
+              className="sm:hidden"
+            />
+          ))}
           <CardGroup
-            title={techTools.title}
-            description={techTools.description}
+            title={t("techTools.title")}
+            description={t("techTools.description")}
             icon={techTools.icon}
-            className="mt-18 w-full sm:mt-0"
             horizontal
           >
-            <div className="flex flex-col gap-6">
-              {techTools.cards.map((card) => (
-                <CardIcon key={card.title} {...card} align="inline" size="inline" />
+            <div className="flex flex-col gap-3 sm:gap-6">
+              {tools.map((card) => (
+                <CardIcon key={card.id} {...freshmanCardProps(card, locale)} align="inline" size="inline" />
               ))}
             </div>
           </CardGroup>

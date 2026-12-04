@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react"
-import line from "@/assets/shapes/looper-line.webp"
+import staticLooper from "@/assets/shapes/looper.svg?img"
+import looperLine from "@/assets/shapes/looper-line.webp?img"
 import { cn } from "@/lib/utils"
 
 /**
@@ -46,9 +47,43 @@ export const LOOPER_ASPECT = VIEW.height / VIEW.width
 /** Rotation of the line `i`, `spread` is the extra angle between consecutive lines */
 export const lineAngle = (i: number, spread: number) => (i - LAST) * 6 + (i - MIDDLE) * spread
 
+export { looperLine }
+
+let lineLoad: Promise<boolean> | undefined
+
+/** Whether the line texture decoded successfully; on failure the scene keeps its static SVG. */
+export function loadLooperLine() {
+  lineLoad ??= (() => {
+    const image = new Image()
+    image.src = looperLine.src
+    return image.decode().then(
+      () => true,
+      () => false
+    )
+  })()
+  return lineLoad
+}
+
 const percent = (value: number) => `${value * 100}%`
 
-export function Looper({ className, style }: { className?: string; style?: CSSProperties }) {
+export function Looper({
+  animated,
+  className,
+  style,
+}: {
+  animated: boolean
+  className?: string
+  style?: CSSProperties
+}) {
+  if (!animated) {
+    return (
+      <div
+        aria-hidden
+        className={cn("bg-contain bg-no-repeat", className)}
+        style={{ ...style, backgroundImage: `url(${staticLooper.src})` }}
+      />
+    )
+  }
   return (
     <div aria-hidden className={cn("relative", className)} style={style}>
       {PIVOTS.map(([x, y], i) => (
@@ -60,7 +95,7 @@ export function Looper({ className, style }: { className?: string; style?: CSSPr
             top: percent(LINE.y / VIEW.height),
             width: percent(LINE.width / VIEW.width),
             height: percent(LINE.height / VIEW.height),
-            backgroundImage: `url(${line.src})`,
+            backgroundImage: `url(${looperLine.src})`,
             backgroundSize: "100% 100%",
             opacity: (i + 1) / PIVOTS.length,
             transformOrigin: `${percent((x - LINE.x) / LINE.width)} ${percent((y - LINE.y) / LINE.height)}`,

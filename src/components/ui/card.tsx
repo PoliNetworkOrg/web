@@ -4,7 +4,6 @@ import { cn } from "@/lib/utils"
 import { CardHoverBackground } from "../card-icon/hover-background"
 import { Glass } from "../glass"
 import { GradientIcon } from "../gradient-icon"
-import { Button } from "./button"
 
 function Card({
   className,
@@ -18,7 +17,10 @@ function Card({
       data-slot="card"
       data-size={size}
       className={cn(
-        "group/card relative flex h-66 w-78 flex-col gap-4 overflow-hidden rounded-[1.25rem] bg-background-blur text-card-foreground text-sm ring-foreground/10 has-[>img:first-child]:pt-0 data-[size=sm]:gap-3 data-[size=sm]:py-3 data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl",
+        // Clickable cards shrink a little while pressed, like buttons (less: a card is a larger surface)
+        hoverBackground &&
+          "transition-transform duration-150 ease-out has-[>a:active]:scale-[0.98] has-[>button:active]:scale-[0.98]",
+        "group/card relative flex h-66 w-78 flex-col gap-4 overflow-hidden rounded-rectangles border-white/50 bg-background-blur text-card-foreground text-sm ring-foreground/10 has-[>img:first-child]:pt-0 data-[size=sm]:gap-3 data-[size=sm]:py-3 data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl",
         className
       )}
       {...props}
@@ -96,8 +98,4 @@ function CardContent({ className, ...props }: React.ComponentProps<"div">) {
   return <div data-slot="card-content" className={cn("group-data-[size=sm]/card:px-3", className)} {...props} />
 }
 
-function CardBottomButton({ className, ...props }: React.ComponentProps<typeof Button>) {
-  return <Button data-slot="card-footer" className={cn("self-end", className)} {...props} />
-}
-
-export { Card, CardHeader, CardBottomButton, CardTitle, CardAction, CardDescription, CardContent }
+export { Card, CardHeader, CardTitle, CardAction, CardDescription, CardContent }
