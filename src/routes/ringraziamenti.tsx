@@ -169,10 +169,13 @@ function AcknowledgementsPage() {
           <p className={cn(sectionLead, "max-w-150")}>{t("consulting.lead")}</p>
         </div>
         <Glass className={cn(glassPanel, "mx-auto w-fit lg:mx-0 lg:justify-self-end")}>
-          <p className={cn("typo-title-large flex items-center gap-4", accent)}>
+          <a
+            href="https://www.studiocappapometto.it/"
+            className={cn("typo-title-large flex items-center gap-4", accent)}
+          >
             <GoLaw className="size-8 shrink-0" aria-hidden />
-            Studio Cappa-Pometto
-          </p>
+            <span className="underline underline-offset-4">{t("consulting.studio")}</span>
+          </a>
         </Glass>
       </section>
     </main>
