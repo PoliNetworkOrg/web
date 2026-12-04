@@ -3,7 +3,6 @@ import { FiArrowLeft, FiArrowUpRight } from "react-icons/fi"
 import { useLocale, useTranslations } from "use-intl"
 import { Glass } from "@/components/glass"
 import { GradientIcon } from "@/components/gradient-icon"
-import { Image } from "@/components/image"
 import { ClosingCta } from "@/components/layout/closing-cta"
 import { CONTAINER, PAGE_HERO, PAGE_MAIN, SECTION_LEAD, SECTION_STACK, SECTION_TITLE } from "@/components/layout/page"
 import { Link } from "@/components/link"
@@ -49,23 +48,7 @@ function ProjectPage() {
         >
           <FiArrowLeft aria-hidden className="size-4 shrink-0" /> {t("project.allProjects")}
         </Link>
-        <Glass
-          className={cn(
-            "grid items-center gap-8 rounded-rectangles border-white/50 bg-background-blur p-6 text-center sm:p-12 md:gap-12 md:text-start",
-            project.logo && "md:grid-cols-[auto_minmax(0,1fr)]"
-          )}
-        >
-          {project.logo && (
-            // Project logos are app icons with their own background and corners: shown as they are, not framed
-            <Image
-              src={project.logo}
-              alt=""
-              width={160}
-              height={160}
-              sizes="(min-width: 768px) 160px, 112px"
-              className="mx-auto size-28 object-contain md:size-40"
-            />
-          )}
+        <Glass className="rounded-rectangles border-white/50 bg-background-blur p-6 text-center sm:p-12 md:text-start">
           <div className="flex min-w-0 flex-col gap-4">
             {CATEGORIES.includes(project.category) && (
               <p className="typo-label-large text-blue-secondary">{t(`project.categories.${project.category}`)}</p>

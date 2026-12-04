@@ -6,7 +6,6 @@ import telegram from "@/assets/icons/telegram.svg?img"
 import { CardMultipleIcons } from "@/components/card-multiple-icons"
 import { Glass } from "@/components/glass"
 import { Image } from "@/components/image"
-import { LanguageList } from "@/components/language/language-switch"
 import { CONTAINER, SECTION_TITLE } from "@/components/layout/page"
 import { Link } from "@/components/link"
 import { Button } from "@/components/ui/button"
@@ -171,7 +170,6 @@ export function Footer() {
         <div className="typo-body-small md:typo-body-medium mx-auto mt-10 flex max-w-6xl flex-col items-center gap-1 text-slate-600 sm:flex-row sm:justify-between md:mt-12">
           {/* The server's year and the visitor's can differ for a few hours around New Year: either is fine */}
           <p suppressHydrationWarning>{t("copyright", { year: String(new Date().getFullYear()) })}</p>
-          <LanguageList className="order-last sm:order-none" />
           <p lang={english}>{t("rights")}</p>
         </div>
       </Glass>
