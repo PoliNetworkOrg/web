@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react"
 import {
   FiArrowLeft,
   FiChevronLeft,
@@ -30,6 +30,33 @@ pdfjs.GlobalWorkerOptions.workerSrc = "/pdfjs/pdf.worker.min.mjs"
 const pdfOptions = { cMapUrl: "/pdfjs/cmaps/", standardFontDataUrl: "/pdfjs/standard_fonts/", wasmUrl: "/pdfjs/wasm/" }
 type PDFDocumentProxy = Parameters<NonNullable<DocumentProps["onLoadSuccess"]>>[0]
 type Fit = "actual" | "width" | "height"
+type Size = { width: number; height: number }
+const estimatedPageSize = { width: 595, height: 842 }
+
+function getPageWidth(pageSize: Size, viewportSize: Size, fit: Fit, zoom: number) {
+  const width = Math.max(1, viewportSize.width - 32)
+  const height = Math.max(1, viewportSize.height - 48)
+  const baseWidth =
+    fit === "actual"
+      ? pageSize.width
+      : fit === "height"
+        ? Math.min(width, (height * pageSize.width) / pageSize.height)
+        : width
+  return Math.max(1, baseWidth * zoom)
+}
+
+function getPageAtOffset(pages: HTMLCollection, offset: number) {
+  // The slot heights are available even when their PDF canvases are unmounted.
+  let first = 0
+  let last = pages.length - 1
+  while (first < last) {
+    const middle = Math.ceil((first + last) / 2)
+    const slot = pages[middle]
+    if (slot instanceof HTMLElement && slot.offsetTop <= offset) first = middle
+    else last = middle - 1
+  }
+  return first
+}
 
 export default function PdfViewer({ document }: { document: DocumentItem }) {
   const t = useTranslations("documenti")
@@ -38,9 +65,10 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
   const [fit, setFit] = useState<Fit>("width")
   const [page, setPage] = useState(1)
   const [size, setSize] = useState({ width: 0, height: 0 })
-  const [pageSize, setPageSize] = useState<{ page: number; width: number; height: number } | null>(null)
+  const [pageSizes, setPageSizes] = useState(() => new Map<number, Size>())
+  const [nearbyPages, setNearbyPages] = useState(() => new Set<number>())
   const [failed, setFailed] = useState(false)
-  const [pageError, setPageError] = useState(false)
+  const [renderErrors, setRenderErrors] = useState(() => new Set<number>())
   const [sidebar, setSidebar] = useState(false)
   const [desktopSidebar, setDesktopSidebar] = useState(false)
   useEffect(() => {
@@ -60,34 +88,71 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
   const searchRun = useRef(0)
   const fitToggle = useRef<HTMLButtonElement>(null)
   const viewport = useRef<HTMLElement>(null)
+  const pageStack = useRef<HTMLDivElement>(null)
+  const readingAnchor = useRef<{ slot: HTMLElement; fraction: number } | null>(null)
   const fileHref = getDocumentFileHref(document)
   const pageCount = pdf?.numPages ?? 0
   const ready = pageCount > 0 && !failed
-  const pageMeasured = pageSize?.page === page
-  const baseWidth =
-    fit === "actual"
-      ? (pageSize?.width ?? size.width)
-      : fit === "height" && pageSize
-        ? Math.min(size.width, (size.height * pageSize.width) / pageSize.height)
-        : size.width
-  const pageWidth = Math.max(1, baseWidth * zoom)
-  const scale = pageSize ? pageWidth / pageSize.width : 1
+  const pageSize = pageSizes.get(page)
+  const scale = pageSize ? getPageWidth(pageSize, size, fit, zoom) / pageSize.width : 1
   const controlClass = "size-11 lg:size-14"
   const groupedControlClass = "rounded-none bg-transparent backdrop-blur-none hover:glass-glow focus-visible:ring-inset"
+
+  const saveReadingPosition = useCallback(() => {
+    const root = viewport.current
+    const slots = pageStack.current?.children
+    const first = slots?.[0]
+    if (!root || !slots || !(first instanceof HTMLElement)) return
+    const offset = root.scrollTop + first.offsetTop
+    const slot = slots[getPageAtOffset(slots, offset)]
+    if (slot instanceof HTMLElement)
+      readingAnchor.current = { slot, fraction: Math.min(1, (offset - slot.offsetTop) / slot.offsetHeight) }
+  }, [])
 
   useEffect(() => {
     const element = viewport.current
     if (!element) return
     const observer = new ResizeObserver(([entry]) => {
-      if (entry)
-        setSize({
-          width: Math.max(1, entry.contentRect.width - 32),
-          height: Math.max(1, entry.contentRect.height - 48),
-        })
+      if (!entry) return
+      saveReadingPosition()
+      const { width, height } = entry.contentRect
+      setSize({ width, height })
     })
     observer.observe(element)
     return () => observer.disconnect()
-  }, [])
+  }, [saveReadingPosition])
+
+  useEffect(() => {
+    const stack = pageStack.current
+    const root = viewport.current
+    if (!pageCount || !stack || !root) return
+    const observer = new IntersectionObserver(
+      (entries) =>
+        setNearbyPages((previous) => {
+          const next = new Set(previous)
+          for (const { target, isIntersecting } of entries) {
+            const number = Number(target.getAttribute("data-page-number"))
+            if (isIntersecting) next.add(number)
+            else next.delete(number)
+          }
+          return next
+        }),
+      { root, rootMargin: "600px 0px" }
+    )
+    for (const slot of stack.children) observer.observe(slot)
+    return () => observer.disconnect()
+  }, [pageCount])
+
+  // Restore the reading position after the page layout is committed.
+  useLayoutEffect(() => {
+    const anchor = readingAnchor.current
+    const root = viewport.current
+    if (!anchor || !root) return
+    readingAnchor.current = null
+    const topPadding = pageStack.current?.firstElementChild
+    if (!(topPadding instanceof HTMLElement)) return
+    root.scrollTop = anchor.slot.offsetTop + anchor.slot.offsetHeight * anchor.fraction - topPadding.offsetTop
+  }, [fit, size, zoom])
 
   useEffect(
     () => () => {
@@ -96,19 +161,47 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
     []
   )
 
-  function goToPage(next: number) {
-    if (next < 1 || next > pageCount) return
-    setPageError(false)
+  const goToPage = useCallback((next: number) => {
+    const root = viewport.current
+    const first = pageStack.current?.firstElementChild
+    const target = pageStack.current?.children[next - 1]
+    if (!root || !(first instanceof HTMLElement) || !(target instanceof HTMLElement)) return
+    root.scrollTo({ top: target.offsetTop - first.offsetTop, behavior: "instant" })
     setPage(next)
-    viewport.current?.scrollTo(0, 0)
+  }, [])
+
+  function syncPage() {
+    const root = viewport.current
+    const slots = pageStack.current?.children
+    const first = slots?.[0]
+    if (!root || !slots || !(first instanceof HTMLElement)) return
+    setPage(getPageAtOffset(slots, root.scrollTop + first.offsetTop + 1) + 1)
   }
 
   function changeFit(next: Fit) {
+    if (next === fit && zoom === 1) return
+    saveReadingPosition()
     setFit(next)
     setZoom(1)
-    setPageError(false)
-    viewport.current?.scrollTo(0, 0)
   }
+
+  function changeZoom(next: number) {
+    if (next === zoom) return
+    saveReadingPosition()
+    setZoom(next)
+  }
+
+  function reportRenderError(number: number, failed: boolean) {
+    setRenderErrors((previous) => {
+      if (previous.has(number) === failed) return previous
+      const next = new Set(previous)
+      if (failed) next.add(number)
+      else next.delete(number)
+      return next
+    })
+  }
+
+  const renderText = useCallback(({ str }: { str: string }) => highlightPdfText(str, searched), [searched])
 
   function closeSearch() {
     searchRun.current += 1
@@ -245,10 +338,7 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
               className={cn(controlClass, groupedControlClass)}
               aria-label={t("viewer.zoom.in")}
               disabled={zoom >= 3}
-              onClick={() => {
-                setZoom(Math.min(3, zoom + 0.25))
-                setPageError(false)
-              }}
+              onClick={() => changeZoom(Math.min(3, zoom + 0.25))}
             >
               <FiZoomIn aria-hidden="true" className="size-6" />
             </Button>
@@ -256,10 +346,7 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
               variant="glass"
               className={cn("h-11 min-w-11 px-2 tabular-nums lg:h-14 lg:min-w-14", groupedControlClass)}
               aria-label={t("viewer.zoom.reset")}
-              onClick={() => {
-                setZoom(1)
-                setPageError(false)
-              }}
+              onClick={() => changeZoom(1)}
             >
               {Math.round(scale * 100)}%
             </Button>
@@ -269,10 +356,7 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
               className={cn(controlClass, groupedControlClass)}
               aria-label={t("viewer.zoom.out")}
               disabled={zoom <= 0.25}
-              onClick={() => {
-                setZoom(Math.max(0.25, zoom - 0.25))
-                setPageError(false)
-              }}
+              onClick={() => changeZoom(Math.max(0.25, zoom - 0.25))}
             >
               <FiZoomOut aria-hidden="true" className="size-6" />
             </Button>
@@ -439,6 +523,7 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
         </aside>
         <section
           ref={viewport}
+          onScroll={syncPage}
           className="min-h-0 min-w-0 flex-1 overflow-auto rounded-t-rectangles bg-background-blur"
           aria-label={t("viewer.preview")}
           // biome-ignore lint/a11y/noNoninteractiveTabindex: The PDF viewport must support keyboard scrolling.
@@ -446,6 +531,7 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
         >
           {size.width > 0 && (
             <Document
+              inputRef={pageStack}
               file={fileHref}
               options={pdfOptions}
               suspense={false}
@@ -456,58 +542,63 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
               onLoadError={() => setFailed(true)}
               externalLinkTarget="_blank"
               externalLinkRel="noopener noreferrer"
-              onItemClick={({ pageNumber }) => {
-                setPageError(false)
-                setPage(pageNumber)
-                viewport.current?.scrollTo(0, 0)
-              }}
+              onItemClick={({ pageNumber }) => goToPage(pageNumber)}
               loading={<output className="typo-body-large p-4">{t("viewer.loadingDocument")}</output>}
               error={
                 <p role="alert" className="typo-body-large p-4">
                   {t("viewer.documentError")}
                 </p>
               }
-              className="flex min-w-full p-4 lg:pt-6"
+              className="relative flex w-max min-w-full flex-col gap-4 p-4 lg:pt-6"
             >
-              <Page
-                pageNumber={page}
-                width={pageWidth}
-                renderMode={pageMeasured ? "canvas" : "none"}
-                devicePixelRatio={
-                  pageMeasured
-                    ? getPdfPixelRatio(
-                        pageWidth,
-                        (pageWidth * pageSize.height) / pageSize.width,
-                        window.devicePixelRatio || 1
-                      )
-                    : 1
-                }
-                onLoadSuccess={(loadedPage) => {
-                  const dimensions = loadedPage.getViewport({ scale: 1 })
-                  setPageSize((previous) =>
-                    previous?.page === page &&
-                    previous.width === dimensions.width &&
-                    previous.height === dimensions.height
-                      ? previous
-                      : { page, width: dimensions.width, height: dimensions.height }
-                  )
-                }}
-                onRenderError={() => setPageError(true)}
-                onRenderSuccess={() => setPageError(false)}
-                customTextRenderer={({ str }) => highlightPdfText(str, searched)}
-                loading={<output className="typo-body-large p-4">{t("viewer.loadingPage")}</output>}
-                error={
-                  <p role="alert" className="typo-body-large p-4">
-                    {t("viewer.pageError")}
-                  </p>
-                }
-                className="mx-auto shrink-0 shadow-sm"
-              />
+              {Array.from({ length: pageCount }, (_, index) => {
+                const number = index + 1
+                const measured = pageSizes.get(number)
+                const dimensions = measured ?? estimatedPageSize
+                const width = getPageWidth(dimensions, size, fit, zoom)
+                const height = (width * dimensions.height) / dimensions.width
+                return (
+                  <div
+                    key={number}
+                    data-page-number={number}
+                    className="flex justify-center"
+                    // Give the last page enough space to reach the same scroll position as the other pages.
+                    style={{ minHeight: number === pageCount ? size.height - 32 : undefined }}
+                  >
+                    <div className="bg-white shadow-sm" style={{ width, height }}>
+                      {nearbyPages.has(number) && (
+                        <Page
+                          pageNumber={number}
+                          width={width}
+                          renderMode={measured ? "canvas" : "none"}
+                          renderTextLayer={!!measured}
+                          renderAnnotationLayer={!!measured}
+                          devicePixelRatio={getPdfPixelRatio(width, height, window.devicePixelRatio || 1)}
+                          onLoadSuccess={(loaded) => {
+                            if (measured) return
+                            const { width, height } = loaded.getViewport({ scale: 1 })
+                            setPageSizes((previous) => new Map(previous).set(number, { width, height }))
+                          }}
+                          onRenderError={() => reportRenderError(number, true)}
+                          onRenderSuccess={() => reportRenderError(number, false)}
+                          customTextRenderer={renderText}
+                          loading={<output className="typo-body-large p-4">{t("viewer.loadingPage")}</output>}
+                          error={
+                            <p role="alert" className="typo-body-large p-4">
+                              {t("viewer.pageError")}
+                            </p>
+                          }
+                        />
+                      )}
+                    </div>
+                  </div>
+                )
+              })}
             </Document>
           )}
         </section>
       </div>
-      {pageError && (
+      {renderErrors.has(page) && (
         <p role="alert" className="typo-body-medium text-center">
           {t("viewer.zoom.error")}
         </p>
