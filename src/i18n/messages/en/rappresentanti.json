@@ -1,11 +1,11 @@
 {
   "meta": {
     "title": "Representatives",
-    "description": "Find your degree programme’s representatives for 2025–2027 and find out how to write to them."
+    "description": "Find your degree programme’s representatives."
   },
   "councils": {
     "title": "Degree programme councils",
-    "lead": "Each degree programme council includes students elected by the programme: they raise issues about classes, exams and study plans. Pick your School and write to your programme’s representatives.",
+    "lead": "For 2025–2027, each degree programme council includes students elected by the programme: they raise issues about classes, exams and study plans. Pick your School and write to your programme’s representatives.",
     "schoolsLabel": "Politecnico’s Schools",
     "count": "{count, plural, one {# representative} other {# representatives}}",
     "emailLabel": "Write to the {course} representatives: {email}",
