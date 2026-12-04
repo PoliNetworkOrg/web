@@ -1,15 +1,14 @@
-import { FiArrowUpRight, FiChevronRight } from "react-icons/fi"
+import { FiChevronRight } from "react-icons/fi"
 import type { HeaderMenuItem } from "./types"
 
-/** The materials archive, on the old site. */
-export const MATERIALS_URL = "https://polinetwork.org/it/materials/view/"
+/** The materials archives, one per degree programme (the old site's `/materials/view/`). */
+export const MATERIALS_URL = "/materiali"
 export const headerMenuItems: HeaderMenuItem[] = [
   {
     key: "resources",
     menu: [
       { key: "projects", href: "/progetti", icon: FiChevronRight },
-      // Leaves the site: ↗ instead of ›, as in the rest of the site
-      { key: "notes", href: MATERIALS_URL, icon: FiArrowUpRight },
+      { key: "notes", href: MATERIALS_URL, icon: FiChevronRight },
       { key: "faq", href: "/faq", icon: FiChevronRight },
     ],
   },
