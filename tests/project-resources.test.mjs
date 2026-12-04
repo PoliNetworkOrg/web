@@ -73,3 +73,15 @@ test("the Italian page shows the Italian label", () => {
   ]
   assert.equal(getProjectResources({ ...project, resources }, "it")[0].label, "ARM64, nuovi portatili")
 })
+
+test("a label set in one language only shows on both pages", () => {
+  const resources = [
+    { id: 1, kind: "windows", labelIt: null, labelEn: "ARM64", url: "https://example.org/a.exe" },
+    { id: 2, kind: "windows", labelIt: "x64", labelEn: "", url: "https://example.org/b.exe" },
+    { id: 3, kind: "linux", labelIt: "", labelEn: "", url: "https://example.org/c" },
+  ]
+  for (const locale of ["it", "en"]) {
+    const labels = getProjectResources({ ...project, resources }, locale).map((resource) => resource.label)
+    assert.deepEqual(labels, ["ARM64", "x64", null], locale)
+  }
+})

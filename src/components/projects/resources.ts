@@ -31,10 +31,12 @@ export const resourceIcons: Record<ProjectResourceKind, IconType> = {
 /** A project as its own page loads it: with the links and downloads set in the admin dashboard */
 export type ProjectWithResources = NonNullable<ApiOutput["web"]["projects"]["getProject"]>
 
-/** A resource's label in `locale`: the English one falls back to the Italian one, like `localized` */
+/**
+ * A resource's label in `locale`, else the one in the other language: the dashboard lets either be left empty, and a
+ * label is what tells apart two downloads for the same platform
+ */
 function resourceLabel({ labelIt, labelEn }: { labelIt: string | null; labelEn: string | null }, locale: Locale) {
-  if (!labelIt) return null
-  return locale === "it" ? labelIt : labelEn || labelIt
+  return (locale === "it" ? labelIt || labelEn : labelEn || labelIt) || null
 }
 
 /** A resource's address written out in full ("https:host/path" stays off the site), or `null` if it isn't http(s) */
