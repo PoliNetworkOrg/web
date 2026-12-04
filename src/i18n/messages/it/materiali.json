@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "title": "Materiali",
+    "description": "Appunti e temi d’esame condivisi dagli studenti. Scegli il tuo corso per aprirne l’archivio."
+  },
+  "listLabel": "Archivi dei materiali per corso di studi",
+  "courses": {
+    "informatica": "Informatica",
+    "aerospaziale": "Aerospaziale",
+    "elettronica": "Elettronica",
+    "matnano": "MatNano",
+    "mobility": "Mobility Eng",
+    "automazione": "Automazione",
+    "chimica": "Chimica",
+    "gestionale": "Gestionale",
+    "edile": "Edile"
+  }
+}

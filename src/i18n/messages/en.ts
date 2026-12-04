@@ -13,6 +13,7 @@ import guide from "./en/guide.json" with { type: "json" }
 import header from "./en/header.json" with { type: "json" }
 import home from "./en/home.json" with { type: "json" }
 import language from "./en/language.json" with { type: "json" }
+import materiali from "./en/materiali.json" with { type: "json" }
 import matricole from "./en/matricole.json" with { type: "json" }
 import notFound from "./en/notFound.json" with { type: "json" }
 import people from "./en/people.json" with { type: "json" }
@@ -46,6 +47,7 @@ const messages: Messages = {
   gruppi,
   guide,
   matricole,
+  materiali,
   associazioni,
   faq,
   progetti,

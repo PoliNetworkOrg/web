@@ -19,6 +19,8 @@ export type ResponsiveCardSize = CardSize | ResponsiveCardSizeConfig
 
 export type SharedCardProps = {
   title: string
+  /** A short status beside the title, e.g. that the feature isn't live yet. */
+  badge?: string
   icon: GradientIconType | ImageSource
   size?: ResponsiveCardSize
   align?: CardAlign

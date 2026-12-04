@@ -6,21 +6,25 @@ import { CardIcon } from "@/components/card-icon"
 import { MATERIALS_URL } from "@/components/header/constants"
 import { CONTAINER } from "@/components/layout/page"
 import { Link } from "@/components/link"
-import { useActivationToast } from "@/components/ui/activation-toast"
 import { Button } from "@/components/ui/button"
 import type { Messages } from "@/i18n/messages"
 import { cn } from "@/lib/utils"
 import { CardCaption } from "../card-caption"
 
-// Upload and per-type archive pages will be activated later.
-const featuredCards: { key: keyof Messages["home"]["materials"]["cards"]; icon: IconType; href?: string }[] = [
-  { key: "upload", icon: FiUploadCloud },
+// Uploading isn't live yet: its card says so and leads nowhere until it is.
+const featuredCards: {
+  key: keyof Messages["home"]["materials"]["cards"]
+  icon: IconType
+  href?: string
+  comingSoon?: boolean
+}[] = [
+  { key: "upload", icon: FiUploadCloud, comingSoon: true },
   { key: "browse", icon: FiBookOpen, href: MATERIALS_URL },
 ]
 
 export function Materials() {
   const t = useTranslations("home.materials")
-  const { showActivationToast, activationToast } = useActivationToast()
+  const tStatus = useTranslations("common.status")
   return (
     <section
       className={cn(
@@ -49,24 +53,23 @@ export function Materials() {
             <CardCaption
               title={t(`cards.${card.key}.title`)}
               caption={t(`cards.${card.key}.description`)}
+              badge={card.comingSoon ? tStatus("comingSoon") : undefined}
               icon={card.icon}
               href={card.href}
-              onClick={card.href ? undefined : showActivationToast}
               className="h-auto w-full p-6 xl:hidden"
             />
             <CardIcon
               title={t(`cards.${card.key}.title`)}
               description={t(`cards.${card.key}.description`)}
+              badge={card.comingSoon ? tStatus("comingSoon") : undefined}
               icon={card.icon}
               href={card.href}
-              onClick={card.href ? undefined : showActivationToast}
               size="md"
               className="hidden h-full xl:block"
             />
           </Fragment>
         ))}
       </div>
-      {activationToast}
     </section>
   )
 }
