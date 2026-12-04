@@ -5,7 +5,7 @@
   },
   "councils": {
     "title": "Consigli di corso di studio",
-    "lead": "Per il biennio 2025–2027 in ogni consiglio di corso di studio siedono gli studenti eletti dal corso: portano le segnalazioni su lezioni, esami e piani di studio. Scegli la tua Scuola e scrivi ai rappresentanti del tuo corso.",
+    "lead": "Gli studenti eletti per il biennio 2025–2027 portano le segnalazioni su lezioni, esami e piani di studio. Scegli la tua Scuola e scrivi ai rappresentanti del tuo corso.",
     "schoolsLabel": "Scuole del Politecnico",
     "count": "{count, plural, one {# rappresentante} other {# rappresentanti}}",
     "emailLabel": "Scrivi ai rappresentanti di {course}: {email}",
