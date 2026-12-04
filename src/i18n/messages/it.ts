@@ -6,6 +6,7 @@ import collabora from "./it/collabora.json" with { type: "json" }
 import common from "./it/common.json" with { type: "json" }
 import contatti from "./it/contatti.json" with { type: "json" }
 import documenti from "./it/documenti.json" with { type: "json" }
+import easterEgg from "./it/easterEgg.json" with { type: "json" }
 import faq from "./it/faq.json" with { type: "json" }
 import footer from "./it/footer.json" with { type: "json" }
 import gruppi from "./it/gruppi.json" with { type: "json" }
@@ -43,6 +44,7 @@ const messages = {
   collabora,
   contatti,
   gruppi,
+  easterEgg,
   guide,
   matricole,
   materiali,

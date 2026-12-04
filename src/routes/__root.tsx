@@ -6,6 +6,7 @@ import poppins from "@/assets/fonts/poppins-400-latin.woff2?url"
 import redHatText from "@/assets/fonts/red-hat-text-latin.woff2?url"
 import { Background, SceneMeasure } from "@/components/background"
 import { ConditionalFooter } from "@/components/conditional-footer"
+import { ForgottenManTrigger } from "@/components/easter-egg/trigger"
 import { Footer } from "@/components/footer"
 import { Header } from "@/components/header/header"
 import { LanguageBanner } from "@/components/language/language-banner"
@@ -114,6 +115,7 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
             // storageKey="polinetwork_darkmode_temp" // TODO: enable when dark mode design is ready
             disableTransitionOnChange
           >
+            <ForgottenManTrigger />
             {/* Outside the page wrapper: inside it, Chromium did not blur the content behind the fixed header's glass */}
             <Header />
             <div className="relative isolate flex min-h-screen w-full flex-col items-center justify-start overflow-clip">
