@@ -24,8 +24,9 @@ const IMAGES = [
   { files: "images/storia/*.jpg", min: 256, max: 1080 },
   // Photos up to the full width of a phone or tablet, a third of a large desktop
   { files: "images/collabora_*.jpg", min: 256, max: 2048 },
-  // Slides of the photo carousel on /collabora: 85vw on phones, half a tablet, a third of a desktop
-  { files: "images/collabora/*.jpg", min: 256, max: 1200 },
+  // Slides of the photo carousel on /collabora: 85vw on phones, half a tablet, a third of a desktop. Three widths are
+  // enough for a slide this size, and keep the repository light with this many photos
+  { files: "images/collabora/*.jpg", widths: [384, 828, 1200] },
   { files: "images/join/members.webp", min: 384, max: 2048 },
   { files: "images/ringraziamenti.webp", min: 384, max: 2048 },
   { files: "images/storia/site-desktop.webp", min: 256, max: 2048 },
