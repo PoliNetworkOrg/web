@@ -4,13 +4,9 @@ import { Shape } from "@/components/shapes"
 import { cn } from "@/lib/utils"
 import { hasFooter } from "@/utils/footer-routes"
 import { useRoutePathname } from "@/utils/use-route-pathname"
-import { animateScene } from "./animate"
-import { LOOPER_ASPECT, Looper, loadLooperLine, looperLine } from "./looper"
+import { LOOPER_ASPECT, Looper } from "./looper"
 import { MEASURE_SCRIPT, measureScene } from "./measure"
 import { figmaScene, type SceneShape, sceneSegment } from "./scene"
-
-/** Where the background moves: wide screens with a mouse, and no request to reduce motion */
-const ANIMATED_MEDIA = "(min-width: 48rem) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
 
 /** Rendered on the server, before the page height can be measured */
 const INITIAL_SEGMENTS = 2
@@ -31,10 +27,10 @@ const sceneKey = (pathname: string) =>
 const session: { navigated: boolean } = { navigated: false }
 
 /**
- * Animated decorative background shared by every page. It covers the whole
+ * Decorative background shared by every page. It covers the whole
  * page (footer included). Pages drawn in Figma get their shapes from
  * `figmaScene`; the others are split into `--bg-segment` tall segments, each
- * filled with shapes from `sceneSegment`. Both are animated by `animateScene`.
+ * filled with shapes from `sceneSegment`.
  * Every page (or flow, see `SHARED_SCENES`) gets a fresh scene, rendered
  * directly in its final place.
  */
@@ -52,7 +48,6 @@ function Scene({ pathname, footer, shared }: { pathname: string; footer: boolean
   const ref = useRef<HTMLDivElement>(null)
   const [segments, setSegments] = useState(INITIAL_SEGMENTS)
   // Pages composed in Figma keep their layout; the others get a generated segment per screen of page
-  const [animated, setAnimated] = useState(false)
   const fixedShapes = useMemo(() => figmaScene(pathname), [pathname])
   const shapes = useMemo(
     () => fixedShapes ?? Array.from({ length: segments }, (_, i) => sceneSegment(pathname, i)).flat(),
@@ -83,71 +78,37 @@ function Scene({ pathname, footer, shared }: { pathname: string; footer: boolean
     return () => observer.disconnect()
   }, [fixedShapes, footer])
 
-  useEffect(() => {
-    const media = matchMedia(ANIMATED_MEDIA)
-    let cancelled = false
-    const sync = () => {
-      if (!media.matches || document.hidden) return setAnimated(false)
-      // The animated loopers are drawn from `looper-line.webp`: the static SVG stays until it is decoded, so the
-      // loopers never show up empty while it downloads
-      loadLooperLine().then((loaded) => {
-        if (!cancelled && loaded && media.matches && !document.hidden) setAnimated(true)
-      })
-    }
-    sync()
-    media.addEventListener("change", sync)
-    document.addEventListener("visibilitychange", sync)
-    return () => {
-      cancelled = true
-      media.removeEventListener("change", sync)
-      document.removeEventListener("visibilitychange", sync)
-    }
-  }, [])
-
-  // Read by the animation loop on every frame: a taller page adds shapes without restarting the loop
-  const shapesRef = useRef(shapes)
-  useLayoutEffect(() => {
-    shapesRef.current = shapes
-  }, [shapes])
-  useLayoutEffect(() => {
-    if (ref.current && animated) return animateScene(ref.current, () => shapesRef.current)
-  }, [animated])
-
   return (
-    <>
-      {/* Fetched in parallel with the page where the background moves, ignored by phones */}
-      <link rel="preload" as="image" href={looperLine.src} media={ANIMATED_MEDIA} fetchPriority="low" />
-      <div
-        ref={ref}
-        aria-hidden
-        data-scene={pathname}
-        data-footer={footer ? undefined : "none"}
-        // Hand-composed scenes keep the content height they were first laid out on (until the width changes): opening an
-        // accordion or a list makes the page taller, and the shapes must stay where they are rather than slide with it.
-        // The footer's shapes still follow the footer
-        data-freeze={shared || fixedShapes ? "" : undefined}
-        data-page={pathname === "/storia" ? "" : undefined}
-        className={cn(
-          "shape-scene -z-10 pointer-events-none absolute inset-0 overflow-clip",
-          fadeIn && !faded && "[--fade-duration:0.6s] motion-safe:animate-fade-in"
-        )}
-        // The 3D glass captured the page as the scene started to fade in, still transparent. The class is dropped
-        // with the recapture: the capture copies it, and its animation would start over from opacity 0
-        onAnimationEnd={(event) => {
-          if (!fadeIn || event.target !== event.currentTarget) return
-          setFaded(true)
-          recaptureGlass()
-        }}
-      >
-        {shapes.map((shape) => (
-          <SceneItem key={shape.id} shape={shape} animated={animated && shape.layout !== "mobile"} />
-        ))}
-      </div>
-    </>
+    <div
+      ref={ref}
+      aria-hidden
+      data-scene={pathname}
+      data-footer={footer ? undefined : "none"}
+      // Hand-composed scenes keep the content height they were first laid out on (until the width changes): opening an
+      // accordion or a list makes the page taller, and the shapes must stay where they are rather than slide with it.
+      // The footer's shapes still follow the footer
+      data-freeze={shared || fixedShapes ? "" : undefined}
+      data-page={pathname === "/storia" ? "" : undefined}
+      className={cn(
+        "shape-scene -z-10 pointer-events-none absolute inset-0 overflow-clip",
+        fadeIn && !faded && "[--fade-duration:0.6s] motion-safe:animate-fade-in"
+      )}
+      // The 3D glass captured the page as the scene started to fade in, still transparent. The class is dropped
+      // with the recapture: the capture copies it, and its animation would start over from opacity 0
+      onAnimationEnd={(event) => {
+        if (!fadeIn || event.target !== event.currentTarget) return
+        setFaded(true)
+        recaptureGlass()
+      }}
+    >
+      {shapes.map((shape) => (
+        <SceneItem key={shape.id} shape={shape} />
+      ))}
+    </div>
   )
 }
 
-function SceneItem({ shape, animated }: { shape: SceneShape; animated: boolean }) {
+function SceneItem({ shape }: { shape: SceneShape }) {
   return (
     <div
       className={cn(
@@ -161,7 +122,6 @@ function SceneItem({ shape, animated }: { shape: SceneShape; animated: boolean }
         {shape.variant === "looper" ? (
           // drawn in its own aspect ratio, then stretched like the Figma instance and rotated
           <Looper
-            animated={animated}
             className="absolute top-1/2 left-0 w-full"
             style={{
               aspectRatio: 1 / LOOPER_ASPECT,
