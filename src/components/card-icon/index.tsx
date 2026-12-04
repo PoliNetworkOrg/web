@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router"
 import type { ElementType } from "react"
 import { Glass } from "@/components/glass"
+import { Badge } from "@/components/ui/badge"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { BasicCardMedia } from "./basic-card-media"
@@ -13,6 +14,7 @@ import { getAlignmentClasses, getCardPaddingClasses, getContentGapClasses, getTi
 export function CardIcon(props: CardIconProps) {
   const {
     title,
+    badge,
     icon,
     size = "md",
     href,
@@ -82,16 +84,24 @@ export function CardIcon(props: CardIconProps) {
             </div>
 
             <div className={cn("flex flex-col", textClass)}>
-              <h3
+              <div
                 className={cn(
-                  getTitleSizeClasses(size),
-                  titleClassName,
-                  "bg-linear-to-b from-blue-secondary to-blue-primary bg-clip-text text-transparent",
-                  isDescriptionCard || align === "start" ? "text-left" : "text-center"
+                  "flex flex-wrap items-center gap-x-3 gap-y-1",
+                  !isDescriptionCard && align !== "start" && "justify-center"
                 )}
               >
-                {title}
-              </h3>
+                <h3
+                  className={cn(
+                    getTitleSizeClasses(size),
+                    titleClassName,
+                    "bg-linear-to-b from-blue-secondary to-blue-primary bg-clip-text text-transparent",
+                    isDescriptionCard || align === "start" ? "text-left" : "text-center"
+                  )}
+                >
+                  {title}
+                </h3>
+                {badge && <Badge>{badge}</Badge>}
+              </div>
               {description && (
                 <p
                   className={cn(
