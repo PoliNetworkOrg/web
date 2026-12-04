@@ -40,7 +40,7 @@
       "searching": "Searching…",
       "error": "The document couldn't be searched. Please try again.",
       "results": "{current} of {total} results",
-      "none": "No results. Scanned PDFs may not contain searchable text.",
+      "none": "No results",
       "previous": "Previous result",
       "next": "Next result",
       "close": "Close the search"
