@@ -290,6 +290,17 @@ function CarouselDots({ className, ...props }: React.ComponentProps<"div">) {
     // The row only exists once there are two slides or more
   }, [hasDots])
 
+  // When the slide changes while a dot has focus (the arrow keys move the slides, not the focus), the focus follows the
+  // selected dot: the one it was on may have slid out of the window, out of sight behind its edges
+  const dots = React.useRef<(HTMLButtonElement | null)[]>([])
+  React.useEffect(() => {
+    const selected = dots.current[selectedIndex]
+    const focused = document.activeElement
+    if (selected && focused !== selected && focused instanceof HTMLElement && row.current?.contains(focused)) {
+      selected.focus({ preventScroll: true })
+    }
+  }, [selectedIndex])
+
   if (!hasDots) return null
 
   // With more dots than fit, a window of them follows the selected one, kept in the middle until either end
@@ -316,6 +327,9 @@ function CarouselDots({ className, ...props }: React.ComponentProps<"div">) {
                 // Snap positions aren't unique (they can repeat with `containScroll: false`); the list is index-addressed
                 // biome-ignore lint/suspicious/noArrayIndexKey: one dot per snap index
                 key={index}
+                ref={(element) => {
+                  dots.current[index] = element
+                }}
                 type="button"
                 aria-label={t("goTo", { number: index + 1 })}
                 aria-current={selectedIndex === index}
