@@ -1,5 +1,5 @@
 import { Dialog as DialogPrimitive } from "radix-ui"
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
+import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from "react"
 import {
   FiBookOpen,
   FiChevronLeft,
@@ -52,6 +52,9 @@ const PAGE_GAP = 8
 
 /** From the left of the pages' area to the right of the open thumbnails drawer, and the gap after it: `left-2 w-56` */
 const DRAWER_EDGE = 8 + 224 + 8
+
+/** With Ctrl or Cmd: zoom in, out, or back to the fit. The shifted keys too, which some layouts need for + */
+const ZOOM_KEYS: Record<string, number | undefined> = { "+": 1, "=": 1, "-": -1, _: -1, "0": 0 }
 
 /** `reserved`: width on the left the fit modes leave free, for the thumbnails drawer */
 function getPageWidth(pageSize: Size, viewportSize: Size, fit: Fit, zoom: number, columns: number, reserved = 0) {
@@ -346,6 +349,19 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
     saveReadingPosition()
     setZoom(next)
   }
+
+  // Ctrl/Cmd with + - 0 zoom the document, not the whole page, while it is open
+  const onZoomKey = useEffectEvent((event: KeyboardEvent) => {
+    if (!(event.ctrlKey || event.metaKey) || event.altKey || !ready) return
+    const step = ZOOM_KEYS[event.key]
+    if (step === undefined) return
+    event.preventDefault()
+    changeZoom(step === 0 ? 1 : Math.min(3, Math.max(0.25, zoom + step * 0.25)))
+  })
+  useEffect(() => {
+    window.addEventListener("keydown", onZoomKey)
+    return () => window.removeEventListener("keydown", onZoomKey)
+  }, [])
 
   const reportRenderError = useCallback((number: number, failed: boolean) => {
     setRenderErrors((previous) => {
