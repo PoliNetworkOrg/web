@@ -8,8 +8,11 @@ export type Project = ApiOutput["web"]["projects"]["getAllProjects"][number]
 
 export type ProjectResourceKind = keyof Messages["progetti"]["resources"]
 
-/** A way to use or get a project: a download for a platform, the web app or the source code. */
-export type ProjectResource = { kind: ProjectResourceKind; href: string }
+/**
+ * A way to use or get a project: a download for a platform, the web app or the source code. `key` tells apart two
+ * resources with the same kind and address.
+ */
+export type ProjectResource = { key: string; kind: ProjectResourceKind; href: string }
 
 /** The icon of each kind of resource; its title, description and call to action are in the `progetti.resources` messages */
 export const resourceIcons: Record<ProjectResourceKind, IconType> = {
@@ -33,7 +36,8 @@ export type ProjectWithResources = NonNullable<ApiOutput["web"]["projects"]["get
  */
 export function getProjectResources(project: Project | ProjectWithResources): ProjectResource[] {
   if ("resources" in project && project.resources.length > 0) {
-    return project.resources.map(({ kind, url }) => ({ kind, href: url }))
+    // The backend checks that each address is http(s); written out in full, "https:host/path" stays off the site
+    return project.resources.map(({ id, kind, url }) => ({ key: String(id), kind, href: new URL(url).href }))
   }
   if (!project.link) return []
   const kind = /^https:\/\/(github\.com|gitlab\.com)\//.test(project.link)
@@ -41,5 +45,5 @@ export function getProjectResources(project: Project | ProjectWithResources): Pr
     : /^https:\/\/t\.me\//.test(project.link)
       ? "telegram"
       : "web"
-  return [{ kind, href: project.link }]
+  return [{ key: "link", kind, href: project.link }]
 }

@@ -97,7 +97,7 @@ function ProjectPage() {
               const Icon = resourceIcons[resource.kind]
               const external = resource.href.startsWith("http")
               return (
-                <li key={`${resource.kind}-${resource.href}`} className="min-w-0">
+                <li key={resource.key} className="min-w-0">
                   <Card
                     className={cn(
                       "h-full w-full gap-6 border-white/50 p-6 md:p-8",
