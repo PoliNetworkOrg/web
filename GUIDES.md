@@ -53,6 +53,22 @@ Check if we already have that UI component in the `src/components/ui` folder.
   2. click on "Manual"
   3. expand the code section and see how it is done
 
+## How to make the glass follow what moves under it
+The 3D glass (`FloatingGlass`: the header, menus, popovers) bends a picture of the page, taken when the page loads or
+changes. What moves after that is shown where it was, unless the element that moves has the `glass-layer` attribute:
+
+```tsx
+<div glass-layer="" className="motion-safe:animate-bounce" />
+```
+
+Put it on the element that moves, not on a box around it. The carousel's slides (`CarouselItem`) already have it.
+
+> [!important]
+> `glass-layer` needs the next version of `@polinetwork/glass`: 0.2.0 ignores it, so for now the header lags behind the
+> carousels. It is in [glass#10](https://github.com/PoliNetworkOrg/glass/pull/10), and
+> [glass#12](https://github.com/PoliNetworkOrg/glass/pull/12) makes it work with images. Once they are released, update
+> the version in `package.json` and remove this note.
+
 ## How to write text for the site (Italian and English)
 The site is in Italian (`/team`) and English (`/en/team`). No text a visitor reads is written in a component: it lives
 in the messages, one JSON file per namespace and language, under `src/i18n/messages/it/` and `src/i18n/messages/en/`.
