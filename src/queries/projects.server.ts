@@ -9,7 +9,12 @@ export async function getAllProjects() {
   }
 }
 
+/** One project with the ways to use or get it, or `null` when it doesn't exist or the backend can't be reached */
 export async function getProject(id: number) {
-  const projects = await getAllProjects()
-  return projects.find((project) => project.id === id) ?? null
+  try {
+    return await trpc.web.projects.getProject.query({ id })
+  } catch (error) {
+    console.error("Failed to fetch project", error)
+    return null
+  }
 }

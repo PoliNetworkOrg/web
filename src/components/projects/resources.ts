@@ -23,11 +23,18 @@ export const resourceIcons: Record<ProjectResourceKind, IconType> = {
   source: FaGithub,
 }
 
+/** A project as its own page loads it: with the links and downloads set in the admin dashboard */
+export type ProjectWithResources = NonNullable<ApiOutput["web"]["projects"]["getProject"]>
+
 /**
- * The backend does not expose per-platform downloads yet: until it does, the only resource is the project `link`,
- * classified by its host: a repository, a Telegram bot or channel, or else the web app. Replace this with the API field.
+ * The ways to use or get a project, in the order set in the admin dashboard. A project without any, or one from the
+ * projects list (which doesn't carry them), falls back to its `link`, classified by its host: a repository, a Telegram
+ * bot or channel, or else the web app.
  */
-export function getProjectResources(project: Project): ProjectResource[] {
+export function getProjectResources(project: Project | ProjectWithResources): ProjectResource[] {
+  if ("resources" in project && project.resources.length > 0) {
+    return project.resources.map(({ kind, url }) => ({ kind, href: url }))
+  }
   if (!project.link) return []
   const kind = /^https:\/\/(github\.com|gitlab\.com)\//.test(project.link)
     ? "source"
