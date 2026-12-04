@@ -6,6 +6,7 @@ import assembleaCandidati from "@/assets/images/collabora/assemblea-candidati.jp
 import assembleaEstrazione from "@/assets/images/collabora/assemblea-estrazione.jpg?img"
 import assembleaGruppo from "@/assets/images/collabora/assemblea-gruppo.jpg?img"
 import assembleaIntervento from "@/assets/images/collabora/assemblea-intervento.jpg?img"
+import assembleaPlatea from "@/assets/images/collabora/assemblea-platea.jpg?img"
 import assembleaPresentazione from "@/assets/images/collabora/assemblea-presentazione.jpg?img"
 import assembleaProposte from "@/assets/images/collabora/assemblea-proposte.jpg?img"
 import assembleaPubblico from "@/assets/images/collabora/assemblea-pubblico.jpg?img"
@@ -14,6 +15,7 @@ import assembleaSaluto from "@/assets/images/collabora/assemblea-saluto.jpg?img"
 import eventoBandiera from "@/assets/images/collabora/evento-bandiera.jpg?img"
 import festivalUniversitario from "@/assets/images/collabora/festival-universitario.jpg?img"
 import openDay from "@/assets/images/collabora/open-day.jpg?img"
+import pallavoloParco from "@/assets/images/collabora/pallavolo-parco.jpg?img"
 import standIscrizioni from "@/assets/images/collabora/stand-iscrizioni.jpg?img"
 import standLavagna from "@/assets/images/collabora/stand-lavagna.jpg?img"
 import standStaff from "@/assets/images/collabora/stand-staff.jpg?img"
@@ -38,6 +40,7 @@ const photos: Photo[] = [
   { image: apematricoleGioco, alt: "Studenti giocano sotto la bandiera di PoliNetwork all’ApeMatricole" },
   { image: assembleaPresentazione, alt: "Una presentazione all’assemblea dei soci di PoliNetwork" },
   { image: swissAiWeeks, alt: "Una presentazione alle Swiss {ai} Weeks" },
+  { image: assembleaPlatea, alt: "I soci di PoliNetwork in aula ascoltano i candidati all’assemblea" },
   { image: standStaff, alt: "Lo staff di PoliNetwork allo stand con la lavagna Poli Pauze" },
   { image: assembleaGruppo, alt: "Foto di gruppo all’assemblea dei soci di PoliNetwork", position: "50% 70%" },
   { image: openDay, alt: "Studenti davanti al Politecnico di Milano durante l’Open Day" },
@@ -46,6 +49,7 @@ const photos: Photo[] = [
   { image: apematricoleBrindisi, alt: "Una ragazza dello staff di PoliNetwork brinda all’ApeMatricole" },
   { image: assembleaCandidati, alt: "I candidati al consiglio direttivo durante il dibattito" },
   { image: festivalUniversitario, alt: "Gli stand del Festival Universitario 2026" },
+  { image: pallavoloParco, alt: "Lo staff di PoliNetwork gioca a pallavolo in un parco" },
   { image: standIscrizioni, alt: "Lo staff di PoliNetwork accoglie uno studente allo stand", position: "50% 30%" },
   { image: assembleaEstrazione, alt: "Il direttivo di PoliNetwork gira la ruota dell’estrazione all’assemblea" },
   { image: welcomeFest, alt: "La folla di studenti al Welcome Fest" },
