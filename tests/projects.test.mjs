@@ -6,7 +6,7 @@ import test from "node:test"
 // Exercise the real query and sitemap without contacting the IdP or the backend.
 const backend = "data:text/javascript," + encodeURIComponent(
   "export const trpc = { web: { projects: {" +
-    " getAllProjects: { query: () => globalThis.projectsQuery() }," +
+    " getAllProjects: { query: (...args) => globalThis.projectsQuery(...args) }," +
     " getProject: { query: (input) => globalThis.projectQuery(input) } } } }"
 )
 const site = "data:text/javascript," + encodeURIComponent('export const SITE_URL = new URL("https://polinetwork.org")')
@@ -84,4 +84,42 @@ test("the sitemap lists every project's page in each language, and still answers
   const offline = await response.text()
   assert.ok(offline.includes("<loc>https://polinetwork.org/progetti</loc>"))
   assert.ok(!offline.includes("webeepsync"))
+})
+
+test("a stalled projects query times out and the sitemap still lists static pages", async (t) => {
+  t.mock.method(console, "error", () => {})
+  t.mock.timers.enable({ apis: ["setTimeout"] })
+  let signal
+  globalThis.projectsQuery = (_input, options) => {
+    signal = options.signal
+    // Model a stalled operation that does not react to cancellation, such as token acquisition.
+    return new Promise(() => {})
+  }
+  const pending = sitemap.options.server.handlers.GET()
+  let settled = false
+  pending.then(() => { settled = true })
+  t.mock.timers.tick(14_999)
+  await Promise.resolve()
+  assert.equal(settled, false)
+  assert.equal(signal.aborted, false)
+  t.mock.timers.tick(1)
+  const response = await pending
+  assert.equal(signal.aborted, true)
+  assert.equal(response.status, 200)
+  const xml = await response.text()
+  assert.ok(xml.includes("<loc>https://polinetwork.org/progetti</loc>"))
+  assert.ok(xml.includes("<loc>https://polinetwork.org/en/progetti</loc>"))
+  assert.ok(!xml.includes("webeepsync"))
+})
+
+test("a completed projects query clears its deadline", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] })
+  let signal
+  globalThis.projectsQuery = async (_input, options) => {
+    signal = options.signal
+    return projects
+  }
+  await sitemap.options.server.handlers.GET()
+  t.mock.timers.tick(15_000)
+  assert.equal(signal.aborted, false)
 })

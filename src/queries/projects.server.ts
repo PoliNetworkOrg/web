@@ -1,12 +1,29 @@
 import { trpc } from "@/lib/backend.server"
 import type { ProjectKey } from "@/lib/projects"
 
+const PROJECTS_TIMEOUT_MS = 15_000
+
 export async function getAllProjects() {
+  const controller = new AbortController()
+  let timer: ReturnType<typeof setTimeout> | undefined
   try {
-    return await trpc.web.projects.getAllProjects.query()
+    // Race the whole query, including token acquisition, which may not respond to the abort signal.
+    const deadline = new Promise<never>((_, reject) => {
+      timer = setTimeout(() => {
+        const error = new Error("Fetching projects timed out")
+        controller.abort(error)
+        reject(error)
+      }, PROJECTS_TIMEOUT_MS)
+    })
+    return await Promise.race([
+      trpc.web.projects.getAllProjects.query(undefined, { signal: controller.signal }),
+      deadline,
+    ])
   } catch (error) {
     console.error("Failed to fetch projects", error)
     return []
+  } finally {
+    clearTimeout(timer)
   }
 }
 
