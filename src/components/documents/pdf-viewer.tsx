@@ -638,24 +638,24 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
   )
 
   // With the tools in a column, the title and the thumbnails float over the page's top-left corner: the page keeps the
-  // whole area. Closed, the pill shrinks to the button that opens them.
+  // whole area. Closed, the pill shrinks to the button that opens them; open, the title is part of that button too.
+  // A button of its own, not `Button`: the viewer takes the blur off its buttons, and this one floats over the page
   const titlePill = (
     <div className="pointer-events-none absolute top-2 left-2 z-20 flex" style={{ maxWidth: titleWidth }}>
-      <div className="pointer-events-auto flex min-w-0 items-center rounded-full bg-background-blur shadow-sm ring-1 ring-black/5 backdrop-blur-md dark:ring-white/10">
-        <Button
-          variant="glass"
-          size="icon"
-          className={cn(controlClass, "bg-transparent backdrop-blur-none")}
-          title={t("viewer.pages.toggle")}
-          aria-label={t("viewer.pages.toggle")}
-          aria-expanded={sidebar}
-          aria-controls="pdf-pages"
-          onClick={sidebarToggle}
-        >
+      <button
+        type="button"
+        className="press-feedback hover:glass-glow pointer-events-auto flex min-w-0 items-center rounded-full bg-background-blur shadow-sm outline-none ring-1 ring-black/5 backdrop-blur-md focus-visible:ring-[3px] focus-visible:ring-slate-950/50 dark:ring-white/10 dark:focus-visible:ring-slate-300/50"
+        title={sidebar ? undefined : t("viewer.pages.toggle")}
+        aria-label={t("viewer.pages.toggle")}
+        aria-expanded={sidebar}
+        aria-controls="pdf-pages"
+        onClick={sidebarToggle}
+      >
+        <span className={cn(controlClass, "flex shrink-0 items-center justify-center")}>
           <FiSidebar aria-hidden="true" className={iconClass} />
-        </Button>
+        </span>
         {/* Collapses to nothing with the thumbnails; still the dialog's name */}
-        <div
+        <span
           className={cn(
             "grid min-w-0 transition-[grid-template-columns,opacity] motion-reduce:transition-none",
             drawerMotionClass,
@@ -663,14 +663,17 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
           )}
         >
           <Tooltip content={document.title} whenTruncated>
-            <DialogPrimitive.Title className="typo-title-small min-w-0 overflow-hidden text-text-primary">
-              <span data-truncate className="block truncate pr-4 pl-0.5">
-                {document.title}
+            {/* A span, not the heading: a button holds only text */}
+            <DialogPrimitive.Title asChild>
+              <span className="typo-title-small min-w-0 overflow-hidden text-left text-text-primary">
+                <span data-truncate className="block truncate pr-4 pl-0.5">
+                  {document.title}
+                </span>
               </span>
             </DialogPrimitive.Title>
           </Tooltip>
-        </div>
-      </div>
+        </span>
+      </button>
     </div>
   )
 
