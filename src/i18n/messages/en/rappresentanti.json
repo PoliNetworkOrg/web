@@ -56,6 +56,13 @@
       "designEng": "Design & Engineering",
       "pssd": "Product Service System Design",
       "digital": "Digital and Interaction Design"
+    },
+    "search": {
+      "label": "Search for a degree programme or a representative",
+      "placeholder": "Search your programme or a name…",
+      "results": "{count, plural, one {# programme found} other {# programmes found}}",
+      "none": "No programme or representative matches your search. Try other words.",
+      "clear": "Clear search"
     }
   },
   "schools": {

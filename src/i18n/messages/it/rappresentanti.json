@@ -56,6 +56,13 @@
       "designEng": "Design & Engineering",
       "pssd": "Product Service System Design",
       "digital": "Digital and Interaction Design"
+    },
+    "search": {
+      "label": "Cerca un corso di studi o un rappresentante",
+      "placeholder": "Cerca il tuo corso o un nome…",
+      "results": "{count, plural, one {# corso trovato} other {# corsi trovati}}",
+      "none": "Nessun corso o rappresentante corrisponde alla ricerca. Prova con altre parole.",
+      "clear": "Cancella ricerca"
     }
   },
   "schools": {
