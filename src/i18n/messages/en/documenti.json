@@ -42,7 +42,8 @@
       "results": "{current} of {total} results",
       "none": "No results. Scanned PDFs may not contain searchable text.",
       "previous": "Previous result",
-      "next": "Next result"
+      "next": "Next result",
+      "close": "Close the search"
     },
     "pages": {
       "label": "Document pages",

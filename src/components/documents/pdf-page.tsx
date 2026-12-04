@@ -39,7 +39,7 @@ export const PdfPage = memo(function PdfPage({
   /** How far right of the middle the page is drawn: moved, not laid out again */
   shift: number
   /** Marks the search's matches in the text; absent when nothing is searched */
-  renderText?: (item: { str: string }) => string
+  renderText?: (item: { str: string; pageNumber: number; itemIndex: number }) => string
   onMeasure: (number: number, size: Size) => void
   onRenderState: (number: number, failed: boolean) => void
 }) {

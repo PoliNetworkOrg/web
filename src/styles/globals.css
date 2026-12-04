@@ -104,9 +104,11 @@
   }
 
   /* The browser's <mark> would colour the invisible letters black: a second copy of the text over the drawing */
+  /* Every match faint, the one moved to strong: the viewer points --pdf-match-current at that one */
   .textLayer mark {
+    --pdf-match-current: color-mix(in oklab, var(--color-yellow-400) 95%, transparent);
     color: transparent;
-    background-color: color-mix(in oklab, var(--color-yellow-300) 80%, transparent);
+    background-color: color-mix(in oklab, var(--color-yellow-300) 35%, transparent);
     border-radius: 2px;
   }
 }
