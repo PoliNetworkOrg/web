@@ -18,17 +18,14 @@
     "delegate": "Delegato",
     "head": "Capo dipartimento",
     "deputy": "Vice",
-    "teamLead": "Team lead"
+    "teamLead": "Team lead",
+    "member": "Componente"
   },
   "terms": {
     "board1": "Direttivo 1",
     "board2": "Direttivo 2",
     "board3": "Direttivo 3",
-    "arbiters1": "Primo Collegio",
-    "arbiters2": "Secondo Collegio",
-    "arbiters3": "Terzo Collegio",
-    "board4": "Direttivo 4",
-    "arbiters4": "Quarto Collegio"
+    "board4": "Direttivo 4"
   },
   "areas": {
     "it": "Team IT",

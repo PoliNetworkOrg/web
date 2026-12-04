@@ -5,7 +5,7 @@ import { useTranslations } from "use-intl"
 import { CardCaption } from "@/components/card-caption"
 import { Link } from "@/components/link"
 import { Button } from "@/components/ui/button"
-import { type AreaKey, arbiters, areas, currentTerm, type Holder, usePeopleText } from "@/lib/people"
+import { type AreaKey, areas, currentArbiters, currentTerm, type Holder, usePeopleText } from "@/lib/people"
 import { cn } from "@/lib/utils"
 
 /** The teams' icons, as in the organisation chart */
@@ -18,7 +18,7 @@ const teamIcons: Record<string, IconType> = {
 
 /** Who holds each office today, read from the same register as the history page. Teams are named by their area */
 const offices: { key: string; area?: AreaKey; icon?: IconType; people: Holder[]; href?: string }[] = [
-  { key: "arbiters", icon: LuScale, people: currentTerm(arbiters)?.people ?? [] },
+  { key: "arbiters", icon: LuScale, people: currentArbiters },
   ...areas.flatMap((area) =>
     area.teamId
       ? [

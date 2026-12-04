@@ -4,6 +4,7 @@ import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page
 import { Link } from "@/components/link"
 import { CourseAdmins } from "@/components/people/course-admins"
 import { Roster } from "@/components/people/roster"
+import { TenureList } from "@/components/people/tenure-list"
 import { TermList } from "@/components/people/term-list"
 import { type Area, arbiters, areas, courseAdmins, founders, guarantors, usePeopleText } from "@/lib/people"
 
@@ -84,7 +85,7 @@ export function HistoricalPeople() {
           {
             value: "probiviri",
             trigger: t("sections.arbiters"),
-            content: <TermList terms={arbiters} />,
+            content: <TenureList tenures={arbiters} />,
           },
           {
             value: "dipartimenti",

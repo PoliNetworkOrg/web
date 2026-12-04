@@ -18,17 +18,14 @@
     "delegate": "Delegate",
     "head": "Head of department",
     "deputy": "Deputy",
-    "teamLead": "Team lead"
+    "teamLead": "Team lead",
+    "member": "Member"
   },
   "terms": {
     "board1": "Board 1",
     "board2": "Board 2",
     "board3": "Board 3",
-    "arbiters1": "First Arbitration Panel",
-    "arbiters2": "Second Arbitration Panel",
-    "arbiters3": "Third Arbitration Panel",
-    "board4": "Board 4",
-    "arbiters4": "Fourth Arbitration Panel"
+    "board4": "Board 4"
   },
   "areas": {
     "it": "IT Team",
