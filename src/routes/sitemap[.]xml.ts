@@ -18,6 +18,7 @@ const ROUTES = [
   "/gruppi/extra",
   "/matricole",
   "/matricole/guida",
+  "/materiali",
   "/associazioni",
   "/faq",
   "/progetti",

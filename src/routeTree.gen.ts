@@ -17,6 +17,7 @@ import { Route as ContattiRouteImport } from './routes/contatti'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as GruppiRouteRouteImport } from './routes/gruppi/route'
 import { Route as GuideRouteRouteImport } from './routes/guide/route'
+import { Route as MaterialiRouteImport } from './routes/materiali'
 import { Route as NoiRouteImport } from './routes/noi'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RingraziamentiRouteImport } from './routes/ringraziamenti'
@@ -87,6 +88,11 @@ const GruppiRouteRoute = GruppiRouteRouteImport.update({
 const GuideRouteRoute = GuideRouteRouteImport.update({
   id: '/guide',
   path: '/guide',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MaterialiRoute = MaterialiRouteImport.update({
+  id: '/materiali',
+  path: '/materiali',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NoiRoute = NoiRouteImport.update({
@@ -259,6 +265,7 @@ export interface FileRoutesByFullPath {
   '/collabora': typeof CollaboraRoute
   '/contatti': typeof ContattiRoute
   '/faq': typeof FaqRoute
+  '/materiali': typeof MaterialiRoute
   '/noi': typeof NoiRoute
   '/privacy': typeof PrivacyRoute
   '/ringraziamenti': typeof RingraziamentiRoute
@@ -298,6 +305,7 @@ export interface FileRoutesByTo {
   '/collabora': typeof CollaboraRoute
   '/contatti': typeof ContattiRoute
   '/faq': typeof FaqRoute
+  '/materiali': typeof MaterialiRoute
   '/noi': typeof NoiRoute
   '/privacy': typeof PrivacyRoute
   '/ringraziamenti': typeof RingraziamentiRoute
@@ -338,6 +346,7 @@ export interface FileRoutesById {
   '/collabora': typeof CollaboraRoute
   '/contatti': typeof ContattiRoute
   '/faq': typeof FaqRoute
+  '/materiali': typeof MaterialiRoute
   '/noi': typeof NoiRoute
   '/privacy': typeof PrivacyRoute
   '/ringraziamenti': typeof RingraziamentiRoute
@@ -381,6 +390,7 @@ export interface FileRouteTypes {
     | '/collabora'
     | '/contatti'
     | '/faq'
+    | '/materiali'
     | '/noi'
     | '/privacy'
     | '/ringraziamenti'
@@ -420,6 +430,7 @@ export interface FileRouteTypes {
     | '/collabora'
     | '/contatti'
     | '/faq'
+    | '/materiali'
     | '/noi'
     | '/privacy'
     | '/ringraziamenti'
@@ -459,6 +470,7 @@ export interface FileRouteTypes {
     | '/collabora'
     | '/contatti'
     | '/faq'
+    | '/materiali'
     | '/noi'
     | '/privacy'
     | '/ringraziamenti'
@@ -501,6 +513,7 @@ export interface RootRouteChildren {
   CollaboraRoute: typeof CollaboraRoute
   ContattiRoute: typeof ContattiRoute
   FaqRoute: typeof FaqRoute
+  MaterialiRoute: typeof MaterialiRoute
   NoiRoute: typeof NoiRoute
   PrivacyRoute: typeof PrivacyRoute
   RingraziamentiRoute: typeof RingraziamentiRoute
@@ -576,6 +589,13 @@ declare module '@tanstack/react-router' {
       path: '/guide'
       fullPath: '/guide'
       preLoaderRoute: typeof GuideRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/materiali': {
+      id: '/materiali'
+      path: '/materiali'
+      fullPath: '/materiali'
+      preLoaderRoute: typeof MaterialiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/noi': {
@@ -874,6 +894,7 @@ const rootRouteChildren: RootRouteChildren = {
   CollaboraRoute: CollaboraRoute,
   ContattiRoute: ContattiRoute,
   FaqRoute: FaqRoute,
+  MaterialiRoute: MaterialiRoute,
   NoiRoute: NoiRoute,
   PrivacyRoute: PrivacyRoute,
   RingraziamentiRoute: RingraziamentiRoute,
