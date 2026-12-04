@@ -23,7 +23,7 @@ import { Button } from "@/components/ui/button"
 import { Tooltip } from "@/components/ui/tooltip"
 import { cn } from "@/lib/utils"
 import { PdfPage } from "./pdf-page"
-import { countPdfMatches, highlightPdfText } from "./pdf-search"
+import { findPdfMatches, highlightPdfText, type PdfMatchSegment } from "./pdf-search"
 import { PdfThumbnail } from "./pdf-thumbnail"
 import type { DocumentItem } from "./types"
 import { fitsTwoPages, getDocumentFileHref, getDocumentFileName, prefersSideTools } from "./utils"
@@ -54,6 +54,12 @@ const PAGE_GAP = 8
 const DRAWER_EDGE = 8 + 224 + 8
 
 /** With Ctrl or Cmd: zoom in, out, or back to the fit. The shifted keys too, which some layouts need for + */
+/** How long the typing pauses before the search runs */
+const SEARCH_DELAY = 250
+
+/** What React-PDF hands the text renderer for each piece of a page's text */
+type PdfTextRenderItem = { str: string; pageNumber: number; itemIndex: number }
+
 const ZOOM_KEYS: Record<string, number | undefined> = { "+": 1, "=": 1, "-": -1, _: -1, "0": 0 }
 
 /** `reserved`: width on the left the fit modes leave free, for the thumbnails drawer */
@@ -129,6 +135,8 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
   const [matches, setMatches] = useState<number[]>([])
   /** The match last moved to with the arrows */
   const [chosenMatch, setChosenMatch] = useState(0)
+  /** Where each match is in the text layers: by page, then by piece of text */
+  const [matchSegments, setMatchSegments] = useState(() => new Map<number, Map<number, PdfMatchSegment[]>>())
   const [searching, setSearching] = useState(false)
   const [searchError, setSearchError] = useState(false)
   const searchRun = useRef(0)
@@ -406,9 +414,14 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
   }, [])
 
   // Only while searching: marking the matches writes every piece of text as HTML, far slower than plain text
+  // The text is marked once a search is done; moving between its matches only changes which one the style below lights up
   const renderText = useMemo(
-    () => (searched ? ({ str }: { str: string }) => highlightPdfText(str, searched) : undefined),
-    [searched]
+    () =>
+      matchSegments.size
+        ? ({ str, pageNumber, itemIndex }: PdfTextRenderItem) =>
+            highlightPdfText(str, matchSegments.get(pageNumber)?.get(itemIndex))
+        : undefined,
+    [matchSegments]
   )
 
   function closeSearch() {
@@ -417,30 +430,35 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
     setQuery("")
     setSearched("")
     setMatches([])
+    setMatchSegments(new Map())
     setSearching(false)
     setSearchError(false)
   }
 
-  async function search() {
+  async function search(term: string) {
     if (!pdf) return
     const run = ++searchRun.current
-    const term = query.trim()
     setSearched(term)
     setMatches([])
+    setMatchSegments(new Map())
     setSearchError(false)
     setSearching(!!term)
     if (!term) return
     try {
       const found: number[] = []
+      const segments = new Map<number, Map<number, PdfMatchSegment[]>>()
       for (let number = 1; number <= pdf.numPages; number++) {
         const loaded = await pdf.getPage(number)
         if (run !== searchRun.current) return
         const content = await loaded.getTextContent()
         if (run !== searchRun.current) return
-        const text = content.items.map((item) => ("str" in item ? item.str + (item.hasEOL ? "\n" : "") : "")).join("")
-        for (let count = countPdfMatches(text, term); count > 0; count--) found.push(number)
+        const items = content.items.map((item) => ("str" in item ? item : { str: "" }))
+        const page = findPdfMatches(items, term, found.length)
+        for (let count = page.count; count > 0; count--) found.push(number)
+        if (page.count) segments.set(number, page.segments)
       }
       setMatches(found)
+      setMatchSegments(segments)
       setChosenMatch(0)
       if (found[0]) goToPage(found[0])
     } catch {
@@ -450,6 +468,16 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
     // thumbnail built again on each render while scrolling. The returns above are only for a search already replaced
     if (run === searchRun.current) setSearching(false)
   }
+
+  // The search follows the typing, once it pauses
+  const searchTyped = useEffectEvent(() => {
+    const term = query.trim()
+    if (term !== searched) void search(term)
+  })
+  useEffect(() => {
+    const timer = setTimeout(searchTyped, SEARCH_DELAY)
+    return () => clearTimeout(timer)
+  }, [query])
 
   // The match moved to, while its page is the one being read; otherwise the first match of that page
   const matchIndex = matches[chosenMatch] === page ? chosenMatch : matches.indexOf(page)
@@ -464,9 +492,7 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
     if (!number) return
     setChosenMatch(index)
     // Within the page, to the match itself when its text is already there; otherwise to the top of its page
-    const mark = viewport.current?.querySelectorAll(`[data-page-number="${number}"] mark`)[
-      index - matches.indexOf(number)
-    ]
+    const mark = viewport.current?.querySelector(`.textLayer mark[data-match="${index}"]`)
     if (mark) {
       mark.scrollIntoView({ block: "center", behavior: "instant" })
       setPage(number)
@@ -567,9 +593,12 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
     <form
       id="pdf-search-form"
       className={cn("relative min-w-0 items-center", className)}
+      // Enter searches at once; again, on the same text, it moves to the next match (with Shift the previous one)
       onSubmit={(event) => {
         event.preventDefault()
-        void search()
+        const term = query.trim()
+        if (term && term === searched && !searching) nextMatch(1)
+        else void search(term)
       }}
     >
       <FiSearch aria-hidden="true" className="pointer-events-none absolute left-3.5 size-4" />
@@ -581,14 +610,14 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
         disabled={!ready}
         onChange={(event) => {
           setQuery(event.target.value)
-          searchRun.current += 1
-          setSearching(false)
-          setSearched("")
-          setMatches([])
-          setSearchError(false)
         }}
         // Escape leaves the search, not the viewer (the dialog lets it through from this field)
         onKeyDown={(event) => {
+          if (event.key === "Enter" && event.shiftKey && query.trim() === searched && !searching) {
+            event.preventDefault()
+            nextMatch(-1)
+            return
+          }
           if (event.key !== "Escape") return
           event.preventDefault()
           closeSearch()
@@ -601,23 +630,14 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
         placeholder={t("viewer.search.label")}
         spellCheck={false}
         autoComplete="off"
-        className="h-10 w-full min-w-0 rounded-full bg-background-blur pr-3 pl-10 text-base outline-offset-2 focus-visible:outline-2 sm:h-9 sm:text-sm"
+        className="h-10 w-full min-w-0 rounded-full bg-background-blur pr-3 pl-10 text-base outline-offset-2 focus-visible:outline-2 sm:h-9 sm:text-sm [&::-webkit-search-cancel-button]:appearance-none"
       />
     </form>
   )
 
+  // The arrows first, where they stay put whatever the text says; the cross closes the search and clears it
   const searchStatus = searched && (
-    <div className="typo-body-medium flex flex-wrap items-center gap-1 px-2" aria-live="polite">
-      {searching
-        ? t("viewer.search.searching")
-        : searchError
-          ? t("viewer.search.error")
-          : matches.length
-            ? t("viewer.search.results", {
-                current: matchIndex >= 0 ? matchIndex + 1 : "–",
-                total: matches.length,
-              })
-            : t("viewer.search.none")}
+    <div className="typo-body-medium flex items-center gap-1 px-2">
       {!searching && matches.length > 0 && (
         <>
           <Button variant="glass" size="icon-sm" aria-label={t("viewer.search.previous")} onClick={() => nextMatch(-1)}>
@@ -628,6 +648,29 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
           </Button>
         </>
       )}
+      <span aria-live="polite" className="ml-2 min-w-0 flex-1">
+        {searching
+          ? t("viewer.search.searching")
+          : searchError
+            ? t("viewer.search.error")
+            : matches.length
+              ? t("viewer.search.results", {
+                  current: matchIndex >= 0 ? matchIndex + 1 : "–",
+                  total: matches.length,
+                })
+              : t("viewer.search.none")}
+      </span>
+      <Button
+        variant="glass"
+        size="icon-sm"
+        aria-label={t("viewer.search.close")}
+        onClick={() => {
+          closeSearch()
+          searchToggle.current?.focus()
+        }}
+      >
+        <FiX aria-hidden="true" />
+      </Button>
     </div>
   )
 
@@ -822,6 +865,12 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
       <div className="flex min-h-0 flex-1 gap-2">
         {!sideTools && pages}
         <div className="relative flex min-w-0 flex-1">
+          {/* Every match is tinted; the one moved to, stronger. A rule rather than a class on the mark: the text layers
+              are drawn again as pages scroll in, and this finds the mark in whichever one holds it. Outside the stack
+              of pages, which counts its children as pages */}
+          {matchIndex >= 0 && (
+            <style>{`.textLayer mark[data-match="${matchIndex}"]{background-color:var(--pdf-match-current)}`}</style>
+          )}
           {sideTools && titlePill}
           {sideTools && drawer}
           <section

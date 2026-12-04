@@ -42,7 +42,8 @@
       "results": "{current} di {total} risultati",
       "none": "Nessun risultato. I PDF scansionati potrebbero non contenere testo ricercabile.",
       "previous": "Risultato precedente",
-      "next": "Risultato successivo"
+      "next": "Risultato successivo",
+      "close": "Chiudi la ricerca"
     },
     "pages": {
       "label": "Pagine del documento",
