@@ -20,6 +20,7 @@ import notFound from "./it/notFound.json" with { type: "json" }
 import people from "./it/people.json" with { type: "json" }
 import privacy from "./it/privacy.json" with { type: "json" }
 import progetti from "./it/progetti.json" with { type: "json" }
+import rappresentanti from "./it/rappresentanti.json" with { type: "json" }
 import ringraziamenti from "./it/ringraziamenti.json" with { type: "json" }
 import segnalaProblema from "./it/segnalaProblema.json" with { type: "json" }
 import storia from "./it/storia.json" with { type: "json" }
@@ -49,6 +50,7 @@ const messages = {
   matricole,
   materiali,
   associazioni,
+  rappresentanti,
   faq,
   progetti,
   documenti,
