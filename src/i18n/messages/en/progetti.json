@@ -89,5 +89,9 @@
       "title": "Explore more projects",
       "lead": "Tools and apps made by Politecnico students, for Politecnico students."
     }
+  },
+  "platforms": {
+    "desktop": "Desktop app",
+    "mobile": "Mobile app"
   }
 }
