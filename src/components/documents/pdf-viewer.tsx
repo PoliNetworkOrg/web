@@ -316,6 +316,9 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
   const scrollingRef = useRef(false)
   const scrollFrame = useRef(0)
   const scrollEnd = useRef<ReturnType<typeof setTimeout>>(undefined)
+  /** The last page with any part in view: `page` is only the one at the top */
+  const [lastVisible, setLastVisible] = useState(1)
+  const lastVisibleRef = useRef(1)
   const syncPage = useCallback(() => {
     scrollFrame.current = 0
     const root = viewport.current
@@ -326,6 +329,12 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
     // The pages of a row share their top: the row counts as its left page
     const next = index - (index % columnsRef.current) + 1
     if (next !== pageRef.current) setPage(next)
+    const bottom = getPageAtOffset(slots, root.scrollTop + first.offsetTop + root.clientHeight - 1)
+    const last = Math.min(slots.length, bottom - (bottom % columnsRef.current) + columnsRef.current)
+    if (last !== lastVisibleRef.current) {
+      lastVisibleRef.current = last
+      setLastVisible(last)
+    }
   }, [])
   const onScroll = useCallback(() => {
     if (!scrollFrame.current) scrollFrame.current = requestAnimationFrame(syncPage)
@@ -479,15 +488,27 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
     return () => clearTimeout(timer)
   }, [query])
 
-  // The match moved to, while its page is the one being read; otherwise the first match of that page
-  const matchIndex = matches[chosenMatch] === page ? chosenMatch : matches.indexOf(page)
+  // The match moved to, while any of its page is in view: centring it can leave the page above at the top. Scrolled
+  // away from it, the first match in view
+  const inView = (number: number) => number >= page && number <= Math.max(page, lastVisible)
+  const chosenPage = matches[chosenMatch]
+  const matchIndex = chosenPage && inView(chosenPage) ? chosenMatch : matches.findIndex(inView)
   function nextMatch(direction: number) {
+    // With none in view, the next match after what is shown (with -1 the last one before it), wrapping around
+    const after = matches.findIndex((number) => number > page)
+    // In page order: the last before the page is the one just ahead of the first from it on
+    const from = matches.findIndex((number) => number >= page)
+    const before = (from < 0 ? matches.length : from) - 1
     const index =
-      matchIndex < 0
-        ? direction > 0
-          ? 0
-          : matches.length - 1
-        : (matchIndex + direction + matches.length) % matches.length
+      matchIndex >= 0
+        ? (matchIndex + direction + matches.length) % matches.length
+        : direction > 0
+          ? after >= 0
+            ? after
+            : 0
+          : before >= 0
+            ? before
+            : matches.length - 1
     const number = matches[index]
     if (!number) return
     setChosenMatch(index)
