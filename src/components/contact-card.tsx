@@ -1,5 +1,6 @@
 import type { ReactNode } from "react"
 import { FiMail } from "react-icons/fi"
+import { useTranslations } from "use-intl"
 import { CardCaption } from "@/components/card-caption"
 
 export type ContactCardData = {
@@ -13,11 +14,12 @@ export type ContactCardData = {
  * cards. The address sits at the bottom in blue, not on a button.
  */
 export function ContactCard({ title, description, email }: ContactCardData) {
+  const t = useTranslations("common.contactCard")
   return (
     <CardCaption
       title={title}
       // The overlay link covers the address: screen readers hear it in the label
-      ariaLabel={`${title}: scrivi a ${email}`}
+      ariaLabel={t("label", { title, email })}
       caption={<p>{description}</p>}
       href={`mailto:${email}`}
       className="h-full w-full gap-4 p-6"

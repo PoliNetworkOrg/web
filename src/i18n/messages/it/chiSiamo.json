@@ -1,0 +1,125 @@
+{
+  "meta": {
+    "title": "Su di noi",
+    "description": "Rendiamo le informazioni sul PoliMi più semplici."
+  },
+  "hero": {
+    "title": "Su di noi",
+    "description": "Rendiamo le informazioni sul PoliMi più semplici."
+  },
+  "problem": {
+    "title": "Il problema",
+    "lead": "Il PoliMi è complesso. Le informazioni non dovrebbero esserlo.",
+    "questions": {
+      "courseGroup": "Dove trovo il gruppo del mio corso?",
+      "studyPlan": "Come funziona il piano degli studi?",
+      "englishOfa": "Cosa succede se non passo l’OFA di inglese?",
+      "tolRankings": "Quando escono le graduatorie del TOL?",
+      "examSignUp": "Come mi iscrivo a un appello d’esame?",
+      "notes": "Dove trovo appunti e temi d’esame?",
+      "fees": "Come si calcolano le tasse universitarie?",
+      "switchCourse": "Posso cambiare corso dopo il primo anno?",
+      "erasmus": "Come funziona l’Erasmus?",
+      "classroom": "Dove si trova l’aula della lezione?",
+      "editStudyPlan": "Quando posso modificare il piano studi?",
+      "isee": "Quali documenti servono per l’ISEE?",
+      "freshmenGroups": "Ci sono gruppi per le matricole?",
+      "examRecognition": "Come faccio a convalidare un esame?",
+      "semesterDeadline": "Quando scade l’iscrizione al semestre?",
+      "officeHours": "Come trovo il ricevimento del docente?",
+      "scholarship": "Come si richiede una borsa di studio?",
+      "studySpots": "Dove posso studiare tra una lezione e l’altra?"
+    }
+  },
+  "answer": {
+    "title": "La nostra risposta",
+    "lead": "Costruiamo e manteniamo la rete di comunicazione studentesca del Politecnico di Milano.",
+    "cards": {
+      "community": {
+        "title": "Community",
+        "description": "Gruppi Telegram e WhatsApp per corsi, scaglioni, sedi e interessi. Una rete moderata ogni giorno da admin volontari."
+      },
+      "tools": {
+        "title": "Strumenti",
+        "description": "Strumenti gratuiti e open source: graduatorie e simulazioni TOL, bot per trovare il tuo gruppo, appunti e temi d’esame."
+      },
+      "events": {
+        "title": "Eventi",
+        "description": "Eventi per incontrarsi e fare community. Collaborazioni che portano valore concreto agli studenti."
+      }
+    }
+  },
+  "path": {
+    "title": "Il tuo percorso, sempre al tuo fianco",
+    "lead": "Dalla prima simulazione del TOL fino alla laurea, ogni studente ha sempre <accent>una risposta</accent> a portata di mano e <accent>qualcuno</accent> a cui chiederla.",
+    "steps": {
+      "tol": {
+        "title": "TOL",
+        "description": "Simulazioni, guide e consigli per affrontarlo al meglio."
+      },
+      "admission": {
+        "title": "Ammissione",
+        "description": "Graduatorie, scadenze e tutto ciò che serve per iniziare."
+      },
+      "firstYear": {
+        "title": "Primo anno",
+        "description": "Orientamento, gruppi, risorse e supporto tra studenti."
+      },
+      "exams": {
+        "title": "Esami",
+        "description": "Appunti, temi, consigli e strumenti per prepararti meglio."
+      },
+      "track": {
+        "title": "Indirizzo",
+        "description": "Informazioni chiare per decidere il tuo futuro al PoliMi."
+      },
+      "graduation": {
+        "title": "Laurea",
+        "description": "Fino al traguardo, insieme."
+      }
+    }
+  },
+  "numbers": {
+    "title": "I numeri",
+    "lead": "Dal <accent>2016</accent> un network in continua crescita, costruito dagli studenti, per gli studenti.",
+    "stats": {
+      "groups": "gruppi Telegram e WhatsApp attivi",
+      "programmes": "corsi di laurea coperti",
+      "students": "studenti raggiunti ogni anno",
+      "admins": "admin volontari su tutte le sedi",
+      "teams": "team operativi",
+      "openSource": "progetti tecnici rilasciati open source"
+    }
+  },
+  "history": {
+    "story": {
+      "title": "Da dove veniamo",
+      "description": "Dal primo gruppo Telegram, nel 2016, a una rete costruita dagli studenti, per gli studenti.",
+      "cta": "La nostra storia"
+    },
+    "structure": {
+      "title": "Come siamo organizzati",
+      "description": "Direttivo, team operativi, admin e soci. Guarda come funziona la macchina dall'interno.",
+      "cta": "La nostra struttura"
+    }
+  },
+  "support": {
+    "title": "Sostieni PoliNetwork",
+    "intro": "Se vuoi supportare PoliNetwork economicamente, puoi destinarci il 5x1000 nella dichiarazione dei redditi. Si tratta di una quota IRPEF che verseresti comunque, e che puoi scegliere di indirizzare a noi senza alcun costo aggiuntivo.",
+    "steps": {
+      "find": "Nella dichiarazione dei redditi (730, Redditi PF o CU) cerca il riquadro del 5x1000.",
+      "sign": "Firma nella sezione dedicata al sostegno degli Enti del Terzo Settore.",
+      "taxCode": "Sotto la firma, inserisci il nostro codice fiscale."
+    },
+    "highlight": "Il tuo 5x1000 può fare la differenza",
+    "note": "Non costa nulla e non sostituisce l’8x1000 o il 2x1000: puoi sceglierli tutti.",
+    "taxCode": {
+      "label": "Codice fiscale",
+      "copy": "Copia",
+      "copied": "Copiato",
+      "failed": "Copia non riuscita. Seleziona il codice fiscale e copialo manualmente."
+    },
+    "lead": "Puoi destinarci il 5x1000 nella dichiarazione dei redditi: è una quota IRPEF che verseresti comunque, e sceglierci <accent>non ti costa nulla</accent>.",
+    "noteShort": "Non sostituisce l’8x1000 o il 2x1000: puoi sceglierli tutti."
+  }
+}

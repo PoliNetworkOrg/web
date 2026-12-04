@@ -1,6 +1,8 @@
+import { useTranslations } from "use-intl"
 import { cn } from "@/lib/utils"
 
 export function Spinner({ className }: React.HtmlHTMLAttributes<SVGElement>) {
+  const t = useTranslations("common.status")
   return (
     // biome-ignore lint/a11y/useSemanticElements: incorrect change suggestion
     <div role="status">
@@ -20,7 +22,7 @@ export function Spinner({ className }: React.HtmlHTMLAttributes<SVGElement>) {
           fill="currentFill"
         />
       </svg>
-      <span className="sr-only">Loading...</span>
+      <span className="sr-only">{t("loading")}</span>
     </div>
   )
 }

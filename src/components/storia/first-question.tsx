@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react"
 import { useRef } from "react"
+import { useTranslations } from "use-intl"
 import telegram from "@/assets/icons/telegram-gradient.svg?img"
 import { Glass } from "@/components/glass"
 import { Image } from "@/components/image"
@@ -8,9 +9,9 @@ import { useInView } from "@/utils/motion"
 
 /** The question PoliNetwork started from, told as a chat: an illustration, not a real conversation */
 const messages = [
-  { text: "Ciao! Qualcuno sa dove trovo gli altri del mio corso?", from: "them" },
-  { text: "Un posto così non c'è ancora…", from: "them" },
-  { text: "Allora creiamolo noi!", from: "us" },
+  { key: "question", from: "them" },
+  { key: "notYet", from: "them" },
+  { key: "letsCreate", from: "us" },
 ] as const
 
 /**
@@ -18,6 +19,7 @@ const messages = [
  * view, then the first group is born. CSS keyframes, staggered by `--i` (see `.chat-reveal`).
  */
 export function FirstQuestion() {
+  const t = useTranslations("storia.firstQuestion")
   const list = useRef<HTMLOListElement>(null)
   const shown = useInView(list, { amount: 0.6, once: true })
 
@@ -26,7 +28,7 @@ export function FirstQuestion() {
       <ol ref={list} data-shown={shown || undefined} className="chat-reveal flex flex-col gap-3">
         {messages.map((message, i) => (
           <li
-            key={message.text}
+            key={message.key}
             style={{ "--i": i } as CSSProperties}
             className={cn(
               "typo-body-medium sm:typo-body-large w-fit max-w-[85%] text-pretty rounded-2xl px-4 py-2.5",
@@ -35,7 +37,7 @@ export function FirstQuestion() {
                 : "origin-bottom-right self-end rounded-br-sm bg-blue-secondary text-text-accent-darkbg"
             )}
           >
-            {message.text}
+            {t(`messages.${message.key}`)}
           </li>
         ))}
         <li
@@ -43,7 +45,7 @@ export function FirstQuestion() {
           className="chat-reveal-badge typo-label-large mt-2 flex items-center gap-2 self-center rounded-full border border-white/60 bg-white/60 py-1.5 pr-4 pl-2 text-blue-secondary"
         >
           <Image src={telegram} alt="" width={20} height={20} className="size-5" />
-          2016 · Nasce il primo gruppo
+          {t("born")}
         </li>
       </ol>
     </Glass>

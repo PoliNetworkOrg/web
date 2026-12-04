@@ -1,25 +1,29 @@
 import { FiImage } from "react-icons/fi"
+import { useTranslations } from "use-intl"
 import { Glass } from "@/components/glass"
 import { Image, type StaticImage } from "@/components/image"
 import { CONTAINER } from "@/components/layout/page"
 import { Carousel, CarouselContent, CarouselDots, CarouselItem } from "@/components/ui/carousel"
+import type { Messages } from "@/i18n/messages"
 
-type Photo = { image?: StaticImage; alt: string }
+/** `alt` is the photo's description in `collabora.photos.alt` */
+type Photo = { image?: StaticImage; alt: keyof Messages["collabora"]["photos"]["alt"] }
 
 // TODO: the photos of events and collaborations. Until each `image` is set, its slide shows a placeholder
 const photos: Photo[] = [
-  { alt: "Foto di un evento di PoliNetwork" },
-  { alt: "Foto di una collaborazione con un’associazione" },
-  { alt: "Foto di un evento con un’azienda" },
-  { alt: "Foto della community di PoliNetwork" },
-  { alt: "Foto di un evento di PoliNetwork" },
-  { alt: "Foto dello staff di PoliNetwork" },
+  { alt: "event" },
+  { alt: "association" },
+  { alt: "company" },
+  { alt: "community" },
+  { alt: "event" },
+  { alt: "staff" },
 ]
 
 /** Photos of past events and collaborations, between the two invitations and the contacts. */
 export function PhotoSlider() {
+  const t = useTranslations("collabora.photos")
   return (
-    <section aria-label="Le nostre collaborazioni in foto" className={CONTAINER}>
+    <section aria-label={t("label")} className={CONTAINER}>
       <Carousel opts={{ align: "start", loop: true }}>
         <CarouselContent className="-ml-6">
           {photos.map((photo, index) => (
@@ -29,7 +33,7 @@ export function PhotoSlider() {
                 {photo.image ? (
                   <Image
                     src={photo.image}
-                    alt={photo.alt}
+                    alt={t(`alt.${photo.alt}`)}
                     fill
                     sizes="(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 85vw"
                     className="object-cover"
@@ -37,7 +41,7 @@ export function PhotoSlider() {
                 ) : (
                   <div className="flex size-full flex-col items-center justify-center gap-3 text-text-secondary">
                     <FiImage aria-hidden className="size-10" />
-                    <span className="typo-body-medium">Foto in arrivo</span>
+                    <span className="typo-body-medium">{t("comingSoon")}</span>
                   </div>
                 )}
               </Glass>

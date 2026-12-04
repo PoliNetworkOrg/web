@@ -26,33 +26,44 @@ export function isCategoryLabel(label: string): boolean {
   return label === CATEGORY_ROOT || label.startsWith(`${CATEGORY_ROOT}.`)
 }
 
-export const LANGUAGE_FACETS = ["ita", "eng"]
-export const CAMPUS_FACETS = ["online", "bovisa", "cremona", "leonardo", "piacenza", "lecco", "mantova"]
+export const LANGUAGE_FACETS = ["ita", "eng"] as const
+export const CAMPUS_FACETS = ["online", "bovisa", "cremona", "leonardo", "piacenza", "lecco", "mantova"] as const
+
+export type LanguageFacet = (typeof LANGUAGE_FACETS)[number]
+export type CampusFacet = (typeof CAMPUS_FACETS)[number]
 
 const MIXED_FACET = "mixed"
+type MixedFacet = typeof MIXED_FACET
 
-function singleKnownFacet(facets: string[], known: string[]): string | null {
-  const matches = facets.filter((facet) => known.includes(facet))
+/** Whether `facet` is one of `known` */
+export function isKnownFacet<Facet extends string>(facet: string, known: readonly Facet[]): facet is Facet {
+  return (known as readonly string[]).includes(facet)
+}
+
+function singleKnownFacet<Facet extends string>(facets: string[], known: readonly Facet[]): Facet | MixedFacet | null {
+  const matches = facets.filter((facet) => isKnownFacet(facet, known))
   if (matches.length === 0) return null
   return matches.length === 1 ? (matches[0] ?? null) : MIXED_FACET
 }
 
 /** The course's campus, if every one of its groups agrees on a single known campus (else "mixed", never both). */
-export function campusFacet(facets: string[]): string | null {
+export function campusFacet(facets: string[]): CampusFacet | MixedFacet | null {
   return singleKnownFacet(facets, CAMPUS_FACETS)
 }
 
 /** The course's language, if every one of its groups agrees on a single known language (else "mixed"). */
-export function languageFacet(facets: string[]): string | null {
+export function languageFacet(facets: string[]): LanguageFacet | MixedFacet | null {
   return singleKnownFacet(facets, LANGUAGE_FACETS)
 }
 
-export function campusLabel(facet: string): string {
-  return humanizeSlug(facet)
+/** The key, in the `gruppi` messages, of a campus's name: `t(campusLabel(facet))` */
+export function campusLabel(facet: CampusFacet | MixedFacet) {
+  return `facets.campus.${facet}` as const
 }
 
-export function languageLabel(facet: string): string {
-  return facet === MIXED_FACET ? "Mixed" : facet.toUpperCase()
+/** The key, in the `gruppi` messages, of a language's name: `t(languageLabel(facet))` */
+export function languageLabel(facet: LanguageFacet | MixedFacet) {
+  return `facets.language.${facet}` as const
 }
 
 const COHORT_PATTERN = /^\d{2}-\d{2}$/

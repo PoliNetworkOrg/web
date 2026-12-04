@@ -1,16 +1,17 @@
 import { FiBook, FiClipboard, FiFileText, FiGift, FiUser, FiUserCheck } from "react-icons/fi"
+import { useTranslations } from "use-intl"
 import { FillLine } from "@/components/fill-line"
 import { Glass } from "@/components/glass"
 import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
 import { cn } from "@/lib/utils"
 
 const steps = [
-  { title: "TOL", description: "Simulazioni, guide e consigli per affrontarlo al meglio.", icon: FiBook },
-  { title: "Ammissione", description: "Graduatorie, scadenze e tutto ciò che serve per iniziare.", icon: FiClipboard },
-  { title: "Primo anno", description: "Orientamento, gruppi, risorse e supporto tra studenti.", icon: FiUser },
-  { title: "Esami", description: "Appunti, temi, consigli e strumenti per prepararti meglio.", icon: FiFileText },
-  { title: "Indirizzo", description: "Informazioni chiare per decidere il tuo futuro al PoliMi.", icon: FiUserCheck },
-  { title: "Laurea", description: "Fino al traguardo, insieme.", icon: FiGift },
+  { key: "tol", icon: FiBook },
+  { key: "admission", icon: FiClipboard },
+  { key: "firstYear", icon: FiUser },
+  { key: "exams", icon: FiFileText },
+  { key: "track", icon: FiUserCheck },
+  { key: "graduation", icon: FiGift },
 ] as const
 
 const LAST = steps.length - 1
@@ -21,23 +22,19 @@ const LAST = steps.length - 1
  * from lg, where it reveals on its own (see `FillLine`).
  */
 export function PathSection() {
+  const t = useTranslations("chiSiamo.path")
   return (
     <section className={`${CONTAINER} flex flex-col gap-10 md:gap-14`}>
       <div className="flex flex-col items-center gap-4 text-center">
-        <h2 className={SECTION_TITLE}>Il tuo percorso, sempre al tuo fianco</h2>
+        <h2 className={SECTION_TITLE}>{t("title")}</h2>
         <p className={`${SECTION_LEAD} max-w-215 text-balance`}>
-          Dalla prima simulazione del TOL fino alla laurea, ogni studente ha sempre{" "}
-          <span className="text-blue-secondary">una risposta</span> a portata di mano e{" "}
-          <span className="text-blue-secondary">qualcuno</span> a cui chiederla.
+          {t.rich("lead", { accent: (chunks) => <span className="text-blue-secondary">{chunks}</span> })}
         </p>
       </div>
 
       <ol className="mx-auto flex w-full max-w-160 flex-col lg:grid lg:max-w-none lg:grid-cols-6 lg:gap-6">
         {steps.map((step, index) => (
-          <li
-            key={step.title}
-            className="relative flex min-w-0 items-stretch gap-4 md:gap-6 lg:flex-col lg:items-center"
-          >
+          <li key={step.key} className="relative flex min-w-0 items-stretch gap-4 md:gap-6 lg:flex-col lg:items-center">
             <div className="flex shrink-0 flex-col items-center">
               {/* The tile of the membership steps' icons: the symbol at about half its size, in blue */}
               <Glass className="flex size-12 items-center justify-center rounded-[23.5%] p-0 text-blue-secondary md:size-16">
@@ -68,9 +65,9 @@ export function PathSection() {
               )}
             >
               <h3 className="typo-headline-extrasmall sm:typo-title-large text-pretty text-blue-secondary">
-                {step.title}
+                {t(`steps.${step.key}.title`)}
               </h3>
-              <p className="typo-body-medium sm:typo-body-large text-pretty">{step.description}</p>
+              <p className="typo-body-medium sm:typo-body-large text-pretty">{t(`steps.${step.key}.description`)}</p>
             </div>
           </li>
         ))}

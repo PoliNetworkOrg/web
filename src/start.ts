@@ -2,6 +2,7 @@ import { createHash } from "node:crypto"
 import { Readable } from "node:stream"
 import { constants, createGzip, gzipSync } from "node:zlib"
 import { createMiddleware, createStart } from "@tanstack/react-start"
+import { DEFAULT_LOCALE, localizePath, splitLocalePath } from "@/i18n/config"
 import { STATIC_PAGE_HEADERS } from "@/lib/seo"
 
 // The pages were renamed in Italian: the old English URLs (shared links, bookmarks) go to the new ones
@@ -19,15 +20,19 @@ const RENAMED: Record<string, string> = {
 
 /**
  * One URL per page. `/team/` and `//team` are `/team`, and a page's old English name is its Italian one, with whatever
- * follows it (`/projects/3?x=1` is `/progetti/3?x=1`): each answers with a permanent redirect, so links and search
- * engines settle on a single address.
+ * follows it (`/projects/3?x=1` is `/progetti/3?x=1`, `/en/projects` is `/en/progetti`): each answers with a permanent
+ * redirect, so links and search engines settle on a single address. Italian pages have no prefix: the old site's
+ * `/it/…` is the page without it.
  */
 const canonicalPath = createMiddleware().server(({ request, next }) => {
   const url = new URL(request.url)
-  const segments = url.pathname.split("/").filter(Boolean)
+  const all = url.pathname.split("/").filter(Boolean)
+  if (all[0] === DEFAULT_LOCALE) all.shift()
+  const { locale, pathname } = splitLocalePath(`/${all.join("/")}`)
+  const segments = pathname.split("/").filter(Boolean)
   const renamed = RENAMED[segments[0]?.toLowerCase() ?? ""]
   if (renamed) segments[0] = renamed
-  const path = `/${segments.join("/")}`
+  const path = localizePath(`/${segments.join("/")}`, locale)
   if (path === url.pathname) return next()
   const location = `${path}${url.search}`
   // `Refresh` and the body are for clients that don't follow a 308
@@ -40,7 +45,10 @@ const canonicalPath = createMiddleware().server(({ request, next }) => {
  */
 const pageMethods = createMiddleware().server(({ request, pathname, next }) => {
   if (request.method === "GET" || request.method === "HEAD") return next()
-  if (request.method === "POST" && (pathname.startsWith("/_serverFn/") || pathname === "/segnala-problema"))
+  if (
+    request.method === "POST" &&
+    (pathname.startsWith("/_serverFn/") || splitLocalePath(pathname).pathname === "/segnala-problema")
+  )
     return next()
   return new Response("Method Not Allowed", { status: 405, headers: { Allow: "GET, HEAD" } })
 })

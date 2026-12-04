@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "title": "Ringraziamenti",
+    "description": "PoliNetwork esiste grazie al tempo, alle idee e alle competenze di centinaia di persone che hanno scelto di contribuire"
+  },
+  "hero": {
+    "title": "Ringraziamenti",
+    "description": "PoliNetwork esiste grazie al tempo, alle idee e alle competenze di centinaia di persone che hanno scelto di contribuire"
+  },
+  "intro": {
+    "label": "Introduzione",
+    "people": "Dal 2016 a oggi, sono moltissime le persone che, in diversi modi, hanno fatto crescere PoliNetwork e reso la vita universitaria più semplice per gli studenti del PoliMi.",
+    "thanks": "Qui trovi i loro nomi e ciò che hanno fatto,<accent>è il nostro modo <br></br>di dire grazie</accent>",
+    "photoAlt": "Foto di gruppo di PoliNetwork"
+  },
+  "website": {
+    "title": "Realizzazione del nuovo sito web",
+    "lead": "Pubblicato a dicembre 2026, è frutto del lavoro di designer e sviluppatori che hanno reso le informazioni su PoliNetwork più accessibili"
+  },
+  "projects": {
+    "title": "I progetti di PoliNetwork",
+    "lead": "Siamo grati ai molti studenti che negli anni hanno dedicato il loro tempo libero alla realizzazione di strumenti open source utili a tutta la comunità"
+  },
+  "consulting": {
+    "title": "Consulenza aziendale",
+    "lead": "Abbiamo il supporto di professionisti che ci offrono consulenza fiscale, contabile, societaria e del lavoro"
+  }
+}

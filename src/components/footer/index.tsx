@@ -1,5 +1,6 @@
 import type { ReactNode } from "react"
 import { FiArrowUpRight, FiFacebook, FiGithub, FiInstagram, FiLinkedin, FiMessageSquare } from "react-icons/fi"
+import { useTranslations } from "use-intl"
 import discord from "@/assets/icons/discord.svg?img"
 import telegram from "@/assets/icons/telegram.svg?img"
 import { CardMultipleIcons } from "@/components/card-multiple-icons"
@@ -22,15 +23,18 @@ const socials: { label: string; href: string; icon: ReactNode }[] = [
 ]
 
 const legal = [
-  { label: "Come trattiamo i tuoi dati", title: "Privacy & Cookie Policy", href: documentsHref },
+  { label: "documentsLabel", title: "documents", href: documentsHref },
+  { label: "privacyLabel", title: "privacy", href: "/privacy" },
   // Hidden until /termini-e-condizioni has a page and its text is approved
-  // { label: "Le regole per usare il sito", title: "Termini e condizioni", href: "/termini-e-condizioni" },
-]
+  // { label: "termsLabel", title: "terms", href: "/termini-e-condizioni" },
+] as const
 
 const emails = [
-  { label: "Per collaborazioni ed eventi", email: "events@polinetwork.org" },
-  { label: "Per domande e richieste", email: "direttivo@polinetwork.org" },
-]
+  { label: "events", email: "events@polinetwork.org" },
+  { label: "questions", email: "direttivo@polinetwork.org" },
+] as const
+
+const TAX_CODE = "97927490157"
 
 const HEADING = "typo-headline-extrasmall text-text-primary"
 // Links turn blue on hover, never underlined, like the rest of the site
@@ -53,13 +57,12 @@ function FooterLink({ href, children, className }: { href: string; children: Rea
 }
 
 export function Footer() {
+  const t = useTranslations("footer")
   return (
     <footer className={cn(CONTAINER, "pt-8 pb-6 md:pt-12 md:pb-8")}>
       <Glass className="rounded-[32px] px-4 py-8 sm:rounded-[36px] sm:px-10 sm:py-10 md:rounded-[48px] md:px-14 md:py-12">
         <div className="flex flex-col items-center gap-6">
-          <h2 lang="en" className={cn(SECTION_TITLE, "text-center")}>
-            Keep in touch!
-          </h2>
+          <h2 className={cn(SECTION_TITLE, "text-center")}>{t("keepInTouch")}</h2>
           <CardMultipleIcons
             icons={socials.map(({ label, href, icon }) => (
               // 36px targets below sm keep the row whole at 320px
@@ -77,24 +80,23 @@ export function Footer() {
           />
         </div>
 
-        {/* Centred on phones, the two lists side by side from sm and the 5x1000 last. From md, two columns: "Legale" and the
-            5x1000 on the left, "Talk with us" and the actions on the right. "Talk with us" spans two rows, so the 5x1000
-            starts right under the shorter "Legale" list instead of below the longer contacts */}
+        {/* Centred on phones, the two lists side by side from sm and the 5x1000 last. From md, the legal section and
+            5x1000 are on the left, with contacts and actions on the right. Contacts span two rows so the 5x1000 can
+            sit directly under the legal section. */}
         <div className="mx-auto mt-10 grid max-w-6xl gap-x-10 gap-y-10 text-center sm:grid-cols-2 md:mt-12 md:gap-x-16 md:gap-y-10 md:text-left lg:grid-cols-12">
-          {/* Same shape as "Talk with us" on the other side */}
           <section
             aria-labelledby="footer-legal"
             className="flex flex-col items-center gap-5 md:row-start-1 md:items-start lg:col-span-6"
           >
             <h3 id="footer-legal" className={HEADING}>
-              Legale
+              {t("legal.title")}
             </h3>
             <dl className="flex flex-col gap-4">
               {legal.map(({ label, title, href }) => (
                 <div key={title} className="flex flex-col gap-0.5">
-                  <dt className="typo-body-medium text-slate-600">{label}</dt>
+                  <dt className="typo-body-medium text-slate-600">{t(`legal.${label}`)}</dt>
                   <dd className="typo-body-large text-text-primary">
-                    <FooterLink href={href}>{title}</FooterLink>
+                    <FooterLink href={href}>{t(`legal.${title}`)}</FooterLink>
                   </dd>
                 </div>
               ))}
@@ -105,13 +107,13 @@ export function Footer() {
             aria-labelledby="footer-contacts"
             className="flex flex-col items-center gap-5 md:row-span-2 md:row-start-1 md:items-start lg:col-span-5 lg:col-start-8"
           >
-            <h3 id="footer-contacts" lang="en" className={HEADING}>
-              Talk with us
+            <h3 id="footer-contacts" className={HEADING}>
+              {t("contacts.title")}
             </h3>
             <dl className="flex flex-col gap-4">
               {emails.map(({ label, email }) => (
                 <div key={email} className="flex flex-col gap-0.5">
-                  <dt className="typo-body-medium text-slate-600">{label}</dt>
+                  <dt className="typo-body-medium text-slate-600">{t(`contacts.${label}`)}</dt>
                   <dd className="typo-body-large text-text-primary">
                     <a href={`mailto:${email}`} className={LINK}>
                       {email}
@@ -124,17 +126,17 @@ export function Footer() {
 
           <div className="grid gap-8 sm:col-span-2 sm:grid-cols-2 md:col-span-1 md:col-start-2 md:row-start-3 md:grid-cols-1 lg:col-span-5 lg:col-start-8 xl:grid-cols-2">
             <div className="flex flex-col items-center gap-4 md:items-start">
-              <h3 className={HEADING}>Sei interessato?</h3>
+              <h3 className={HEADING}>{t("join.title")}</h3>
               <Button variant="primary" size="lg" className="mt-auto" asChild>
-                <Link href="/unisciti">Unisciti a noi!</Link>
+                <Link href="/unisciti">{t("join.cta")}</Link>
               </Button>
             </div>
             <div className="flex flex-col items-center gap-4 md:items-start">
-              <h3 className={HEADING}>Qualche problema?</h3>
+              <h3 className={HEADING}>{t("report.title")}</h3>
               <Button variant="tertiary" size="lg" className="mt-auto" asChild>
                 <Link href="/segnala-problema">
                   <FiMessageSquare aria-hidden="true" />
-                  Segnalalo
+                  {t("report.cta")}
                 </Link>
               </Button>
             </div>
@@ -150,9 +152,11 @@ export function Footer() {
                 href="/noi#sostienici"
                 className="typo-title-large text-text-primary outline-none after:absolute after:inset-0 after:content-['']"
               >
-                Sostienici!
+                {t("support.cta")}
               </Link>
-              <p className="typo-body-medium whitespace-nowrap text-slate-600 tabular-nums">C.F. 97927490157</p>
+              <p className="typo-body-medium whitespace-nowrap text-slate-600 tabular-nums">
+                {t("support.taxCode", { code: TAX_CODE })}
+              </p>
             </div>
           </div>
         </div>
@@ -160,8 +164,8 @@ export function Footer() {
         {/* slate-600 rather than text-secondary (slate-500, 4.3:1 on the page background) so the small print passes AA */}
         <div className="typo-body-small md:typo-body-medium mx-auto mt-10 flex max-w-6xl flex-col items-center gap-1 text-slate-600 sm:flex-row sm:justify-between md:mt-12">
           {/* The server's year and the visitor's can differ for a few hours around New Year: either is fine */}
-          <p suppressHydrationWarning>© PoliNetwork APS 2016–{new Date().getFullYear()}</p>
-          <p lang="en">All rights reserved</p>
+          <p suppressHydrationWarning>{t("copyright", { year: String(new Date().getFullYear()) })}</p>
+          <p>{t("rights")}</p>
         </div>
       </Glass>
     </footer>

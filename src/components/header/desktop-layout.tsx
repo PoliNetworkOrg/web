@@ -1,5 +1,7 @@
 import { FiChevronDown } from "react-icons/fi"
+import { useTranslations } from "use-intl"
 import { FloatingGlass, GLASS_LAYER } from "@/components/glass"
+import { LanguageToggle } from "@/components/language/language-switch"
 import { Link } from "@/components/link"
 import {
   NavigationMenu,
@@ -15,6 +17,7 @@ import { headerMenuItems, isActiveHref } from "./constants"
 import { Logo } from "./logo"
 
 export const DesktopLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
+  const t = useTranslations("header.menu")
   const pathname = useRoutePathname()
   const removeDefaultHoverEffectClass = "hover:bg-transparent focus:bg-transparent bg-transparent!"
   const customHoverEffectClass =
@@ -43,7 +46,7 @@ export const DesktopLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
 
           {!logoOnly &&
             headerMenuItems.map((item) => (
-              <NavigationMenuItem key={item.title}>
+              <NavigationMenuItem key={item.key}>
                 {"menu" in item ? (
                   <>
                     <NavigationMenuTrigger
@@ -59,7 +62,7 @@ export const DesktopLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
                       onPointerMove={(e) => e.preventDefault()}
                     >
                       <div className="flex flex-col gap-1">
-                        <span className="typo-body-medium font-red-hat text-text-primary">{item.title}</span>
+                        <span className="typo-body-medium font-red-hat text-text-primary">{t(item.key)}</span>
                       </div>
                       <FiChevronDown
                         size={16}
@@ -78,7 +81,7 @@ export const DesktopLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
                             const Icon = subItem.icon
                             const active = isActiveHref(pathname, subItem.href)
                             return (
-                              <li key={subItem.title}>
+                              <li key={subItem.key}>
                                 <NavigationMenuLink
                                   asChild
                                   active={active}
@@ -91,7 +94,7 @@ export const DesktopLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
                                 >
                                   <Link href={subItem.href}>
                                     <span className="typo-body-medium font-red-hat text-text-primary">
-                                      {subItem.title}
+                                      {t(subItem.key)}
                                     </span>
                                     <Icon size={20} className="text-text-primary" aria-hidden />
                                   </Link>
@@ -114,12 +117,18 @@ export const DesktopLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
                         isActiveHref(pathname, item.href) && activeClass
                       )}
                     >
-                      {item.title}
+                      {t(item.key)}
                     </Link>
                   </NavigationMenuLink>
                 )}
               </NavigationMenuItem>
             ))}
+
+          {!logoOnly && (
+            <NavigationMenuItem>
+              <LanguageToggle className="py-0.75" />
+            </NavigationMenuItem>
+          )}
         </NavigationMenuList>
       </NavigationMenu>
     </div>

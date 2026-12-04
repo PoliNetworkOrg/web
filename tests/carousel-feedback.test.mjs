@@ -80,7 +80,12 @@ async function mount(file, name, props = {}) {
       if (id === "@/components/layout/page") return { CONTAINER: "", SECTION_TITLE: "" }
       if (id === "../card-group") return { CardGroup: "group" }
       if (id === "./cards") return { FEATURED_CARD: {}, freshmanCardProps: (card) => ({ title: card.title }) }
-      if (id === "./constants") return { hub: {}, techTools: {} }
+      if (id === "./constants") return { techTools: {} }
+      if (id === "use-intl") {
+        // Messages are out of scope here: a key reads as itself
+        const t = Object.assign((key) => key, { rich: (key) => key, has: () => true })
+        return { useTranslations: () => t, useLocale: () => "it", useFormatter: () => ({}) }
+      }
       if (id === "@/lib/utils") return { cn: (...classes) => classes.filter(Boolean).join(" ") }
       throw new Error(`Unexpected import: ${id}`)
     },
@@ -172,11 +177,12 @@ test("clipboard rejection announces recovery and never claims success", async ()
   const view = await mount("../src/components/chi-siamo/copy-tax-code.tsx", "CopyTaxCode", { value: "97927490157" })
   await view.copy(true)
   assert.ok(view.node("output"), "clipboard recovery must have an accessible status output")
-  assert.match(view.text(), /manualmente/)
-  assert.doesNotMatch(view.text(), /Copiato/)
+  // Messages read as their keys here: "failed" asks to copy by hand, "copied" confirms
+  assert.match(view.text(), /"failed"/)
+  assert.doesNotMatch(view.text(), /"copied"/)
   await view.copy(false)
-  assert.match(view.text(), /Copiato/)
-  assert.doesNotMatch(view.text(), /manualmente/)
+  assert.match(view.text(), /"copied"/)
+  assert.doesNotMatch(view.text(), /"failed"/)
   view.unmount()
 })
 

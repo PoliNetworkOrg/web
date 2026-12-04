@@ -1,4 +1,5 @@
 import { notFound } from "@tanstack/react-router"
+import { useTranslations } from "use-intl"
 import { CardCourseGroup } from "@/components/card-course-group"
 import { EMPTY_STATE } from "@/components/layout/page"
 import { getLevel, getSchool } from "@/components/wizard/constants"
@@ -24,6 +25,7 @@ function GroupCard({ group, secondary }: { group: MergedGroup; secondary?: boole
 }
 
 function GroupSection({ title, groups: merged }: { title: string; groups: MergedGroup[] }) {
+  const t = useTranslations("gruppi.result")
   if (merged.length === 0) return null
 
   return (
@@ -31,7 +33,7 @@ function GroupSection({ title, groups: merged }: { title: string; groups: Merged
       <div className="flex items-center justify-between gap-4">
         <h2 className="typo-title-large md:typo-headline-small text-text-primary">{title}</h2>
         <p className="typo-label-medium shrink-0 rounded-full border border-white/50 bg-background-blur px-3 py-1 text-text-secondary">
-          {merged.length} {merged.length === 1 ? "gruppo" : "gruppi"}
+          {t("count", { count: merged.length })}
         </p>
       </div>
       <div className="flex flex-col gap-3">
@@ -63,6 +65,7 @@ export function GroupsResult({
   course: string
   groups: CourseGroups
 }) {
+  const t = useTranslations("gruppi")
   const school = getSchool(schoolSlug)
   const currentLevel = getLevel(schoolSlug, level)
   // The route's loader has already answered 404 for an unknown school, level or course
@@ -75,7 +78,7 @@ export function GroupsResult({
     <WizardShell
       activeStep={3}
       title={courseName}
-      caption={`Laurea ${currentLevel.name}`}
+      caption={t(`levels.${currentLevel.key}.degree`)}
       captionPosition="above"
       backHref={stepHref({ school: schoolSlug, level })}
       closeHref="/gruppi"
@@ -85,7 +88,7 @@ export function GroupsResult({
         {generalGroups.length > 0 && (
           <section aria-labelledby="gruppi-generali" className="grid gap-3 lg:grid-cols-2 lg:gap-4">
             <h2 id="gruppi-generali" className="sr-only">
-              Gruppi generali
+              {t("result.general")}
             </h2>
             {generalGroups.map(({ group, secondary }) => (
               <GroupCard key={group.key} group={group} secondary={secondary} />
@@ -94,10 +97,10 @@ export function GroupsResult({
         )}
 
         {cohorts.map(({ cohort, groups }) => (
-          <GroupSection key={cohort} title={`Gruppi ${cohortLabelText(cohort)}`} groups={groups} />
+          <GroupSection key={cohort} title={t("result.cohort", { cohort: cohortLabelText(cohort) })} groups={groups} />
         ))}
 
-        {!hasAnyGroup && <p className={EMPTY_STATE}>Nessun gruppo disponibile al momento per questo corso.</p>}
+        {!hasAnyGroup && <p className={EMPTY_STATE}>{t("result.empty")}</p>}
       </div>
     </WizardShell>
   )

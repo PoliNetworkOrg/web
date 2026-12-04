@@ -1,4 +1,5 @@
 import { notFound } from "@tanstack/react-router"
+import { useTranslations } from "use-intl"
 import { CardPathSelection } from "@/components/card-path-selection"
 import { Link } from "@/components/link"
 import { getLevelsForSchool, getSchool } from "@/components/wizard/constants"
@@ -15,6 +16,7 @@ export function LevelStep({
   landingHref: string
   stepHref: StepHrefBuilder
 }) {
+  const t = useTranslations("gruppi")
   const school = getSchool(schoolSlug)
   // The route's loader has already answered 404 for an unknown school
   if (!school) throw notFound()
@@ -24,8 +26,8 @@ export function LevelStep({
   return (
     <WizardShell
       activeStep={1}
-      title="A che punto del percorso sei?"
-      caption={`Ottimo, ${school.name}!`}
+      title={t("wizard.level.title")}
+      caption={t("wizard.level.caption", { school: t(`schools.${school.key}`) })}
       captionPosition="above"
       backHref={stepHref({})}
       closeHref={landingHref}
@@ -43,7 +45,7 @@ export function LevelStep({
                 isLastOdd && "md:col-span-2"
               )}
             >
-              <CardPathSelection caption={level.name} className="w-full" icon={level.icon} />
+              <CardPathSelection caption={t(`levels.${level.key}.name`)} className="w-full" icon={level.icon} />
             </Link>
           )
         })}

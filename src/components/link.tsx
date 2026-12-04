@@ -6,6 +6,8 @@ type LinkProps = Omit<ComponentProps<"a">, "href"> & {
   href: string
   /** Replaces the current history entry instead of adding one, so "back" skips the page being left */
   replace?: boolean
+  /** False keeps the page where it is scrolled: for a link that opens a dialog over it */
+  resetScroll?: boolean
 }
 
 /**
@@ -13,12 +15,12 @@ type LinkProps = Omit<ComponentProps<"a">, "href"> & {
  * without reloading the page and starts loading the destination as soon as the pointer reaches it; a full URL is a
  * plain link.
  */
-export function Link({ href, replace, ...props }: LinkProps) {
+export function Link({ href, replace, resetScroll, ...props }: LinkProps) {
   if (/^[a-z][a-z0-9+.-]*:/i.test(href)) return <a href={href} {...props} />
-  return <RouteLink href={href} replace={replace} {...props} />
+  return <RouteLink href={href} replace={replace} resetScroll={resetScroll} {...props} />
 }
 
-function RouteLink({ href, replace, ...props }: LinkProps) {
+function RouteLink({ href, replace, resetScroll, ...props }: LinkProps) {
   const [path, hash] = href.split("#")
   // The router marks a link to the page being shown (a class, `aria-current`, a data attribute). The site decides that
   // itself where it matters (the header's menus), so the link is left as its caller wrote it.
@@ -26,7 +28,7 @@ function RouteLink({ href, replace, ...props }: LinkProps) {
     "aria-current": _current,
     "data-status": _status,
     ...link
-  } = useLinkProps({ to: path, hash, replace, activeProps: {}, ...props }) as ComponentProps<"a"> & {
+  } = useLinkProps({ to: path, hash, replace, resetScroll, activeProps: {}, ...props }) as ComponentProps<"a"> & {
     "data-status"?: string
   }
   return <a {...link} aria-current={props["aria-current"]} />

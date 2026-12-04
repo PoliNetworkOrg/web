@@ -2,9 +2,6 @@ import { isNotFound, notFound } from "@tanstack/react-router"
 
 const SITE_NAME = "PoliNetwork APS"
 
-export const DEFAULT_DESCRIPTION =
-  "La community online del Politecnico di Milano, gestita dagli studenti per gli studenti"
-
 type PageMeta = {
   /** Shown as "<title> | PoliNetwork APS"; without it the page keeps the site's name alone */
   title?: string

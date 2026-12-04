@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl"
 import { CardIcon } from "@/components/card-icon"
 import { DEFAULT_SCHOOL_ICON, SCHOOL_ICONS, SCHOOLS } from "@/components/wizard/constants"
 import { WizardShell } from "@/components/wizard/wizard-shell"
@@ -12,10 +13,11 @@ export function SchoolStep({
   landingHref: string
   stepHref: StepHrefBuilder
 }) {
+  const t = useTranslations("gruppi")
   return (
     <WizardShell
       activeStep={0}
-      title="Seleziona la tua Scuola"
+      title={t("wizard.school.title")}
       caption={caption}
       backHref={landingHref}
       closeHref={landingHref}
@@ -24,7 +26,7 @@ export function SchoolStep({
         {SCHOOLS.map((school) => (
           <CardIcon
             key={school.slug}
-            title={school.name}
+            title={t(`schools.${school.key}`)}
             icon={SCHOOL_ICONS[school.slug] ?? DEFAULT_SCHOOL_ICON}
             href={stepHref({ school: school.slug })}
             size={{ base: "sm", md: "md" }}

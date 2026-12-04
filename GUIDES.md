@@ -52,3 +52,26 @@ Check if we already have that UI component in the `src/components/ui` folder.
   1. visit [shadcn's button page](https://ui.shadcn.com/docs/components/button#installation)   
   2. click on "Manual"
   3. expand the code section and see how it is done
+
+## How to write text for the site (Italian and English)
+The site is in Italian (`/team`) and English (`/en/team`). No text a visitor reads is written in a component: it lives
+in the messages, one JSON file per namespace and language, under `src/i18n/messages/it/` and `src/i18n/messages/en/`.
+Italian is the source: the English files must have exactly the same keys (`pnpm test` fails otherwise).
+
+- A namespace is a page (`storia`, `team`…) or a part every page shares (`common`, `header`, `footer`). Keys are
+  camelCase and grouped by section of the page: `storia.hero.title`, `storia.timeline.events.2016.description`.
+- In a component: `const t = useTranslations("storia")`, then `t("hero.title")`. The language is `useLocale()`.
+- Text with links, bold or line breaks: write tags in the message and give each one with `t.rich`:
+  `"intro": "Leggi la <guide>guida</guide>"` → `t.rich("intro", { guide: (chunks) => <Link href="/guide">{chunks}</Link> })`.
+- Values that change: `"members": "{count, plural, one {# membro} other {# membri}}"` → `t("members", { count })`.
+- Lists of items (cards, timelines, people): keep their data (links, icons, images, ids) in the component's
+  `constants.ts`, each item with a stable `key`, and their text in the messages under that key.
+- A page's `<title>` and description: `head: ({ match }) => { const t = translate(match.context, "storia") … }`, with
+  `translate` from `@/i18n`.
+- What the backend stores in both languages (`descriptionIt`, `descriptionEn`): `localized(record, "description",
+  locale)` from `@/i18n/localized`; where the Italian field has no suffix (the freshman cards' `title` and `titleEn`,
+  the acknowledgements' group `title` and `titleEn`, a person's `detail` and `detailEn`), `inLocale(italian, english,
+  locale)`. What it stores only in Italian (group names, documents) is shown as it is.
+- Dates and numbers: `useFormatter()` in components, never `Intl.*("it-IT")` with a hard-coded language.
+- Links inside the site use `Link` with the Italian path (`/team`): on English pages it adds the `/en` by itself.
+- Names (PoliNetwork, Politecnico di Milano, PoliMi, names of people and associations) stay as they are.

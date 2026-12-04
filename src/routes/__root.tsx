@@ -1,16 +1,22 @@
 import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router"
 import { type ReactNode, useEffect, useState } from "react"
+import { IntlProvider } from "use-intl"
 import dmSans from "@/assets/fonts/dm-sans-latin.woff2?url"
 import poppins from "@/assets/fonts/poppins-400-latin.woff2?url"
 import redHatText from "@/assets/fonts/red-hat-text-latin.woff2?url"
 import { Background, SceneMeasure } from "@/components/background"
 import { ConditionalFooter } from "@/components/conditional-footer"
+import { ForgottenManTrigger } from "@/components/easter-egg/trigger"
 import { Footer } from "@/components/footer"
 import { GlassRoot, useGlassRecapture } from "@/components/glass"
 import { Header } from "@/components/header/header"
+import { LanguageBanner } from "@/components/language/language-banner"
 import { NotFound } from "@/components/not-found"
 import { ThemeProvider } from "@/components/theme-provider"
-import { DEFAULT_DESCRIPTION, DYNAMIC_PAGE_HEADERS, missingPageMeta, pageMeta } from "@/lib/seo"
+import { TIME_ZONE, translate } from "@/i18n"
+import { LOCALES, localizePath, OG_LOCALES, splitLocalePath } from "@/i18n/config"
+import { loadMessages } from "@/i18n/messages"
+import { DYNAMIC_PAGE_HEADERS, missingPageMeta, pageMeta } from "@/lib/seo"
 import { fetchSiteOrigin } from "@/queries/functions"
 import appCss from "@/styles/globals.css?url"
 import { useRoutePathname } from "@/utils/use-route-pathname"
@@ -18,39 +24,66 @@ import { useRoutePathname } from "@/utils/use-route-pathname"
 /** The Latin files of the three typefaces: every page needs them to draw its text */
 const FONTS = [poppins, dmSans, redHatText]
 
-const LOGO = { path: "/polinetwork_meta.png", alt: "Logo di PoliNetwork" }
+const LOGO_PATH = "/polinetwork_meta.png"
 
 export const Route = createRootRoute({
+  // The language is the URL's (`/en/…` is English, everything else Italian). Pages read it, and its messages, from
+  // the route context: `useTranslations` in components, `translate(match.context, …)` in `head`.
+  beforeLoad: async ({ location }) => {
+    const { locale } = splitLocalePath(new URL(location.publicHref, "http://localhost").pathname)
+    return { locale, messages: await loadMessages(locale) }
+  },
   loader: () => fetchSiteOrigin(),
   // The origin never changes while the site is open: ask once
   staleTime: Number.POSITIVE_INFINITY,
-  head: ({ loaderData: origin, match }) => {
+  head: ({ loaderData: origin, match, matches }) => {
+    const { locale } = match.context
+    const t = translate(match.context, "common.meta")
     // The page whose loader found its content missing still names itself in the 404's title
     const missing = missingPageMeta(match.error)
     // Previews need an absolute URL for the image
-    const logo = origin ? new URL(LOGO.path, origin).href : LOGO.path
+    const absolute = (path: string) => (origin ? new URL(path, origin).href : path)
+    const logo = absolute(LOGO_PATH)
+    // The same page in each language, for search engines. A missing page has no other version.
+    const leaf = matches.at(-1)
+    const found = !missing && leaf && !matches.some((m) => m._notFound)
+    const path = leaf && leaf.pathname.length > 1 ? leaf.pathname.replace(/\/$/, "") : "/"
     return {
       meta: [
         { charSet: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
-        ...pageMeta({ title: missing?.title, description: missing?.description ?? DEFAULT_DESCRIPTION }),
+        ...pageMeta({ title: missing?.title, description: missing?.description ?? t("description") }),
         // No `og:url`: every page inherits these tags, and a single URL would point every preview at the homepage
         { property: "og:site_name", content: "PoliNetwork" },
-        { property: "og:locale", content: "it_IT" },
+        { property: "og:locale", content: OG_LOCALES[locale] },
+        ...LOCALES.filter((other) => other !== locale).map((other) => ({
+          property: "og:locale:alternate",
+          content: OG_LOCALES[other],
+        })),
         { property: "og:image", content: logo },
         { property: "og:image:width", content: "200" },
         { property: "og:image:height", content: "200" },
-        { property: "og:image:alt", content: LOGO.alt },
+        { property: "og:image:alt", content: t("logoAlt") },
         { property: "og:type", content: "website" },
         // The image is a square logo, not a banner
         { name: "twitter:card", content: "summary" },
         { name: "twitter:site", content: "@PoliNetworkAPS" },
         { name: "twitter:image", content: logo },
-        { name: "twitter:image:alt", content: LOGO.alt },
+        { name: "twitter:image:alt", content: t("logoAlt") },
       ],
       links: [
         { rel: "stylesheet", href: appCss },
         { rel: "icon", href: "/favicon.ico" },
+        ...(found
+          ? [
+              ...LOCALES.map((other) => ({
+                rel: "alternate",
+                hrefLang: other,
+                href: absolute(localizePath(path, other)),
+              })),
+              { rel: "alternate", hrefLang: "x-default", href: absolute(path) },
+            ]
+          : []),
       ],
     }
   },
@@ -64,8 +97,9 @@ export const Route = createRootRoute({
 })
 
 function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
+  const { locale, messages } = Route.useRouteContext()
   return (
-    <html lang="it" suppressHydrationWarning>
+    <html lang={locale} suppressHydrationWarning>
       <head>
         {/* First in the head: the text can't be drawn in its typefaces until these arrive */}
         {FONTS.map((href) => (
@@ -74,26 +108,30 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
         <HeadContent />
       </head>
       <body className="overflow-y-scroll">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="light"
-          enableSystem={false} // TODO: enable when dark mode design is ready
-          // storageKey="polinetwork_darkmode_temp" // TODO: enable when dark mode design is ready
-          disableTransitionOnChange
-        >
-          <GlassRoot>
-            {/* Outside the page wrapper: inside it, Chromium did not blur the content behind the fixed header's glass */}
-            <Header />
-            <div className="relative isolate flex min-h-screen w-full flex-col items-center justify-start overflow-clip">
-              <Background />
-              <PageTransition>{children}</PageTransition>
-              <ConditionalFooter>
-                <Footer />
-              </ConditionalFooter>
-              <SceneMeasure />
-            </div>
-          </GlassRoot>
-        </ThemeProvider>
+        <IntlProvider locale={locale} messages={messages} timeZone={TIME_ZONE}>
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="light"
+            enableSystem={false} // TODO: enable when dark mode design is ready
+            // storageKey="polinetwork_darkmode_temp" // TODO: enable when dark mode design is ready
+            disableTransitionOnChange
+          >
+            <ForgottenManTrigger />
+            <GlassRoot>
+              {/* Outside the page wrapper: inside it, Chromium did not blur the content behind the fixed header's glass */}
+              <Header />
+              <div className="relative isolate flex min-h-screen w-full flex-col items-center justify-start overflow-clip">
+                <Background />
+                <PageTransition>{children}</PageTransition>
+                <ConditionalFooter>
+                  <Footer />
+                </ConditionalFooter>
+                <SceneMeasure />
+              </div>
+              <LanguageBanner />
+            </GlassRoot>
+          </ThemeProvider>
+        </IntlProvider>
         <Scripts />
       </body>
     </html>

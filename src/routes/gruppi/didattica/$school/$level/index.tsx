@@ -1,6 +1,8 @@
 import { createFileRoute, notFound } from "@tanstack/react-router"
 import { getLevel, getSchool } from "@/components/wizard/constants"
 import { CourseStep } from "@/components/wizard/course-step"
+import { stepNames } from "@/components/wizard/names"
+import { translate } from "@/i18n"
 import { pageMeta } from "@/lib/seo"
 import { fetchCourses } from "@/queries/functions"
 import { createStepHref } from "@/utils/step-href"
@@ -18,14 +20,14 @@ export const Route = createFileRoute("/gruppi/didattica/$school/$level/")({
     if (!getSchool(params.school) || !getLevel(params.school, params.level)) throw notFound()
     return fetchCourses({ data: params })
   },
-  head: ({ params }) => {
-    const school = getSchool(params.school)
-    const level = getLevel(params.school, params.level)
-    if (!school || !level) return {}
+  head: ({ match, params }) => {
+    const names = stepNames(match.context, params)
+    if (!names) return {}
+    const t = translate(match.context, "gruppi.didattica")
     return {
       meta: pageMeta({
-        title: `${level.name} - ${school.name}`,
-        description: `Trova i gruppi Telegram e WhatsApp del tuo corso di ${level.name.toLowerCase()} alla ${school.name}.`,
+        title: t("levelMeta.title", { level: names.level, school: names.school }),
+        description: t("levelMeta.description", { level: names.levelInSentence, school: names.school }),
       }),
     }
   },

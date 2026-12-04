@@ -1,4 +1,5 @@
 import { FiCheckCircle } from "react-icons/fi"
+import { useTranslations } from "use-intl"
 import { ButtonIcon } from "@/components/button-icon"
 import { Glass } from "@/components/glass"
 import { DialogDescription, DialogFooter, DialogHeader } from "@/components/ui/dialog"
@@ -21,37 +22,34 @@ export function DetailsStep({
   onChangeDetails: (value: string) => void
   onSubmit: () => void
 }) {
+  const t = useTranslations("gruppi.report")
   return (
     <>
-      <DialogHeader title="Cosa manca?" onBack={onBack}>
+      <DialogHeader title={t("details.title")} onBack={onBack}>
         <DialogDescription>{path}</DialogDescription>
       </DialogHeader>
       <label className="flex flex-col gap-2" htmlFor="missing-link-details">
-        <span className="typo-body-medium text-text-primary">Descrivi il gruppo o il link mancante</span>
+        <span className="typo-body-medium text-text-primary">{t("details.label")}</span>
         <Glass className="p-0">
           <textarea
             id="missing-link-details"
             className="typo-body-medium min-h-28 w-full resize-y bg-transparent p-4 text-text-primary outline-none placeholder:text-text-secondary"
             value={details}
             maxLength={500}
-            placeholder={
-              category === "extra"
-                ? "Ad esempio: manca il gruppo Telegram del mercatino dell'usato..."
-                : "Ad esempio: manca il gruppo Telegram del corso..."
-            }
+            placeholder={category === "extra" ? t("details.placeholderExtra") : t("details.placeholderCourse")}
             onChange={(event) => onChangeDetails(event.target.value)}
           />
         </Glass>
       </label>
       {status === "error" && (
         <p aria-live="polite" className="typo-body-small text-red-600">
-          Non è stato possibile inviare la segnalazione. Riprova tra qualche minuto.
+          {t("error")}
         </p>
       )}
       <DialogFooter>
         <ButtonIcon
           icon={FiCheckCircle}
-          text={status === "submitting" ? "Invio…" : "Invia segnalazione"}
+          text={status === "submitting" ? t("sending") : t("send")}
           disabled={!details.trim() || status === "submitting"}
           onClick={onSubmit}
         />

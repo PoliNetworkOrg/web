@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl"
 import { CopyTaxCode } from "@/components/chi-siamo/copy-tax-code"
 import { Glass } from "@/components/glass"
 import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
@@ -5,11 +6,7 @@ import { Shape } from "@/components/shapes"
 
 const TAX_CODE = "97927490157"
 
-const steps = [
-  "Nella dichiarazione dei redditi (730, Redditi PF o CU) cerca il riquadro del 5x1000.",
-  "Firma nella sezione dedicata al sostegno degli Enti del Terzo Settore.",
-  "Sotto la firma, inserisci il nostro codice fiscale.",
-] as const
+const steps = ["find", "sign", "taxCode"] as const
 
 /**
  * The page's close. From lg, one glass panel: the text and the three steps beside the 5x1000 and its tax code. On phones
@@ -27,13 +24,13 @@ export function SupportSection() {
 }
 
 function PhoneSupport() {
+  const t = useTranslations("chiSiamo.support")
   return (
     <div className="flex flex-col items-center gap-10 md:gap-14 lg:hidden">
       <div className="flex max-w-200 flex-col items-center gap-4 text-center">
-        <h2 className={SECTION_TITLE}>Sostieni PoliNetwork</h2>
+        <h2 className={SECTION_TITLE}>{t("title")}</h2>
         <p className={`${SECTION_LEAD} text-balance`}>
-          Puoi destinarci il 5x1000 nella dichiarazione dei redditi: è una quota IRPEF che verseresti comunque, e
-          sceglierci <span className="text-blue-secondary">non ti costa nulla</span>.
+          {t.rich("lead", { accent: (chunks) => <span className="text-blue-secondary">{chunks}</span> })}
         </p>
       </div>
 
@@ -48,11 +45,9 @@ function PhoneSupport() {
           >
             5x1000
           </p>
-          <h3 className="typo-title-large text-balance">Il tuo 5x1000 può fare la differenza</h3>
+          <h3 className="typo-title-large text-balance">{t("highlight")}</h3>
           <CopyTaxCode value={TAX_CODE} className="mt-2" />
-          <p className="typo-body-medium max-w-80 text-pretty text-slate-600">
-            Non sostituisce l’8x1000 o il 2x1000: puoi sceglierli tutti.
-          </p>
+          <p className="typo-body-medium max-w-80 text-pretty text-slate-600">{t("noteShort")}</p>
         </Glass>
 
         <ol className="flex flex-col gap-3">
@@ -62,7 +57,7 @@ function PhoneSupport() {
               <span className="typo-title-large flex size-12 shrink-0 items-center justify-center rounded-[23.5%] bg-background-blur text-blue-secondary tabular-nums">
                 {index + 1}
               </span>
-              <p className="typo-body-medium sm:typo-body-large text-pretty">{step}</p>
+              <p className="typo-body-medium sm:typo-body-large text-pretty">{t(`steps.${step}`)}</p>
             </li>
           ))}
         </ol>
@@ -72,6 +67,7 @@ function PhoneSupport() {
 }
 
 function DesktopSupport() {
+  const t = useTranslations("chiSiamo.support")
   return (
     <div className="relative isolate hidden lg:block">
       {/* Real shapes behind the panel, so its blur has something to frost, like the footer's glass. The painted glow
@@ -82,19 +78,15 @@ function DesktopSupport() {
       </div>
       <Glass className="relative grid gap-10 rounded-rectangles p-6 sm:p-10 lg:grid-cols-2 lg:gap-16 lg:p-14">
         <div className="relative flex min-w-0 flex-col gap-6">
-          <h2 className={SECTION_TITLE}>Sostieni PoliNetwork</h2>
-          <p className="typo-body-large max-w-140 text-pretty">
-            Se vuoi supportare PoliNetwork economicamente, puoi destinarci il 5x1000 nella dichiarazione dei redditi. Si
-            tratta di una quota IRPEF che verseresti comunque, e che puoi scegliere di indirizzare a noi senza alcun
-            costo aggiuntivo.
-          </p>
+          <h2 className={SECTION_TITLE}>{t("title")}</h2>
+          <p className="typo-body-large max-w-140 text-pretty">{t("intro")}</p>
 
           <ol className="flex flex-col gap-4">
             {steps.map((step, index) => (
               // Just the number, in the site's blue, like the other numbered steps: no filled circle
               <li key={step} className="typo-body-large grid grid-cols-[1.25rem_minmax(0,1fr)] items-baseline gap-3">
                 <span className="text-right font-medium text-blue-secondary tabular-nums">{index + 1}</span>
-                <p className="text-pretty">{step}</p>
+                <p className="text-pretty">{t(`steps.${step}`)}</p>
               </li>
             ))}
           </ol>
@@ -107,11 +99,9 @@ function DesktopSupport() {
           >
             5x1000
           </p>
-          <h3 className="typo-headline-medium text-balance">Il tuo 5x1000 può fare la differenza</h3>
+          <h3 className="typo-headline-medium text-balance">{t("highlight")}</h3>
           <CopyTaxCode value={TAX_CODE} />
-          <p className="typo-body-medium text-pretty text-slate-600">
-            Non costa nulla e non sostituisce l’8x1000 o il 2x1000: puoi sceglierli tutti.
-          </p>
+          <p className="typo-body-medium text-pretty text-slate-600">{t("note")}</p>
         </div>
       </Glass>
     </div>

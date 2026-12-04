@@ -30,6 +30,9 @@ async function load(file, imports, globals = {}) {
   return exports
 }
 
+// Messages are out of scope here: a key reads as itself
+const intl = { useTranslations: () => Object.assign((key) => key, { rich: (key) => key, has: () => true }) }
+
 function hooks() {
   const slots = [], pending = []
   let cursor = 0
@@ -255,7 +258,9 @@ test("history navigation never reopens a previously open mobile menu", async () 
   const { MobileLayout } = await load("../src/components/header/mobile-layout.tsx", {
     react: view.react,
     "react-icons/fi": { FiMenu: "menu-icon", FiX: "close-icon" },
+    "use-intl": intl,
     "@/components/glass": { FloatingGlass: "glass", GLASS_LAYER: { chrome: 2 } },
+    "@/components/language/language-switch": { LanguageList: "language-list" },
     "@/components/link": { Link: "link" },
     "@/lib/utils": { cn: (...classes) => classes.filter(Boolean).join(" ") },
     "@/utils/use-route-pathname": { useRoutePathname: () => pathname },
@@ -323,6 +328,7 @@ test("typing preserves manual tab scrolling while a new selection reveals its ta
     react: { ...view.react, useRef: () => view.react.useRef(scroller) },
     "@radix-ui/react-tabs": { List: "list" },
     "react-icons/fi": { FiChevronLeft: "chevron-left", FiChevronRight: "chevron-right" },
+    "use-intl": intl,
     "@/lib/utils": { cn: (...classes) => classes.filter(Boolean).join(" ") },
     "../glass": { Glass: "glass" },
     "./tabs": { useTabsState: () => ({ value }) },

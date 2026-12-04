@@ -1,6 +1,7 @@
 import { useState } from "react"
 import type { IconType } from "react-icons"
 import { FiBookOpen, FiDollarSign, FiEdit, FiFileText, FiHelpCircle, FiSearch, FiSend } from "react-icons/fi"
+import { useLocale, useTranslations } from "use-intl"
 import AccordionList from "@/components/accordion-list"
 import CalloutItem from "@/components/callout-item"
 import { FaqAnswer } from "@/components/faqs/faq-answer"
@@ -10,6 +11,7 @@ import { Tabs } from "@/components/tabs/tabs"
 import { TabsContent } from "@/components/tabs/tabs-content"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { localized } from "@/i18n/localized"
 import type { ApiOutput } from "@/types"
 import { filterFaqCategories } from "./search"
 
@@ -24,20 +26,22 @@ const ICONS: Record<string, IconType> = {
 }
 
 export function FaqsTabs({ categories }: { categories: FaqCategory[] }) {
+  const t = useTranslations("faq")
+  const locale = useLocale()
   const [query, setQuery] = useState("")
   const [selected, setSelected] = useState<string | undefined>(undefined)
   const searching = query.trim().length > 0
   // A category without answers would only open on an empty panel
-  const tabs = filterFaqCategories(categories, query)
+  const tabs = filterFaqCategories(categories, query, locale)
     .filter((category) => category.faqs.length > 0)
     .map((category) => ({
       value: String(category.categoryId),
-      label: category.titleIt,
+      label: localized(category, "title", locale),
       icon: (category.icon && ICONS[category.icon]) || FiHelpCircle,
       accordionItems: category.faqs.map((faq) => ({
         value: String(faq.faqId),
-        trigger: faq.titleIt,
-        content: <FaqAnswer text={faq.descriptionIt} />,
+        trigger: localized(faq, "title", locale),
+        content: <FaqAnswer text={localized(faq, "description", locale)} />,
       })),
     }))
   const activeTab = tabs.some((tab) => tab.value === selected) ? selected : tabs[0]?.value
@@ -51,26 +55,22 @@ export function FaqsTabs({ categories }: { categories: FaqCategory[] }) {
           <Input
             type="search"
             icon={<FiSearch className="size-5" />}
-            aria-label="Cerca nelle domande e nelle risposte"
-            placeholder="Cerca nelle FAQ…"
+            aria-label={t("search.label")}
+            placeholder={t("search.placeholder")}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
           {/* In the gap under the field, so the categories stay right below the search */}
           <output className="typo-body-medium absolute inset-x-0 top-full mt-1.5 text-center text-text-secondary">
-            {searching && `${resultCount} ${resultCount === 1 ? "risposta trovata" : "risposte trovate"}`}
+            {searching && t("search.results", { count: resultCount })}
           </output>
         </div>
         {tabs.length === 0 ? (
           <div className={EMPTY_STATE}>
-            <p>
-              {searching
-                ? "Nessuna FAQ corrisponde alla ricerca. Prova con altre parole."
-                : "Nessuna FAQ disponibile al momento."}
-            </p>
+            <p>{searching ? t("search.none") : t("empty")}</p>
             {searching && (
               <Button variant="glass" className="mt-4" onClick={() => setQuery("")}>
-                Cancella ricerca
+                {t("search.clear")}
               </Button>
             )}
           </div>
@@ -96,7 +96,7 @@ export function FaqsTabs({ categories }: { categories: FaqCategory[] }) {
                     defaultValue={tab.accordionItems[0]?.value}
                   />
                 ) : (
-                  <p className={EMPTY_STATE}>Non ci sono ancora domande in questa categoria.</p>
+                  <p className={EMPTY_STATE}>{t("emptyCategory")}</p>
                 )}
               </TabsContent>
             ))}
@@ -105,10 +105,10 @@ export function FaqsTabs({ categories }: { categories: FaqCategory[] }) {
       </div>
 
       <CalloutItem
-        title="Non trovi ciò che stai cercando?"
+        title={t("callout.title")}
         // The guides are switched off for now (see routes/guide/route.tsx): an unanswered question goes to us
         href="/contatti"
-        buttonText="Contattaci"
+        buttonText={t("callout.button")}
         className="w-full"
       />
     </div>

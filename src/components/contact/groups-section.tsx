@@ -1,4 +1,5 @@
 import { FiArrowUpRight } from "react-icons/fi"
+import { useTranslations } from "use-intl"
 import groupPhoto from "@/assets/images/contact/group.png?img"
 import { Highlight } from "@/components/collabora/section"
 import { Image } from "@/components/image"
@@ -7,24 +8,19 @@ import { Link } from "@/components/link"
 import { Button } from "@/components/ui/button"
 
 export function GroupsSection() {
+  const t = useTranslations("contatti.groups")
   return (
     <section className={`${CONTAINER} grid items-center gap-10 xl:grid-cols-2 xl:gap-16`}>
       <div className="flex flex-col items-center gap-6 text-center xl:items-start xl:text-start">
-        <h2 className={SECTION_TITLE}>
-          Hai mille dubbi sul Poli?
-          <br />
-          Siamo pronti ad aiutarti!
-        </h2>
+        <h2 className={SECTION_TITLE}>{t.rich("title", { br: () => <br /> })}</h2>
 
         <p className={`${SECTION_LEAD} max-w-2xl`}>
-          Il modo più rapido per ottenere risposte su esami, burocrazia universitaria o sulla vita al Politecnico è{" "}
-          <Highlight>entrare nel gruppo del tuo corso</Highlight>, su Telegram o su WhatsApp, dove gli admin sono
-          presenti ogni giorno.
+          {t.rich("description", { highlight: (chunks) => <Highlight>{chunks}</Highlight> })}
         </p>
 
         <Button variant="primary" size="lg" className="mt-2" asChild>
           <Link href="/gruppi">
-            Trova il tuo gruppo
+            {t("cta")}
             <FiArrowUpRight />
           </Link>
         </Button>
@@ -32,7 +28,7 @@ export function GroupsSection() {
 
       <Image
         src={groupPhoto}
-        alt="Foto di gruppo della community PoliNetwork"
+        alt={t("photoAlt")}
         width={512}
         height={246}
         sizes="(min-width: 80rem) 600px, (min-width: 42rem) 672px, 100vw"

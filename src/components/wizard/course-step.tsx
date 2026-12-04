@@ -1,5 +1,6 @@
 import { notFound } from "@tanstack/react-router"
 import { FiChevronRight } from "react-icons/fi"
+import { useTranslations } from "use-intl"
 import { CardCourse } from "@/components/card-course"
 import { EMPTY_STATE } from "@/components/layout/page"
 import { Link } from "@/components/link"
@@ -11,6 +12,7 @@ import {
   campusFacet,
   campusLabel,
   humanizeSlug,
+  isKnownFacet,
   LANGUAGE_FACETS,
   languageFacet,
   languageLabel,
@@ -20,11 +22,15 @@ import type { StepHrefBuilder } from "@/utils/step-href"
 /** A course of the level with the facets (campus, language…) its groups carry, as `fetchCourses` returns it */
 type Course = { slug: string; facets: string[] }
 
-function facetOptions(courses: Course[], known: string[], label: (facet: string) => string) {
-  const values = new Set<string>()
+function facetOptions<Facet extends string>(
+  courses: Course[],
+  known: readonly Facet[],
+  label: (facet: Facet) => string
+) {
+  const values = new Set<Facet>()
   for (const { facets } of courses) {
     for (const facet of facets) {
-      if (known.includes(facet)) values.add(facet)
+      if (isKnownFacet(facet, known)) values.add(facet)
     }
   }
   return [...values].sort().map((value) => ({ value, label: label(value) }) satisfies FilterOption)
@@ -48,13 +54,14 @@ export function CourseStep({
   landingHref: string
   stepHref: StepHrefBuilder
 }) {
+  const t = useTranslations("gruppi")
   const school = getSchool(schoolSlug)
   const currentLevel = getLevel(schoolSlug, level)
   // The route's loader has already answered 404 for an unknown school or level
   if (!school || !currentLevel) throw notFound()
 
-  const campusOptions = facetOptions(courses, CAMPUS_FACETS, campusLabel)
-  const languageOptions = facetOptions(courses, LANGUAGE_FACETS, languageLabel)
+  const campusOptions = facetOptions(courses, CAMPUS_FACETS, (facet) => t(campusLabel(facet)))
+  const languageOptions = facetOptions(courses, LANGUAGE_FACETS, (facet) => t(languageLabel(facet)))
 
   const shown = courses.filter(({ facets }) => {
     if (campus && !facets.includes(campus)) return false
@@ -65,8 +72,8 @@ export function CourseStep({
   return (
     <WizardShell
       activeStep={2}
-      title="Quale corso segui?"
-      caption={`Perfetto, cerchiamo tra i corsi della ${currentLevel.name.toLowerCase()}!`}
+      title={t("wizard.course.title")}
+      caption={t("wizard.course.caption", { level: t(`levels.${currentLevel.key}.inSentence`) })}
       captionPosition="above"
       backHref={stepHref({ school: schoolSlug })}
       closeHref={landingHref}
@@ -77,7 +84,7 @@ export function CourseStep({
       }
     >
       <div className="flex flex-col gap-3">
-        {shown.length === 0 && <p className={EMPTY_STATE}>Nessun corso disponibile al momento.</p>}
+        {shown.length === 0 && <p className={EMPTY_STATE}>{t("wizard.course.empty")}</p>}
         {shown.map(({ slug: course, facets }) => {
           const courseCampus = campusFacet(facets)
           const courseLanguage = languageFacet(facets)
@@ -90,8 +97,8 @@ export function CourseStep({
             >
               <CardCourse
                 courseName={humanizeSlug(course)}
-                location={courseCampus ? campusLabel(courseCampus) : undefined}
-                language={courseLanguage ? languageLabel(courseLanguage) : undefined}
+                location={courseCampus ? t(campusLabel(courseCampus)) : undefined}
+                language={courseLanguage ? t(languageLabel(courseLanguage)) : undefined}
                 iconSelect={FiChevronRight}
               />
             </Link>

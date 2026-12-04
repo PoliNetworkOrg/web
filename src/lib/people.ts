@@ -9,16 +9,30 @@
  * `academicYear`, spostando `current` sull'ultimo.
  */
 
+import { useTranslations } from "use-intl"
+import type { Messages } from "@/i18n/messages"
+
 /** Anno e mese, "AAAA-MM" */
 type Month = `${number}-${"01" | "02" | "03" | "04" | "05" | "06" | "07" | "08" | "09" | "10" | "11" | "12"}`
+/** Anno e mese, o solo l'anno ("AAAA") quando il mese non è noto */
+type When = Month | `${number}`
 
-export type Holder = { name: string; role?: string }
+// Every text of the register lives in the `people` messages: the data holds the keys, `usePeopleText` reads them
+type PeopleMessages = Messages["people"]
+export type RoleKey = keyof PeopleMessages["roles"]
+export type TermKey = keyof PeopleMessages["terms"]
+export type AreaKey = keyof PeopleMessages["areas"]
+export type FormerNameKey = keyof PeopleMessages["formerNames"]
+export type NoteKey = keyof PeopleMessages["notes"]
+
+/** A person and the key of their role in `people.roles`. No name: someone not announced yet (`people.secret`) */
+export type Holder = { name?: string; role?: RoleKey }
 
 export type Term = {
-  /** Nome del mandato, quando ne ha uno (es. "Primo Collegio") */
-  title?: string
-  from?: Month
-  to?: Month
+  /** Nome del mandato, quando ne ha uno (es. "Direttivo 1"): its key in `people.terms` */
+  title?: TermKey
+  from?: When
+  to?: When
   /** Il sito precedente riporta solo il mese di nomina, senza fine */
   appointedOnly?: boolean
   /** Anno accademico del mandato, "2026/27": per i team, che cambiano ad annate. Si mostra "2026 – 2027" */
@@ -27,35 +41,76 @@ export type Term = {
   people: Holder[]
 }
 
-export type Area = {
+/** Un incarico di una persona: la carica (senza, non ancora comunicata) e quando l'ha avuta */
+export type Office = {
+  role?: RoleKey
+  from?: When
+  to?: When
+  current?: boolean
+}
+
+/** Una persona in un organo, dalla nomina alla fine del mandato, con gli incarichi che ha avuto in ordine */
+export type Tenure = {
   name: string
+  offices: Office[]
+}
+
+export type Area = {
+  /** Its name in `people.areas` */
+  key: AreaKey
   terms: Term[]
   /** The team on /team this area became, for the areas still running */
   teamId?: string
-  /** What the area was called before it became a team */
-  formerNames?: string[]
-  /** How an area without a team ended, when we know */
-  note?: string
+  /** What the area was called before it became a team, in `people.formerNames` */
+  formerNames?: FormerNameKey[]
+  /** How an area without a team ended, when we know, in `people.notes` */
+  note?: NoteKey
 }
 
-const year = (month: Month) => month.slice(0, 4)
+/** A degree programme and its admin leads. Programme names are proper names: they stay as they are */
+export type Course = { name: string; terms: Term[] }
+
+const year = (when: When) => when.slice(0, 4)
+
+/** How a term still in office reads: from a year ("2024 – oggi"), or alone when its start is unknown ("Oggi") */
+export type PresentWords = { since: (start: string) => string; now: string }
+
+const ITALIAN_PRESENT: PresentWords = { since: (start) => `${start} – oggi`, now: "Oggi" }
 
 /**
  * Only years, the same way everywhere: "2016 – 2018", "2023", and "2024 – oggi" for the term in office. An academic
- * year "2025/26" reads "2025 – 2026". Months stay in the data but are not shown.
+ * year "2025/26" reads "2025 – 2026". Months stay in the data but are not shown. Components pass the words of the
+ * page's language: `usePeopleText().period(term)` does it for them.
  */
-export function formatPeriod({
-  from,
-  to,
-  academicYear,
-  current,
-}: Pick<Term, "from" | "to" | "academicYear" | "current">) {
+export function formatPeriod(
+  { from, to, academicYear, current }: Pick<Term, "from" | "to" | "academicYear" | "current">,
+  present: PresentWords = ITALIAN_PRESENT
+) {
   const start = academicYear?.slice(0, 4) ?? (from && year(from))
-  if (current) return start ? `${start} – oggi` : "Oggi"
+  if (current) return start ? present.since(start) : present.now
   if (academicYear) return `${start} – ${Number(start) + 1}`
   if (!from) return ""
   if (!to || year(from) === year(to)) return year(from)
   return `${year(from)} – ${year(to)}`
+}
+
+/**
+ * The register's texts in the page's language: `const people = usePeopleText()`, then `people.name(holder)`,
+ * `people.role(holder.role)`, `people.term(term.title)`, `people.area(area.key)`, `people.formerName(key)`,
+ * `people.note(area.note)` and `people.period(term)`.
+ */
+export function usePeopleText() {
+  const t = useTranslations("people")
+  const present: PresentWords = { since: (start) => t("period.since", { start }), now: t("period.now") }
+  return {
+    name: (holder: Holder) => holder.name ?? t("secret"),
+    role: (key: RoleKey) => t(`roles.${key}`),
+    term: (key: TermKey) => t(`terms.${key}`),
+    area: (key: AreaKey) => t(`areas.${key}`),
+    formerName: (key: FormerNameKey) => t(`formerNames.${key}`),
+    note: (key: NoteKey) => t(`notes.${key}`),
+    period: (term: Pick<Term, "from" | "to" | "academicYear" | "current">) => formatPeriod(term, present),
+  }
 }
 
 export function currentTerm(terms: Term[]) {
@@ -69,9 +124,9 @@ export function currentTerm(terms: Term[]) {
 export const founders: Term = {
   from: "2016-08",
   people: [
-    { name: "Federico Armellini", role: "Ideatore e cofondatore" },
-    { name: "Carlo Giovani", role: "Cofondatore" },
-    { name: "Nicolò Rovaris", role: "Cofondatore" },
+    { name: "Federico Armellini", role: "founderAndCreator" },
+    { name: "Carlo Giovani", role: "cofounder" },
+    { name: "Nicolò Rovaris", role: "cofounder" },
   ],
 }
 
@@ -90,94 +145,89 @@ export const guarantors: Term[] = [
 /** I Direttivi passati. Quello in carica, con i ritratti, è `boardMembers` in components/storia/constants. */
 export const pastBoards: Term[] = [
   {
-    title: "Direttivo 1",
+    title: "board1",
     from: "2022-10",
     to: "2023-04",
     people: [
-      { name: "Elia Maggioni", role: "Presidente e tesoriere" },
-      { name: "Raif Muhammad", role: "Vicepresidente" },
-      { name: "Diego Aldarese", role: "Segretario" },
-      { name: "Federico Armellini", role: "Membro del Direttivo" },
-      { name: "Luca Cattaneo", role: "Membro del Direttivo" },
-      { name: "Fabrizio Vasconi", role: "Membro del Direttivo" },
-      { name: "Giulia La Ferla", role: "Membro del Direttivo" },
+      { name: "Elia Maggioni", role: "presidentAndTreasurer" },
+      { name: "Raif Muhammad", role: "vicePresident" },
+      { name: "Diego Aldarese", role: "secretary" },
+      { name: "Federico Armellini", role: "boardMember" },
+      { name: "Luca Cattaneo", role: "boardMember" },
+      { name: "Fabrizio Vasconi", role: "boardMember" },
+      { name: "Giulia La Ferla", role: "boardMember" },
     ],
   },
   {
-    title: "Direttivo 2",
+    title: "board2",
     from: "2023-04",
     to: "2024-11",
     people: [
-      { name: "Raif Muhammad", role: "Presidente" },
-      { name: "Tommaso Morganti", role: "Vicepresidente" },
-      { name: "Diego Aldarese", role: "Tesoriere" },
-      { name: "Elia Maggioni", role: "Segretario, prima parte del mandato" },
-      { name: "Elia Falzoni", role: "Segretario, seconda parte del mandato" },
-      { name: "Giorgia Nanni", role: "Membro del Direttivo" },
-      { name: "Lucrezia Alparone", role: "Membro del Direttivo" },
+      { name: "Raif Muhammad", role: "president" },
+      { name: "Tommaso Morganti", role: "vicePresident" },
+      { name: "Diego Aldarese", role: "treasurer" },
+      { name: "Elia Maggioni", role: "secretaryFirstHalf" },
+      { name: "Elia Falzoni", role: "secretarySecondHalf" },
+      { name: "Giorgia Nanni", role: "boardMember" },
+      { name: "Lucrezia Alparone", role: "boardMember" },
     ],
   },
   {
-    title: "Direttivo 3",
+    title: "board3",
     from: "2024-11",
     to: "2026-12",
     people: [
-      { name: "Elisabeta Hoxhaj", role: "Presidente" },
-      { name: "Alessandro Gabbini", role: "Vicepresidente" },
-      { name: "Gabriele Viganò", role: "Tesoriere" },
-      { name: "Lorenzo Corallo", role: "Segretario" },
-      { name: "Elia Falzoni", role: "Membro del Direttivo" },
-      { name: "Ale He", role: "Membro del Direttivo" },
-      { name: "Tommaso Morganti", role: "Membro del Direttivo" },
+      { name: "Elisabeta Hoxhaj", role: "president" },
+      { name: "Alessandro Gabbini", role: "vicePresident" },
+      { name: "Gabriele Viganò", role: "treasurer" },
+      { name: "Lorenzo Corallo", role: "secretary" },
+      { name: "Elia Falzoni", role: "boardMember" },
+      { name: "Ale He", role: "boardMember" },
+      { name: "Tommaso Morganti", role: "boardMember" },
     ],
   },
 ]
 
-export const currentBoard: Term = { title: "Direttivo 4", from: "2026-12", current: true, people: [] }
+export const currentBoard: Term = { title: "board4", from: "2026-12", current: true, people: [] }
 
-export const arbiters: Term[] = [
+/**
+ * Chi è stato nel Collegio dei Probiviri, in ordine di nomina. Il Collegio non ha mandati numerati: ogni componente ha
+ * il suo, dalla nomina alla fine, e lo si segna qui con gli incarichi che ha avuto in ordine. Quando una carica cambia,
+ * chiudi l'incarico con `to` e aggiungine uno nuovo; un componente nuovo va in fondo.
+ */
+export const arbiters: Tenure[] = [
+  { name: "Federico Armellini", offices: [{ role: "president", from: "2023-03", to: "2023-06" }] },
   {
-    title: "Primo Collegio",
-    from: "2023-03",
-    to: "2023-06",
-    people: [
-      { name: "Federico Armellini", role: "Presidente" },
-      { name: "Fabrizio Vasconi", role: "Segretario" },
+    name: "Fabrizio Vasconi",
+    offices: [
+      { role: "secretary", from: "2023-03", to: "2023-06" },
+      { role: "president", from: "2023-06", to: "2024-07" },
     ],
   },
+  { name: "Luca Cattaneo", offices: [{ role: "secretary", from: "2023-06", to: "2024-07" }] },
+  // Dei componenti che seguono si sa solo l'anno di nomina e di fine
   {
-    title: "Secondo Collegio",
-    from: "2023-06",
-    to: "2024-07",
-    people: [
-      { name: "Fabrizio Vasconi", role: "Presidente" },
-      { name: "Luca Cattaneo", role: "Segretario" },
+    name: "Giulia La Ferla",
+    offices: [
+      { from: "2023", to: "2024" },
+      { role: "secretary", from: "2024", to: "2026" },
     ],
   },
-  {
-    // Il sito precedente non riporta la data di inizio. Giulia La Ferla è decaduta prima della fine del mandato
-    title: "Terzo Collegio",
-    to: "2026-12",
-    people: [
-      { name: "Giacomo Marra", role: "Presidente" },
-      { name: "Giulia La Ferla", role: "Segretario" },
-    ],
-  },
-  {
-    // Eletto con il Direttivo 4. Le cariche interne non sono ancora state comunicate: si aggiungono con `role`
-    title: "Quarto Collegio",
-    from: "2026-12",
-    current: true,
-    people: [{ name: "Nicolò Rovaris" }, { name: "Luca Riva" }, { name: "Giacomo Marra" }],
-  },
+  { name: "Giacomo Marra", offices: [{ role: "president", from: "2024", current: true }] },
+  // Le loro cariche interne non sono state comunicate: si aggiungono con `role`
+  { name: "Nicolò Rovaris", offices: [{ from: "2024", current: true }] },
+  { name: "Luca Riva", offices: [{ from: "2024", current: true }] },
 ]
+
+/** Chi è nel Collegio oggi, con la carica che ha */
+export const currentArbiters: Holder[] = arbiters.flatMap(({ name, offices }) => {
+  const last = offices.at(-1)
+  return last?.current ? [{ name, role: last.role }] : []
+})
 
 /* -------------------------------------------------------------------------------------------------------------- */
 /* Deleghe, dipartimenti e team                                                                                   */
 /* -------------------------------------------------------------------------------------------------------------- */
-
-const DELEGATE = "Delegato"
-const HEAD = "Capo dipartimento"
 
 /**
  * In ordine di pagina: nella griglia a due colonne le storie lunghe stanno accanto (IT ed Events), poi le corte.
@@ -186,167 +236,164 @@ const HEAD = "Capo dipartimento"
  */
 export const areas: Area[] = [
   {
-    name: "Team IT",
+    key: "it",
     teamId: "it",
-    formerNames: ["Gestione progetti innovativi e supporto tecnico (IT)"],
+    formerNames: ["innovationProjects"],
     terms: [
-      { from: "2020-09", to: "2020-09", people: [{ name: "Federico Armellini", role: DELEGATE }] },
-      { from: "2020-09", to: "2021-10", people: [{ name: "Elia Maggioni", role: DELEGATE }] },
-      { from: "2021-10", to: "2022-10", people: [{ name: "Elia Maggioni", role: DELEGATE }] },
-      { from: "2023-04", to: "2024-12", people: [{ name: "Tommaso Morganti", role: HEAD }] },
+      { from: "2020-09", to: "2020-09", people: [{ name: "Federico Armellini", role: "delegate" }] },
+      { from: "2020-09", to: "2021-10", people: [{ name: "Elia Maggioni", role: "delegate" }] },
+      { from: "2021-10", to: "2022-10", people: [{ name: "Elia Maggioni", role: "delegate" }] },
+      { from: "2023-04", to: "2024-12", people: [{ name: "Tommaso Morganti", role: "head" }] },
       {
         from: "2024-12",
         // Fino ai team lead del 2025/26: il mese esatto non è noto
         to: "2025-09",
         people: [
-          { name: "Lorenzo Corallo", role: HEAD },
-          { name: "Tommaso Morganti", role: "Vice" },
+          { name: "Lorenzo Corallo", role: "head" },
+          { name: "Tommaso Morganti", role: "deputy" },
         ],
       },
       {
         academicYear: "2025/26",
         people: [
-          { name: "Lorenzo Corallo", role: "Team lead" },
-          { name: "Tommaso Morganti", role: "Team lead" },
+          { name: "Lorenzo Corallo", role: "teamLead" },
+          { name: "Tommaso Morganti", role: "teamLead" },
         ],
       },
       {
         academicYear: "2026/27",
         current: true,
-        people: [
-          { name: "Segreto", role: "Team lead" },
-          { name: "Segreto", role: "Team lead" },
-        ],
+        people: [{ role: "teamLead" }, { role: "teamLead" }],
       },
     ],
   },
   {
-    name: "Team Events & Partnership",
+    key: "eventsPartnership",
     teamId: "events-partnership",
-    formerNames: ["Eventi e partnership"],
+    formerNames: ["eventsPartnership"],
     terms: [
-      { from: "2016-08", to: "2018-08", people: [{ name: "Carlo Giovani", role: DELEGATE }] },
+      { from: "2016-08", to: "2018-08", people: [{ name: "Carlo Giovani", role: "delegate" }] },
       {
         from: "2019-10",
         to: "2021-04",
         people: [
-          { name: "Raif Muhammad", role: DELEGATE },
-          { name: "Gabriele Auriemma", role: DELEGATE },
+          { name: "Raif Muhammad", role: "delegate" },
+          { name: "Gabriele Auriemma", role: "delegate" },
         ],
       },
-      { from: "2021-06", to: "2022-06", people: [{ name: "Diego Aldarese", role: DELEGATE }] },
-      { from: "2022-09", to: "2023-04", people: [{ name: "Diego Aldarese", role: HEAD }] },
-      { from: "2023-04", to: "2024-12", people: [{ name: "Diego Aldarese", role: HEAD }] },
+      { from: "2021-06", to: "2022-06", people: [{ name: "Diego Aldarese", role: "delegate" }] },
+      { from: "2022-09", to: "2023-04", people: [{ name: "Diego Aldarese", role: "head" }] },
+      { from: "2023-04", to: "2024-12", people: [{ name: "Diego Aldarese", role: "head" }] },
       {
         from: "2024-12",
         // Fino ai team lead del 2025/26: il mese esatto non è noto
         to: "2025-09",
         people: [
-          { name: "Gabriele Viganò", role: HEAD },
-          { name: "Giorgia Nanni", role: "Vice" },
-          { name: "Chiara Maiutto", role: "Vice" },
+          { name: "Gabriele Viganò", role: "head" },
+          { name: "Giorgia Nanni", role: "deputy" },
+          { name: "Chiara Maiutto", role: "deputy" },
         ],
       },
       {
         academicYear: "2025/26",
         people: [
-          { name: "Gabriele Viganò", role: "Team lead" },
-          { name: "Lucia Capuano", role: "Team lead" },
+          { name: "Gabriele Viganò", role: "teamLead" },
+          { name: "Lucia Capuano", role: "teamLead" },
         ],
       },
       {
         academicYear: "2026/27",
         current: true,
-        people: [{ name: "Segreto", role: "Team lead" }],
+        people: [{ role: "teamLead" }],
       },
     ],
   },
   {
-    name: "Design & Marketing",
+    key: "designMarketing",
     teamId: "design-marketing",
-    formerNames: ["Gestione social", "Social media management e marketing"],
+    formerNames: ["social", "socialMarketing"],
     terms: [
-      { from: "2022-09", to: "2023-04", people: [{ name: "Giulia La Ferla", role: HEAD }] },
-      { from: "2023-04", to: "2024-12", people: [{ name: "Giorgia Nanni", role: HEAD }] },
+      { from: "2022-09", to: "2023-04", people: [{ name: "Giulia La Ferla", role: "head" }] },
+      { from: "2023-04", to: "2024-12", people: [{ name: "Giorgia Nanni", role: "head" }] },
       {
         from: "2024-12",
         // Fino ai team lead del 2025/26: il mese esatto non è noto
         to: "2025-09",
         people: [
-          { name: "Giulia Messina", role: HEAD },
-          { name: "Giorgia Nanni", role: "Vice" },
+          { name: "Giulia Messina", role: "head" },
+          { name: "Giorgia Nanni", role: "deputy" },
         ],
       },
       {
         academicYear: "2025/26",
-        people: [{ name: "Raffaele Tiziano Andolina", role: "Team lead" }],
+        people: [{ name: "Raffaele Tiziano Andolina", role: "teamLead" }],
       },
       {
         academicYear: "2026/27",
         current: true,
-        people: [{ name: "Segreto", role: "Team lead" }],
+        people: [{ role: "teamLead" }],
       },
     ],
   },
   {
-    name: "Team HR",
+    key: "hr",
     teamId: "hr",
-    formerNames: ["Gestione interna"],
+    formerNames: ["internalManagement"],
     terms: [
-      { from: "2023-04", to: "2024-12", people: [{ name: "Alice Carosi", role: HEAD }] },
+      { from: "2023-04", to: "2024-12", people: [{ name: "Alice Carosi", role: "head" }] },
       {
         from: "2024-12",
         // Fino ai team lead del 2025/26: il mese esatto non è noto
         to: "2025-09",
         people: [
-          { name: "Hui He (Ale)", role: HEAD },
-          { name: "Elisabeta Hoxhaj", role: "Vice" },
+          { name: "Hui He (Ale)", role: "head" },
+          { name: "Elisabeta Hoxhaj", role: "deputy" },
         ],
       },
       {
         academicYear: "2025/26",
-        people: [{ name: "Matteo Zenti", role: "Team lead" }],
+        people: [{ name: "Matteo Zenti", role: "teamLead" }],
       },
       {
         academicYear: "2026/27",
         current: true,
-        people: [{ name: "Segreto", role: "Team lead" }],
+        people: [{ role: "teamLead" }],
       },
     ],
   },
   {
-    name: "Comunicazione interna e crescita",
+    key: "internalCommunication",
     terms: [
-      { from: "2016-08", to: "2018-08", people: [{ name: "Federico Armellini", role: DELEGATE }] },
-      { from: "2018-01", to: "2019-10", people: [{ name: "Tecla Trifilò", role: DELEGATE }] },
-      { from: "2019-10", to: "2021-04", people: [{ name: "Peru Larrabeiti", role: DELEGATE }] },
-      { from: "2021-06", to: "2022-06", people: [{ name: "Raif Muhammad", role: DELEGATE }] },
-      { from: "2022-09", to: "2023-04", people: [{ name: "Raif Muhammad", role: HEAD }] },
+      { from: "2016-08", to: "2018-08", people: [{ name: "Federico Armellini", role: "delegate" }] },
+      { from: "2018-01", to: "2019-10", people: [{ name: "Tecla Trifilò", role: "delegate" }] },
+      { from: "2019-10", to: "2021-04", people: [{ name: "Peru Larrabeiti", role: "delegate" }] },
+      { from: "2021-06", to: "2022-06", people: [{ name: "Raif Muhammad", role: "delegate" }] },
+      { from: "2022-09", to: "2023-04", people: [{ name: "Raif Muhammad", role: "head" }] },
     ],
   },
   {
     // Il sito precedente non dice in quale team sia confluito
-    name: "Relazioni istituzionali",
-    note: "Dipartimento fino al passaggio ai quattro team",
+    key: "institutionalRelations",
+    note: "departmentUntilTeams",
     terms: [
-      { from: "2023-04", to: "2024-04", people: [{ name: "Elia Maggioni", role: HEAD }] },
-      { from: "2024-04", to: "2024-12", people: [{ name: "Tommaso Morganti", role: HEAD }] },
+      { from: "2023-04", to: "2024-04", people: [{ name: "Elia Maggioni", role: "head" }] },
+      { from: "2024-04", to: "2024-12", people: [{ name: "Tommaso Morganti", role: "head" }] },
       {
         from: "2024-12",
         // Fino ai team lead del 2025/26: il mese esatto non è noto
         to: "2025-09",
         people: [
-          { name: "Elisabeta Hoxhaj", role: HEAD },
-          { name: "Elia Falzoni", role: "Vice" },
+          { name: "Elisabeta Hoxhaj", role: "head" },
+          { name: "Elia Falzoni", role: "deputy" },
         ],
       },
     ],
   },
   {
-    name: "Comunicazione esterna",
+    key: "externalCommunication",
     terms: [
-      { from: "2016-08", to: "2018-08", people: [{ name: "Carlo Giovani", role: DELEGATE }] },
-      { from: "2021-06", to: "2022-02", people: [{ name: "Fabrizio Vasconi", role: DELEGATE }] },
+      { from: "2016-08", to: "2018-08", people: [{ name: "Carlo Giovani", role: "delegate" }] },
+      { from: "2021-06", to: "2022-02", people: [{ name: "Fabrizio Vasconi", role: "delegate" }] },
     ],
   },
 ]
@@ -365,7 +412,7 @@ function admin(name: string, from: Month, to?: Month): Term {
 }
 
 /** I responsabili admin di ogni corso, fino alle ultime nomine del sito precedente (settembre 2022). */
-export const courseAdmins: Area[] = [
+export const courseAdmins: Course[] = [
   {
     name: "Design degli Interni",
     terms: [admin("Riccardo Serra", "2019-10", "2021-04"), admin("Yu Xingping Angela", "2022-09")],
