@@ -65,9 +65,8 @@ Put it on the element that moves, not on a box around it. The carousel's slides 
 
 > [!important]
 > `glass-layer` needs the next version of `@polinetwork/glass`: 0.2.0 ignores it, so for now the header lags behind the
-> carousels. It is in [glass#10](https://github.com/PoliNetworkOrg/glass/pull/10), and
-> [glass#12](https://github.com/PoliNetworkOrg/glass/pull/12) makes it work with images. Once they are released, update
-> the version in `package.json` and remove this note.
+> carousels. It is in [glass#9](https://github.com/PoliNetworkOrg/glass/pull/9). Once it is released, update the version
+> in `package.json` and remove this note.
 
 ## How to write text for the site (Italian and English)
 The site is in Italian (`/team`) and English (`/en/team`). No text a visitor reads is written in a component: it lives
