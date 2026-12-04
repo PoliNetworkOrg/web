@@ -52,11 +52,14 @@ export function Boards() {
                       {text.period(board)}
                     </p>
                     <p className="typo-body-large text-pretty">{t(`focus.${portraits.focus}`)}</p>
-                    <p className="typo-body-large text-pretty">
-                      {t.rich("current.election", {
-                        accent: (chunks) => <span className="text-blue-secondary">{chunks}</span>,
-                      })}
-                    </p>
+                    {/* How the board is elected is said once, under the board in office */}
+                    {board.current && (
+                      <p className="typo-body-large text-pretty">
+                        {t.rich("current.election", {
+                          accent: (chunks) => <span className="text-blue-secondary">{chunks}</span>,
+                        })}
+                      </p>
+                    )}
                   </div>
                 </div>
               ) : (

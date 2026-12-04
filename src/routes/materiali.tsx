@@ -25,7 +25,8 @@ function MaterialsPage() {
       <section className={cn(CONTAINER, PAGE_HERO_TOP, CONTENT_HERO_GAP, "flex flex-col items-center")}>
         <Hero title={t("meta.title")} description={t("meta.description")} />
 
-        {/* One card per degree programme, as the Telegram groups on /matricole: each leads to its GitLab archive */}
+        {/* One card per degree programme, each leading to its GitLab archive: the course's icon in the blue gradient
+            beside its name */}
         <ul
           aria-label={t("listLabel")}
           className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-6 xl:grid-cols-3"
@@ -38,6 +39,7 @@ function MaterialsPage() {
                 href={archive.href}
                 align="inline"
                 size="inline"
+                inlineIcon="gradient"
                 className="h-full"
               />
             </li>

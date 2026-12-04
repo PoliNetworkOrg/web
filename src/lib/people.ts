@@ -263,7 +263,7 @@ export const areas: Area[] = [
       {
         academicYear: "2026/27",
         current: true,
-        people: [{ role: "teamLead" }, { role: "teamLead" }],
+        people: [{ name: "Lorenzo Corallo", role: "teamLead" }],
       },
     ],
   },
@@ -304,7 +304,7 @@ export const areas: Area[] = [
       {
         academicYear: "2026/27",
         current: true,
-        people: [{ role: "teamLead" }],
+        people: [{ name: "Gabriele Viganò", role: "teamLead" }],
       },
     ],
   },
@@ -331,7 +331,7 @@ export const areas: Area[] = [
       {
         academicYear: "2026/27",
         current: true,
-        people: [{ role: "teamLead" }],
+        people: [{ name: "Raffaele Tiziano Andolina", role: "teamLead" }],
       },
     ],
   },
@@ -357,7 +357,7 @@ export const areas: Area[] = [
       {
         academicYear: "2026/27",
         current: true,
-        people: [{ role: "teamLead" }],
+        people: [{ name: "Elisa Freddi", role: "teamLead" }],
       },
     ],
   },

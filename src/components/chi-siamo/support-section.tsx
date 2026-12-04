@@ -36,7 +36,7 @@ function PhoneSupport() {
 
       <div className="flex w-full max-w-160 flex-col gap-4">
         {/* The shapes are inside the card, at two of its corners: the colour is the card's own, not a halo around it */}
-        <Glass className="relative isolate flex flex-col items-center gap-4 overflow-hidden rounded-rectangles border-white/60 bg-background-blur px-5 py-8 text-center sm:px-10">
+        <Glass className="relative isolate flex flex-col items-center gap-4 overflow-hidden rounded-rectangles px-5 py-8 text-center sm:px-10">
           <Shape variant="big-blue" className="-top-28 -right-24 size-80" />
           <Shape variant="big-teal" className="-bottom-36 -left-28 size-96" />
           <p
