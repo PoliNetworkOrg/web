@@ -4,8 +4,19 @@ import { localized } from "@/i18n/localized"
 import { CardCaption } from "../card-caption"
 import { getProjectResources, type Project, resourceIcons, resourceTitle } from "./resources"
 
-/** A project in the lists: opens the project page, and names the first way to use or get it, when it has one. */
-export function ProjectCard({ project, hideIcons = false }: { project: Project; hideIcons?: boolean }) {
+/**
+ * A project in the lists: opens the project page, and names the first way to use or get it, when it has one.
+ * `hideLogo` leaves out the project's own logo only, keeping the way to use it and the arrow.
+ */
+export function ProjectCard({
+  project,
+  hideIcons = false,
+  hideLogo = false,
+}: {
+  project: Project
+  hideIcons?: boolean
+  hideLogo?: boolean
+}) {
   const t = useTranslations("progetti.resources")
   const locale = useLocale()
   const [resource] = getProjectResources(project, locale)
@@ -15,7 +26,7 @@ export function ProjectCard({ project, hideIcons = false }: { project: Project; 
     <CardCaption
       title={project.title}
       caption={localized(project, "description", locale)}
-      image={hideIcons ? undefined : (project.logo ?? undefined)}
+      image={hideIcons || hideLogo ? undefined : (project.logo ?? undefined)}
       href={`/progetti/${project.id}`}
       className="h-full w-full gap-3 p-6"
       titleClassName="typo-title-large wrap-anywhere text-balance"
