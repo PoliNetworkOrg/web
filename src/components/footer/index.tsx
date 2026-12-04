@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 import { FiArrowUpRight, FiFacebook, FiGithub, FiInstagram, FiLinkedin, FiMessageSquare } from "react-icons/fi"
-import { useLocale, useTranslations } from "use-intl"
+import { useTranslations } from "use-intl"
 import discord from "@/assets/icons/discord.svg?img"
 import telegram from "@/assets/icons/telegram.svg?img"
 import { CardMultipleIcons } from "@/components/card-multiple-icons"
@@ -58,15 +58,11 @@ function FooterLink({ href, children, className }: { href: string; children: Rea
 
 export function Footer() {
   const t = useTranslations("footer")
-  // English pages keep the site's English sign-offs as they are; Italian ones mark them as English for screen readers
-  const english = useLocale() === "en" ? undefined : "en"
   return (
     <footer className={cn(CONTAINER, "pt-8 pb-6 md:pt-12 md:pb-8")}>
       <Glass className="rounded-[32px] border-white/60 bg-background-blur px-4 py-8 backdrop-blur-xl sm:rounded-[36px] sm:px-10 sm:py-10 md:rounded-[48px] md:px-14 md:py-12">
         <div className="flex flex-col items-center gap-6">
-          <h2 lang={english} className={cn(SECTION_TITLE, "text-center")}>
-            {t("keepInTouch")}
-          </h2>
+          <h2 className={cn(SECTION_TITLE, "text-center")}>{t("keepInTouch")}</h2>
           <CardMultipleIcons
             icons={socials.map(({ label, href, icon }) => (
               // 36px targets below sm keep the row whole at 320px
@@ -84,11 +80,10 @@ export function Footer() {
           />
         </div>
 
-        {/* Centred on phones, the two lists side by side from sm and the 5x1000 last. From md, two columns: "Legale" and the
-            5x1000 on the left, "Talk with us" and the actions on the right. "Talk with us" spans two rows, so the 5x1000
-            starts right under the shorter "Legale" list instead of below the longer contacts */}
+        {/* Centred on phones, the two lists side by side from sm and the 5x1000 last. From md, the legal section and
+            5x1000 are on the left, with contacts and actions on the right. Contacts span two rows so the 5x1000 can
+            sit directly under the legal section. */}
         <div className="mx-auto mt-10 grid max-w-6xl gap-x-10 gap-y-10 text-center sm:grid-cols-2 md:mt-12 md:gap-x-16 md:gap-y-10 md:text-left lg:grid-cols-12">
-          {/* Same shape as "Talk with us" on the other side */}
           <section
             aria-labelledby="footer-legal"
             className="flex flex-col items-center gap-5 md:row-start-1 md:items-start lg:col-span-6"
@@ -112,7 +107,7 @@ export function Footer() {
             aria-labelledby="footer-contacts"
             className="flex flex-col items-center gap-5 md:row-span-2 md:row-start-1 md:items-start lg:col-span-5 lg:col-start-8"
           >
-            <h3 id="footer-contacts" lang={english} className={HEADING}>
+            <h3 id="footer-contacts" className={HEADING}>
               {t("contacts.title")}
             </h3>
             <dl className="flex flex-col gap-4">
@@ -170,7 +165,7 @@ export function Footer() {
         <div className="typo-body-small md:typo-body-medium mx-auto mt-10 flex max-w-6xl flex-col items-center gap-1 text-slate-600 sm:flex-row sm:justify-between md:mt-12">
           {/* The server's year and the visitor's can differ for a few hours around New Year: either is fine */}
           <p suppressHydrationWarning>{t("copyright", { year: String(new Date().getFullYear()) })}</p>
-          <p lang={english}>{t("rights")}</p>
+          <p>{t("rights")}</p>
         </div>
       </Glass>
     </footer>

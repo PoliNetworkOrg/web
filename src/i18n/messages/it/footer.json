@@ -1,16 +1,16 @@
 {
-  "keepInTouch": "Keep in touch!",
+  "keepInTouch": "Restiamo in contatto!",
   "legal": {
     "title": "Legale",
     "documentsLabel": "Statuto, regolamenti e informative",
     "documents": "Documenti",
     "privacyLabel": "Come trattiamo i tuoi dati",
-    "privacy": "Privacy Policy",
+    "privacy": "Informativa sulla privacy",
     "termsLabel": "Le regole per usare il sito",
     "terms": "Termini e condizioni"
   },
   "contacts": {
-    "title": "Talk with us",
+    "title": "Parla con noi",
     "events": "Per collaborazioni ed eventi",
     "questions": "Per domande e richieste"
   },
@@ -27,5 +27,5 @@
     "taxCode": "C.F. {code}"
   },
   "copyright": "© PoliNetwork APS 2016–{year}",
-  "rights": "All rights reserved"
+  "rights": "Tutti i diritti riservati"
 }
