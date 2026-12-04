@@ -264,28 +264,60 @@ function CarouselItem({ className, ...props }: React.ComponentProps<"fieldset">)
   )
 }
 
+/** At most this many dots show at once; with more slides they slide along with the selected one */
+const MAX_DOTS = 7
+/** A dot's box and the gap between two, in px (`size-4`, `gap-1.5`) */
+const DOT = 16
+const DOT_GAP = 6
+
 function CarouselDots({ className, ...props }: React.ComponentProps<"div">) {
   const { api, scrollSnaps, selectedIndex } = useCarousel()
   const t = useTranslations("common.carousel")
 
   if (scrollSnaps.length <= 1) return null
 
+  // With more dots than fit, a window of MAX_DOTS follows the selected one, kept in the middle until either end
+  const windowed = scrollSnaps.length > MAX_DOTS
+  const first = windowed
+    ? Math.min(Math.max(selectedIndex - Math.floor(MAX_DOTS / 2), 0), scrollSnaps.length - MAX_DOTS)
+    : 0
+  const last = windowed ? first + MAX_DOTS - 1 : scrollSnaps.length - 1
+
   return (
-    <div data-slot="carousel-dots" className={cn("flex items-center justify-center gap-1.5", className)} {...props}>
-      {scrollSnaps.map((_, index) => (
-        <button
-          // Snap positions aren't unique (they can repeat with `containScroll: false`); the list is index-addressed anyway
-          // biome-ignore lint/suspicious/noArrayIndexKey: one dot per snap index
-          key={index}
-          type="button"
-          aria-label={t("goTo", { number: index + 1 })}
-          aria-current={selectedIndex === index}
-          onClick={() => api?.scrollTo(index)}
-          className="group after:-inset-y-2 relative grid size-4 shrink-0 place-items-center rounded-full outline-none after:absolute after:inset-x-0 focus-visible:ring-2 focus-visible:ring-blue-secondary focus-visible:ring-offset-2"
-        >
-          <span className="group-hover:glass-glow size-4 rounded-full border border-slate-500 bg-background-blur group-aria-[current=true]:border-blue-primary group-aria-[current=true]:bg-blue-primary motion-safe:scale-75 motion-safe:transition-transform motion-safe:group-aria-[current=true]:scale-100 motion-reduce:size-3 motion-reduce:group-aria-[current=true]:size-4" />
-        </button>
-      ))}
+    <div
+      data-slot="carousel-dots"
+      className={cn("-my-2 mx-auto overflow-hidden py-2", windowed ? "" : "w-fit", className)}
+      style={windowed ? { width: MAX_DOTS * DOT + (MAX_DOTS - 1) * DOT_GAP } : undefined}
+      {...props}
+    >
+      <div
+        className="flex items-center gap-1.5 motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out"
+        style={windowed ? { transform: `translateX(-${first * (DOT + DOT_GAP)}px)` } : undefined}
+      >
+        {scrollSnaps.map((_, index) => {
+          // The dots at the window's edges shrink when more lie beyond them
+          const edge = windowed && ((index === first && first > 0) || (index === last && last < scrollSnaps.length - 1))
+          return (
+            <button
+              // Snap positions aren't unique (they can repeat with `containScroll: false`); the list is index-addressed
+              // biome-ignore lint/suspicious/noArrayIndexKey: one dot per snap index
+              key={index}
+              type="button"
+              aria-label={t("goTo", { number: index + 1 })}
+              aria-current={selectedIndex === index}
+              // Dots outside the window are out of sight, so out of the tab order too
+              tabIndex={index < first || index > last ? -1 : undefined}
+              onClick={() => api?.scrollTo(index)}
+              className={cn(
+                "group after:-inset-y-2 relative grid size-4 shrink-0 place-items-center rounded-full outline-none after:absolute after:inset-x-0 focus-visible:ring-2 focus-visible:ring-blue-secondary focus-visible:ring-offset-2 motion-safe:transition-transform",
+                edge && "scale-50"
+              )}
+            >
+              <span className="group-hover:glass-glow size-4 rounded-full border border-slate-500 bg-background-blur group-aria-[current=true]:border-blue-primary group-aria-[current=true]:bg-blue-primary motion-safe:scale-75 motion-safe:transition-transform motion-safe:group-aria-[current=true]:scale-100 motion-reduce:size-3 motion-reduce:group-aria-[current=true]:size-4" />
+            </button>
+          )
+        })}
+      </div>
     </div>
   )
 }
