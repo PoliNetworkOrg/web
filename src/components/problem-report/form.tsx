@@ -5,7 +5,6 @@ import { Glass } from "@/components/glass"
 import { Link } from "@/components/link"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { documentsHref } from "@/lib/documents"
 import type { ReportState } from "./schema"
 import { submitProblemReportFn } from "./submit"
 
@@ -138,7 +137,7 @@ export function ProblemReportForm({ submitted }: { submitted: ReportState }) {
               </a>
             ),
             privacy: (chunks) => (
-              <Link href={documentsHref} className="underline underline-offset-4">
+              <Link href="/privacy" className="underline underline-offset-4">
                 {chunks}
               </Link>
             ),

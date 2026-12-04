@@ -18,6 +18,7 @@ import { Route as FaqRouteImport } from './routes/faq'
 import { Route as GruppiRouteRouteImport } from './routes/gruppi/route'
 import { Route as GuideRouteRouteImport } from './routes/guide/route'
 import { Route as NoiRouteImport } from './routes/noi'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RingraziamentiRouteImport } from './routes/ringraziamenti'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SegnalaProblemaRouteImport } from './routes/segnala-problema'
@@ -91,6 +92,11 @@ const GuideRouteRoute = GuideRouteRouteImport.update({
 const NoiRoute = NoiRouteImport.update({
   id: '/noi',
   path: '/noi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RingraziamentiRoute = RingraziamentiRouteImport.update({
@@ -254,6 +260,7 @@ export interface FileRoutesByFullPath {
   '/contatti': typeof ContattiRoute
   '/faq': typeof FaqRoute
   '/noi': typeof NoiRoute
+  '/privacy': typeof PrivacyRoute
   '/ringraziamenti': typeof RingraziamentiRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/segnala-problema': typeof SegnalaProblemaRoute
@@ -292,6 +299,7 @@ export interface FileRoutesByTo {
   '/contatti': typeof ContattiRoute
   '/faq': typeof FaqRoute
   '/noi': typeof NoiRoute
+  '/privacy': typeof PrivacyRoute
   '/ringraziamenti': typeof RingraziamentiRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/segnala-problema': typeof SegnalaProblemaRoute
@@ -331,6 +339,7 @@ export interface FileRoutesById {
   '/contatti': typeof ContattiRoute
   '/faq': typeof FaqRoute
   '/noi': typeof NoiRoute
+  '/privacy': typeof PrivacyRoute
   '/ringraziamenti': typeof RingraziamentiRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/segnala-problema': typeof SegnalaProblemaRoute
@@ -373,6 +382,7 @@ export interface FileRouteTypes {
     | '/contatti'
     | '/faq'
     | '/noi'
+    | '/privacy'
     | '/ringraziamenti'
     | '/robots.txt'
     | '/segnala-problema'
@@ -411,6 +421,7 @@ export interface FileRouteTypes {
     | '/contatti'
     | '/faq'
     | '/noi'
+    | '/privacy'
     | '/ringraziamenti'
     | '/robots.txt'
     | '/segnala-problema'
@@ -449,6 +460,7 @@ export interface FileRouteTypes {
     | '/contatti'
     | '/faq'
     | '/noi'
+    | '/privacy'
     | '/ringraziamenti'
     | '/robots.txt'
     | '/segnala-problema'
@@ -490,6 +502,7 @@ export interface RootRouteChildren {
   ContattiRoute: typeof ContattiRoute
   FaqRoute: typeof FaqRoute
   NoiRoute: typeof NoiRoute
+  PrivacyRoute: typeof PrivacyRoute
   RingraziamentiRoute: typeof RingraziamentiRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SegnalaProblemaRoute: typeof SegnalaProblemaRoute
@@ -570,6 +583,13 @@ declare module '@tanstack/react-router' {
       path: '/noi'
       fullPath: '/noi'
       preLoaderRoute: typeof NoiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ringraziamenti': {
@@ -855,6 +875,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContattiRoute: ContattiRoute,
   FaqRoute: FaqRoute,
   NoiRoute: NoiRoute,
+  PrivacyRoute: PrivacyRoute,
   RingraziamentiRoute: RingraziamentiRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SegnalaProblemaRoute: SegnalaProblemaRoute,

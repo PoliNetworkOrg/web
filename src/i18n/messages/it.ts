@@ -16,6 +16,7 @@ import language from "./it/language.json" with { type: "json" }
 import matricole from "./it/matricole.json" with { type: "json" }
 import notFound from "./it/notFound.json" with { type: "json" }
 import people from "./it/people.json" with { type: "json" }
+import privacy from "./it/privacy.json" with { type: "json" }
 import progetti from "./it/progetti.json" with { type: "json" }
 import ringraziamenti from "./it/ringraziamenti.json" with { type: "json" }
 import segnalaProblema from "./it/segnalaProblema.json" with { type: "json" }
@@ -47,6 +48,7 @@ const messages = {
   faq,
   progetti,
   documenti,
+  privacy,
   segnalaProblema,
 }
 
