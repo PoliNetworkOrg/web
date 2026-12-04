@@ -47,9 +47,15 @@ export type BoardMember = {
 const BOARD4_CROP = "-top-[8%] left-0 h-[127.43%] w-full"
 
 // The Direttivo 4, in office from December 2026, photographed at the assembly that elected it. Each portrait links to
-// the member's LinkedIn profile once it is added here
+// the member's LinkedIn profile
 export const boardMembers: BoardMember[] = [
-  { name: "Matteo Zenti", role: "president", image: matteo, crop: BOARD4_CROP },
+  {
+    name: "Matteo Zenti",
+    role: "president",
+    image: matteo,
+    crop: BOARD4_CROP,
+    linkedin: "https://www.linkedin.com/in/matteo-zenti-926551383/",
+  },
   {
     name: "Lorenzo Corallo",
     role: "vicePresident",
@@ -57,11 +63,38 @@ export const boardMembers: BoardMember[] = [
     crop: BOARD4_CROP,
     linkedin: "https://www.linkedin.com/in/lorenzocorallo/",
   },
-  { name: "Bianca Ianosel", role: "secretary", image: bianca, crop: BOARD4_CROP },
-  { name: "Aurora Mali", role: "treasurer", image: aurora, crop: BOARD4_CROP },
-  { name: "Raffaele Viglione", image: raffaeleViglione, crop: BOARD4_CROP },
-  { name: "Raffaele Andolina", image: raffaeleAndolina, crop: BOARD4_CROP },
-  { name: "Eliana Bacila", image: eliana, crop: BOARD4_CROP },
+  {
+    name: "Bianca Ianosel",
+    role: "secretary",
+    image: bianca,
+    crop: BOARD4_CROP,
+    linkedin: "https://www.linkedin.com/in/bianca-roberta-ianosel/",
+  },
+  {
+    name: "Aurora Mali",
+    role: "treasurer",
+    image: aurora,
+    crop: BOARD4_CROP,
+    linkedin: "https://www.linkedin.com/in/aurora-mali-616224424/",
+  },
+  {
+    name: "Raffaele Viglione",
+    image: raffaeleViglione,
+    crop: BOARD4_CROP,
+    linkedin: "https://www.linkedin.com/in/raffaele-viglione/",
+  },
+  {
+    name: "Raffaele Andolina",
+    image: raffaeleAndolina,
+    crop: BOARD4_CROP,
+    linkedin: "https://www.linkedin.com/in/raffaele-tiziano-andolina/",
+  },
+  {
+    name: "Eliana Bacila",
+    image: eliana,
+    crop: BOARD4_CROP,
+    linkedin: "https://www.linkedin.com/in/eliana-bacila-315368368/",
+  },
 ]
 
 /** The Direttivo 3's portraits (2024 – 2026): its tab in Storia keeps them, as it showed them while in office */
