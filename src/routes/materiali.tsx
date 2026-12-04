@@ -25,37 +25,24 @@ function MaterialsPage() {
       <section className={cn(CONTAINER, PAGE_HERO_TOP, CONTENT_HERO_GAP, "flex flex-col items-center")}>
         <Hero title={t("meta.title")} description={t("meta.description")} />
 
-        <div className="flex w-full flex-col items-center gap-8 md:gap-10">
-          {/* One card per degree programme: each leads to its archive, a GitLab repository, so it leaves the site.
-              Large cards with the gradient icon from sm up; phones get them in a row, as the matricole resources */}
-          <ul aria-label={t("listLabel")} className="hidden w-full gap-6 sm:grid sm:grid-cols-2 lg:grid-cols-3">
-            {materialArchives.map((archive) => (
-              <li key={archive.key} className="flex min-w-0">
-                <CardIcon
-                  title={t(`courses.${archive.key}`)}
-                  icon={archive.icon}
-                  href={archive.href}
-                  size="sm"
-                  className="h-full"
-                />
-              </li>
-            ))}
-          </ul>
-          <ul aria-label={t("listLabel")} className="grid w-full gap-3 sm:hidden">
-            {materialArchives.map((archive) => (
-              <li key={archive.key} className="min-w-0">
-                <CardIcon
-                  title={t(`courses.${archive.key}`)}
-                  icon={archive.icon}
-                  href={archive.href}
-                  align="inline"
-                  size="inline"
-                />
-              </li>
-            ))}
-          </ul>
-          <p className="typo-body-medium max-w-2xl text-balance text-center text-text-secondary">{t("note")}</p>
-        </div>
+        {/* One card per degree programme, as the Telegram groups on /matricole: each leads to its GitLab archive */}
+        <ul
+          aria-label={t("listLabel")}
+          className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-6 xl:grid-cols-3"
+        >
+          {materialArchives.map((archive) => (
+            <li key={archive.key} className="min-w-0">
+              <CardIcon
+                title={t(`courses.${archive.key}`)}
+                icon={archive.icon}
+                href={archive.href}
+                align="inline"
+                size="inline"
+                className="h-full"
+              />
+            </li>
+          ))}
+        </ul>
       </section>
     </main>
   )

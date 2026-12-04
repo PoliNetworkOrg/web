@@ -1,10 +1,9 @@
 {
   "meta": {
     "title": "Materiali",
-    "description": "Appunti, dispense e temi d’esame condivisi dagli studenti, divisi per corso di studi. Scegli il tuo corso per aprirne l’archivio."
+    "description": "Appunti, dispense e temi d’esame condivisi dagli studenti, divisi per corso di studi. Scegli il tuo corso per aprirne l’archivio su GitLab."
   },
   "listLabel": "Archivi dei materiali per corso di studi",
-  "note": "Gli archivi sono raccolti su GitLab e curati dagli studenti stessi.",
   "courses": {
     "informatica": "Informatica",
     "aerospaziale": "Aerospaziale",

@@ -1,10 +1,9 @@
 {
   "meta": {
     "title": "Materials",
-    "description": "Notes, handouts and past exam papers shared by students, organised by degree programme. Pick your programme to open its archive."
+    "description": "Notes, handouts and past exam papers shared by students, organised by degree programme. Pick your programme to open its archive on GitLab."
   },
   "listLabel": "Materials archives by degree programme",
-  "note": "The archives are hosted on GitLab and looked after by the students themselves.",
   "courses": {
     "informatica": "Computer Eng",
     "aerospaziale": "Aerospace",
