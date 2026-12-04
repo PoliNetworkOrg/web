@@ -1,0 +1,95 @@
+{
+  "meta": {
+    "title": "Rappresentanti",
+    "description": "Trova i rappresentanti del tuo corso di studi per il biennio 2025–2027 e scopri come scrivere loro."
+  },
+  "councils": {
+    "title": "Consigli di corso di studio",
+    "lead": "In ogni consiglio di corso di studio siedono gli studenti eletti dal corso: portano le segnalazioni su lezioni, esami e piani di studio. Scegli la tua Scuola e scrivi ai rappresentanti del tuo corso.",
+    "schoolsLabel": "Scuole del Politecnico",
+    "count": "{count, plural, one {# rappresentante} other {# rappresentanti}}",
+    "emailLabel": "Scrivi ai rappresentanti di {course}: {email}",
+    "noEmail": "Contatti sul sito della Scuola",
+    "noEmailLabel": "Contatti dei rappresentanti di {course} sul sito della Scuola",
+    "names": {
+      "elettrica": "Ingegneria Elettrica",
+      "nucleare": "Ingegneria Nucleare",
+      "matematica": "Ingegneria Matematica",
+      "fisica": "Ingegneria Fisica",
+      "biomedica": "Ingegneria Biomedica",
+      "gestionale": "Ingegneria Gestionale",
+      "automazione": "Ingegneria dell’Automazione",
+      "elettronica": "Ingegneria Elettronica",
+      "telecomunicazioni": "Ingegneria delle Telecomunicazioni",
+      "aerospaziale": "Ingegneria Aerospaziale",
+      "informatica": "Ingegneria Informatica",
+      "meccanica": "Ingegneria Meccanica",
+      "chimica": "Ingegneria Chimica",
+      "materiali": "Ingegneria dei Materiali e delle Nanotecnologie",
+      "energetica": "Ingegneria Energetica",
+      "produzione": "Ingegneria della Produzione Industriale",
+      "mae": "Music and Acoustic Engineering",
+      "food": "Food Engineering",
+      "mobility": "Mobility Engineering",
+      "agricultural": "Agricultural Engineering",
+      "civile": "Ingegneria Civile",
+      "civileLecco": "Ingegneria Civile per la Mitigazione del Rischio (Lecco)",
+      "ambiente": "Ingegneria per l’Ambiente e il Territorio",
+      "geoinformatics": "Geoinformatics Engineering",
+      "pda": "Progettazione dell’Architettura",
+      "urbanistica": "Urbanistica: Città, Ambiente e Paesaggio",
+      "edile": "Ingegneria Edile e delle Costruzioni",
+      "adc": "Architettura – Architettura delle Costruzioni",
+      "aud": "Architettura e Disegno Urbano",
+      "uppd": "Urban Planning and Policy Design",
+      "mbe": "Management of Built Environment",
+      "bes": "Building Engineering for Sustainability",
+      "archengLecco": "Architectural Engineering (Lecco)",
+      "edilearchLecco": "Ingegneria Edile-Architettura (Lecco)",
+      "adhMantova": "Architectural Design and History (Mantova)",
+      "sald": "Sustainable Architecture and Landscape Design (Piacenza)",
+      "landscape": "Landscape Architecture – Land Landscape Heritage (Piacenza)",
+      "prodotto": "Design del Prodotto Industriale",
+      "interni": "Design degli Interni",
+      "moda": "Design della Moda",
+      "comunicazione": "Design della Comunicazione",
+      "designEng": "Design & Engineering",
+      "pssd": "Product Service System Design",
+      "digital": "Digital and Interaction Design"
+    }
+  },
+  "schools": {
+    "ingindinf": "Ingegneria Industriale e dell’Informazione",
+    "icat": "Ingegneria Civile, Ambientale e Territoriale",
+    "auic": "Architettura Urbanistica Ingegneria delle Costruzioni",
+    "design": "Design"
+  },
+  "schoolsShort": {
+    "ingindinf": "Ing. Industriale e dell’Informazione",
+    "icat": "Ing. Civile e Ambientale",
+    "auic": "AUIC",
+    "design": "Design"
+  },
+  "bodies": {
+    "title": "Organi di Ateneo",
+    "lead": "Nel Senato accademico, nel Consiglio di amministrazione e nelle Commissioni paritetiche delle Scuole gli studenti sono eletti per liste.",
+    "names": {
+      "senate": "Senato accademico",
+      "board": "Consiglio di amministrazione",
+      "jointAuic": "Commissione paritetica AUIC",
+      "jointDesign": "Commissione paritetica Design",
+      "jointIcat": "Commissione paritetica ICAT",
+      "jointIngindinf": "Commissione paritetica Ing. Industriale e dell’Informazione"
+    }
+  },
+  "campuses": {
+    "title": "Poli territoriali",
+    "names": {
+      "cremona": "Cremona",
+      "lecco": "Lecco",
+      "mantova": "Mantova",
+      "piacenza": "Piacenza"
+    }
+  },
+  "source": "Nomi dal <decree>decreto di proclamazione degli eletti</decree> del 28 maggio 2025. Dopo eventuali dimissioni il posto passa al primo dei non eletti: per i cambi più recenti fa fede il sito della tua Scuola."
+}

@@ -18,6 +18,7 @@ export const headerMenuItems: HeaderMenuItem[] = [
       { key: "groups", href: "/gruppi", icon: FiChevronRight },
       { key: "freshmen", href: "/matricole", icon: FiChevronRight },
       { key: "associations", href: "/associazioni", icon: FiChevronRight },
+      { key: "representatives", href: "/rappresentanti", icon: FiChevronRight },
     ],
   },
   {

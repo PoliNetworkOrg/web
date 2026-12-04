@@ -1,0 +1,95 @@
+{
+  "meta": {
+    "title": "Representatives",
+    "description": "Find your degree programme’s representatives for 2025–2027 and find out how to write to them."
+  },
+  "councils": {
+    "title": "Degree programme councils",
+    "lead": "Each degree programme council includes students elected by the programme: they raise issues about classes, exams and study plans. Pick your School and write to your programme’s representatives.",
+    "schoolsLabel": "Politecnico’s Schools",
+    "count": "{count, plural, one {# representative} other {# representatives}}",
+    "emailLabel": "Write to the {course} representatives: {email}",
+    "noEmail": "Contacts on the School’s website",
+    "noEmailLabel": "Contacts of the {course} representatives on the School’s website",
+    "names": {
+      "elettrica": "Electrical Engineering",
+      "nucleare": "Nuclear Engineering",
+      "matematica": "Mathematical Engineering",
+      "fisica": "Engineering Physics",
+      "biomedica": "Biomedical Engineering",
+      "gestionale": "Management Engineering",
+      "automazione": "Automation and Control Engineering",
+      "elettronica": "Electronics Engineering",
+      "telecomunicazioni": "Telecommunication Engineering",
+      "aerospaziale": "Aerospace Engineering",
+      "informatica": "Computer Science and Engineering",
+      "meccanica": "Mechanical Engineering",
+      "chimica": "Chemical Engineering",
+      "materiali": "Materials Engineering and Nanotechnology",
+      "energetica": "Energy Engineering",
+      "produzione": "Industrial Production Engineering",
+      "mae": "Music and Acoustic Engineering",
+      "food": "Food Engineering",
+      "mobility": "Mobility Engineering",
+      "agricultural": "Agricultural Engineering",
+      "civile": "Civil Engineering",
+      "civileLecco": "Civil Engineering for Risk Mitigation (Lecco)",
+      "ambiente": "Environmental and Land Planning Engineering",
+      "geoinformatics": "Geoinformatics Engineering",
+      "pda": "Architectural Design",
+      "urbanistica": "Urban Planning: Cities, Environment and Landscape",
+      "edile": "Building and Construction Engineering",
+      "adc": "Building Architecture",
+      "aud": "Architecture and Urban Design",
+      "uppd": "Urban Planning and Policy Design",
+      "mbe": "Management of Built Environment",
+      "bes": "Building Engineering for Sustainability",
+      "archengLecco": "Architectural Engineering (Lecco)",
+      "edilearchLecco": "Building Engineering-Architecture (Lecco)",
+      "adhMantova": "Architectural Design and History (Mantua)",
+      "sald": "Sustainable Architecture and Landscape Design (Piacenza)",
+      "landscape": "Landscape Architecture – Land Landscape Heritage (Piacenza)",
+      "prodotto": "Product Design",
+      "interni": "Interior and Spatial Design",
+      "moda": "Fashion Design",
+      "comunicazione": "Communication Design",
+      "designEng": "Design & Engineering",
+      "pssd": "Product Service System Design",
+      "digital": "Digital and Interaction Design"
+    }
+  },
+  "schools": {
+    "ingindinf": "Industrial and Information Engineering",
+    "icat": "Civil, Environmental and Land Management Engineering",
+    "auic": "Architecture Urban Planning Construction Engineering",
+    "design": "Design"
+  },
+  "schoolsShort": {
+    "ingindinf": "Industrial and Information Eng.",
+    "icat": "Civil and Environmental Eng.",
+    "auic": "AUIC",
+    "design": "Design"
+  },
+  "bodies": {
+    "title": "University bodies",
+    "lead": "On the Academic Senate, the Board of Directors and the Schools’ Joint Committees, students are elected by list.",
+    "names": {
+      "senate": "Academic Senate",
+      "board": "Board of Directors",
+      "jointAuic": "AUIC Joint Committee",
+      "jointDesign": "Design Joint Committee",
+      "jointIcat": "ICAT Joint Committee",
+      "jointIngindinf": "Industrial and Information Engineering Joint Committee"
+    }
+  },
+  "campuses": {
+    "title": "Regional campuses",
+    "names": {
+      "cremona": "Cremona",
+      "lecco": "Lecco",
+      "mantova": "Mantua",
+      "piacenza": "Piacenza"
+    }
+  },
+  "source": "Names from the <decree>decree proclaiming the elected students</decree> of 28 May 2025. When someone steps down, the next candidate takes the seat: your School’s website has the latest changes."
+}
