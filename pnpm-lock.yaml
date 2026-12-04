@@ -27,8 +27,8 @@ importers:
         specifier: ^1.3.0
         version: 1.3.0
       '@polinetwork/backend':
-        specifier: ^11.0.0
-        version: 11.0.0(@polinetwork/auth-kit@1.3.0)(@trpc/server@11.5.1(typescript@7.0.2))(zod@4.6.7)
+        specifier: ^11.1.0
+        version: 11.1.0(@polinetwork/auth-kit@1.3.0)(@trpc/server@11.5.1(typescript@7.0.2))(zod@4.6.7)
       '@radix-ui/react-accordion':
         specifier: ^1.3.1
         version: 1.3.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
@@ -997,8 +997,8 @@ packages:
     resolution: {integrity: sha512-RVQoBgBIPngMZcRehbleI84A9oYpHGzQe6UXqRbVq/jYAj8a5T4zSyhK3EXPbR+LF394gpJKeFOkxG4Vh59t9w==}
     engines: {node: '>=20.19'}
 
-  '@polinetwork/backend@11.0.0':
-    resolution: {integrity: sha512-OxzOqoCesZra3OjtcDXZI2xt09RubVnDdk1QEOxyTjWVlz6/Hexnbr5LaLv04Wgv0wRIa8buxN4JfDJriqSe+w==}
+  '@polinetwork/backend@11.1.0':
+    resolution: {integrity: sha512-DwVaDOhMSwsr6d2XO4avc+RljS1fNVElGma9MXL4iYbU5KS+muVYWnisRuJH02xKNn08C2vvKypy9Ja8C42QIg==}
     peerDependencies:
       '@polinetwork/auth-kit': ^1.3.0
       '@trpc/server': ^11.5.1
@@ -4139,7 +4139,7 @@ snapshots:
       jose: 6.2.17
       zod: 4.6.7
 
-  '@polinetwork/backend@11.0.0(@polinetwork/auth-kit@1.3.0)(@trpc/server@11.5.1(typescript@7.0.2))(zod@4.6.7)':
+  '@polinetwork/backend@11.1.0(@polinetwork/auth-kit@1.3.0)(@trpc/server@11.5.1(typescript@7.0.2))(zod@4.6.7)':
     dependencies:
       '@trpc/server': 11.5.1(typescript@7.0.2)
       zod: 4.6.7

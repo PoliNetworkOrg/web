@@ -53,8 +53,8 @@ export const fetchHistoryProjects = createServerFn().handler(async () => {
 })
 
 export const fetchProject = createServerFn()
-  .validator(z.object({ id: z.number().int() }))
-  .handler(({ data }) => getProject(data.id))
+  .validator(z.union([z.object({ id: z.number().int() }), z.object({ slug: z.string().max(200) })]))
+  .handler(({ data }) => getProject(data))
 
 export const fetchFaqs = createServerFn().handler(() => getAllFaqs())
 export const fetchAssociations = createServerFn().handler(() => getAllAssociations())
