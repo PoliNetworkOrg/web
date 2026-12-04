@@ -25,17 +25,21 @@ function MaterialsPage() {
       <section className={cn(CONTAINER, PAGE_HERO_TOP, CONTENT_HERO_GAP, "flex flex-col items-center")}>
         <Hero title={t("meta.title")} description={t("meta.description")} />
 
-        {/* One card per degree programme, each leading to its GitLab archive: the course's icon in the site's blue
-            gradient over its name, as the cards on the rest of the site, two to a row even on phones */}
-        <ul aria-label={t("listLabel")} className="grid w-full grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
+        {/* One card per degree programme, each leading to its GitLab archive: the course's icon in the blue gradient
+            beside its name */}
+        <ul
+          aria-label={t("listLabel")}
+          className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-6 xl:grid-cols-3"
+        >
           {materialArchives.map((archive) => (
             <li key={archive.key} className="min-w-0">
               <CardIcon
                 title={t(`courses.${archive.key}`)}
                 icon={archive.icon}
                 href={archive.href}
-                // Smaller on phones, where two cards share the row
-                size={{ base: "xs", sm: "compact" }}
+                align="inline"
+                size="inline"
+                inlineIcon="gradient"
                 className="h-full"
               />
             </li>
