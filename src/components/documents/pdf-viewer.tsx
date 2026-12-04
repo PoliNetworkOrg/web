@@ -1,5 +1,5 @@
 import { Dialog as DialogPrimitive } from "radix-ui"
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
+import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from "react"
 import {
   FiBookOpen,
   FiChevronLeft,
@@ -52,6 +52,9 @@ const PAGE_GAP = 8
 
 /** From the left of the pages' area to the right of the open thumbnails drawer, and the gap after it: `left-2 w-56` */
 const DRAWER_EDGE = 8 + 224 + 8
+
+/** With Ctrl or Cmd: zoom in, out, or back to the fit. The shifted keys too, which some layouts need for + */
+const ZOOM_KEYS: Record<string, number | undefined> = { "+": 1, "=": 1, "-": -1, _: -1, "0": 0 }
 
 /** `reserved`: width on the left the fit modes leave free, for the thumbnails drawer */
 function getPageWidth(pageSize: Size, viewportSize: Size, fit: Fit, zoom: number, columns: number, reserved = 0) {
@@ -132,6 +135,8 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
   const fitToggle = useRef<HTMLButtonElement>(null)
   const searchToggle = useRef<HTMLButtonElement>(null)
   const searchInput = useRef<HTMLInputElement>(null)
+  /** The search was opened from the keyboard: type straight away, on every layout */
+  const focusSearchOnOpen = useRef(false)
   const viewport = useRef<HTMLElement>(null)
   const pageStack = useRef<HTMLDivElement>(null)
   const readingAnchor = useRef<{ slot: HTMLElement; fraction: number } | null>(null)
@@ -279,9 +284,11 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
     []
   )
 
-  // With the tools in a column the search opens from a button: type straight away
+  // With the tools in a column the search opens from a button, and from the keyboard on every layout: type straight away
   useEffect(() => {
-    if (sideTools && searchOpen) searchInput.current?.focus()
+    if (!searchOpen || !(sideTools || focusSearchOnOpen.current)) return
+    focusSearchOnOpen.current = false
+    searchInput.current?.focus()
   }, [sideTools, searchOpen])
 
   const goToPage = useCallback((next: number) => {
@@ -349,6 +356,40 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
     saveReadingPosition()
     setZoom(next)
   }
+
+  function openSearch() {
+    setFitOpen(false)
+    const input = searchInput.current
+    // Already on screen (open, or always shown in the top row from sm): just into it
+    if (input?.checkVisibility()) {
+      input.focus()
+      input.select()
+      return
+    }
+    focusSearchOnOpen.current = true
+    setSearchOpen(true)
+  }
+
+  // While the viewer is open, Ctrl/Cmd with + - 0 zoom the document, not the whole page, and F searches it, not the
+  // whole page. G steps to the next match (with Shift the previous one), or opens the search when there are none
+  const onShortcutKey = useEffectEvent((event: KeyboardEvent) => {
+    if (!(event.ctrlKey || event.metaKey) || event.altKey || !ready) return
+    const key = event.key.toLowerCase()
+    if (key === "f" || key === "g") {
+      event.preventDefault()
+      if (key === "g" && matches.length && !searching) nextMatch(event.shiftKey ? -1 : 1)
+      else openSearch()
+      return
+    }
+    const step = ZOOM_KEYS[event.key]
+    if (step === undefined) return
+    event.preventDefault()
+    changeZoom(step === 0 ? 1 : Math.min(3, Math.max(0.25, zoom + step * 0.25)))
+  })
+  useEffect(() => {
+    window.addEventListener("keydown", onShortcutKey)
+    return () => window.removeEventListener("keydown", onShortcutKey)
+  }, [])
 
   const reportRenderError = useCallback((number: number, failed: boolean) => {
     setRenderErrors((previous) => {
@@ -553,6 +594,10 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
           closeSearch()
           searchToggle.current?.focus()
         }}
+        // Left with nothing typed, it closes. Not when the whole window loses focus: coming back finds it as it was
+        onBlur={() => {
+          if (!query.trim() && searchOpen && window.document.hasFocus()) closeSearch()
+        }}
         placeholder={t("viewer.search.label")}
         spellCheck={false}
         autoComplete="off"
@@ -595,6 +640,8 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
       aria-label={t("viewer.search.label")}
       aria-expanded={searchOpen}
       aria-controls="pdf-search-form"
+      // The field keeps the focus: leaving it would close the search before this click, which would open it again
+      onMouseDown={(event) => searchOpen && event.preventDefault()}
       onClick={() => {
         setFitOpen(false)
         if (searchOpen) closeSearch()
