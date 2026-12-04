@@ -613,7 +613,7 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
   const searchForm = (className: string) => (
     <form
       id="pdf-search-form"
-      className={cn("relative min-w-0 items-center", className)}
+      className={cn("relative min-w-0 items-center gap-1", className)}
       // Enter searches at once; again, on the same text, it moves to the next match (with Shift the previous one)
       onSubmit={(event) => {
         event.preventDefault()
@@ -651,25 +651,32 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
         placeholder={t("viewer.search.label")}
         spellCheck={false}
         autoComplete="off"
-        className="h-10 w-full min-w-0 rounded-full bg-background-blur pr-3 pl-10 text-base outline-offset-2 focus-visible:outline-2 sm:h-9 sm:text-sm [&::-webkit-search-cancel-button]:appearance-none"
+        className="-outline-offset-2 h-10 w-full min-w-0 rounded-full bg-background-blur pr-3 pl-10 text-base focus-visible:outline-2 sm:h-9 sm:text-sm [&::-webkit-search-cancel-button]:appearance-none"
       />
+      {/* Beside the field it closes and clears; in the top row from sm, where the field always shows, only once in use */}
+      {(sideTools || searchOpen || query || searched) && (
+        <Button
+          type="button"
+          variant="glass"
+          size="icon"
+          className="shrink-0 max-sm:size-10"
+          aria-label={t("viewer.search.close")}
+          onClick={() => {
+            closeSearch()
+            searchToggle.current?.focus()
+          }}
+        >
+          <FiX aria-hidden="true" />
+        </Button>
+      )}
     </form>
   )
 
   // The arrows first, where they stay put whatever the text says; the cross closes the search and clears it
+  // The count on the left, the arrows at the far right
   const searchStatus = searched && (
-    <div className="typo-body-medium flex items-center gap-1 px-2">
-      {!searching && matches.length > 0 && (
-        <>
-          <Button variant="glass" size="icon-sm" aria-label={t("viewer.search.previous")} onClick={() => nextMatch(-1)}>
-            <FiChevronLeft aria-hidden="true" />
-          </Button>
-          <Button variant="glass" size="icon-sm" aria-label={t("viewer.search.next")} onClick={() => nextMatch(1)}>
-            <FiChevronRight aria-hidden="true" />
-          </Button>
-        </>
-      )}
-      <span aria-live="polite" className="ml-2 min-w-0 flex-1">
+    <div className="typo-body-medium flex items-center justify-between gap-1 pl-2">
+      <span aria-live="polite" className="min-w-0">
         {searching
           ? t("viewer.search.searching")
           : searchError
@@ -681,17 +688,16 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
                 })
               : t("viewer.search.none")}
       </span>
-      <Button
-        variant="glass"
-        size="icon-sm"
-        aria-label={t("viewer.search.close")}
-        onClick={() => {
-          closeSearch()
-          searchToggle.current?.focus()
-        }}
-      >
-        <FiX aria-hidden="true" />
-      </Button>
+      {!searching && matches.length > 0 && (
+        <div className="flex shrink-0 items-center gap-1">
+          <Button variant="glass" size="icon-sm" aria-label={t("viewer.search.previous")} onClick={() => nextMatch(-1)}>
+            <FiChevronLeft aria-hidden="true" />
+          </Button>
+          <Button variant="glass" size="icon-sm" aria-label={t("viewer.search.next")} onClick={() => nextMatch(1)}>
+            <FiChevronRight aria-hidden="true" />
+          </Button>
+        </div>
+      )}
     </div>
   )
 
@@ -962,7 +968,7 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
           </section>
           {sideTools && searchOpen && (
             // Clear of the page's scrollbar: its 12px track, then the same 8px as the other edges
-            <div className="absolute top-2 right-5 z-10 flex w-72 flex-col gap-1 rounded-3xl bg-background-blur p-1.5 shadow-lg ring-1 ring-black/5 backdrop-blur-md dark:ring-white/10">
+            <div className="absolute top-2 right-5 z-10 flex w-80 flex-col gap-1 rounded-3xl bg-background-blur p-1.5 shadow-lg ring-1 ring-black/5 backdrop-blur-md dark:ring-white/10">
               {searchForm("flex")}
               {searchStatus}
             </div>
