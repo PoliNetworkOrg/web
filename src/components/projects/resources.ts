@@ -31,14 +31,17 @@ export const resourceIcons: Record<ProjectResourceKind, IconType> = {
 /** A project as its own page loads it: with the links and downloads set in the admin dashboard */
 export type ProjectWithResources = NonNullable<ApiOutput["web"]["projects"]["getProject"]>
 
-/**
- * A resource's label in `locale`: the English one falls back to the Italian one, like `localized`. Italian and English
- * labels come after 10.16.0 (PoliNetworkOrg/backend#188): until that release, the types don't have them yet.
- */
-function resourceLabel(resource: object, locale: Locale) {
-  const { labelIt, labelEn } = resource as { labelIt?: string | null; labelEn?: string | null }
+/** A resource's label in `locale`: the English one falls back to the Italian one, like `localized` */
+function resourceLabel({ labelIt, labelEn }: { labelIt: string | null; labelEn: string | null }, locale: Locale) {
   if (!labelIt) return null
   return locale === "it" ? labelIt : labelEn || labelIt
+}
+
+/** A resource's address written out in full ("https:host/path" stays off the site), or `null` if it isn't http(s) */
+function resourceHref(url: string) {
+  if (!URL.canParse(url)) return null
+  const { href, protocol } = new URL(url)
+  return protocol === "https:" || protocol === "http:" ? href : null
 }
 
 /** "Windows · ARM64": a resource's kind, and its label when it has one */
@@ -51,15 +54,13 @@ export function resourceTitle(kindTitle: string, resource: ProjectResource) {
  * `link`, classified by its host: a repository, a Telegram bot or channel, or else the web app.
  */
 export function getProjectResources(project: Project | ProjectWithResources, locale: Locale): ProjectResource[] {
-  if ("resources" in project && project.resources.length > 0) {
-    // The backend checks that each address is http(s); written out in full, "https:host/path" stays off the site
-    return project.resources.map((resource) => ({
-      key: String(resource.id),
-      kind: resource.kind,
-      label: resourceLabel(resource, locale),
-      href: new URL(resource.url).href,
-    }))
-  }
+  // The backend checks each address, but one it let through must not take down every page that lists projects
+  const resources = ("resources" in project ? project.resources : []).flatMap((resource) => {
+    const href = resourceHref(resource.url)
+    if (!href) return []
+    return [{ key: String(resource.id), kind: resource.kind, label: resourceLabel(resource, locale), href }]
+  })
+  if (resources.length > 0) return resources
   if (!project.link) return []
   const kind = /^https:\/\/(github\.com|gitlab\.com)\//.test(project.link)
     ? "source"

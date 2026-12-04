@@ -46,6 +46,21 @@ test("without resources, the project's link stands in, classified by its host", 
   assert.deepEqual(getProjectResources({ ...project, resources: [] }, "it"), [])
 })
 
+test("a resource whose address isn't http(s) is left out, and the link stands in when none is left", () => {
+  const resources = [
+    { id: 1, kind: "web", labelIt: null, labelEn: null, url: "javascript:alert(1)" },
+    { id: 2, kind: "linux", labelIt: null, labelEn: null, url: "not a url" },
+  ]
+  assert.deepEqual(getProjectResources({ ...project, resources }, "it"), [])
+  assert.deepEqual(getProjectResources({ ...project, link: "https://aule.polinetwork.org", resources }, "it"), [
+    { key: "link", kind: "web", label: null, href: "https://aule.polinetwork.org" },
+  ])
+  const valid = { id: 3, kind: "android", labelIt: null, labelEn: null, url: "https://example.org/app.apk" }
+  assert.deepEqual(getProjectResources({ ...project, resources: [...resources, valid] }, "it"), [
+    { key: "3", kind: "android", label: null, href: "https://example.org/app.apk" },
+  ])
+})
+
 test("two downloads for the same platform are told apart by their labels", () => {
   const resource = (label) => ({ key: "1", kind: "windows", label, href: "https://example.org/setup.exe" })
   assert.equal(resourceTitle("Windows", resource("ARM64")), "Windows · ARM64")

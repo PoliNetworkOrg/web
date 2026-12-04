@@ -11,7 +11,7 @@ export async function getAllProjects() {
 
 /**
  * One project with the ways to use or get it, or `null` when it doesn't exist. If the project can't be read on its own
- * (a backend without `getProject`, or a resource it can't return), it comes from the projects list, without resources.
+ * (a backend without `getProject`, or a resource it can't return), it comes from the projects list.
  */
 export async function getProject(id: number) {
   try {
