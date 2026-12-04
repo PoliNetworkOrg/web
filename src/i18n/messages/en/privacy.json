@@ -1,0 +1,142 @@
+{
+  "meta": {
+    "title": "Privacy Policy",
+    "description": "How PoliNetwork APS handles the personal data of those who use the website, the PoliNetwork account and the Telegram groups."
+  },
+  "hero": {
+    "title": "Privacy Policy",
+    "description": "Notice under Article 13 of Regulation (EU) 2016/679 (“GDPR”)"
+  },
+  "updated": "Last updated: {date}",
+  "translationNote": "This is a courtesy translation: if it differs from the Italian version, the Italian version prevails.",
+  "contents": "Contents",
+  "intro": {
+    "lead": "This notice explains how PoliNetwork APS (the “Association” or “Controller”) handles the personal data of those who use its online services (the “Data Subject”):",
+    "services": {
+      "site": "the website <site>polinetwork.org</site>;",
+      "account": "the PoliNetwork account (<auth>auth.polinetwork.org</auth>);",
+      "admin": "the Admin Dashboard platform (<admin>admin.polinetwork.org</admin>);",
+      "telegram": "the Telegram groups and bots run by the Association;",
+      "other": "the other related services, such as <aule>aule.polinetwork.org</aule> and <polinetcc>polinet.cc</polinetcc>."
+    }
+  },
+  "controller": {
+    "title": "Data controller and contacts",
+    "who": "The data controller is PoliNetwork APS, Via Aicardo 4, 20141 Milan (MI), Italy, tax code 97927490157.",
+    "contact": "For any question about their personal data or to exercise their rights (Section <rights>8</rights>), the Data Subject can write to <privacyEmail>privacy@polinetwork.org</privacyEmail> or to the certified email address (PEC) <pec>polinetwork@pec.it</pec>."
+  },
+  "data": {
+    "title": "Data processed",
+    "account": {
+      "title": "Account data and content",
+      "lead": "Those who create and use a PoliNetwork account provide:",
+      "items": {
+        "profile": "name, email address and profile picture, received from Google or from the Microsoft account issued by PoliNetwork when signing in;",
+        "optional": "if they wish: the linked Telegram account (ID and username), the registered passkeys and the institutional email address of Politecnico di Milano, used to verify student status. Only the public key of a passkey is stored: fingerprint, face and PIN stay on the device;",
+        "content": "the content they publish (e.g. notes, guides, announcements and reviews) and the messages or reports they send to the Controller."
+      },
+      "membership": "The account is also associated with any membership of the Association (member or member of the Board) and with the roles and permissions assigned.",
+      "visibility": "Published content is visible to other users or to anyone, depending on the service, possibly together with the author’s name. Where the service allows it, the Data Subject chooses whether to show their name."
+    },
+    "telegram": {
+      "title": "Telegram group data",
+      "body": "To moderate the Association’s Telegram groups, the bots process Telegram profile data (ID, name, username and language setting), the messages sent in the groups, reports and moderation measures."
+    },
+    "automatic": {
+      "title": "Data collected automatically",
+      "lead": "While the services are used, the Controller’s systems automatically record:",
+      "items": {
+        "requests": "IP address, browser and device type (<i>user agent</i>), date and time, and the pages requested;",
+        "sessions": "sign-in sessions, with their IP address and <i>user agent</i>;",
+        "operations": "the operations carried out on the platforms, especially administrative ones (who carried them out and when);",
+        "commands": "the use of the Telegram bots’ commands (which command, who used it and in which chat);",
+        "logs": "technical and security logs, such as errors and unauthorised access attempts."
+      },
+      "notCollected": "The Controller does not ask for passwords, payment details or special categories of personal data (Art. 9 GDPR, e.g. data about health or political opinions)."
+    }
+  },
+  "purposes": {
+    "title": "Purposes and legal basis",
+    "lead": "Each processing activity relies on one of the “legal bases” set out in Art. 6(1) GDPR:",
+    "bases": {
+      "contract": "<b>contract (point b):</b> the processing is needed to provide the service the Data Subject asked for;",
+      "legal": "<b>legal obligation (point c):</b> the processing is required by law;",
+      "interest": "<b>legitimate interest (point f):</b> the processing protects a concrete interest of the Controller, such as the security of the services, without overriding the rights and freedoms of the Data Subject."
+    },
+    "listLead": "The purposes and their legal bases are:",
+    "items": {
+      "account": "creating and managing the account, providing the requested services and verifying student status: <i>contract (b)</i>;",
+      "membership": "managing membership of the Association and assigning roles and permissions: <i>contract (b)</i> and <i>legitimate interest (f)</i> in preventing unauthorised access;",
+      "security": "protecting the systems and preventing abuse: <i>legitimate interest (f)</i>;",
+      "moderation": "moderating content and the Telegram groups, including against spam (Section <automated>4</automated>): <i>legitimate interest (f)</i>;",
+      "law": "complying with legal obligations and requests from the authorities: <i>legal obligation (c)</i>;",
+      "defence": "defending the Association’s rights, including in court: <i>legitimate interest (f)</i>."
+    },
+    "noMarketing": "The data is not used for marketing or profiling and is not sold.",
+    "required": "No law obliges the Data Subject to provide their data, but without account data the services that require an account cannot be used, and without the data collected automatically the services cannot work. Linking a Telegram account, verifying student status and registering passkeys are optional: those who don’t will only be unable to use the features that require them."
+  },
+  "automated": {
+    "title": "Automated decisions",
+    "rules": "To fight spam in the Telegram groups, the bots automatically apply fixed rules, without artificial intelligence or profiling. For example, they delete messages with links that are not allowed or sent in bulk, mute users without a Telegram username, mute or ban from all groups the accounts that send spam, and reject suspicious join requests.",
+    "review": "Anyone who believes they were affected by mistake can ask for the measure to be reviewed by a member of staff (Section <controller>1</controller>)."
+  },
+  "retention": {
+    "title": "Retention and security",
+    "lead": "Data is kept only as long as necessary and then deleted or anonymised:",
+    "items": {
+      "account": "<b>account:</b> as long as the account exists;",
+      "linked": "<b>linked accounts and student status:</b> as long as they stay linked; student status verification is valid for 365 days;",
+      "sessions": "<b>sign-in sessions:</b> they expire after 7 days without use and are deleted within 30 days of expiring;",
+      "messages": "<b>messages in the Telegram groups:</b> 7 days;",
+      "spam": "<b>data used to recognise spam on Telegram:</b> 30 days;",
+      "moderation": "<b>moderation measures:</b> 24 months after they expire if temporary, until revoked if permanent;",
+      "audit": "<b>log of administrative operations:</b> 5 years;",
+      "commands": "<b>use of the Telegram bots’ commands:</b> 90 days;",
+      "logs": "<b>technical logs:</b> 30 days;",
+      "rateLimit": "<b>count of requests per IP address:</b> 1 hour;",
+      "backups": "<b>backups:</b> 90 days; deleted data stays in the backups until then."
+    },
+    "longer": "Data may be kept longer only when needed to comply with a legal obligation or to defend the Association’s rights.",
+    "security": "The Controller protects the data with appropriate technical and organisational measures (Art. 32 GDPR), such as encrypted connections, messages and backups stored in encrypted form, and role-based access."
+  },
+  "recipients": {
+    "title": "Recipients of the data",
+    "lead": "Data may only be disclosed to:",
+    "items": {
+      "volunteers": "authorised <b>volunteers of the Association</b> (e.g. administrators and moderators), as far as their role requires;",
+      "processors": "<b>technical providers</b> acting as processors (Art. 28 GDPR): Microsoft (servers and backups in the European Union, sending emails, the Association’s accounts), Cloudflare (network and protection of the websites) and GitHub (hosting <aule>aule.polinetwork.org</aule>);",
+      "controllers": "<b>independent controllers</b>, under their own privacy notices: Google (sign-in with a Google account), Telegram (linked account and groups) and OpenFreeMap (maps on <aule>aule.polinetwork.org</aule>);",
+      "authorities": "<b>public authorities</b>, where required by law."
+    },
+    "notDisclosed": "Data is not made public, except for the content the Data Subject chooses to publish.",
+    "transfers": "The Association’s servers are in the European Union. Some providers (Microsoft, GitHub, Cloudflare and Google) are based in the United States: in these cases the transfer relies on the EU-US Data Privacy Framework (adequacy decision of 10 July 2023, Art. 45 GDPR; <dpf>dataprivacyframework.gov</dpf>) and on the standard contractual clauses approved by the European Commission (Art. 46 GDPR). A copy of these safeguards can be requested from the contacts in Section <controller>1</controller>."
+  },
+  "cookies": {
+    "title": "Cookies",
+    "technical": "The services only use technical cookies, needed to sign in to the account and keep the session active. There are no profiling cookies and no analytics or tracking tools. Technical cookies need no consent (Art. 122 of Italian Legislative Decree 196/2003), so no banner is shown.",
+    "preferences": "Some preferences, such as the theme, the language and favourite classrooms, are stored only in the Data Subject’s browser. Blocking cookies makes it impossible to sign in to the services that require an account."
+  },
+  "rights": {
+    "title": "Rights of the Data Subject",
+    "lead": "By writing to the contacts in Section <controller>1</controller>, the Data Subject can at any time:",
+    "items": {
+      "access": "access their data and receive a copy (Art. 15 GDPR);",
+      "rectification": "correct or complete it (Art. 16);",
+      "erasure": "ask for it to be deleted, including the account (Art. 17);",
+      "restriction": "ask for it to be only stored and not otherwise used, in the cases provided by law (Art. 18);",
+      "portability": "receive it in a machine-readable format or have it sent to another controller (Art. 20);",
+      "review": "ask for a person to review the bots’ automated decisions and contest them (Art. 22)."
+    },
+    "objection": "<b>Right to object.</b> The Data Subject can object at any time, on grounds relating to their particular situation, to processing based on legitimate interest (Art. 21 GDPR). The Controller then stops processing the data, unless it demonstrates compelling legitimate grounds or the need to defend its rights.",
+    "selfService": "From the account page on <auth>auth.polinetwork.org</auth> it is also possible to end active sessions and unlink linked accounts.",
+    "response": "The Controller replies within one month, extendable by two further months for complex requests (Art. 12 GDPR). The Data Subject can also lodge a complaint with the Italian Data Protection Authority, the Garante per la protezione dei dati personali (<garante>garanteprivacy.it</garante>)."
+  },
+  "minors": {
+    "title": "Minors",
+    "body": "You must be at least 14 years old to create a PoliNetwork account. If the Controller finds out it has collected data of a younger person, it deletes it."
+  },
+  "changes": {
+    "title": "Changes to this notice",
+    "body": "This notice may be updated, for example when the services change. The version in force, with the date of the last update, is always available at <page>polinetwork.org/privacy</page>. In case of significant changes, users are notified through the Association’s services."
+  }
+}
