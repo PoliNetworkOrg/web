@@ -39,7 +39,7 @@
       "label": "Cerca nel documento",
       "searching": "Ricerca in corso…",
       "error": "Impossibile cercare nel documento. Riprova.",
-      "results": "{current} di {total} pagine con risultati",
+      "results": "{current} di {total} risultati",
       "none": "Nessun risultato. I PDF scansionati potrebbero non contenere testo ricercabile.",
       "previous": "Risultato precedente",
       "next": "Risultato successivo"
