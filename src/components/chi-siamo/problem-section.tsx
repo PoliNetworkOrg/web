@@ -143,9 +143,11 @@ export function ProblemSection() {
 
     // Empty spots first fill one after the other, in a random order, quickly
     const empty = spots.map((_, i) => i).filter((i) => !latest.current.some((bubble) => bubble.spot === i))
-    for (const [i, spot] of shuffled(empty).entries()) {
+    let filled = 150
+    for (const spot of shuffled(empty)) {
       refilling.add(spot)
-      later(() => fill(spot), 150 + i * random(180, 320))
+      later(() => fill(spot), filled)
+      filled += random(180, 320)
     }
 
     // Then, every second or so, one or two bubbles fade out, and each comes back with a new question a moment later
@@ -161,7 +163,8 @@ export function ProblemSection() {
       }
       later(cycle, random(800, 1600))
     }
-    later(cycle, 150 + empty.length * 320 + 1200)
+    // The first change follows the last bubble in, with no pause in between
+    later(cycle, filled + 250)
 
     return () => {
       for (const timer of timers) clearTimeout(timer)
