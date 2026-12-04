@@ -41,7 +41,7 @@ import { Route as GuideGeneraliRouteImport } from './routes/guide/generali'
 import { Route as MatricoleIndexRouteImport } from './routes/matricole/index'
 import { Route as MatricoleGuidaRouteImport } from './routes/matricole/guida'
 import { Route as ProgettiIndexRouteImport } from './routes/progetti/index'
-import { Route as ProgettiIdRouteImport } from './routes/progetti/$id'
+import { Route as ProgettiSlugRouteImport } from './routes/progetti/$slug'
 import { Route as DocumentiFileSlugRouteImport } from './routes/documenti/file.$slug'
 import { Route as DocumentiViewSlugRouteImport } from './routes/documenti/view.$slug'
 import { Route as GruppiDidatticaIndexRouteImport } from './routes/gruppi/didattica/index'
@@ -213,9 +213,9 @@ const ProgettiIndexRoute = ProgettiIndexRouteImport.update({
   path: '/progetti/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProgettiIdRoute = ProgettiIdRouteImport.update({
-  id: '/progetti/$id',
-  path: '/progetti/$id',
+const ProgettiSlugRoute = ProgettiSlugRouteImport.update({
+  id: '/progetti/$slug',
+  path: '/progetti/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocumentiFileSlugRoute = DocumentiFileSlugRouteImport.update({
@@ -302,7 +302,7 @@ export interface FileRoutesByFullPath {
   '/gruppi/extra': typeof GruppiExtraRoute
   '/guide/generali': typeof GuideGeneraliRoute
   '/matricole/guida': typeof MatricoleGuidaRoute
-  '/progetti/$id': typeof ProgettiIdRoute
+  '/progetti/$slug': typeof ProgettiSlugRoute
   '/documenti/': typeof DocumentiIndexRoute
   '/gruppi/': typeof GruppiIndexRoute
   '/guide/': typeof GuideIndexRoute
@@ -342,7 +342,7 @@ export interface FileRoutesByTo {
   '/gruppi/extra': typeof GruppiExtraRoute
   '/guide/generali': typeof GuideGeneraliRoute
   '/matricole/guida': typeof MatricoleGuidaRoute
-  '/progetti/$id': typeof ProgettiIdRoute
+  '/progetti/$slug': typeof ProgettiSlugRoute
   '/documenti': typeof DocumentiIndexRoute
   '/gruppi': typeof GruppiIndexRoute
   '/guide': typeof GuideIndexRoute
@@ -388,7 +388,7 @@ export interface FileRoutesById {
   '/gruppi/extra': typeof GruppiExtraRoute
   '/guide/generali': typeof GuideGeneraliRoute
   '/matricole/guida': typeof MatricoleGuidaRoute
-  '/progetti/$id': typeof ProgettiIdRoute
+  '/progetti/$slug': typeof ProgettiSlugRoute
   '/documenti/': typeof DocumentiIndexRoute
   '/gruppi/': typeof GruppiIndexRoute
   '/guide/': typeof GuideIndexRoute
@@ -435,7 +435,7 @@ export interface FileRouteTypes {
     | '/gruppi/extra'
     | '/guide/generali'
     | '/matricole/guida'
-    | '/progetti/$id'
+    | '/progetti/$slug'
     | '/documenti/'
     | '/gruppi/'
     | '/guide/'
@@ -475,7 +475,7 @@ export interface FileRouteTypes {
     | '/gruppi/extra'
     | '/guide/generali'
     | '/matricole/guida'
-    | '/progetti/$id'
+    | '/progetti/$slug'
     | '/documenti'
     | '/gruppi'
     | '/guide'
@@ -520,7 +520,7 @@ export interface FileRouteTypes {
     | '/gruppi/extra'
     | '/guide/generali'
     | '/matricole/guida'
-    | '/progetti/$id'
+    | '/progetti/$slug'
     | '/documenti/'
     | '/gruppi/'
     | '/guide/'
@@ -562,7 +562,7 @@ export interface RootRouteChildren {
   TeamRoute: typeof TeamRoute
   UniscitiRoute: typeof UniscitiRoute
   MatricoleGuidaRoute: typeof MatricoleGuidaRoute
-  ProgettiIdRoute: typeof ProgettiIdRoute
+  ProgettiSlugRoute: typeof ProgettiSlugRoute
   MatricoleIndexRoute: typeof MatricoleIndexRoute
   ProgettiIndexRoute: typeof ProgettiIndexRoute
 }
@@ -793,11 +793,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProgettiIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/progetti/$id': {
-      id: '/progetti/$id'
-      path: '/progetti/$id'
-      fullPath: '/progetti/$id'
-      preLoaderRoute: typeof ProgettiIdRouteImport
+    '/progetti/$slug': {
+      id: '/progetti/$slug'
+      path: '/progetti/$slug'
+      fullPath: '/progetti/$slug'
+      preLoaderRoute: typeof ProgettiSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/documenti/file/$slug': {
@@ -980,7 +980,7 @@ const rootRouteChildren: RootRouteChildren = {
   TeamRoute: TeamRoute,
   UniscitiRoute: UniscitiRoute,
   MatricoleGuidaRoute: MatricoleGuidaRoute,
-  ProgettiIdRoute: ProgettiIdRoute,
+  ProgettiSlugRoute: ProgettiSlugRoute,
   MatricoleIndexRoute: MatricoleIndexRoute,
   ProgettiIndexRoute: ProgettiIndexRoute,
 }

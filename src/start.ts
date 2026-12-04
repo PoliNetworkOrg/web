@@ -20,7 +20,7 @@ const RENAMED: Record<string, string> = {
 
 /**
  * One URL per page. `/team/` and `//team` are `/team`, and a page's old English name is its Italian one, with whatever
- * follows it (`/projects/3?x=1` is `/progetti/3?x=1`, `/en/projects` is `/en/progetti`): each answers with a permanent
+ * follows it (`/projects/poliauth?x=1` is `/progetti/poliauth?x=1`, `/en/projects` is `/en/progetti`): each answers with a permanent
  * redirect, so links and search engines settle on a single address. Italian pages have no prefix: the old site's
  * `/it/…` is the page without it.
  */

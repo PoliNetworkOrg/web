@@ -1,6 +1,7 @@
 import { FiArrowRight } from "react-icons/fi"
 import { useLocale, useTranslations } from "use-intl"
 import { localized } from "@/i18n/localized"
+import { projectPath } from "@/lib/projects"
 import { CardCaption } from "../card-caption"
 import { getProjectResources, type Project, resourceIcons, resourceTitle } from "./resources"
 
@@ -27,7 +28,7 @@ export function ProjectCard({
       title={project.title}
       caption={localized(project, "description", locale)}
       image={hideIcons || hideLogo ? undefined : (project.logo ?? undefined)}
-      href={`/progetti/${project.id}`}
+      href={projectPath(project)}
       className="h-full w-full gap-3 p-6"
       titleClassName="typo-title-large wrap-anywhere text-balance"
       captionClassName="line-clamp-4 text-pretty"
