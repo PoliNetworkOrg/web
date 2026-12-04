@@ -2,8 +2,10 @@
   "keepInTouch": "Keep in touch!",
   "legal": {
     "title": "Legal",
+    "documentsLabel": "Statute, regulations and notices",
+    "documents": "Documents",
     "privacyLabel": "How we handle your data",
-    "privacy": "Privacy & Cookie Policy",
+    "privacy": "Privacy Policy",
     "termsLabel": "The rules for using the site",
     "terms": "Terms and conditions"
   },

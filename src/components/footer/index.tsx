@@ -24,7 +24,8 @@ const socials: { label: string; href: string; icon: ReactNode }[] = [
 ]
 
 const legal = [
-  { label: "privacyLabel", title: "privacy", href: documentsHref },
+  { label: "documentsLabel", title: "documents", href: documentsHref },
+  { label: "privacyLabel", title: "privacy", href: "/privacy" },
   // Hidden until /termini-e-condizioni has a page and its text is approved
   // { label: "termsLabel", title: "terms", href: "/termini-e-condizioni" },
 ] as const
