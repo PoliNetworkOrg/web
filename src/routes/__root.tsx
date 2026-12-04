@@ -11,6 +11,7 @@ import { Footer } from "@/components/footer"
 import { Header } from "@/components/header/header"
 import { LanguageBanner } from "@/components/language/language-banner"
 import { NotFound } from "@/components/not-found"
+import { ScrollProgress } from "@/components/scroll-effects"
 import { ThemeProvider } from "@/components/theme-provider"
 import { TIME_ZONE, translate } from "@/i18n"
 import { LOCALES, localizePath, OG_LOCALES, splitLocalePath } from "@/i18n/config"
@@ -116,6 +117,7 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
             disableTransitionOnChange
           >
             <ForgottenManTrigger />
+            <ScrollProgress />
             {/* Outside the page wrapper: inside it, Chromium did not blur the content behind the fixed header's glass */}
             <Header />
             <div className="relative isolate flex min-h-screen w-full flex-col items-center justify-start overflow-clip">

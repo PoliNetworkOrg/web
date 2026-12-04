@@ -5,6 +5,7 @@ import { FillLine } from "@/components/fill-line"
 import { Image } from "@/components/image"
 import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
 import { Link } from "@/components/link"
+import { RevealGroup } from "@/components/reveal"
 import { PhotoShapes } from "@/components/shapes"
 import { cn } from "@/lib/utils"
 import { mailto, membershipSteps } from "./constants"
@@ -13,7 +14,11 @@ export function MembershipSection() {
   const t = useTranslations("unisciti.membership")
   const subject = t("emailSubject")
   return (
-    <section id="socio" className={cn(CONTAINER, "grid scroll-mt-36 items-start gap-12.5 xl:grid-cols-2 xl:gap-x-20")}>
+    <RevealGroup
+      as="section"
+      id="socio"
+      className={cn(CONTAINER, "grid scroll-mt-36 items-start gap-12.5 xl:grid-cols-2 xl:gap-x-20")}
+    >
       <div className="flex min-w-0 flex-col gap-7.5 max-xl:items-center max-xl:text-center xl:col-start-1">
         <h2 className={SECTION_TITLE}>
           <span className="md:hidden">{t("titleShort")}</span>
@@ -148,6 +153,6 @@ export function MembershipSection() {
           }}
         />
       </div>
-    </section>
+    </RevealGroup>
   )
 }
