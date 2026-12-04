@@ -4,7 +4,15 @@ import { Glass } from "@/components/glass"
 import { GradientIcon } from "@/components/gradient-icon"
 import { Image } from "@/components/image"
 import { ClosingCta } from "@/components/layout/closing-cta"
-import { CONTAINER, PAGE_HERO, PAGE_MAIN, SECTION_LEAD, SECTION_STACK, SECTION_TITLE } from "@/components/layout/page"
+import {
+  CONTAINER,
+  CONTENT_HERO,
+  CONTENT_MAIN,
+  CONTENT_SECTIONS,
+  SECTION_LEAD,
+  SECTION_STACK,
+  SECTION_TITLE,
+} from "@/components/layout/page"
 import { Link } from "@/components/link"
 import { getProjectResources, resourceDetails } from "@/components/projects/resources"
 import { Button } from "@/components/ui/button"
@@ -38,8 +46,8 @@ function ProjectPage() {
   const resources = getProjectResources(project)
 
   return (
-    <main className={PAGE_MAIN}>
-      <section className={`${CONTAINER} ${PAGE_HERO} flex flex-col gap-6`}>
+    <main className={CONTENT_MAIN}>
+      <section className={`${CONTAINER} ${CONTENT_HERO} flex flex-col gap-6`}>
         <Link
           href="/progetti"
           className="typo-body-medium flex w-fit items-center gap-2 rounded-sm text-blue-secondary underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-blue-secondary"
@@ -73,76 +81,78 @@ function ProjectPage() {
         </Glass>
       </section>
 
-      {resources.length > 0 && (
-        <section aria-labelledby="risorse-title" className={SECTION_STACK}>
-          <div className="flex flex-col gap-4 text-center md:text-start">
-            <h2 id="risorse-title" className={SECTION_TITLE}>
-              Come usarlo
-            </h2>
-            <p className={SECTION_LEAD}>
-              {resources.length > 1
-                ? "Scegli la versione più adatta a te."
-                : "Apri il progetto e segui le istruzioni per iniziare."}
-            </p>
-          </div>
-          <ul
-            className={cn(
-              "grid gap-6",
-              resources.length > 1 && "md:grid-cols-2",
-              resources.length > 2 && "xl:grid-cols-3"
-            )}
-          >
-            {resources.map((resource) => {
-              const details = resourceDetails[resource.kind]
-              const external = resource.href.startsWith("http")
-              return (
-                <li key={`${resource.kind}-${resource.href}`} className="min-w-0">
-                  <Card
-                    className={cn(
-                      "h-full w-full gap-6 border-white/50 p-6 md:p-8",
-                      resources.length === 1 && "md:flex-row md:items-center md:justify-between md:gap-8"
-                    )}
-                  >
-                    <div className="flex min-w-0 items-start gap-4">
-                      <GradientIcon icon={details.icon} className="size-10 shrink-0" />
-                      <div className="flex min-w-0 flex-col gap-2">
-                        <CardTitle className="typo-headline-small text-balance">{details.title}</CardTitle>
-                        <CardContent className="typo-body-large text-pretty">{details.description}</CardContent>
-                      </div>
-                    </div>
-                    <Button
-                      asChild
-                      size="lg"
-                      className={cn("mt-auto w-full shrink-0 sm:w-fit", resources.length === 1 && "md:mt-0")}
+      <div className={CONTENT_SECTIONS}>
+        {resources.length > 0 && (
+          <section aria-labelledby="risorse-title" className={SECTION_STACK}>
+            <div className="flex flex-col gap-4 text-center md:text-start">
+              <h2 id="risorse-title" className={SECTION_TITLE}>
+                Come usarlo
+              </h2>
+              <p className={SECTION_LEAD}>
+                {resources.length > 1
+                  ? "Scegli la versione più adatta a te."
+                  : "Apri il progetto e segui le istruzioni per iniziare."}
+              </p>
+            </div>
+            <ul
+              className={cn(
+                "grid gap-6",
+                resources.length > 1 && "md:grid-cols-2",
+                resources.length > 2 && "xl:grid-cols-3"
+              )}
+            >
+              {resources.map((resource) => {
+                const details = resourceDetails[resource.kind]
+                const external = resource.href.startsWith("http")
+                return (
+                  <li key={`${resource.kind}-${resource.href}`} className="min-w-0">
+                    <Card
+                      className={cn(
+                        "h-full w-full gap-6 border-white/50 p-6 md:p-8",
+                        resources.length === 1 && "md:flex-row md:items-center md:justify-between md:gap-8"
+                      )}
                     >
-                      <a
-                        href={resource.href}
-                        target={external ? "_blank" : undefined}
-                        rel={external ? "noopener noreferrer" : undefined}
+                      <div className="flex min-w-0 items-start gap-4">
+                        <GradientIcon icon={details.icon} className="size-10 shrink-0" />
+                        <div className="flex min-w-0 flex-col gap-2">
+                          <CardTitle className="typo-headline-small text-balance">{details.title}</CardTitle>
+                          <CardContent className="typo-body-large text-pretty">{details.description}</CardContent>
+                        </div>
+                      </div>
+                      <Button
+                        asChild
+                        size="lg"
+                        className={cn("mt-auto w-full shrink-0 sm:w-fit", resources.length === 1 && "md:mt-0")}
                       >
-                        {details.cta}
-                        <FiArrowUpRight aria-hidden />
-                      </a>
-                    </Button>
-                  </Card>
-                </li>
-              )
-            })}
-          </ul>
-        </section>
-      )}
+                        <a
+                          href={resource.href}
+                          target={external ? "_blank" : undefined}
+                          rel={external ? "noopener noreferrer" : undefined}
+                        >
+                          {details.cta}
+                          <FiArrowUpRight aria-hidden />
+                        </a>
+                      </Button>
+                    </Card>
+                  </li>
+                )
+              })}
+            </ul>
+          </section>
+        )}
 
-      <ClosingCta
-        title="Scopri gli altri progetti"
-        lead="Strumenti e app realizzati dagli studenti del Politecnico, per gli studenti del Politecnico."
-        action={
-          <Button asChild size="lg" className="w-full sm:w-fit">
-            <Link href="/progetti">
-              Tutti i progetti <FiArrowUpRight aria-hidden />
-            </Link>
-          </Button>
-        }
-      />
+        <ClosingCta
+          title="Scopri gli altri progetti"
+          lead="Strumenti e app realizzati dagli studenti del Politecnico, per gli studenti del Politecnico."
+          action={
+            <Button asChild size="lg" className="w-full sm:w-fit">
+              <Link href="/progetti">
+                Tutti i progetti <FiArrowUpRight aria-hidden />
+              </Link>
+            </Button>
+          }
+        />
+      </div>
     </main>
   )
 }
