@@ -33,12 +33,13 @@ export function Projects({ featured }: { featured: Project[] }) {
         </Button>
       </div>
 
+      {/* On the home the cards show no project logos */}
       {featured.length > 0 && (
         <div className="mx-auto flex w-full min-w-0 max-w-4xl flex-col gap-4 pt-8 xl:max-w-none xl:pt-0">
           <ul className="hidden w-full auto-rows-fr gap-6 md:grid md:grid-cols-2">
             {featured.map((project) => (
               <li key={project.id} className="min-w-0">
-                <ProjectCard project={project} />
+                <ProjectCard project={project} hideLogo />
               </li>
             ))}
           </ul>
@@ -46,7 +47,7 @@ export function Projects({ featured }: { featured: Project[] }) {
           <PeekCarousel
             items={featured}
             getKey={(project) => project.id}
-            render={(project) => <ProjectCard project={project} />}
+            render={(project) => <ProjectCard project={project} hideLogo />}
             className="md:hidden"
           />
         </div>
