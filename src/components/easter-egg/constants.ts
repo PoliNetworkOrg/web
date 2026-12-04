@@ -58,17 +58,16 @@ export type TranslateScript = (key: keyof Messages["easterEgg"]["script"]) => st
 
 export function dialogue(t: TranslateScript): DialogueStep[] {
   return [
-    t("someone"),
-    t("hello"),
-    t("backAndForth"),
-    t("usedTo"),
-    t("pageStopped"),
-    t("nowHere"),
-    t("haveEgg"),
+    t("phoneBuzz"),
+    t("lookingForClassroom"),
+    t("pinnedMessage"),
+    t("classMoved"),
+    t("postedTomorrow"),
+    t("silence"),
     {
       text: t("wantEgg"),
       choices: [
-        { label: t("yes"), reply: [t("good"), { text: t("receivedEgg"), event: "receive-egg" }] },
+        { label: t("yes"), reply: [t("ifItBuzzes"), { text: t("receivedEgg"), event: "receive-egg" }] },
         { label: t("no"), reply: [{ text: t("silence"), exit: "abrupt", typeDelay: 500 }] },
       ],
     },
@@ -78,7 +77,7 @@ export function dialogue(t: TranslateScript): DialogueStep[] {
 // Rispondendo "No" si resta, e alla prossima interazione lo richiede.
 export function epilogue(t: TranslateScript): DialogueStep[] {
   return [
-    t("nobody"),
+    t("quietBehindTree"),
     {
       text: t("goBack"),
       choices: [{ label: t("yes"), exit: "instant" }, { label: t("no") }],
