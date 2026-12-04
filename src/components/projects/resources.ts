@@ -32,8 +32,8 @@ export const resourceIcons: Record<ProjectResourceKind, IconType> = {
 export type ProjectWithResources = NonNullable<ApiOutput["web"]["projects"]["getProject"]>
 
 /**
- * A resource's label in `locale`: the English one falls back to the Italian one, like `localized`. Labels came after
- * 10.15.0, so until the package bump the backend already sends them but its types don't say so.
+ * A resource's label in `locale`: the English one falls back to the Italian one, like `localized`. Italian and English
+ * labels come after 10.16.0 (PoliNetworkOrg/backend#188): until that release, the types don't have them yet.
  */
 function resourceLabel(resource: object, locale: Locale) {
   const { labelIt, labelEn } = resource as { labelIt?: string | null; labelEn?: string | null }
