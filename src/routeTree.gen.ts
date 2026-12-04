@@ -14,6 +14,7 @@ import { Route as AssociazioniRouteImport } from './routes/associazioni'
 import { Route as ChiSiamoRouteImport } from './routes/chi-siamo'
 import { Route as CollaboraRouteImport } from './routes/collabora'
 import { Route as ContattiRouteImport } from './routes/contatti'
+import { Route as DocumentiRouteRouteImport } from './routes/documenti/route'
 import { Route as EggRouteImport } from './routes/egg'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as GruppiRouteRouteImport } from './routes/gruppi/route'
@@ -74,6 +75,11 @@ const CollaboraRoute = CollaboraRouteImport.update({
 const ContattiRoute = ContattiRouteImport.update({
   id: '/contatti',
   path: '/contatti',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocumentiRouteRoute = DocumentiRouteRouteImport.update({
+  id: '/documenti',
+  path: '/documenti',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EggRoute = EggRouteImport.update({
@@ -152,9 +158,9 @@ const UniscitiRoute = UniscitiRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocumentiIndexRoute = DocumentiIndexRouteImport.update({
-  id: '/documenti/',
-  path: '/documenti/',
-  getParentRoute: () => rootRouteImport,
+  id: '/',
+  path: '/',
+  getParentRoute: () => DocumentiRouteRoute,
 } as any)
 const GruppiIndexRoute = GruppiIndexRouteImport.update({
   id: '/',
@@ -207,14 +213,14 @@ const ProgettiIdRoute = ProgettiIdRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocumentiFileSlugRoute = DocumentiFileSlugRouteImport.update({
-  id: '/documenti/file/$slug',
-  path: '/documenti/file/$slug',
-  getParentRoute: () => rootRouteImport,
+  id: '/file/$slug',
+  path: '/file/$slug',
+  getParentRoute: () => DocumentiRouteRoute,
 } as any)
 const DocumentiViewSlugRoute = DocumentiViewSlugRouteImport.update({
-  id: '/documenti/view/$slug',
-  path: '/documenti/view/$slug',
-  getParentRoute: () => rootRouteImport,
+  id: '/view/$slug',
+  path: '/view/$slug',
+  getParentRoute: () => DocumentiRouteRoute,
 } as any)
 const GruppiDidatticaIndexRoute = GruppiDidatticaIndexRouteImport.update({
   id: '/',
@@ -264,6 +270,7 @@ const GuideCorsoSchoolLevelCourseRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/documenti': typeof DocumentiRouteRouteWithChildren
   '/gruppi': typeof GruppiRouteRouteWithChildren
   '/guide': typeof GuideRouteRouteWithChildren
   '/associazioni': typeof AssociazioniRoute
@@ -347,6 +354,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/documenti': typeof DocumentiRouteRouteWithChildren
   '/gruppi': typeof GruppiRouteRouteWithChildren
   '/guide': typeof GuideRouteRouteWithChildren
   '/associazioni': typeof AssociazioniRoute
@@ -392,6 +400,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/documenti'
     | '/gruppi'
     | '/guide'
     | '/associazioni'
@@ -474,6 +483,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/documenti'
     | '/gruppi'
     | '/guide'
     | '/associazioni'
@@ -518,6 +528,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DocumentiRouteRoute: typeof DocumentiRouteRouteWithChildren
   GruppiRouteRoute: typeof GruppiRouteRouteWithChildren
   GuideRouteRoute: typeof GuideRouteRouteWithChildren
   AssociazioniRoute: typeof AssociazioniRoute
@@ -539,11 +550,8 @@ export interface RootRouteChildren {
   UniscitiRoute: typeof UniscitiRoute
   MatricoleGuidaRoute: typeof MatricoleGuidaRoute
   ProgettiIdRoute: typeof ProgettiIdRoute
-  DocumentiIndexRoute: typeof DocumentiIndexRoute
   MatricoleIndexRoute: typeof MatricoleIndexRoute
   ProgettiIndexRoute: typeof ProgettiIndexRoute
-  DocumentiFileSlugRoute: typeof DocumentiFileSlugRoute
-  DocumentiViewSlugRoute: typeof DocumentiViewSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -581,6 +589,13 @@ declare module '@tanstack/react-router' {
       path: '/contatti'
       fullPath: '/contatti'
       preLoaderRoute: typeof ContattiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/documenti': {
+      id: '/documenti'
+      path: '/documenti'
+      fullPath: '/documenti'
+      preLoaderRoute: typeof DocumentiRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/egg': {
@@ -690,10 +705,10 @@ declare module '@tanstack/react-router' {
     }
     '/documenti/': {
       id: '/documenti/'
-      path: '/documenti'
+      path: '/'
       fullPath: '/documenti/'
       preLoaderRoute: typeof DocumentiIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof DocumentiRouteRoute
     }
     '/gruppi/': {
       id: '/gruppi/'
@@ -767,17 +782,17 @@ declare module '@tanstack/react-router' {
     }
     '/documenti/file/$slug': {
       id: '/documenti/file/$slug'
-      path: '/documenti/file/$slug'
+      path: '/file/$slug'
       fullPath: '/documenti/file/$slug'
       preLoaderRoute: typeof DocumentiFileSlugRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof DocumentiRouteRoute
     }
     '/documenti/view/$slug': {
       id: '/documenti/view/$slug'
-      path: '/documenti/view/$slug'
+      path: '/view/$slug'
       fullPath: '/documenti/view/$slug'
       preLoaderRoute: typeof DocumentiViewSlugRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof DocumentiRouteRoute
     }
     '/gruppi/didattica/': {
       id: '/gruppi/didattica/'
@@ -837,6 +852,22 @@ declare module '@tanstack/react-router' {
     }
   }
 }
+
+interface DocumentiRouteRouteChildren {
+  DocumentiIndexRoute: typeof DocumentiIndexRoute
+  DocumentiFileSlugRoute: typeof DocumentiFileSlugRoute
+  DocumentiViewSlugRoute: typeof DocumentiViewSlugRoute
+}
+
+const DocumentiRouteRouteChildren: DocumentiRouteRouteChildren = {
+  DocumentiIndexRoute: DocumentiIndexRoute,
+  DocumentiFileSlugRoute: DocumentiFileSlugRoute,
+  DocumentiViewSlugRoute: DocumentiViewSlugRoute,
+}
+
+const DocumentiRouteRouteWithChildren = DocumentiRouteRoute._addFileChildren(
+  DocumentiRouteRouteChildren,
+)
 
 interface GruppiDidatticaRouteRouteChildren {
   GruppiDidatticaIndexRoute: typeof GruppiDidatticaIndexRoute
@@ -907,6 +938,7 @@ const GuideRouteRouteWithChildren = GuideRouteRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DocumentiRouteRoute: DocumentiRouteRouteWithChildren,
   GruppiRouteRoute: GruppiRouteRouteWithChildren,
   GuideRouteRoute: GuideRouteRouteWithChildren,
   AssociazioniRoute: AssociazioniRoute,
@@ -928,11 +960,8 @@ const rootRouteChildren: RootRouteChildren = {
   UniscitiRoute: UniscitiRoute,
   MatricoleGuidaRoute: MatricoleGuidaRoute,
   ProgettiIdRoute: ProgettiIdRoute,
-  DocumentiIndexRoute: DocumentiIndexRoute,
   MatricoleIndexRoute: MatricoleIndexRoute,
   ProgettiIndexRoute: ProgettiIndexRoute,
-  DocumentiFileSlugRoute: DocumentiFileSlugRoute,
-  DocumentiViewSlugRoute: DocumentiViewSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

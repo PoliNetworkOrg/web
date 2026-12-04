@@ -20,8 +20,13 @@ const INITIAL_SEGMENTS = 2
  */
 const SHARED_SCENES = ["/gruppi", "/guide/corso"]
 
+/** Pages drawn as a dialog over another one: the page behind keeps its background, the dialog's blur covers it */
+const OVERLAYS = [{ prefix: "/documenti/view/", page: "/documenti" }]
+
 const sceneKey = (pathname: string) =>
-  SHARED_SCENES.find((root) => pathname === root || pathname.startsWith(`${root}/`)) ?? pathname
+  OVERLAYS.find(({ prefix }) => pathname.startsWith(prefix))?.page ??
+  SHARED_SCENES.find((root) => pathname === root || pathname.startsWith(`${root}/`)) ??
+  pathname
 
 /**
  * False until the first scene has mounted: the first page's background is shown as the server rendered it, the scene

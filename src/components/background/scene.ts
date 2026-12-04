@@ -196,17 +196,12 @@ const FIGMA_SCENES: Record<string, FigmaScene> = {
     desktop: withFooter(DESKTOP_FRAMES["/documenti"], DESKTOP_FOOTER),
     mobile: MOBILE_FRAMES["/documenti"],
   },
-  // drawn on desktop only: on phones it keeps the background of the catalog
-  "/documenti/view": {
-    desktop: DESKTOP_FRAMES["/documenti/view"],
-    mobile: withoutFooter(MOBILE_FRAMES["/documenti"]),
-  },
   // the route `useRoutePathname` gives the 404 page
   "/_not-found": { desktop: DESKTOP_FRAMES["not-found"], mobile: MOBILE_FRAMES["not-found"] },
 }
 
 /** Sections whose pages all have the background of their root */
-const FIGMA_SECTIONS = ["/gruppi", "/guide", "/documenti/view"]
+const FIGMA_SECTIONS = ["/gruppi", "/guide"]
 
 const round = (n: number) => Number(n.toFixed(5))
 
