@@ -10,13 +10,13 @@
   },
   "materials": {
     "title": "Materiali",
-    "description": "Il più grande archivio didattico creato dagli studenti per gli studenti del Politecnico di Milano. Cerca tra migliaia di appunti, dispense, temi d'esame e molto altro. Carica i tuoi file per far crescere la community e trova tutto ciò che ti serve, organizzato per corso di studi.",
-    "descriptionShort": "Il più grande archivio didattico degli studenti del Politecnico. Trova appunti, dispense ed esami, oppure carica i tuoi file per far crescere la community.",
+    "description": "Il più grande archivio didattico creato dagli studenti per gli studenti del Politecnico di Milano. Cerca tra migliaia di appunti, dispense, temi d'esame e molto altro, organizzati per corso di studi. Presto potrai anche caricare i tuoi file per far crescere la community.",
+    "descriptionShort": "Il più grande archivio didattico degli studenti del Politecnico. Trova appunti, dispense ed esami; presto potrai anche caricare i tuoi file.",
     "cta": "Scopri di più",
     "cards": {
       "upload": {
         "title": "Carica",
-        "description": "Hai appunti, dispense o temi d'esame che vuoi condividere? Caricali qui! Il tuo contributo è prezioso per aiutare migliaia di colleghi con materiale aggiornato!"
+        "description": "Presto potrai condividere appunti, dispense e temi d'esame direttamente da qui. Il tuo contributo aiuterà migliaia di colleghi ad avere materiale aggiornato."
       },
       "browse": {
         "title": "Visualizza",
