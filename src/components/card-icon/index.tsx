@@ -57,7 +57,7 @@ export function CardIcon(props: CardIconProps) {
 
         {isInlineAligned ? (
           <div className="relative z-10 flex flex-col gap-2">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <InlineCardMedia icon={icon} size={size} />
               <h3
                 className={cn(
@@ -68,6 +68,7 @@ export function CardIcon(props: CardIconProps) {
               >
                 {title}
               </h3>
+              {badge && <Badge>{badge}</Badge>}
             </div>
             {description && (
               <p className="typo-body-small sm:typo-body-large text-left text-text-primary">{description}</p>
