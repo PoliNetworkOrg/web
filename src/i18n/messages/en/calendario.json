@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "title": "Academic calendar 2026/2027",
+    "description": "Lessons, exam sessions, midterms, graduations and holidays of the 2026/2027 academic year at Politecnico di Milano."
+  },
+  "hero": {
+    "title": "Calendar",
+    "description": "2026/2027"
+  },
+  "download": {
+    "label": "Download the calendar",
+    "desktop": "Desktop version",
+    "mobile": "Mobile version"
+  },
+  "bands": {
+    "firstSemester": "1st semester",
+    "secondSemester": "2nd semester",
+    "exams": "Exam session",
+    "summerBreak": "Summer holidays"
+  },
+  "legend": {
+    "title": "Legend",
+    "lesson": "Lesson",
+    "exam": "Exams",
+    "midterm": "Midterms",
+    "activity": "Other activities",
+    "master": "Master’s graduations",
+    "bachelor": "Bachelor’s graduations",
+    "saturday": "Saturday",
+    "holiday": "Public holiday",
+    "vacation": "Holidays",
+    "oral": "Possible oral exams"
+  },
+  "labels": {
+    "firstSemester": "1st sem. starts",
+    "secondSemester": "2nd sem. starts",
+    "christmas": "Christmas",
+    "easter": "Easter",
+    "easterMonday": "Easter Mon.",
+    "jewish": "Jewish hol."
+  },
+  "sites": {
+    "milan": "Milan",
+    "territorial": "Regional"
+  },
+  "notes": {
+    "territorial": "Regional campuses (Cremona, Mantova, Piacenza, Lecco)",
+    "milan": "Milan campuses (Leonardo, Bovisa Candiani, Bovisa Durando)"
+  }
+}

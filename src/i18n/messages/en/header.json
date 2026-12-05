@@ -1,6 +1,7 @@
 {
   "menu": {
     "resources": "Resources",
+    "calendar": "Calendar",
     "projects": "Projects",
     "notes": "Notes",
     "guides": "Guides",

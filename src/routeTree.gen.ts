@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AssociazioniRouteImport } from './routes/associazioni'
+import { Route as CalendarioRouteImport } from './routes/calendario'
 import { Route as ChiSiamoRouteImport } from './routes/chi-siamo'
 import { Route as CollaboraRouteImport } from './routes/collabora'
 import { Route as ContattiRouteImport } from './routes/contatti'
@@ -62,6 +63,11 @@ const IndexRoute = IndexRouteImport.update({
 const AssociazioniRoute = AssociazioniRouteImport.update({
   id: '/associazioni',
   path: '/associazioni',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CalendarioRoute = CalendarioRouteImport.update({
+  id: '/calendario',
+  path: '/calendario',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ChiSiamoRoute = ChiSiamoRouteImport.update({
@@ -286,6 +292,7 @@ export interface FileRoutesByFullPath {
   '/gruppi': typeof GruppiRouteRouteWithChildren
   '/guide': typeof GuideRouteRouteWithChildren
   '/associazioni': typeof AssociazioniRoute
+  '/calendario': typeof CalendarioRoute
   '/chi-siamo': typeof ChiSiamoRoute
   '/collabora': typeof CollaboraRoute
   '/contatti': typeof ContattiRoute
@@ -329,6 +336,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/associazioni': typeof AssociazioniRoute
+  '/calendario': typeof CalendarioRoute
   '/chi-siamo': typeof ChiSiamoRoute
   '/collabora': typeof CollaboraRoute
   '/contatti': typeof ContattiRoute
@@ -374,6 +382,7 @@ export interface FileRoutesById {
   '/gruppi': typeof GruppiRouteRouteWithChildren
   '/guide': typeof GuideRouteRouteWithChildren
   '/associazioni': typeof AssociazioniRoute
+  '/calendario': typeof CalendarioRoute
   '/chi-siamo': typeof ChiSiamoRoute
   '/collabora': typeof CollaboraRoute
   '/contatti': typeof ContattiRoute
@@ -422,6 +431,7 @@ export interface FileRouteTypes {
     | '/gruppi'
     | '/guide'
     | '/associazioni'
+    | '/calendario'
     | '/chi-siamo'
     | '/collabora'
     | '/contatti'
@@ -465,6 +475,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/associazioni'
+    | '/calendario'
     | '/chi-siamo'
     | '/collabora'
     | '/contatti'
@@ -509,6 +520,7 @@ export interface FileRouteTypes {
     | '/gruppi'
     | '/guide'
     | '/associazioni'
+    | '/calendario'
     | '/chi-siamo'
     | '/collabora'
     | '/contatti'
@@ -556,6 +568,7 @@ export interface RootRouteChildren {
   GruppiRouteRoute: typeof GruppiRouteRouteWithChildren
   GuideRouteRoute: typeof GuideRouteRouteWithChildren
   AssociazioniRoute: typeof AssociazioniRoute
+  CalendarioRoute: typeof CalendarioRoute
   ChiSiamoRoute: typeof ChiSiamoRoute
   CollaboraRoute: typeof CollaboraRoute
   ContattiRoute: typeof ContattiRoute
@@ -594,6 +607,13 @@ declare module '@tanstack/react-router' {
       path: '/associazioni'
       fullPath: '/associazioni'
       preLoaderRoute: typeof AssociazioniRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calendario': {
+      id: '/calendario'
+      path: '/calendario'
+      fullPath: '/calendario'
+      preLoaderRoute: typeof CalendarioRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/chi-siamo': {
@@ -982,6 +1002,7 @@ const rootRouteChildren: RootRouteChildren = {
   GruppiRouteRoute: GruppiRouteRouteWithChildren,
   GuideRouteRoute: GuideRouteRouteWithChildren,
   AssociazioniRoute: AssociazioniRoute,
+  CalendarioRoute: CalendarioRoute,
   ChiSiamoRoute: ChiSiamoRoute,
   CollaboraRoute: CollaboraRoute,
   ContattiRoute: ContattiRoute,

@@ -1,6 +1,7 @@
 // One file per namespace: a page, or a part of the site every page shares. Keep the keys of it/ and en/ identical.
 
 import associazioni from "./en/associazioni.json" with { type: "json" }
+import calendario from "./en/calendario.json" with { type: "json" }
 import chiSiamo from "./en/chiSiamo.json" with { type: "json" }
 import collabora from "./en/collabora.json" with { type: "json" }
 import common from "./en/common.json" with { type: "json" }
@@ -53,6 +54,7 @@ const messages: Messages = {
   materiali,
   associazioni,
   rappresentanti,
+  calendario,
   faq,
   progetti,
   documenti,
