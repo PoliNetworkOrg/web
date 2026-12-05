@@ -2,7 +2,6 @@ import { useTranslations } from "use-intl"
 import { CopyTaxCode } from "@/components/chi-siamo/copy-tax-code"
 import { Glass } from "@/components/glass"
 import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
-import { RevealGroup } from "@/components/reveal"
 import { Shape } from "@/components/shapes"
 
 const TAX_CODE = "97927490157"
@@ -17,10 +16,10 @@ const steps = ["find", "sign", "taxCode"] as const
 export function SupportSection() {
   return (
     // `id`: the footer's 5x1000 card links here
-    <RevealGroup as="section" id="sostienici" className={`${CONTAINER} scroll-mt-40`}>
+    <section id="sostienici" className={`${CONTAINER} scroll-mt-40`}>
       <PhoneSupport />
       <DesktopSupport />
-    </RevealGroup>
+    </section>
   )
 }
 

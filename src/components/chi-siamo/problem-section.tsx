@@ -14,7 +14,6 @@ import {
 import { useTranslations } from "use-intl"
 import { GradientIcon } from "@/components/gradient-icon"
 import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
-import { RevealGroup } from "@/components/reveal"
 import { cn } from "@/lib/utils"
 import { useInView, useReducedMotion } from "@/utils/motion"
 
@@ -175,7 +174,7 @@ export function ProblemSection() {
   }, [inView, reduceMotion, layout])
 
   return (
-    <RevealGroup as="section" className={`${CONTAINER} flex flex-col items-center gap-10 md:gap-14`}>
+    <section className={`${CONTAINER} flex flex-col items-center gap-10 md:gap-14`}>
       <div className="flex flex-col items-center gap-4 text-center">
         <h2 className={SECTION_TITLE}>{t("title")}</h2>
         <p className={cn(SECTION_LEAD, "max-w-180 text-balance")}>{t("lead")}</p>
@@ -230,6 +229,6 @@ export function ProblemSection() {
           </AnimatePresence>
         </div>
       </MotionConfig>
-    </RevealGroup>
+    </section>
   )
 }

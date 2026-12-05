@@ -1,5 +1,4 @@
 import { useTranslations } from "use-intl"
-import { RevealGroup } from "@/components/reveal"
 import type { Messages } from "@/i18n/messages"
 import { Highlight } from "../collabora/section"
 import { ContactCard } from "../contact-card"
@@ -24,7 +23,7 @@ export function EmailSection() {
     email,
   }))
   return (
-    <RevealGroup as="section" className={`${CONTAINER} flex flex-col gap-6 max-lg:items-center max-lg:text-center`}>
+    <section className={`${CONTAINER} flex flex-col gap-6 max-lg:items-center max-lg:text-center`}>
       <h2 className={SECTION_TITLE}>{t("title")}</h2>
       <p className={SECTION_LEAD}>
         {t.rich("description", {
@@ -53,6 +52,6 @@ export function EmailSection() {
         render={(card) => <ContactCard {...card} />}
         className="mt-4 md:hidden"
       />
-    </RevealGroup>
+    </section>
   )
 }

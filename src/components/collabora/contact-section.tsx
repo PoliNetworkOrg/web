@@ -5,7 +5,6 @@ import mailIcon from "@/assets/icons/collabora/mail.svg?img"
 import promptSuggestionIcon from "@/assets/icons/collabora/prompt-suggestion.svg?img"
 import { FillLine } from "@/components/fill-line"
 import { CONTAINER, SECTION_TITLE } from "@/components/layout/page"
-import { RevealGroup } from "@/components/reveal"
 import { cn } from "@/lib/utils"
 import { InfoCard, type InfoCardData } from "./info-card"
 
@@ -51,7 +50,7 @@ export function ContactSection() {
     mobileDescription: t(`steps.${key}.mobile`),
   }))
   return (
-    <RevealGroup as="section" className={CONTAINER}>
+    <section className={CONTAINER}>
       <h2 className={cn(SECTION_TITLE, "mb-7.5 max-lg:text-center md:mb-9.25")}>{t("title")}</h2>
 
       {/* A row of equal steps from lg (tighter padding until 3xl); stacked below, at Figma's card width */}
@@ -76,6 +75,6 @@ export function ContactSection() {
           </Fragment>
         ))}
       </div>
-    </RevealGroup>
+    </section>
   )
 }

@@ -1,7 +1,6 @@
 import { useState } from "react"
 import { FiSearch } from "react-icons/fi"
 import { useLocale, useTranslations } from "use-intl"
-import { RevealGroup } from "@/components/reveal"
 import { localized } from "@/i18n/localized"
 import { Highlight } from "../collabora/section"
 import { SECTION_STACK, SECTION_TITLE } from "../layout/page"
@@ -32,7 +31,7 @@ export function Collection({ projects, searchable }: { projects: Project[]; sear
     : projects
 
   return (
-    <RevealGroup as="section" aria-labelledby="raccolta-title" className={SECTION_STACK}>
+    <section aria-labelledby="raccolta-title" className={SECTION_STACK}>
       <div className="flex flex-col items-center gap-8 text-center">
         <h2 id="raccolta-title" className={SECTION_TITLE}>
           {t("title")}
@@ -67,6 +66,6 @@ export function Collection({ projects, searchable }: { projects: Project[]; sear
           </ProjectsEmpty>
         }
       />
-    </RevealGroup>
+    </section>
   )
 }

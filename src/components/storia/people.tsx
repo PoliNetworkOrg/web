@@ -6,7 +6,6 @@ import { CourseAdmins } from "@/components/people/course-admins"
 import { Roster } from "@/components/people/roster"
 import { TenureList } from "@/components/people/tenure-list"
 import { TermList } from "@/components/people/term-list"
-import { RevealGroup } from "@/components/reveal"
 import { type Area, arbiters, areas, courseAdmins, founders, guarantors, usePeopleText } from "@/lib/people"
 
 /** Today's teams first, then the areas that ended; within each the people in office are the last row */
@@ -54,8 +53,7 @@ export function HistoricalPeople() {
   const t = useTranslations("storia.people")
   const text = usePeopleText()
   return (
-    <RevealGroup
-      as="section"
+    <section
       id="incarichi"
       aria-labelledby="incarichi-title"
       className={`${CONTAINER} flex scroll-mt-36 flex-col gap-8 md:gap-10`}
@@ -101,6 +99,6 @@ export function HistoricalPeople() {
           },
         ]}
       />
-    </RevealGroup>
+    </section>
   )
 }

@@ -4,7 +4,6 @@ import { InfoCard } from "@/components/collabora/info-card"
 import { highlight } from "@/components/collabora/section"
 import { FillLine } from "@/components/fill-line"
 import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
-import { RevealGroup } from "@/components/reveal"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { JoinCards } from "./cards"
@@ -23,7 +22,7 @@ export function AdminSection() {
     description: t(`steps.${key}.description`),
   }))
   return (
-    <RevealGroup as="section" id="admin" className={cn(CONTAINER, "flex scroll-mt-36 flex-col gap-20 xl:gap-25")}>
+    <section id="admin" className={cn(CONTAINER, "flex scroll-mt-36 flex-col gap-20 xl:gap-25")}>
       <div className="grid min-w-0 items-start gap-12.5 xl:grid-cols-2 xl:gap-20">
         <div className="flex min-w-0 flex-col gap-7.5 max-xl:items-center max-xl:text-center">
           <h2 className={SECTION_TITLE}>{t("title")}</h2>
@@ -70,6 +69,6 @@ export function AdminSection() {
           </Button>
         </div>
       </div>
-    </RevealGroup>
+    </section>
   )
 }

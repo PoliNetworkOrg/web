@@ -6,7 +6,6 @@ import { Link } from "@/components/link"
 import { PeekCarousel } from "@/components/peek-carousel"
 import { ProjectCard } from "@/components/projects/project-card"
 import type { Project } from "@/components/projects/resources"
-import { RevealGroup } from "@/components/reveal"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { Devices } from "./devices"
@@ -53,7 +52,7 @@ export function HistoryProjects({ projects }: { projects: (Project | null)[] }) 
   const key = (item: Featured) => ("project" in item ? String(item.project.id) : item.key)
 
   return (
-    <RevealGroup as="section" className={`${CONTAINER} flex flex-col gap-12 md:gap-16`}>
+    <section className={`${CONTAINER} flex flex-col gap-12 md:gap-16`}>
       <div className="grid items-center gap-12 xl:grid-cols-2 xl:gap-16">
         <div className="flex min-w-0 flex-col items-start gap-6 max-xl:items-center max-xl:text-center">
           <h2 className={SECTION_TITLE}>{t("title")}</h2>
@@ -83,6 +82,6 @@ export function HistoryProjects({ projects }: { projects: (Project | null)[] }) 
         render={(item) => <FeaturedCard item={item} />}
         className="md:hidden"
       />
-    </RevealGroup>
+    </section>
   )
 }

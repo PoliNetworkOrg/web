@@ -5,7 +5,6 @@ import { useTranslations } from "use-intl"
 import { GradientIcon } from "@/components/gradient-icon"
 import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
 import { PeekCarousel } from "@/components/peek-carousel"
-import { RevealGroup } from "@/components/reveal"
 import { Card } from "@/components/ui/card"
 import { useReducedMotion } from "@/utils/motion"
 
@@ -85,7 +84,7 @@ function StatCard({ stat }: { stat: (typeof stats)[number] }) {
 export function NumbersSection() {
   const t = useTranslations("chiSiamo.numbers")
   return (
-    <RevealGroup as="section" className={`${CONTAINER} flex flex-col gap-10 md:gap-14`}>
+    <section className={`${CONTAINER} flex flex-col gap-10 md:gap-14`}>
       <div className="flex flex-col items-center gap-4 text-center">
         <h2 className={SECTION_TITLE}>{t("title")}</h2>
         <p className={`${SECTION_LEAD} max-w-180 text-balance`}>
@@ -106,6 +105,6 @@ export function NumbersSection() {
         render={(stat) => <StatCard stat={stat} />}
         className="md:hidden"
       />
-    </RevealGroup>
+    </section>
   )
 }

@@ -2,7 +2,6 @@ import { FiArrowUpRight } from "react-icons/fi"
 import { useTranslations } from "use-intl"
 import { CONTAINER, SECTION_TITLE } from "@/components/layout/page"
 import { Link } from "@/components/link"
-import { RevealGroup } from "@/components/reveal"
 import { Button } from "@/components/ui/button"
 
 const blocks = [
@@ -13,7 +12,7 @@ const blocks = [
 export function HistorySection() {
   const t = useTranslations("chiSiamo.history")
   return (
-    <RevealGroup as="section" className={`${CONTAINER} grid gap-16 md:grid-cols-2 md:gap-10 lg:gap-16`}>
+    <section className={`${CONTAINER} grid gap-16 md:grid-cols-2 md:gap-10 lg:gap-16`}>
       {blocks.map((block) => (
         <div key={block.key} className="flex flex-col items-center gap-5 text-center">
           <h2 className={SECTION_TITLE}>{t(`${block.key}.title`)}</h2>
@@ -26,6 +25,6 @@ export function HistorySection() {
           </Button>
         </div>
       ))}
-    </RevealGroup>
+    </section>
   )
 }

@@ -77,7 +77,6 @@ async function mount(file, name, props = {}) {
       if (id === "react-icons/fi") return { FiCheck: "check", FiCopy: "copy" }
       if (id === "@/components/card-icon") return { CardIcon: "card" }
       if (id === "@/components/peek-carousel") return { PeekCarousel: "peek" }
-      if (id === "@/components/reveal") return { RevealGroup: "section" }
       if (id === "@/components/layout/page") return { CONTAINER: "", SECTION_TITLE: "" }
       if (id === "../card-group") return { CardGroup: "group" }
       if (id === "./cards") return { FEATURED_CARD: {}, freshmanCardProps: (card) => ({ title: card.title }) }

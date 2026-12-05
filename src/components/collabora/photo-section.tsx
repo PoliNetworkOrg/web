@@ -1,7 +1,6 @@
 import type { ReactNode } from "react"
 import { Image, type StaticImage } from "@/components/image"
 import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
-import { RevealGroup } from "@/components/reveal"
 import { cn } from "@/lib/utils"
 
 type PhotoSectionProps = {
@@ -33,7 +32,7 @@ export function PhotoSection({
   photoFirst = false,
 }: PhotoSectionProps) {
   return (
-    <RevealGroup as="section" className={CONTAINER}>
+    <section className={CONTAINER}>
       <div
         className={cn(
           "flex flex-col items-start gap-8 md:gap-12 lg:grid lg:items-center lg:gap-x-12 xl:gap-x-27",
@@ -62,6 +61,6 @@ export function PhotoSection({
           {decorations}
         </div>
       </div>
-    </RevealGroup>
+    </section>
   )
 }

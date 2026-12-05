@@ -7,7 +7,6 @@ import schoolIcon from "@/assets/icons/collabora/school.svg?img"
 import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
 import { Link } from "@/components/link"
 import { PeekCarousel } from "@/components/peek-carousel"
-import { RevealGroup } from "@/components/reveal"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { InfoCard, type InfoCardData } from "./info-card"
@@ -34,7 +33,7 @@ export function AboutSection() {
     iconClassName: ICON,
   }))
   return (
-    <RevealGroup as="section" className={CONTAINER}>
+    <section className={CONTAINER}>
       {/* Copy and figures side by side from xl, as in Figma; below, the figures run as one row (two on tablets) */}
       <div className="flex flex-col gap-8.75 md:gap-12 xl:flex-row xl:items-start xl:justify-between">
         <div className="flex w-full flex-col items-start gap-6 max-xl:mx-auto max-xl:items-center max-xl:text-center md:max-w-179.75 md:gap-2.5">
@@ -69,6 +68,6 @@ export function AboutSection() {
           className="md:hidden"
         />
       </div>
-    </RevealGroup>
+    </section>
   )
 }

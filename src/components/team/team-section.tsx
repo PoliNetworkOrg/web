@@ -4,7 +4,6 @@ import { Glass } from "@/components/glass"
 import { GradientIcon } from "@/components/gradient-icon"
 import { Image } from "@/components/image"
 import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
-import { RevealGroup } from "@/components/reveal"
 import { Button } from "@/components/ui/button"
 import { teamLeads, usePeopleText } from "@/lib/people"
 import { cn } from "@/lib/utils"
@@ -81,8 +80,7 @@ export function TeamSection({ team, reverse = false }: { team: Team; reverse?: b
   const description = <p className={cn(SECTION_LEAD, "max-w-145")}>{t(`${team.key}.description`)}</p>
 
   return (
-    <RevealGroup
-      as="section"
+    <section
       id={team.id}
       aria-labelledby={`${team.id}-title`}
       className={cn(
@@ -102,6 +100,6 @@ export function TeamSection({ team, reverse = false }: { team: Team; reverse?: b
         </div>
       </div>
       <RoleList team={team} />
-    </RevealGroup>
+    </section>
   )
 }

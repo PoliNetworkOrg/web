@@ -3,7 +3,6 @@ import { useTranslations } from "use-intl"
 import { CardIcon } from "@/components/card-icon"
 import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
 import { PeekCarousel } from "@/components/peek-carousel"
-import { RevealGroup } from "@/components/reveal"
 
 const cards = [
   { key: "community", icon: FiUsers },
@@ -21,7 +20,7 @@ export function AnswerSection() {
     icon: card.icon,
   })
   return (
-    <RevealGroup as="section" className={`${CONTAINER} flex flex-col gap-10 md:gap-14`}>
+    <section className={`${CONTAINER} flex flex-col gap-10 md:gap-14`}>
       <div className="flex flex-col items-center gap-4 text-center">
         <h2 className={SECTION_TITLE}>{t("title")}</h2>
         <p className={`${SECTION_LEAD} max-w-200 text-balance`}>{t("lead")}</p>
@@ -39,6 +38,6 @@ export function AnswerSection() {
         render={(card) => <CardIcon {...text(card)} size="compact" align="start" className={CARD_CLASS} />}
         className="md:hidden"
       />
-    </RevealGroup>
+    </section>
   )
 }

@@ -2,7 +2,6 @@ import { FiBook, FiClipboard, FiFileText, FiGift, FiUser, FiUserCheck } from "re
 import { useTranslations } from "use-intl"
 import { FillLine } from "@/components/fill-line"
 import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
-import { RevealGroup } from "@/components/reveal"
 import { cn } from "@/lib/utils"
 
 const steps = [
@@ -24,7 +23,7 @@ const LAST = steps.length - 1
 export function PathSection() {
   const t = useTranslations("chiSiamo.path")
   return (
-    <RevealGroup as="section" className={`${CONTAINER} flex flex-col gap-10 md:gap-14`}>
+    <section className={`${CONTAINER} flex flex-col gap-10 md:gap-14`}>
       <div className="flex flex-col items-center gap-4 text-center">
         <h2 className={SECTION_TITLE}>{t("title")}</h2>
         <p className={`${SECTION_LEAD} max-w-215 text-balance`}>
@@ -72,6 +71,6 @@ export function PathSection() {
           </li>
         ))}
       </ol>
-    </RevealGroup>
+    </section>
   )
 }
