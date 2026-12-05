@@ -6,6 +6,7 @@ import { highlight } from "@/components/collabora/section"
 import { Glass } from "@/components/glass"
 import { GradientIcon } from "@/components/gradient-icon"
 import { CONTAINER } from "@/components/layout/page"
+import { RevealGroup } from "@/components/reveal"
 import { cn } from "@/lib/utils"
 import { teamLeads } from "./constants"
 
@@ -146,7 +147,7 @@ export function OrganizationChart() {
   const format = useFormatter()
   const teamNames = format.list(teamLeads.map((lead) => t(`teamNames.${lead.key}`)))
   return (
-    <section aria-label={t("label")} className={cn(CONTAINER, "flex flex-col gap-10")}>
+    <RevealGroup as="section" aria-label={t("label")} className={cn(CONTAINER, "flex flex-col gap-10")}>
       <div className="mx-auto flex w-full max-w-280 flex-col items-center gap-10">
         <div role="img" aria-label={t("description", { teams: teamNames })} className="w-full">
           <DesktopChart />
@@ -169,6 +170,6 @@ export function OrganizationChart() {
           </div>
         </Glass>
       </div>
-    </section>
+    </RevealGroup>
   )
 }

@@ -5,12 +5,13 @@ import { Highlight } from "@/components/collabora/section"
 import { Image } from "@/components/image"
 import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
 import { Link } from "@/components/link"
+import { RevealGroup } from "@/components/reveal"
 import { Button } from "@/components/ui/button"
 
 export function GroupsSection() {
   const t = useTranslations("contatti.groups")
   return (
-    <section className={`${CONTAINER} grid items-center gap-10 xl:grid-cols-2 xl:gap-16`}>
+    <RevealGroup as="section" className={`${CONTAINER} grid items-center gap-10 xl:grid-cols-2 xl:gap-16`}>
       <div className="flex flex-col items-center gap-6 text-center xl:items-start xl:text-start">
         <h2 className={SECTION_TITLE}>{t.rich("title", { br: () => <br /> })}</h2>
 
@@ -35,6 +36,6 @@ export function GroupsSection() {
         // The source is only 512px wide: capped at 672px so it never stretches past ~1.3x
         className="mx-auto h-auto w-full max-w-2xl rounded-rectangles xl:max-w-none"
       />
-    </section>
+    </RevealGroup>
   )
 }

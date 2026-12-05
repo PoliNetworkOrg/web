@@ -2,6 +2,7 @@ import { useTranslations } from "use-intl"
 import { Glass } from "@/components/glass"
 import { CONTAINER, SECTION_TITLE } from "@/components/layout/page"
 import { Roster } from "@/components/people/roster"
+import { RevealGroup } from "@/components/reveal"
 import { BoardMemberCard } from "@/components/structure/board-member-card"
 import TabsNavigation from "@/components/tabs"
 import { Tabs } from "@/components/tabs/tabs"
@@ -17,7 +18,7 @@ export function Boards() {
   const t = useTranslations("storia.boards")
   const text = usePeopleText()
   return (
-    <section id="direttivi" className={`${CONTAINER} flex scroll-mt-36 flex-col gap-8 md:gap-10`}>
+    <RevealGroup as="section" id="direttivi" className={`${CONTAINER} flex scroll-mt-36 flex-col gap-8 md:gap-10`}>
       <h2 className={`${SECTION_TITLE} max-lg:text-center`}>{t("title")}</h2>
       <Tabs defaultValue={CURRENT} className="gap-12">
         <TabsNavigation
@@ -75,6 +76,6 @@ export function Boards() {
           )
         })}
       </Tabs>
-    </section>
+    </RevealGroup>
   )
 }

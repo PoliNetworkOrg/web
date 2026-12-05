@@ -2,6 +2,7 @@ import { useLocale, useTranslations } from "use-intl"
 import { CardIcon } from "@/components/card-icon"
 import { CONTAINER, SECTION_TITLE } from "@/components/layout/page"
 import { PeekCarousel } from "@/components/peek-carousel"
+import { RevealGroup } from "@/components/reveal"
 import { cn } from "@/lib/utils"
 import type { FreshmanContent } from "@/queries/types"
 import { CardGroup } from "../card-group"
@@ -15,7 +16,7 @@ export function MatricoleGuides({ content }: { content: FreshmanContent }) {
   const materials = content.resources.filter((card) => card.group === "materials")
   const tools = content.resources.filter((card) => card.group === "tools")
   return (
-    <section className={cn(CONTAINER, "flex flex-col gap-8 sm:gap-12")}>
+    <RevealGroup as="section" className={cn(CONTAINER, "flex flex-col gap-8 sm:gap-12")}>
       <h2 className={cn(SECTION_TITLE, "max-lg:text-center")}>{t("title")}</h2>
 
       <div className="flex flex-col gap-16 sm:gap-6">
@@ -93,6 +94,6 @@ export function MatricoleGuides({ content }: { content: FreshmanContent }) {
           </CardGroup>
         </div>
       </div>
-    </section>
+    </RevealGroup>
   )
 }

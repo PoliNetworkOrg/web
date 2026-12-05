@@ -4,6 +4,7 @@ import { FillLine } from "@/components/fill-line"
 import { Glass } from "@/components/glass"
 import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
 import { Link } from "@/components/link"
+import { RevealGroup } from "@/components/reveal"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
@@ -15,7 +16,8 @@ const years = ["2016", "2022", null] as const
 export function Continuation() {
   const t = useTranslations("storia")
   return (
-    <section
+    <RevealGroup
+      as="section"
       className={`${CONTAINER} grid items-center gap-12 xl:grid-cols-2 xl:gap-16`}
       aria-labelledby="continua-title"
     >
@@ -60,6 +62,6 @@ export function Continuation() {
           </Link>
         </Button>
       </div>
-    </section>
+    </RevealGroup>
   )
 }
