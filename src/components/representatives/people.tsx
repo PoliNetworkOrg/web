@@ -52,10 +52,25 @@ export function Marker({ name }: { name: string }) {
     )
   return (
     <span className="flex size-4 shrink-0">
-      {/* Turning slowly on itself, as long as the reader hasn't asked for less motion */}
-      <Image src={logo} alt="" width={16} height={16} className="motion-safe:animate-[spin_6s_linear_infinite]" />
+      <Image src={logo} alt="" width={16} height={16} />
       <span className="sr-only">{t("admin")}</span>
     </span>
+  )
+}
+
+/** What the logo before a name means, read once at the top of the page: a light blue pill, in blue */
+export function AdminLegend({ className }: { className?: string }) {
+  const t = useTranslations("rappresentanti")
+  return (
+    <p
+      className={cn(
+        "typo-label-large flex w-fit items-center gap-2.5 rounded-full border border-blue-primary/30 bg-white/60 px-4 py-2 text-blue-secondary backdrop-blur-sm dark:border-sky-300/30 dark:bg-white/5 dark:text-sky-300",
+        className
+      )}
+    >
+      <Image src={logo} alt="" width={20} height={20} className="size-5 shrink-0" />
+      {t("admin")}
+    </p>
   )
 }
 

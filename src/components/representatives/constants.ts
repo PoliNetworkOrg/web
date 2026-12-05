@@ -32,6 +32,7 @@ export const POLINETWORK_ADMINS: ReadonlySet<string> = new Set([
   "Giuseppe Edoardo Bucci",
   "Elisa Califano",
   "Daniel Jordan Calvi",
+  "Silvia Capezzuto",
   "Vincenzo Di Capua",
   "Marco Carabelli",
   "Silvia Caravaggi",
@@ -45,6 +46,7 @@ export const POLINETWORK_ADMINS: ReadonlySet<string> = new Set([
   "Blerta Kacorri",
   "Giovanna London",
   "Francesco Lucini",
+  "Giulia Marchi",
   "Giovanni Miccio",
   "Beatrice Mozzi",
   "Matteo Oltrecolli",
@@ -55,6 +57,7 @@ export const POLINETWORK_ADMINS: ReadonlySet<string> = new Set([
   "Giorgia Rapuano",
   "Federica Rosaci",
   "Andrea Rovera",
+  "Leonardo Sacchi",
   "Ilaria Sanna",
   "Chiara Santovito",
   "Bianca Sellaroli",
@@ -722,7 +725,10 @@ export type Member = { name: string; list: keyof typeof LISTS }
 
 type BodyKey = keyof Messages["rappresentanti"]["bodies"]["names"]
 
-/** The university-wide bodies, elected by list; their names are under `bodies.names` */
+/**
+ * The university-wide bodies, elected by list, with the seats taken over since the decree as the representatives' own
+ * census lists them; their names are under `bodies.names`
+ */
 export const bodies: { key: BodyKey; members: Member[] }[] = [
   {
     key: "senate",
@@ -745,7 +751,7 @@ export const bodies: { key: BodyKey; members: Member[] }[] = [
     members: [
       { name: "Alice Nava", list: "a" },
       { name: "Luca Lombardi", list: "b" },
-      { name: "Paolo Rainoldi", list: "b" },
+      { name: "Beatrice Mozzi", list: "b" },
       { name: "Erica Ausilio", list: "c" },
       { name: "David Gryka", list: "d" },
     ],
@@ -765,16 +771,16 @@ export const bodies: { key: BodyKey; members: Member[] }[] = [
     members: [
       { name: "Alice Fogagnolo", list: "a" },
       { name: "Maria Tocci", list: "a" },
-      { name: "Maria Cristina Zambon", list: "b" },
+      { name: "Matteo Cisilino", list: "b" },
       { name: "Tommaso Bonucci", list: "c" },
-      { name: "Giovanni Montefoschi", list: "d" },
+      { name: "Francesco Brambilla", list: "c" },
     ],
   },
   {
     key: "jointIngindinf",
     members: [
       { name: "Lucia Conti", list: "a" },
-      { name: "Elia Falzoni", list: "b" },
+      { name: "Gabriele Repetto", list: "b" },
       { name: "Anna Soletti", list: "b" },
       { name: "Francesca Speriani", list: "c" },
       { name: "Giuseppe Cirimele", list: "d" },
