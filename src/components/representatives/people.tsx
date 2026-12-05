@@ -58,6 +58,17 @@ export function Marker({ name }: { name: string }) {
   )
 }
 
+/** What the logo before a name means, read once at the top of the page */
+export function AdminLegend({ className }: { className?: string }) {
+  const t = useTranslations("rappresentanti")
+  return (
+    <p className={cn("typo-label-medium flex items-center gap-2.5 text-text-secondary", className)}>
+      <Image src={logo} alt="" width={16} height={16} className="size-4 shrink-0" />
+      {t("admin")}
+    </p>
+  )
+}
+
 /**
  * A body's or a council's people in as many columns as fit, PoliNetwork's admins first. Each item puts the `Marker`
  * on its name's line itself, centred on it.

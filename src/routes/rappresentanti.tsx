@@ -12,6 +12,7 @@ import {
 import { Bodies } from "@/components/representatives/bodies"
 import { DECREE_URL } from "@/components/representatives/constants"
 import { Councils } from "@/components/representatives/councils"
+import { AdminLegend } from "@/components/representatives/people"
 import { Hero } from "@/components/ui/hero"
 import { translate } from "@/i18n"
 import { pageMeta, STATIC_PAGE_HEADERS } from "@/lib/seo"
@@ -41,6 +42,8 @@ function RepresentativesPage() {
       <div className={CONTENT_SECTIONS}>
         <section aria-labelledby="organi" className={SECTION_STACK}>
           <div className="flex flex-col gap-6">
+            {/* The legend of the logo marking our admins, above the first names that carry it */}
+            <AdminLegend className="max-sm:justify-center" />
             <h2 id="organi" className={sectionTitle}>
               {t("bodies.title")}
             </h2>
