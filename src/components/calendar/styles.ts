@@ -12,11 +12,12 @@ export const FILL_CLASSES: Record<Fill, string> = {
   holiday: "bg-rose-300/70 text-text-primary dark:bg-rose-400/35",
   master: "bg-violet-300/70 text-text-primary dark:bg-violet-400/40",
   bachelor: "bg-indigo-300/70 text-text-primary dark:bg-indigo-400/40",
+  activity: "bg-sky-200/90 text-text-primary dark:bg-sky-300/30",
 }
 
-export const TAIL_CLASSES: Record<Tail, string> = {
+export const TAIL_CLASSES: Record<Exclude<Tail, "lesson">, string> = {
   midterm: "bg-orange-200/80 dark:bg-orange-300/30",
-  activity: "bg-sky-200/90 dark:bg-sky-300/30",
+  activity: FILL_CLASSES.activity,
 }
 
 /** A Saturday's own label, grey, in front of what fills the rest of the day */
