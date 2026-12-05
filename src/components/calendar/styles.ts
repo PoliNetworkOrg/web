@@ -1,24 +1,23 @@
 import type { Fill, Tail } from "./data"
 
 /**
- * The PDF's colours in the site's palette. The exams are the loudest (green, bold, with a glow), the days off are
- * red, the graduations blue, the vacations hatched, the lessons the quiet glass.
+ * The PDF's colours, softened: pale tints that sit quietly on the glass, and in the dark theme the same hues as
+ * translucent washes. The exams are the only ones a touch heavier, since they are what people look for.
  */
 export const FILL_CLASSES: Record<Fill, string> = {
   lesson: "bg-white/70 text-text-primary dark:bg-white/10",
-  exam: "bg-green font-semibold text-text-primary shadow-[0_0_10px_-2px_var(--color-green)]",
-  oral: "bg-green/30 text-text-primary",
-  vacation:
-    "bg-grey/20 text-text-primary bg-[repeating-linear-gradient(135deg,transparent_0_4px,color-mix(in_oklab,var(--color-text-secondary)_55%,transparent)_4px_5px)]",
-  holiday: "bg-red text-text-accent-darkbg",
-  master: "bg-blue-secondary text-text-accent-darkbg",
-  bachelor: "bg-blue-primary text-text-primary",
+  exam: "bg-emerald-200/90 font-medium text-text-primary dark:bg-emerald-400/30",
+  oral: "bg-emerald-100/80 text-text-primary dark:bg-emerald-400/15",
+  vacation: "bg-amber-200/80 text-text-primary dark:bg-amber-300/25",
+  holiday: "bg-rose-300/70 text-text-primary dark:bg-rose-400/35",
+  master: "bg-violet-300/70 text-text-primary dark:bg-violet-400/40",
+  bachelor: "bg-indigo-300/70 text-text-primary dark:bg-indigo-400/40",
 }
 
 export const TAIL_CLASSES: Record<Tail, string> = {
-  midterm: "bg-blue-tertiary",
-  activity: "bg-blue-tertiary-blur",
+  midterm: "bg-orange-200/80 dark:bg-orange-300/30",
+  activity: "bg-sky-200/90 dark:bg-sky-300/30",
 }
 
 /** A Saturday's own label, grey, in front of what fills the rest of the day */
-export const SATURDAY_CLASSES = "bg-grey/60 text-text-primary"
+export const SATURDAY_CLASSES = "bg-slate-200/90 text-text-primary dark:bg-white/20"

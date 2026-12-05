@@ -22,7 +22,7 @@ function CalendarPage() {
   return (
     <main className={CONTENT_MAIN}>
       <section className={cn(CONTAINER, CONTENT_HERO)}>
-        <Hero title={t("meta.title")} description={t("meta.description")} />
+        <Hero title={t("hero.title")} description={t("hero.description")} />
       </section>
       {/* Wider than the other pages' column: the PDF is a wide board of thirteen months side by side */}
       <section className="mx-auto w-full max-w-450 px-3 sm:px-6">

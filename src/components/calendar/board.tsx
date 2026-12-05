@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react"
 import { LuGraduationCap } from "react-icons/lu"
 import { useFormatter, useTranslations } from "use-intl"
 import { Glass } from "@/components/glass"
@@ -8,14 +9,31 @@ import { FILL_CLASSES, SATURDAY_CLASSES, TAIL_CLASSES } from "./styles"
 const MONTHS = buildMonths()
 const _ROWS = Array.from({ length: 31 }, (_, index) => index + 1)
 
-/** The bands over the months, as the PDF lays them: quarters of a month's column */
-const BANDS = [
-  { key: "firstSemester", span: 16, fill: undefined },
-  { key: "exams", span: 6, fill: "exam" },
-  { key: "secondSemester", span: 14, fill: undefined },
-  { key: "exams", span: 6, fill: "exam" },
-  { key: "summerBreak", span: 5, fill: "vacation" },
-  { key: "exams", span: 5, fill: "exam" },
+/**
+ * The months in the groups of the PDF's phone edition, three at a time (the summer four), each under its own band:
+ * `span` is in quarters of a month's column. A phone shows one group per row, a tablet two, a wide screen all four.
+ */
+const GROUPS = [
+  { from: 0, to: 3, bands: [{ key: "firstSemester", span: 12, fill: undefined }] },
+  {
+    from: 3,
+    to: 6,
+    bands: [
+      { key: "firstSemester", span: 7, fill: undefined },
+      { key: "exams", span: 5, fill: "exam" },
+    ],
+  },
+  { from: 6, to: 9, bands: [{ key: "secondSemester", span: 12, fill: undefined }] },
+  {
+    from: 9,
+    to: 13,
+    bands: [
+      { key: "secondSemester", span: 4, fill: undefined },
+      { key: "exams", span: 4, fill: "exam" },
+      { key: "summerBreak", span: 4, fill: "vacation" },
+      { key: "exams", span: 4, fill: "exam" },
+    ],
+  },
 ] as const
 
 const LEGEND = [
@@ -32,7 +50,7 @@ const LEGEND = [
 ] as const
 
 const CELL =
-  "relative flex whitespace-nowrap h-5.5 items-center overflow-hidden rounded-md text-[11px] uppercase leading-none"
+  "relative flex h-5.5 items-center overflow-hidden whitespace-nowrap rounded-md text-[11px] uppercase leading-none 2xl:h-5 2xl:text-[10px]"
 
 function DayCell({ day, weekday }: { day: Day; weekday: string }) {
   const t = useTranslations("calendario")
@@ -53,7 +71,7 @@ function DayCell({ day, weekday }: { day: Day; weekday: string }) {
         <span
           className={cn(
             "relative ml-auto flex items-center gap-1 pr-1.5 text-[8px]",
-            day.label === "jewish" ? "text-red" : "opacity-80"
+            day.label === "jewish" ? "text-rose-600 dark:text-rose-300" : "opacity-80"
           )}
         >
           {day.graduation && <LuGraduationCap aria-hidden className="size-2.5" />}
@@ -78,65 +96,77 @@ function MonthColumn({ month }: { month: Month }) {
   )
 }
 
-/**
- * The Politecnico's calendar as the PDF prints it: a band for semesters and exam sessions, the thirteen months side by
- * side with each day on its own line, then the legend. It scrolls sideways where the screen is narrower than the PDF.
- */
+/** The Politecnico's calendar as the PDF prints it: bands, months with each day on its own line, then the legend */
 export function Calendar() {
   const t = useTranslations("calendario")
   const format = useFormatter()
 
   return (
     <Glass className="mx-auto w-full max-w-450 overflow-hidden rounded-rectangles border-white/50 bg-background-blur p-3 sm:p-5">
-      <div className="overflow-x-auto pb-2">
-        <div className="min-w-[1560px]">
-          <div className="grid grid-cols-52 gap-0">
-            {BANDS.map(({ key, span, fill }, index) => (
+      <div className="grid gap-4 md:grid-cols-2 2xl:grid-cols-[3fr_3fr_3fr_4fr]">
+        {GROUPS.map(({ from, to, bands }) => {
+          const months = MONTHS.slice(from, to)
+          return (
+            <div key={from} className="rounded-rectangles bg-white/30 p-2 sm:p-3 dark:bg-white/5">
               <div
-                // biome-ignore lint/suspicious/noArrayIndexKey: the bands never change
-                key={index}
-                style={{ gridColumn: `span ${span}` }}
-                className={cn(
-                  "typo-label-medium flex h-9 items-center justify-center text-center uppercase",
-                  fill ? FILL_CLASSES[fill] : "text-text-primary"
-                )}
+                className="grid grid-cols-[repeat(var(--quarters),minmax(0,1fr))] overflow-hidden rounded-lg"
+                style={{ "--quarters": months.length * 4 } as CSSProperties}
               >
-                {t(`bands.${key}`)}
+                {bands.map(({ key, span, fill }, index) => (
+                  <div
+                    // biome-ignore lint/suspicious/noArrayIndexKey: the bands never change
+                    key={index}
+                    style={{ gridColumn: `span ${span}` }}
+                    className={cn(
+                      "typo-label-small flex h-8 items-center justify-center px-1 text-center uppercase",
+                      fill ? FILL_CLASSES[fill] : "bg-white/40 text-text-primary dark:bg-white/5"
+                    )}
+                  >
+                    {t(`bands.${key}`)}
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-          <div className="mt-2 grid grid-cols-13 divide-x divide-grey/40">
-            {MONTHS.map((month) => (
-              <h3
-                key={month.key}
-                className="typo-label-small flex h-8 items-center justify-center text-center text-text-primary uppercase"
+              <div
+                className="mt-2 grid divide-x divide-grey/40"
+                style={{ gridTemplateColumns: `repeat(${months.length}, minmax(0, 1fr))` }}
               >
-                {format.dateTime(parseDate(`${month.key}-01`), { month: "long", year: "numeric" })}
-              </h3>
-            ))}
-          </div>
-          <div className="mt-2 grid grid-cols-13 gap-x-3 rounded-rectangles bg-white/30 p-3 dark:bg-white/5">
-            {MONTHS.map((month) => (
-              <MonthColumn key={month.key} month={month} />
-            ))}
-          </div>
-          <ul className="typo-label-medium mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 px-2 text-text-primary uppercase">
-            {LEGEND.map(({ key, swatch }) => (
-              <li key={key} className="flex items-center gap-2">
-                <span aria-hidden className={cn("h-5 w-4 rounded-md ring-1 ring-grey/50 ring-inset", swatch)} />
-                {t(`legend.${key}`)}
-              </li>
-            ))}
-          </ul>
-        </div>
+                {months.map((month) => (
+                  <h3
+                    key={month.key}
+                    className="typo-label-tiny flex h-8 items-center justify-center px-0.5 text-center text-text-primary uppercase"
+                  >
+                    {format.dateTime(parseDate(`${month.key}-01`), { month: "long", year: "numeric" })}
+                  </h3>
+                ))}
+              </div>
+              <div
+                className="mt-1 grid gap-x-2"
+                style={{ gridTemplateColumns: `repeat(${months.length}, minmax(0, 1fr))` }}
+              >
+                {months.map((month) => (
+                  <MonthColumn key={month.key} month={month} />
+                ))}
+              </div>
+            </div>
+          )
+        })}
       </div>
-      <dl className="typo-body-medium mt-4 flex flex-col gap-1 px-2 text-text-secondary uppercase">
+      <h2 className="typo-title-large mt-6 px-1 text-text-primary uppercase">{t("legend.title")}</h2>
+      <ul className="typo-label-small mt-3 flex flex-wrap items-center gap-x-5 gap-y-2.5 px-1 text-text-primary uppercase">
+        {LEGEND.map(({ key, swatch }) => (
+          <li key={key} className="flex items-center gap-2">
+            <span aria-hidden className={cn("h-4 w-3.5 rounded-md ring-1 ring-grey/50 ring-inset", swatch)} />
+            {t(`legend.${key}`)}
+          </li>
+        ))}
+      </ul>
+      <dl className="typo-body-small mt-4 flex flex-col gap-1 px-1 text-text-secondary uppercase">
         <div className="flex gap-3">
-          <dt>{t("sites.territorial")}</dt>
+          <dt className="shrink-0">{t("sites.territorial")}</dt>
           <dd>= {t("notes.territorial")}</dd>
         </div>
         <div className="flex gap-3">
-          <dt>{t("sites.milan")}</dt>
+          <dt className="shrink-0">{t("sites.milan")}</dt>
           <dd>= {t("notes.milan")}</dd>
         </div>
       </dl>

@@ -3,6 +3,10 @@
     "title": "Calendario accademico 2026/2027",
     "description": "Lezioni, sessioni d’esame, prove in itinere, lauree e vacanze dell’anno accademico 2026/2027 del Politecnico di Milano."
   },
+  "hero": {
+    "title": "Calendario",
+    "description": "2026/2027"
+  },
   "bands": {
     "firstSemester": "1° semestre",
     "secondSemester": "2° semestre",
@@ -10,6 +14,7 @@
     "summerBreak": "Vacanze estive"
   },
   "legend": {
+    "title": "Legenda",
     "lesson": "Lezione",
     "exam": "Esami",
     "midterm": "Prove in itinere",

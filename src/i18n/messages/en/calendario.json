@@ -3,6 +3,10 @@
     "title": "Academic calendar 2026/2027",
     "description": "Lessons, exam sessions, midterms, graduations and holidays of the 2026/2027 academic year at Politecnico di Milano."
   },
+  "hero": {
+    "title": "Calendar",
+    "description": "2026/2027"
+  },
   "bands": {
     "firstSemester": "1st semester",
     "secondSemester": "2nd semester",
@@ -10,6 +14,7 @@
     "summerBreak": "Summer holidays"
   },
   "legend": {
+    "title": "Legend",
     "lesson": "Lesson",
     "exam": "Exams",
     "midterm": "Midterms",
