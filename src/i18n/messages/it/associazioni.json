@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "title": "Associazioni",
+    "description": "Scopri le associazioni studentesche del Politecnico"
+  },
+  "listLabel": "Elenco delle associazioni",
+  "empty": "Le associazioni non sono disponibili al momento. Riprova più tardi.",
+  "portal": "Rappresenti un’associazione? <link>Registrala o richiedi accesso alla sua scheda</link>.",
+  "filters": {
+    "allProgrammes": "Tutti i corsi",
+    "allCampuses": "Tutte le sedi",
+    "noMatch": "Nessuna associazione corrisponde ai filtri. Le associazioni trasversali compaiono per ogni corso."
+  },
+  "details": {
+    "allProgrammes": "Tutti i corsi",
+    "tagsLabel": "Corsi e sedi",
+    "contacts": "Contatti",
+    "contactFunctions": {
+      "presidency": "Presidenza",
+      "events": "Eventi",
+      "collaborations": "Collaborazioni",
+      "communications": "Comunicazione",
+      "other": "Contatto"
+    }
+  },
+  "events": {
+    "title": "Prossimi eventi",
+    "online": "Online",
+    "placeTbd": "Luogo da definire"
+  }
+}

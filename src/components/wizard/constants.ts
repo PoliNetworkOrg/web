@@ -8,10 +8,18 @@ import type { StaticImage } from "@/components/image"
 import type { Level, School } from "@/components/wizard/types"
 
 export const SCHOOLS: School[] = [
-  { slug: "ingegneria-industriale-informazione", name: "Scuola di Ingegneria Industriale e dell'Informazione" },
-  { slug: "auic", name: "Scuola di Architettura, Urbanistica, Ingegneria delle Costruzioni" },
-  { slug: "ingegneria-civile-ambientale-territoriale", name: "Scuola di Ingegneria Civile, Ambientale e Territoriale" },
-  { slug: "design", name: "Scuola di Design" },
+  {
+    slug: "ingegneria-industriale-informazione",
+    key: "industriale",
+    name: "Scuola di Ingegneria Industriale e dell'Informazione",
+  },
+  { slug: "auic", key: "auic", name: "Scuola di Architettura, Urbanistica, Ingegneria delle Costruzioni" },
+  {
+    slug: "ingegneria-civile-ambientale-territoriale",
+    key: "civile",
+    name: "Scuola di Ingegneria Civile, Ambientale e Territoriale",
+  },
+  { slug: "design", key: "design", name: "Scuola di Design" },
 ]
 
 export const SCHOOL_ICONS: Record<string, GradientIconType | StaticImage> = {
@@ -25,11 +33,11 @@ export const DEFAULT_SCHOOL_ICON: GradientIconType = FiBox
 
 export const LEVELS: Level[] = [
   // The first degree, the advanced one, and the two in a single programme
-  { slug: "triennale", name: "Triennale", icon: FiBook },
-  { slug: "magistrale", name: "Magistrale", icon: FiAward },
+  { slug: "triennale", key: "triennale", name: "Triennale", icon: FiBook },
+  { slug: "magistrale", key: "magistrale", name: "Magistrale", icon: FiAward },
 ]
 
-const CICLO_UNICO_LEVEL: Level = { slug: "ciclo-unico", name: "Ciclo Unico", icon: FiLayers }
+const CICLO_UNICO_LEVEL: Level = { slug: "ciclo-unico", key: "cicloUnico", name: "Ciclo Unico", icon: FiLayers }
 
 const SCHOOLS_WITH_CICLO_UNICO = new Set(["auic"])
 

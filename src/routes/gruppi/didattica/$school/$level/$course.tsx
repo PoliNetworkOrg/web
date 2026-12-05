@@ -1,39 +1,31 @@
 import { createFileRoute, notFound } from "@tanstack/react-router"
 import { GroupsResult } from "@/components/groups/groups-result"
 import { getLevel, getSchool } from "@/components/wizard/constants"
+import { stepNames } from "@/components/wizard/names"
+import { type I18nContext, translate } from "@/i18n"
 import { missingPage, pageMeta } from "@/lib/seo"
 import { fetchCourseGroups } from "@/queries/functions"
-import { humanizeSlug } from "@/utils/labels"
 
-/** The page's title and description; nothing for a school or level that doesn't exist */
-function courseMeta({
-  school: schoolSlug,
-  level: levelSlug,
-  course,
-}: {
-  school: string
-  level: string
-  course: string
-}) {
-  const school = getSchool(schoolSlug)
-  const level = getLevel(schoolSlug, levelSlug)
-  if (!school || !level) return {}
-  const courseName = humanizeSlug(course)
+/** The page's title and description in the page's language; nothing for a school or level that doesn't exist */
+function courseMeta(context: I18nContext, params: { school: string; level: string; course: string }) {
+  const names = stepNames(context, params)
+  if (!names) return {}
+  const t = translate(context, "gruppi.didattica")
   return {
-    title: `${courseName} - Gruppi`,
-    description: `Gruppi Telegram e WhatsApp per ${courseName}, ${level.name} alla ${school.name}.`,
+    title: t("courseMeta.title", { course: names.course }),
+    description: t("courseMeta.description", { course: names.course, level: names.level, school: names.school }),
   }
 }
 
 export const Route = createFileRoute("/gruppi/didattica/$school/$level/$course")({
-  loader: async ({ params }) => {
+  loader: async ({ context, params }) => {
     if (!getSchool(params.school) || !getLevel(params.school, params.level)) throw notFound()
     // A course exists on the site when it has groups
     const groups = await fetchCourseGroups({ data: params })
-    if (!groups) throw missingPage(courseMeta(params))
+    if (!groups) throw missingPage(courseMeta(context, params))
     return groups
   },
-  head: ({ params }) => ({ meta: pageMeta(courseMeta(params)) }),
+  head: ({ match, params }) => ({ meta: pageMeta(courseMeta(match.context, params)) }),
   component: GroupsResultPage,
 })
 

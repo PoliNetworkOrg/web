@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "title": "I team",
+    "description": "Scopri i team di PoliNetwork: IT, Design & Marketing, HR ed Events & Partnership."
+  },
+  "hero": {
+    "title": "I team",
+    "description": "PoliNetwork si muove grazie a quattro anime operative distinte, guidate dai rispettivi Capi Dipartimento."
+  },
+  "closing": {
+    "title": "Vuoi fare la differenza?",
+    "lead": "Le porte di PoliNetwork sono aperte a tutti gli studenti del Politecnico di Milano. Segui i nostri social per non perdere i periodi di recruiting ufficiali… ma se hai talento e motivazione, non aspettare: valutiamo le candidature spontanee tutto l’anno."
+  },
+  "join": "Unisciti a noi",
+  "rolesLabel": "Specializzazioni di {team}",
+  "leadsLabel": "Chi guida {team}",
+  "application": {
+    "subject": "Candidatura PoliNetwork",
+    "teamSubject": "Candidatura – {team}"
+  },
+  "teams": {
+    "it": {
+      "title": "Team IT",
+      "description": "Il team IT riunisce sviluppatori frontend e backend e figure specializzate in DevOps e automazione dei processi, che collaborano alla progettazione, allo sviluppo e alla manutenzione di tutti gli strumenti digitali di PoliNetwork."
+    },
+    "designMarketing": {
+      "title": "Design & Marketing",
+      "description": "Il team Design & Marketing costruisce l’identità visiva e la comunicazione di PoliNetwork, valorizzando i progetti dell’associazione e rendendoli riconoscibili sia online che durante gli eventi."
+    },
+    "hr": {
+      "title": "Team HR",
+      "description": "Il team HR si occupa delle persone che fanno parte di PoliNetwork, seguendole in ogni fase del loro percorso e contribuendo alla crescita di una community organizzata, inclusiva e collaborativa."
+    },
+    "eventsPartnership": {
+      "title": "Team Events & Partnership",
+      "description": "Il team Events & Partnership organizza gli eventi di PoliNetwork e sviluppa collaborazioni con aziende, associazioni e realtà del mondo universitario, creando opportunità di valore per la community del Politecnico."
+    }
+  },
+  "roles": {
+    "frontend": "Frontend Developers",
+    "backend": "Backend Developers",
+    "devops": "DevOps Engineers",
+    "automation": "Process Automation",
+    "brand": "Brand & Graphic Design",
+    "social": "Social & Content",
+    "copywriting": "Copywriting & Communication",
+    "marketing": "Marketing",
+    "recruiting": "Recruiting & Onboarding",
+    "organisation": "Organizzazione & Processi",
+    "community": "Community & Engagement",
+    "teamBuilding": "Eventi di Team Building",
+    "events": "Eventi",
+    "partnership": "Partnership",
+    "projectManagement": "Project Management",
+    "networking": "Networking"
+  }
+}

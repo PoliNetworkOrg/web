@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import test from "node:test"
 
-import { formatEventStart, parseUpcomingEvents } from "../src/lib/association-events.ts"
+import { parseUpcomingEvents } from "../src/lib/association-events.ts"
 
 const event = {
   id: "00000000-0000-4000-8000-000000000001",
@@ -30,8 +30,4 @@ void test("malformed events are dropped one by one", () => {
     events.map((e) => e.id),
     [event.id]
   )
-})
-
-void test("event times are shown in Rome", () => {
-  assert.match(formatEventStart(event.startsAt), /3 dic.*18:30/)
 })

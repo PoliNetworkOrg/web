@@ -1,4 +1,5 @@
 import { useNavigate, useSearch } from "@tanstack/react-router"
+import { useTranslations } from "use-intl"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 
 export const ALL = "all"
@@ -32,6 +33,7 @@ export function FilterSelect({ label, value, options, onChange }: FilterSelectPr
 }
 
 export function CourseFilters({ campuses, languages }: { campuses: FilterOption[]; languages: FilterOption[] }) {
+  const t = useTranslations("gruppi.wizard.filters")
   const navigate = useNavigate()
   const search: { campus?: unknown; lang?: unknown } = useSearch({ strict: false })
   const current = (value: unknown) => (value === undefined || value === "" ? ALL : String(value))
@@ -49,7 +51,7 @@ export function CourseFilters({ campuses, languages }: { campuses: FilterOption[
     <div className="flex flex-wrap gap-3">
       <div className="min-w-32 flex-1 md:w-56 md:flex-none">
         <FilterSelect
-          label="Tutti i Campus"
+          label={t("allCampuses")}
           value={current(search.campus)}
           options={campuses}
           onChange={(value) => update("campus", value)}
@@ -57,7 +59,7 @@ export function CourseFilters({ campuses, languages }: { campuses: FilterOption[
       </div>
       <div className="min-w-32 flex-1 md:w-56 md:flex-none">
         <FilterSelect
-          label="Tutte le lingue"
+          label={t("allLanguages")}
           value={current(search.lang)}
           options={languages}
           onChange={(value) => update("lang", value)}

@@ -1,10 +1,12 @@
 import { FiHome } from "react-icons/fi"
+import { useTranslations } from "use-intl"
 import notFoundBackground from "@/assets/shapes/not-found.svg?img"
 import { Image } from "@/components/image"
 import { Link } from "@/components/link"
 import { Button } from "@/components/ui/button"
 
 export function NotFound() {
+  const t = useTranslations("notFound")
   return (
     <>
       {/* A missing page is not a result: search engines must not list its URL */}
@@ -25,14 +27,12 @@ export function NotFound() {
             <h1 className="typo-display-extralarge inline-block py-9 text-gradient-grey">404</h1>
 
             <p className="typo-headline-extrasmall sm:typo-headline-large max-w-3xl text-balance text-text-primary">
-              Non trovo quello che cerchi.
-              <br />
-              Controlla l&apos;URL o visita un&apos;altra sezione del sito.
+              {t.rich("message", { br: () => <br /> })}
             </p>
 
             <Button asChild variant="primary" size="lg">
               <Link href="/">
-                Home
+                {t("home")}
                 <FiHome />
               </Link>
             </Button>

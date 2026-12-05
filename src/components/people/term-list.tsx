@@ -1,5 +1,5 @@
 import { RevealFillLine } from "@/components/fill-line"
-import { formatPeriod, type Term } from "@/lib/people"
+import { type Term, usePeopleText } from "@/lib/people"
 import { cn } from "@/lib/utils"
 
 /**
@@ -7,10 +7,11 @@ import { cn } from "@/lib/utils"
  * (and name, when it has one), then who held it. The term in office comes last; its node and years are in blue.
  */
 export function TermList({ terms, className }: { terms: Term[]; className?: string }) {
+  const text = usePeopleText()
   return (
     <ol className={cn("flex flex-col gap-6", className)}>
       {terms.map((term, index) => {
-        const period = formatPeriod(term)
+        const period = text.period(term)
         return (
           <li
             // biome-ignore lint/suspicious/noArrayIndexKey: terms are static and never reordered
@@ -18,9 +19,9 @@ export function TermList({ terms, className }: { terms: Term[]; className?: stri
             className="relative grid grid-cols-[1rem_minmax(0,1fr)] gap-x-4"
           >
             {index < terms.length - 1 && (
-              // Down to the next node, through the gap between the rows. Each line fills by itself once it is reached,
-              // one after the other, and stays full when scrolling back up
-              <RevealFillLine className="-bottom-6 absolute top-5 left-1.5 w-1" />
+              // Down to the next node, through the gap between the rows, following the scroll. 4px from each node: it
+              // starts 4px under this one (which ends at 20px) and stops 4px above the next (at 4px into its row)
+              <RevealFillLine className="-bottom-6 absolute top-6 left-1.5 w-1" />
             )}
             <span
               aria-hidden
@@ -40,13 +41,15 @@ export function TermList({ terms, className }: { terms: Term[]; className?: stri
                     : "text-text-secondary"
                 )}
               >
-                {[term.title, period].filter(Boolean).join(" · ")}
+                {[term.title && text.term(term.title), period].filter(Boolean).join(" · ")}
               </p>
               <ul className="flex flex-wrap gap-x-8 gap-y-2">
                 {term.people.map((person, personIndex) => (
                   <li key={`${personIndex}:${person.name}`} className="flex min-w-0 flex-col">
-                    <span className="typo-title-medium text-text-primary">{person.name}</span>
-                    {person.role && <span className="typo-body-medium text-text-secondary">{person.role}</span>}
+                    <span className="typo-title-medium text-text-primary">{text.name(person)}</span>
+                    {person.role && (
+                      <span className="typo-body-medium text-text-secondary">{text.role(person.role)}</span>
+                    )}
                   </li>
                 ))}
               </ul>

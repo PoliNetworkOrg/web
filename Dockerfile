@@ -1,8 +1,13 @@
 FROM node:24-alpine AS base
 
-# Install the dependencies and build the site
-FROM base AS builder
+# Install the dependencies and build the site. The build output is plain JavaScript and static files, the same for
+# every architecture, so this stage always runs on the architecture of the machine that builds (no emulation) and
+# runs once however many platforms the image is built for.
+FROM --platform=$BUILDPLATFORM node:24-alpine AS builder
 WORKDIR /app
+# The user the server runs as. Created here because the runner stage runs no command, so that building it for
+# another architecture needs no emulation: it copies the account files, which are the same on every architecture.
+RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 web
 RUN corepack enable pnpm
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm i --frozen-lockfile
@@ -20,10 +25,8 @@ ENV NODE_ENV=production
 ARG SITE_URL
 ENV SITE_URL=${SITE_URL}
 
-RUN addgroup --system --gid 1001 nodejs
-RUN adduser --system --uid 1001 web
-
-COPY --from=builder --chown=web:nodejs /app/.output ./.output
+COPY --from=builder /etc/passwd /etc/group /etc/
+COPY --from=builder --chown=1001:1001 /app/.output ./.output
 
 USER web
 

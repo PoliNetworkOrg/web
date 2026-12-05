@@ -1,11 +1,13 @@
 import type { IconType } from "react-icons"
 import { FaTiktok, FaXTwitter } from "react-icons/fa6"
 import { FiFacebook, FiGlobe, FiInstagram, FiLinkedin, FiMail, FiMusic, FiSend, FiYoutube } from "react-icons/fi"
+import { useLocale, useTranslations } from "use-intl"
 import AccordionList from "@/components/accordion-list"
 import { Image } from "@/components/image"
 import { EMPTY_STATE } from "@/components/layout/page"
+import { localized } from "@/i18n/localized"
 import { isHttpUrl, platformName, withVisibleLabels } from "@/lib/association-links"
-import { CONTACT_FUNCTION_LABELS } from "@/lib/association-registry"
+import { nameIn } from "@/lib/association-registry"
 import type { fetchAssociationsPage } from "@/queries/functions"
 
 type Association = Awaited<ReturnType<typeof fetchAssociationsPage>>["shown"][number]
@@ -90,19 +92,21 @@ function AssociationLinksList({ links }: { links: AssociationLink[] }) {
 }
 
 function AssociationDetails({ association }: { association: Association }) {
+  const t = useTranslations("associazioni.details")
+  const locale = useLocale()
   // Keyed by slug: two catalogue entries can share a name (names are edited by hand)
   const tags = [
     ...(association.crossProgramme
-      ? [{ key: "programme:all", label: "Tutti i corsi" }]
-      : (association.programmes ?? []).map((p) => ({ key: `programme:${p.slug}`, label: p.nameIt }))),
-    ...(association.campuses ?? []).map((c) => ({ key: `campus:${c.slug}`, label: c.nameIt })),
+      ? [{ key: "programme:all", label: t("allProgrammes") }]
+      : (association.programmes ?? []).map((p) => ({ key: `programme:${p.slug}`, label: nameIn(p, locale) }))),
+    ...(association.campuses ?? []).map((c) => ({ key: `campus:${c.slug}`, label: nameIn(c, locale) })),
   ]
   const contacts = association.contacts ?? []
   if (tags.length === 0 && contacts.length === 0) return null
   return (
     <div className="flex max-w-3xl flex-col gap-6 pt-6">
       {tags.length > 0 && (
-        <ul aria-label="Corsi e sedi" className="flex flex-wrap gap-2">
+        <ul aria-label={t("tagsLabel")} className="flex flex-wrap gap-2">
           {tags.map((tag) => (
             <li key={tag.key} className="rounded-full bg-white/60 px-3 py-1 text-sm">
               {tag.label}
@@ -112,12 +116,12 @@ function AssociationDetails({ association }: { association: Association }) {
       )}
       {contacts.length > 0 && (
         <div className="flex flex-col gap-2">
-          <span className="typo-title-small text-text-primary">Contatti</span>
+          <span className="typo-title-small text-text-primary">{t("contacts")}</span>
           <ul className="flex flex-col gap-1">
             {contacts.map((contact, index) => (
               // Two contacts may share label and email (e.g. one shared inbox, two people): the position disambiguates
               <li key={`${index}-${contact.label}-${contact.email}`}>
-                <span>{contact.label || CONTACT_FUNCTION_LABELS[contact.function]}: </span>
+                <span>{contact.label || t(`contactFunctions.${contact.function}`)}: </span>
                 <a className="underline underline-offset-4" href={`mailto:${contact.email}`}>
                   {contact.email}
                 </a>
@@ -138,9 +142,11 @@ function AssociationDetails({ association }: { association: Association }) {
 
 /** `openId`: the association to open (a link from an event); the first one otherwise. */
 export function AssociationsList({ associations, openId }: { associations: Association[]; openId?: string }) {
+  const t = useTranslations("associazioni")
+  const locale = useLocale()
   if (associations.length === 0) {
     // The query returns an empty list on backend errors too, so the message covers both cases
-    return <p className={EMPTY_STATE}>Le associazioni non sono disponibili al momento. Riprova più tardi.</p>
+    return <p className={EMPTY_STATE}>{t("empty")}</p>
   }
 
   const items = associations.map((association) => {
@@ -162,6 +168,8 @@ export function AssociationsList({ associations, openId }: { associations: Assoc
           return { label, href: mailto ? `mailto:${value}` : value, icon }
         })
 
+    const description = localized(association, "description", locale)
+
     return {
       value: String(association.id),
       // A link from an event opens it and scrolls to it
@@ -176,7 +184,7 @@ export function AssociationsList({ associations, openId }: { associations: Assoc
       ),
       content: (
         <>
-          {association.descriptionIt && <p>{association.descriptionIt}</p>}
+          {description && <p>{description}</p>}
           {/* Programmes, campuses and public contacts, under the description */}
           <AssociationDetails association={association} />
           {links.length > 0 && <AssociationLinksList links={links} />}

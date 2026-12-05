@@ -25,5 +25,7 @@ Its APIs change often: read the guides shipped with the installed version before
   `src/lib/seo.ts`, and answers 404 by throwing `notFound()` from the loader.
 - Import images with `?img` and render them with `Image` from `src/components/image.tsx`; link inside the site with
   `Link` from `src/components/link.tsx`.
+- The site is in Italian and English: no visible text is written in a component, it goes in the messages under
+  `src/i18n/messages/{it,en}/`. See "How to write text for the site" in `GUIDES.md`.
 - After adding or replacing a photo in `src/assets`, list it in `scripts/optimize-images.mjs` and run `pnpm images`.
 

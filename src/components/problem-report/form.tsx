@@ -1,5 +1,6 @@
 import { startTransition, useActionState } from "react"
 import { FiCheck, FiSend } from "react-icons/fi"
+import { useLocale, useTranslations } from "use-intl"
 import { Glass } from "@/components/glass"
 import { Link } from "@/components/link"
 import { Button } from "@/components/ui/button"
@@ -7,11 +8,15 @@ import { Input } from "@/components/ui/input"
 import type { ReportState } from "./schema"
 import { submitProblemReportFn } from "./submit"
 
+const IT_EMAIL = "it@polinetwork.org"
+
 /**
  * `submitted`: the outcome of a submission made without JavaScript, which the server handled before rendering the page
  * (`idle` when the page was simply opened). With JavaScript the form is sent from here and the page stays where it is.
  */
 export function ProblemReportForm({ submitted }: { submitted: ReportState }) {
+  const t = useTranslations("segnalaProblema")
+  const locale = useLocale()
   const [state, submit, pending] = useActionState(
     (_previous: ReportState, formData: FormData) => submitProblemReportFn({ data: formData }),
     submitted
@@ -23,13 +28,10 @@ export function ProblemReportForm({ submitted }: { submitted: ReportState }) {
         role="status"
       >
         <FiCheck aria-hidden="true" className="size-8 text-blue-secondary" />
-        <h2 className="typo-headline-small">Segnalazione inviata</h2>
-        <p className="typo-body-large">
-          Il team IT ha ricevuto il tuo messaggio. Se serviranno dettagli, ti ricontatteremo all’indirizzo che hai
-          indicato.
-        </p>
+        <h2 className="typo-headline-small">{t("success.title")}</h2>
+        <p className="typo-body-large">{t("success.message")}</p>
         <Button asChild variant="primary" size="lg">
-          <Link href="/">Torna alla home</Link>
+          <Link href="/">{t("success.home")}</Link>
         </Button>
       </Glass>
     )
@@ -44,14 +46,16 @@ export function ProblemReportForm({ submitted }: { submitted: ReportState }) {
         onSubmit={(event) => {
           event.preventDefault()
           const data = new FormData(event.currentTarget)
+          // The server answers in the page's language
+          data.set("locale", locale)
           startTransition(() => submit(data))
         }}
         className="flex flex-col gap-6"
-        aria-label="Segnalazione di un problema"
+        aria-label={t("form.label")}
       >
         <div className="flex flex-col gap-2">
           <label htmlFor="report-email" className="typo-title-medium">
-            La tua email
+            {t("form.email.label")}
           </label>
           <Input
             id="report-email"
@@ -62,13 +66,13 @@ export function ProblemReportForm({ submitted }: { submitted: ReportState }) {
             required
             maxLength={254}
             autoComplete="email"
-            placeholder="nome@esempio.it"
+            placeholder={t("form.email.placeholder")}
             className="text-base"
             aria-describedby="report-email-help report-email-error"
             aria-invalid={!!state.errors?.email}
           />
           <p id="report-email-help" className="typo-body-medium text-text-secondary">
-            La useremo solo per ricontattarti su questo problema.
+            {t("form.email.help")}
           </p>
           <p id="report-email-error" className="typo-body-medium text-red-700 dark:text-red-300">
             {state.errors?.email?.[0]}
@@ -76,7 +80,7 @@ export function ProblemReportForm({ submitted }: { submitted: ReportState }) {
         </div>
         <div className="flex flex-col gap-2">
           <label htmlFor="report-subject" className="typo-title-medium">
-            Qual è il problema?
+            {t("form.subject.label")}
           </label>
           <Input
             id="report-subject"
@@ -86,7 +90,7 @@ export function ProblemReportForm({ submitted }: { submitted: ReportState }) {
             required
             minLength={5}
             maxLength={120}
-            placeholder="Ad esempio: non riesco ad aprire un documento"
+            placeholder={t("form.subject.placeholder")}
             className="text-base"
             aria-invalid={!!state.errors?.subject}
             aria-describedby="report-subject-error"
@@ -97,7 +101,7 @@ export function ProblemReportForm({ submitted }: { submitted: ReportState }) {
         </div>
         <div className="flex flex-col gap-2">
           <label htmlFor="report-description" className="typo-title-medium">
-            Descrivi cosa succede
+            {t("form.description.label")}
           </label>
           <textarea
             id="report-description"
@@ -108,13 +112,13 @@ export function ProblemReportForm({ submitted }: { submitted: ReportState }) {
             minLength={20}
             maxLength={5000}
             rows={7}
-            placeholder="In quale pagina succede? Cosa stavi facendo e cosa ti aspettavi? Se puoi, indica anche dispositivo e browser."
+            placeholder={t("form.description.placeholder")}
             aria-invalid={!!state.errors?.description}
             aria-describedby="report-description-help report-description-error"
             className="w-full resize-y rounded-rectangles border border-white/50 bg-background-blur p-4 text-base text-text-primary outline-offset-2 placeholder:text-text-secondary focus-visible:outline-2 focus-visible:outline-blue-secondary"
           />
           <p id="report-description-help" className="typo-body-medium text-text-secondary">
-            Da 20 a 5000 caratteri. Non inserire password o altri dati riservati.
+            {t("form.description.help")}
           </p>
           <p id="report-description-error" className="typo-body-medium text-red-700 dark:text-red-300">
             {state.errors?.description?.[0]}
@@ -125,24 +129,28 @@ export function ProblemReportForm({ submitted }: { submitted: ReportState }) {
           <input id="report-website" name="website" tabIndex={-1} autoComplete="off" />
         </div>
         <p className="typo-body-medium text-text-secondary">
-          Il messaggio sarà inviato a{" "}
-          <a href="mailto:it@polinetwork.org" className="underline underline-offset-4">
-            it@polinetwork.org
-          </a>
-          . Leggi l’
-          <a href="https://polinetwork.org/privacy/" className="underline underline-offset-4">
-            informativa privacy
-          </a>
-          .
+          {t.rich("form.recipient", {
+            address: IT_EMAIL,
+            email: (chunks) => (
+              <a href={`mailto:${IT_EMAIL}`} className="underline underline-offset-4">
+                {chunks}
+              </a>
+            ),
+            privacy: (chunks) => (
+              <Link href="/privacy" className="underline underline-offset-4">
+                {chunks}
+              </Link>
+            ),
+          })}
         </p>
         {state.status === "error" && (
           <p role="alert" className="typo-body-large text-red-700 dark:text-red-300">
-            {state.message ?? "Controlla i campi indicati e riprova."}
+            {state.message ?? t("form.checkFields")}
           </p>
         )}
         <Button type="submit" variant="primary" size="lg" disabled={pending} className="min-h-12 self-start">
           <FiSend aria-hidden="true" />
-          {pending ? "Invio in corso…" : "Invia segnalazione"}
+          {pending ? t("form.sending") : t("form.submit")}
         </Button>
       </form>
     </Glass>

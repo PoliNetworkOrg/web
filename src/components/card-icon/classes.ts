@@ -3,7 +3,8 @@ import type { SizeClassMap } from "./types"
 export const ICON_SIZE_CLASSES: SizeClassMap = {
   compact: "h-12 w-12",
   xs: "h-10 w-10",
-  sm: "h-14 w-14",
+  // The school PNGs fill only about half their canvas: at 56px the drawing was about 30px wide on phones
+  sm: "h-24 w-24",
   md: "h-32 w-32",
   lg: "h-44 w-44",
   inline: "h-6 w-6",

@@ -1,0 +1,142 @@
+{
+  "meta": {
+    "title": "Privacy Policy",
+    "description": "Come PoliNetwork APS tratta i dati personali di chi usa il sito, l’account PoliNetwork e i gruppi Telegram."
+  },
+  "hero": {
+    "title": "Privacy Policy",
+    "description": "Informativa ai sensi dell’art. 13 del Regolamento (UE) 2016/679 («GDPR»)"
+  },
+  "updated": "Ultimo aggiornamento: {date}",
+  "translationNote": "Questa è la versione ufficiale dell’informativa.",
+  "contents": "Indice",
+  "intro": {
+    "lead": "Questa informativa spiega come PoliNetwork APS (di seguito «Associazione» o «Titolare») tratta i dati personali di chi usa i suoi servizi online (di seguito «Interessato»):",
+    "services": {
+      "site": "il sito <site>polinetwork.org</site>;",
+      "account": "l’account PoliNetwork (<auth>auth.polinetwork.org</auth>);",
+      "admin": "la piattaforma Admin Dashboard (<admin>admin.polinetwork.org</admin>);",
+      "telegram": "i gruppi e i bot Telegram gestiti dall’Associazione;",
+      "other": "gli altri servizi collegati, come <aule>aule.polinetwork.org</aule> e <polinetcc>polinet.cc</polinetcc>."
+    }
+  },
+  "controller": {
+    "title": "Titolare del trattamento e contatti",
+    "who": "Il Titolare del trattamento è PoliNetwork APS, con sede in Via Aicardo 4, 20141 Milano (MI), codice fiscale 97927490157.",
+    "contact": "Per qualsiasi domanda sui propri dati personali o per esercitare i propri diritti (Sezione <rights>8</rights>), l’Interessato può scrivere a <privacyEmail>privacy@polinetwork.org</privacyEmail> oppure alla PEC <pec>polinetwork@pec.it</pec>."
+  },
+  "data": {
+    "title": "Dati trattati",
+    "account": {
+      "title": "Dati dell’account e contenuti",
+      "lead": "Chi crea e usa un account PoliNetwork fornisce:",
+      "items": {
+        "profile": "nome, indirizzo email e immagine del profilo, ricevuti da Google o dall’account Microsoft rilasciato da PoliNetwork al momento dell’accesso;",
+        "optional": "se lo desidera: l’account Telegram collegato (identificativo e username), le passkey registrate e l’indirizzo email istituzionale del Politecnico di Milano, usato per verificare lo status di studente. Delle passkey viene salvata solo la chiave pubblica: impronta digitale, volto e PIN restano sul dispositivo;",
+        "content": "i contenuti che pubblica (ad es. appunti, guide, annunci e recensioni) e i messaggi o le segnalazioni che invia al Titolare."
+      },
+      "membership": "All’account sono inoltre associati l’eventuale appartenenza all’Associazione (socio o membro del Consiglio Direttivo) e i ruoli e permessi assegnati.",
+      "visibility": "I contenuti pubblicati sono visibili agli altri utenti o a chiunque, a seconda del servizio, eventualmente insieme al nome dell’autore. Quando il servizio lo prevede, è l’Interessato a scegliere se mostrare il proprio nome."
+    },
+    "telegram": {
+      "title": "Dati dei gruppi Telegram",
+      "body": "Per moderare i gruppi Telegram dell’Associazione, i bot trattano i dati del profilo Telegram (identificativo, nome, username e lingua impostata), i messaggi inviati nei gruppi, le segnalazioni e i provvedimenti di moderazione."
+    },
+    "automatic": {
+      "title": "Dati raccolti automaticamente",
+      "lead": "Durante l’uso dei servizi, i sistemi del Titolare registrano automaticamente:",
+      "items": {
+        "requests": "indirizzo IP, tipo di browser e dispositivo (<i>user-agent</i>), data e ora e pagine richieste;",
+        "sessions": "le sessioni di accesso, con il relativo indirizzo IP e <i>user-agent</i>;",
+        "operations": "le operazioni svolte sulle piattaforme, in particolare quelle amministrative (chi le ha svolte e quando);",
+        "commands": "l’uso dei comandi dei bot Telegram (quale comando, chi lo ha usato e in quale chat);",
+        "logs": "log tecnici e di sicurezza, come errori e tentativi di accesso non autorizzati."
+      },
+      "notCollected": "Il Titolare non chiede password, dati di pagamento né categorie particolari di dati personali (art. 9 GDPR, ad es. dati sulla salute o sulle opinioni politiche)."
+    }
+  },
+  "purposes": {
+    "title": "Finalità e base giuridica",
+    "lead": "Ogni trattamento si basa su una delle «basi giuridiche» previste dall’art. 6, par. 1, GDPR:",
+    "bases": {
+      "contract": "<b>contratto (lett. b):</b> il trattamento serve a fornire il servizio richiesto dall’Interessato;",
+      "legal": "<b>obbligo legale (lett. c):</b> il trattamento è richiesto dalla legge;",
+      "interest": "<b>legittimo interesse (lett. f):</b> il trattamento tutela un interesse concreto del Titolare, come la sicurezza dei servizi, senza che prevalgano i diritti e le libertà dell’Interessato."
+    },
+    "listLead": "Le finalità e le relative basi giuridiche sono:",
+    "items": {
+      "account": "creare e gestire l’account, fornire i servizi richiesti e verificare lo status di studente: <i>contratto (b)</i>;",
+      "membership": "gestire l’appartenenza all’Associazione e assegnare ruoli e permessi: <i>contratto (b)</i> e <i>legittimo interesse (f)</i> a impedire accessi non autorizzati;",
+      "security": "proteggere i sistemi e prevenire gli abusi: <i>legittimo interesse (f)</i>;",
+      "moderation": "moderare i contenuti e i gruppi Telegram, anche contro lo spam (Sezione <automated>4</automated>): <i>legittimo interesse (f)</i>;",
+      "law": "rispettare gli obblighi di legge e le richieste delle autorità: <i>obbligo legale (c)</i>;",
+      "defence": "difendere i diritti dell’Associazione, anche in tribunale: <i>legittimo interesse (f)</i>."
+    },
+    "noMarketing": "I dati non vengono usati per marketing o profilazione e non vengono venduti.",
+    "required": "Nessuna legge obbliga l’Interessato a fornire i propri dati, ma senza i dati dell’account non è possibile usare i servizi che lo richiedono, e senza i dati raccolti automaticamente i servizi non possono funzionare. Collegare l’account Telegram, verificare lo status di studente e registrare passkey è facoltativo: chi non lo fa non potrà usare solo le funzionalità che lo richiedono."
+  },
+  "automated": {
+    "title": "Decisioni automatizzate",
+    "rules": "Per contrastare lo spam nei gruppi Telegram, i bot applicano automaticamente regole fisse, senza intelligenza artificiale né profilazione. Ad esempio, eliminano messaggi con link non consentiti o inviati in massa, silenziano gli utenti senza username Telegram, silenziano o escludono da tutti i gruppi gli account che inviano spam e rifiutano richieste di ingresso sospette.",
+    "review": "Chi ritiene di essere stato colpito per errore può chiedere che il provvedimento venga riesaminato da un membro dello staff (Sezione <controller>1</controller>)."
+  },
+  "retention": {
+    "title": "Conservazione e sicurezza",
+    "lead": "I dati vengono conservati solo per il tempo necessario e poi cancellati o resi anonimi:",
+    "items": {
+      "account": "<b>account:</b> finché l’account esiste;",
+      "linked": "<b>account collegati e status di studente:</b> finché restano collegati; la verifica dello status di studente vale 365 giorni;",
+      "sessions": "<b>sessioni di accesso:</b> scadono dopo 7 giorni senza utilizzo e vengono cancellate entro 30 giorni dalla scadenza;",
+      "messages": "<b>messaggi nei gruppi Telegram:</b> 7 giorni;",
+      "spam": "<b>dati per riconoscere lo spam su Telegram:</b> 30 giorni;",
+      "moderation": "<b>provvedimenti di moderazione:</b> 24 mesi dopo la scadenza se temporanei, fino alla revoca se permanenti;",
+      "audit": "<b>registro delle operazioni amministrative:</b> 5 anni;",
+      "commands": "<b>uso dei comandi dei bot Telegram:</b> 90 giorni;",
+      "logs": "<b>log tecnici:</b> 30 giorni;",
+      "rateLimit": "<b>conteggio delle richieste per indirizzo IP:</b> 1 ora;",
+      "backups": "<b>backup:</b> 90 giorni; i dati cancellati restano nei backup fino a questa scadenza."
+    },
+    "longer": "I dati possono essere conservati più a lungo solo se serve per rispettare un obbligo di legge o per difendere i diritti dell’Associazione.",
+    "security": "Il Titolare protegge i dati con misure tecniche e organizzative adeguate (art. 32 GDPR), come connessioni cifrate, messaggi e backup conservati in forma cifrata e accessi limitati in base al ruolo."
+  },
+  "recipients": {
+    "title": "Destinatari dei dati",
+    "lead": "I dati possono essere comunicati solo a:",
+    "items": {
+      "volunteers": "<b>volontari dell’Associazione</b> autorizzati (ad es. amministratori e moderatori), per quanto serve al loro ruolo;",
+      "processors": "<b>fornitori tecnici</b>, che agiscono come responsabili del trattamento (art. 28 GDPR): Microsoft (server e backup nell’Unione europea, invio delle email, account dell’Associazione), Cloudflare (rete e protezione dei siti) e GitHub (pubblicazione di <aule>aule.polinetwork.org</aule>);",
+      "controllers": "<b>titolari autonomi</b>, secondo le proprie informative privacy: Google (accesso con account Google), Telegram (account collegato e gruppi) e OpenFreeMap (mappe di <aule>aule.polinetwork.org</aule>);",
+      "authorities": "<b>autorità pubbliche</b>, quando previsto dalla legge."
+    },
+    "notDisclosed": "I dati non vengono diffusi, tranne i contenuti che l’Interessato sceglie di pubblicare.",
+    "transfers": "I server dell’Associazione si trovano nell’Unione europea. Alcuni fornitori (Microsoft, GitHub, Cloudflare e Google) hanno sede negli Stati Uniti: in questi casi il trasferimento si basa sul Data Privacy Framework UE-USA (decisione di adeguatezza del 10 luglio 2023, art. 45 GDPR; <dpf>dataprivacyframework.gov</dpf>) e sulle clausole contrattuali standard approvate dalla Commissione europea (art. 46 GDPR). Una copia di queste garanzie può essere richiesta ai contatti indicati nella Sezione <controller>1</controller>."
+  },
+  "cookies": {
+    "title": "Cookie",
+    "technical": "I servizi usano solo cookie tecnici, necessari per accedere all’account e mantenere attiva la sessione. Non ci sono cookie di profilazione né strumenti di analisi o di tracciamento. Per i cookie tecnici non serve il consenso (art. 122 D.Lgs. 196/2003), quindi non viene mostrato alcun banner.",
+    "preferences": "Alcune preferenze, come il tema, la lingua e le aule preferite, restano salvate solo nel browser dell’Interessato. Bloccando i cookie non è possibile accedere ai servizi che richiedono un account."
+  },
+  "rights": {
+    "title": "Diritti dell’Interessato",
+    "lead": "Scrivendo ai contatti indicati nella Sezione <controller>1</controller>, l’Interessato può in qualsiasi momento:",
+    "items": {
+      "access": "accedere ai propri dati e riceverne una copia (art. 15 GDPR);",
+      "rectification": "correggerli o completarli (art. 16);",
+      "erasure": "chiederne la cancellazione, compresa quella dell’account (art. 17);",
+      "restriction": "chiedere che vengano solo conservati e non usati in altro modo, nei casi previsti dalla legge (art. 18);",
+      "portability": "riceverli in un formato leggibile da un computer o farli inviare a un altro titolare (art. 20);",
+      "review": "chiedere che una persona riesamini le decisioni automatiche dei bot e contestarle (art. 22)."
+    },
+    "objection": "<b>Diritto di opposizione.</b> L’Interessato può opporsi in qualsiasi momento, per motivi legati alla sua situazione particolare, ai trattamenti basati sul legittimo interesse (art. 21 GDPR). In questo caso il Titolare smette di trattare i dati, a meno che non dimostri motivi legittimi prevalenti o la necessità di difendere i propri diritti.",
+    "selfService": "Dalla pagina dell’account su <auth>auth.polinetwork.org</auth> è anche possibile chiudere le sessioni attive e scollegare gli account collegati.",
+    "response": "Il Titolare risponde entro un mese, prorogabile di altri due mesi per le richieste complesse (art. 12 GDPR). L’Interessato può inoltre proporre reclamo al Garante per la protezione dei dati personali (<garante>garanteprivacy.it</garante>)."
+  },
+  "minors": {
+    "title": "Minori",
+    "body": "Per creare un account PoliNetwork bisogna avere almeno 14 anni. Se il Titolare scopre di aver raccolto dati di una persona più giovane, li cancella."
+  },
+  "changes": {
+    "title": "Modifiche all’informativa",
+    "body": "L’informativa può essere aggiornata, ad esempio quando cambiano i servizi. La versione in vigore, con la data dell’ultimo aggiornamento, è sempre disponibile su <page>polinetwork.org/privacy</page>. In caso di modifiche importanti, gli utenti vengono avvisati tramite i servizi dell’Associazione."
+  }
+}

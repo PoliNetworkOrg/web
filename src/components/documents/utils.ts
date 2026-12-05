@@ -20,22 +20,39 @@ export function getCategoryHeadingId(id: string) {
   return `documenti-titolo-${id}`
 }
 
-/**
- * Index of the category being read, from the sections' top edges in viewport order: the last one whose top has passed
- * the reading line, or the last category once the page can't scroll further (a short last section never reaches the
- * line). -1 before the first category.
- */
-export function getActiveCategory(tops: number[], readingLine: number, atBottom: boolean) {
-  if (tops.length === 0) return -1
-  if (atBottom) return tops.length - 1
-  let active = -1
-  for (const [index, top] of tops.entries()) if (top <= readingLine) active = index
-  return active
-}
-
 /** Bound both canvas dimensions to keep large or unusually tall pages within mobile canvas budgets. */
 export function getPdfPixelRatio(width: number, height: number, devicePixelRatio: number) {
   return Math.min(devicePixelRatio, 2, 4096 / Math.max(width, height))
+}
+
+/** The viewer's measures in CSS pixels, as its classes draw them: buttons, gaps, the margin around the page */
+const CONTROL = 36
+const GAP = 8
+const PAGE_MARGIN = 16
+
+/**
+ * Whether the viewer's tools go in a column right of the page rather than a row above it: whichever shows the whole
+ * page bigger. The column costs width and the row height, so a portrait page on a landscape screen gets the column, and
+ * a landscape page, which runs out of width first, keeps the row. `space` is the viewer's area; the thumbnails open
+ * over the page, so they take none of it.
+ */
+export function prefersSideTools(space: { width: number; height: number }, page: { width: number; height: number }) {
+  const width = space.width - PAGE_MARGIN
+  const height = space.height - PAGE_MARGIN
+  const fit = (w: number, h: number) => Math.min(w / page.width, h / page.height)
+  return fit(width - CONTROL - GAP, height) >= fit(width, height - CONTROL - GAP)
+}
+
+/**
+ * Whether two whole pages fit side by side, beside the column of tools, each at least 80% as big as a page shown alone:
+ * below that, two pages side by side are too small to read.
+ */
+export function fitsTwoPages(space: { width: number; height: number }, page: { width: number; height: number }) {
+  const width = space.width - CONTROL - GAP - PAGE_MARGIN
+  const height = space.height - PAGE_MARGIN
+  const alone = Math.min(width / page.width, height / page.height)
+  const paired = Math.min((width - GAP) / 2 / page.width, height / page.height)
+  return paired >= 0.8 * alone
 }
 
 export function getDocumentFileName(document: DocumentItem) {

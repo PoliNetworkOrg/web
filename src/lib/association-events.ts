@@ -32,14 +32,3 @@ export function parseUpcomingEvents(value: unknown): UpcomingEvent[] {
     return result.success ? [result.data] : []
   })
 }
-
-const dayFormat = new Intl.DateTimeFormat("it-IT", {
-  weekday: "short",
-  day: "numeric",
-  month: "short",
-  hour: "2-digit",
-  minute: "2-digit",
-  timeZone: "Europe/Rome",
-})
-/** "gio 3 dic, 18:30", always in Rome so server and browser agree. */
-export const formatEventStart = (iso: string) => dayFormat.format(new Date(iso))

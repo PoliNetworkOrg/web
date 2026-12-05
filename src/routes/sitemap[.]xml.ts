@@ -1,10 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router"
+import { LOCALES, localizePath } from "@/i18n/config"
+import { projectPath } from "@/lib/projects"
 import { SITE_URL } from "@/lib/site.server"
+import { getAllProjects } from "@/queries/projects.server"
 
 /** The pages reachable from the navigation; the per-course pages are listed by their wizards */
 const ROUTES = [
   "/",
-  "/chi-siamo",
+  "/noi",
   "/storia",
   "/ringraziamenti",
   "/struttura",
@@ -17,21 +20,31 @@ const ROUTES = [
   "/gruppi/extra",
   "/matricole",
   "/matricole/guida",
+  "/materiali",
   "/associazioni",
-  "/guide",
-  "/guide/generali",
-  "/guide/corso",
+  "/rappresentanti",
   "/faq",
   "/progetti",
+  "/privacy",
 ]
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
-      GET: () => {
-        const urls = ROUTES.map((route) => `<url>\n<loc>${new URL(route, SITE_URL).href}</loc>\n</url>`)
+      GET: async () => {
+        // Each project's page too, the deprecated ones included: they are listed on /progetti, and several are the old
+        // site's pages search engines already know. With the backend down there are none, and the rest still answers.
+        const projects = (await getAllProjects()).map(projectPath)
+        // Every page in every language, each listing all its versions so search engines know they are the same page
+        const urls = [...ROUTES, ...projects].flatMap((route) => {
+          const href = (locale: (typeof LOCALES)[number]) => new URL(localizePath(route, locale), SITE_URL).href
+          const alternates = LOCALES.map(
+            (locale) => `<xhtml:link rel="alternate" hreflang="${locale}" href="${href(locale)}"/>`
+          ).join("\n")
+          return LOCALES.map((locale) => `<url>\n<loc>${href(locale)}</loc>\n${alternates}\n</url>`)
+        })
         return new Response(
-          `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`,
+          `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`,
           { headers: { "Content-Type": "application/xml", "Cache-Control": "public, max-age=0, must-revalidate" } }
         )
       },

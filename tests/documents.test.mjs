@@ -5,7 +5,9 @@ import test from "node:test"
 
 // Exercise the real query and route without contacting the IdP or a database.
 const backend = "data:text/javascript," + encodeURIComponent(
-  "export const trpc = { web: { documents: { getCatalog: { query: () => globalThis.documentCatalogQuery() } } } }"
+  "export const trpc = { web: { documents: {" +
+    " getCatalog: { query: () => globalThis.documentCatalogQuery() }," +
+    " getDocument: { query: (input) => (globalThis.documentQuery ?? (async () => null))(input) } } } }"
 )
 registerHooks({
   resolve(specifier, context, nextResolve) {
@@ -25,7 +27,7 @@ registerHooks({
 
 const { getDocumentCatalog, findDocument } = await import("../src/queries/documents.server.ts")
 const { serveDocumentFile } = await import("../src/queries/document-file.server.ts")
-const { getActiveCategory, getCategoryAnchor, getCategoryHeadingId, getPdfPixelRatio } = await import("../src/components/documents/utils.ts")
+const { getCategoryAnchor, getCategoryHeadingId, getPdfPixelRatio, prefersSideTools, fitsTwoPages } = await import("../src/components/documents/utils.ts")
 const category = (slug = "statuto") => [{
   slug: "associazione", title: "Associazione", description: "Documenti ufficiali",
   documents: [{ slug, title: "Statuto caricato", description: null,
@@ -63,6 +65,53 @@ test("a backend outage lists nothing and tells a missing document apart from an 
   assert.equal(response.status, 503)
   assert.equal(response.headers.get("retry-after"), "60")
   assert.equal(response.headers.get("cache-control"), "no-store")
+})
+
+test("an unlisted document opens from its link, kept out of the catalog and of search engines", async (t) => {
+  backendReturns(category())
+  const asked = []
+  globalThis.documentQuery = async ({ slug }) => {
+    asked.push(slug)
+    return slug === "informativa-segnalazioni"
+      ? {
+          slug, title: "Informativa segnalazioni", description: null,
+          category: { id: 9, slug: "non-pubblicati", title: "Non pubblicati", listed: false },
+          latest: { id: 1, version: "1.0", date: "2026-01-01", file: "https://files.example/informativa.pdf" },
+          versions: [],
+        }
+      : null
+  }
+  t.after(() => { globalThis.documentQuery = undefined })
+  const { categories } = await getDocumentCatalog()
+  assert.deepEqual(categories.flatMap((item) => item.documents).map((item) => item.slug), ["statuto"])
+  assert.deepEqual(await findDocument("informativa-segnalazioni"), {
+    document: {
+      slug: "informativa-segnalazioni", title: "Informativa segnalazioni", description: null,
+      source: "https://files.example/informativa.pdf", version: "1.0", date: "2026-01-01", unlisted: true,
+    },
+    backendUnavailable: false,
+  })
+  // A listed document is found in the catalog, without asking for it again
+  assert.equal((await findDocument("statuto")).document?.unlisted, undefined)
+  assert.deepEqual(asked, ["informativa-segnalazioni"])
+  // Slugs the backend would reject are not sent to it
+  assert.deepEqual(await findDocument("Not a slug"), { document: undefined, backendUnavailable: false })
+  assert.deepEqual(asked, ["informativa-segnalazioni"])
+
+  t.mock.method(globalThis, "fetch", async () => new Response("%PDF-notice"))
+  const unlisted = await requestFile("informativa-segnalazioni")
+  assert.equal(unlisted.status, 200)
+  assert.equal(unlisted.headers.get("x-robots-tag"), "noindex")
+  assert.equal((await requestFile("statuto")).headers.get("x-robots-tag"), null)
+})
+
+test("a failed lookup of an unlisted document is an outage, not a missing document", async (t) => {
+  backendReturns(category())
+  t.mock.method(console, "error", () => {})
+  globalThis.documentQuery = async () => { throw new Error("offline") }
+  t.after(() => { globalThis.documentQuery = undefined })
+  assert.deepEqual(await findDocument("informativa"), { document: undefined, backendUnavailable: true })
+  assert.equal((await requestFile("informativa")).status, 503)
 })
 
 test("PDFs recheck storage and cannot remain cached after replacement or deletion", async (t) => {
@@ -142,12 +191,23 @@ test("canvas resolution respects both dimensions at high zoom on retina displays
   assert.equal(getPdfPixelRatio(300, 424, 1), 1)
 })
 
-test("the category tab follows the section being read", () => {
-  // Before the first section reaches the reading line no tab is selected
-  assert.equal(getActiveCategory([400, 900, 1400], 160, false), -1)
-  assert.equal(getActiveCategory([160, 700, 1200], 160, false), 0)
-  assert.equal(getActiveCategory([-600, 120, 640], 160, false), 1)
-  // A short last section never reaches the line: at the bottom of the page it is the one being read
-  assert.equal(getActiveCategory([-900, -300, 500], 160, true), 2)
-  assert.equal(getActiveCategory([], 160, true), -1)
+test("the viewer's tools go beside the page when that shows it bigger than a row above it", () => {
+  const a4 = { width: 595, height: 842 }
+  const landscape = { width: 842, height: 595 }
+  // A portrait page on a laptop or a landscape tablet runs out of height first: the column frees it
+  assert.equal(prefersSideTools({ width: 1390, height: 850 }, a4), true)
+  assert.equal(prefersSideTools({ width: 974, height: 718 }, a4), true)
+  // A landscape page there runs out of width first: the row costs it nothing
+  assert.equal(prefersSideTools({ width: 974, height: 718 }, landscape), false)
+  // A portrait screen, where even a portrait page runs out of width first
+  assert.equal(prefersSideTools({ width: 800, height: 1200 }, a4), false)
+})
+
+test("two pages side by side are offered only where each stays nearly as big as a page alone", () => {
+  const a4 = { width: 595, height: 842 }
+  assert.equal(fitsTwoPages({ width: 1390, height: 850 }, a4), true)
+  assert.equal(fitsTwoPages({ width: 1870, height: 1030 }, a4), true)
+  assert.equal(fitsTwoPages({ width: 800, height: 718 }, a4), false)
+  // Landscape pages, already wider than tall, don't pair up on a laptop
+  assert.equal(fitsTwoPages({ width: 1390, height: 850 }, { width: 842, height: 595 }), false)
 })

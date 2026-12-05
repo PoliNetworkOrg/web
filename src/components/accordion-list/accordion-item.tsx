@@ -15,9 +15,11 @@ export function AccordionItem({
 }) {
   return (
     <AccordionPrimitive.Item data-slot="accordion-item" className={cn("overflow-hidden", rootClassName)} {...props}>
+      {/* No backdrop blur: a list of blurred cards over the moving background was re-blurred on every frame, which made
+          opening, hovering and scrolling stutter. A denser fill keeps the glass look over the (already blurred) shapes */}
       <Glass
         className={cn(
-          "group/accordion relative overflow-hidden rounded-3xl border-white/50 bg-background-blur p-0 text-card-foreground",
+          "group/accordion relative overflow-hidden rounded-3xl border-white/50 bg-white/55 p-0 text-card-foreground backdrop-blur-none",
           className
         )}
       >

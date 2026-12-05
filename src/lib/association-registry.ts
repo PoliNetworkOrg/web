@@ -42,14 +42,6 @@ export function parseRegistryFields(association: Record<string, unknown>): Regis
   }
 }
 
-export const CONTACT_FUNCTION_LABELS: Record<PublicContact["function"], string> = {
-  presidency: "Presidenza",
-  events: "Eventi",
-  collaborations: "Collaborazioni",
-  communications: "Comunicazione",
-  other: "Contatto",
-}
-
 export type Filters = { programme?: string; campus?: string }
 
 /**
@@ -63,12 +55,20 @@ export function matchesFilters(association: RegistryFields, { programme, campus 
   return true
 }
 
-/** Filter options from what the published associations list, sorted by name; empty with an older backend. */
-export function filterOptions(associations: RegistryFields[]) {
+/** A programme's or campus's name in `locale`; an English name left empty falls back to the Italian one. */
+export const nameIn = ({ nameIt, nameEn }: Named, locale: "it" | "en") => (locale === "en" && nameEn) || nameIt
+
+/**
+ * Filter options from what the published associations list, named and sorted in `locale`; empty with an older
+ * backend.
+ */
+export function filterOptions(associations: RegistryFields[], locale: "it" | "en") {
   const collect = (pick: (a: RegistryFields) => Named[] | undefined) => {
     const byslug = new Map<string, string>()
-    for (const a of associations) for (const n of pick(a) ?? []) byslug.set(n.slug, n.nameIt)
-    return [...byslug].map(([value, label]) => ({ value, label })).sort((a, b) => a.label.localeCompare(b.label, "it"))
+    for (const a of associations) for (const n of pick(a) ?? []) byslug.set(n.slug, nameIn(n, locale))
+    return [...byslug]
+      .map(([value, label]) => ({ value, label }))
+      .sort((a, b) => a.label.localeCompare(b.label, locale))
   }
   return { programmes: collect((a) => a.programmes), campuses: collect((a) => a.campuses) }
 }

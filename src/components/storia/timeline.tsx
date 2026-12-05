@@ -1,70 +1,89 @@
 import type { ReactNode } from "react"
 import { FiCheck, FiClipboard, FiClock, FiUser, FiUserCheck, FiUsers } from "react-icons/fi"
+import { useTranslations } from "use-intl"
 import telegram from "@/assets/icons/telegram-gradient.svg?img"
-import { FillLine, ScrollFillLine } from "@/components/fill-line"
+import { FillLine } from "@/components/fill-line"
 import { Glass } from "@/components/glass"
-import { GradientIcon, type GradientIconType } from "@/components/gradient-icon"
+import type { GradientIconType } from "@/components/gradient-icon"
 import { Image } from "@/components/image"
 import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
 import { cn } from "@/lib/utils"
-import { chapters, milestones } from "./constants"
+import { type Chapter, chapters, milestones } from "./constants"
 
-/** The glass icon tile of the timelines, the same as the steps of "Il tuo percorso" on /chi-siamo. */
-function IconTile({ icon, className }: { icon: GradientIconType | string; className?: string }) {
+/** The icon tile of the site's timelines (Unisciti's membership steps, "Il tuo percorso" on /noi): the symbol at
+ * about half the tile, in blue */
+function IconTile({ icon: Icon, className }: { icon: GradientIconType | string; className?: string }) {
   return (
-    <Glass
+    <span
       aria-hidden
       className={cn(
-        "flex shrink-0 items-center justify-center rounded-rectangles border-white/50 bg-background-blur p-0",
+        "flex shrink-0 items-center justify-center rounded-[23.5%] bg-background-blur text-blue-secondary",
         className
       )}
     >
-      {typeof icon === "string" ? (
-        <Image src={icon} alt="" width={56} height={56} className="size-2/3" />
+      {typeof Icon === "string" ? (
+        <Image src={Icon} alt="" width={32} height={32} className="size-1/2" />
       ) : (
-        <GradientIcon icon={icon} className="size-2/3" />
+        <Icon className="size-1/2" />
       )}
-    </Glass>
+    </span>
   )
 }
 
 /** The timelines' lines are 4px `FillLine`s, light blue until they fill with blue from start to end. */
 
 export function Timeline() {
+  const t = useTranslations("storia")
   return (
     <section className={`${CONTAINER} flex flex-col gap-8 md:gap-10`}>
       <div className="flex flex-col items-center gap-4 text-center">
-        <h2 className={SECTION_TITLE}>Il nostro percorso</h2>
-        <p className={cn(SECTION_LEAD, "max-w-200 text-balance")}>
-          Da un semplice gruppo a una rete costruita dagli studenti, per gli studenti.
-        </p>
+        <h2 className={SECTION_TITLE}>{t("timeline.title")}</h2>
+        <p className={cn(SECTION_LEAD, "max-w-200 text-balance")}>{t("timeline.lead")}</p>
       </div>
 
-      {/* Nodes on a line, as on /chi-siamo: down on phones, across from lg */}
-      <ol className="mx-auto grid w-full max-w-105 gap-10 lg:mx-0 lg:max-w-none lg:grid-cols-4 lg:gap-6">
-        {milestones.map((milestone, index) => (
-          <li
-            key={milestone.year}
-            className="relative flex items-start gap-4 lg:flex-col lg:items-center lg:text-center"
-          >
-            {index < milestones.length - 1 && (
-              // Fills toward the next milestone, one line after the other across the row
-              <FillLine
-                direction="down-then-across"
-                step={index}
-                steps={milestones.length - 1}
-                className="-bottom-10 absolute top-21 left-10 w-1 lg:top-10 lg:bottom-auto lg:left-[calc(50%+2.625rem)] lg:h-1 lg:w-[calc(100%-3.75rem)]"
-              />
-            )}
-            <IconTile icon={milestone.icon} className="size-21" />
-            <div className="flex flex-col gap-2 pt-2 lg:pt-0">
-              <h3 className="typo-title-large bg-linear-to-b from-blue-secondary to-blue-primary bg-clip-text text-transparent">
-                {milestone.year}
-              </h3>
-              <p className="typo-body-medium max-w-80 text-pretty lg:max-w-60">{milestone.description}</p>
-            </div>
-          </li>
-        ))}
+      {/* Drawn like "Il tuo percorso" on /noi: down on phones and tablets, beside the text, following the scroll;
+          across from lg, revealing on its own */}
+      <ol className="mx-auto flex w-full max-w-160 flex-col lg:grid lg:max-w-none lg:grid-cols-4 lg:gap-6">
+        {milestones.map((milestone, index) => {
+          const last = index === milestones.length - 1
+          return (
+            <li
+              key={milestone.key}
+              className="relative flex min-w-0 items-stretch gap-4 md:gap-6 lg:flex-col lg:items-center"
+            >
+              <div className="flex shrink-0 flex-col items-center">
+                <IconTile icon={milestone.icon} className="size-12 md:size-16" />
+                {!last && (
+                  <FillLine
+                    direction="down"
+                    className="my-2 min-h-6 w-1 flex-1 lg:hidden"
+                    fillClassName="bg-linear-to-b from-blue-secondary to-blue-primary"
+                  />
+                )}
+              </div>
+              {!last && (
+                <FillLine
+                  direction="across"
+                  className="absolute top-[1.875rem] left-[calc(50%+2.5rem)] hidden h-1 w-[calc(100%-3.5rem)] lg:block"
+                  fillClassName="bg-linear-to-r from-blue-secondary to-blue-primary"
+                />
+              )}
+              <div
+                className={cn(
+                  "flex min-w-0 flex-col gap-3 pt-2 md:pt-3 lg:items-center lg:pt-0 lg:text-center",
+                  !last && "pb-10 lg:pb-0"
+                )}
+              >
+                <h3 className="typo-headline-extrasmall sm:typo-title-large text-blue-secondary">
+                  {milestone.year ?? t("today")}
+                </h3>
+                <p className="typo-body-medium sm:typo-body-large max-w-80 text-pretty lg:max-w-60">
+                  {t(`timeline.milestones.${milestone.key}`)}
+                </p>
+              </div>
+            </li>
+          )
+        })}
       </ol>
     </section>
   )
@@ -88,7 +107,7 @@ function VisualCard({ children, className }: { children: ReactNode; className?: 
 function Steps({ items }: { items: { label: string; icon?: GradientIconType | string; value?: string }[] }) {
   return (
     // Down on phones, each label beside its tile (four ~55px columns would break the words); across from sm. On phones
-    // the tiles are all 56px wide, figures included, so the labels line up
+    // the tiles are all 48px wide, figures included, so the labels line up
     <ol className="flex w-full flex-col gap-6 sm:flex-row sm:items-start sm:gap-0">
       {items.map((item, index) => (
         <li key={item.label} className="relative flex min-w-0 items-center gap-4 sm:flex-1 sm:flex-col sm:gap-2">
@@ -99,15 +118,15 @@ function Steps({ items }: { items: { label: string; icon?: GradientIconType | st
               direction="down-then-across-sm"
               step={index - 1}
               steps={items.length - 1}
-              className="absolute bottom-[calc(100%+0.25rem)] left-[calc(1.75rem-2px)] h-4 w-1 sm:top-7 sm:right-[calc(50%+2.5rem)] sm:bottom-auto sm:left-[calc(-50%+2.5rem)] sm:h-1 sm:w-auto"
+              className="absolute bottom-[calc(100%+0.5rem)] left-[calc(1.5rem-2px)] h-2 w-1 sm:top-[1.625rem] sm:right-[calc(50%+2.25rem)] sm:bottom-auto sm:left-[calc(-50%+2.25rem)] sm:h-1 sm:w-auto"
             />
           )}
           {item.icon ? (
-            <IconTile icon={item.icon} className="size-14 sm:size-15" />
+            <IconTile icon={item.icon} className="size-12 sm:size-14" />
           ) : (
-            <Glass className="typo-title-large sm:typo-headline-small flex size-14 shrink-0 items-center justify-center rounded-rectangles border-white/50 bg-white/60 px-3 py-0 text-blue-secondary sm:h-15 sm:w-auto sm:min-w-15">
+            <span className="typo-title-large flex size-12 shrink-0 items-center justify-center rounded-[23.5%] bg-background-blur px-2 text-blue-secondary sm:h-14 sm:w-auto sm:min-w-14">
               {item.value}
-            </Glass>
+            </span>
           )}
           {/* max-w-full keeps a long word ("rappresentanti") inside its column, where it can hyphenate */}
           <span className="typo-body-medium min-w-0 max-w-full hyphens-auto text-pretty break-words sm:px-1 sm:text-center">
@@ -138,90 +157,131 @@ function BeforeAfter({ before, after }: { before: { title: string; items: string
   )
 }
 
-const chapterVisuals: ReactNode[] = [
-  <Steps
-    key="rete"
-    items={[
-      { icon: telegram.src, label: "Il primo gruppo" },
-      { icon: FiUser, label: "I primi admin e volontari" },
-      { icon: FiUserCheck, label: "Test su Informatica" },
-      { icon: FiUsers, label: "Tutti i corsi" },
-    ]}
-  />,
-  <Steps
-    key="spazio"
-    items={[
-      { icon: FiClipboard, label: "Regole interne" },
-      { icon: FiUserCheck, label: "Comunicazioni selezionate" },
-      { icon: FiUsers, label: "Una community indipendente" },
-    ]}
-  />,
-  <Steps
-    key="consiglio"
-    items={[
-      { value: "5", label: "persone" },
-      { value: "~25", label: "rappresentanti" },
-      { value: "4", label: "composizioni" },
-    ]}
-  />,
-  <BeforeAfter
-    key="team"
-    before={{ title: "I primi dipartimenti", items: ["Eventi", "HR", "IT", "Social", "Gestione"] }}
-    // The teams as they are named on /team
-    after={{ title: "I team di oggi", items: ["IT", "Design & Marketing", "HR", "Events & Partnership"] }}
-  />,
-  <BeforeAfter
-    key="associazione"
-    before={{ title: "Prima", items: ["Consiglio degli Admin", "Garanti", "Coordinamento"] }}
-    after={{ title: "Dal 2022", items: ["Consiglio Direttivo", "Collegio dei Probiviri", "Statuto e regolamenti"] }}
-  />,
-  <ul key="albo" className="grid w-full grid-cols-[auto_auto_minmax(0,1fr)] items-center gap-x-3 gap-y-3">
-    {[
-      { title: "APS-ETS", status: "Riconosciuto dallo Stato", done: true },
-      { title: "RUNTS", status: "Iscritta come ETS", done: true },
-      { title: "Albo PoliMi", status: "Ancora da raggiungere", done: false },
-    ].map((item) => (
-      <li key={item.title} className="contents">
-        {item.done ? (
-          <FiCheck aria-label="Raggiunto" className="size-5 text-blue-secondary" />
-        ) : (
-          <FiClock aria-label="Non ancora raggiunto" className="size-5 text-text-secondary" />
-        )}
-        <span className="typo-title-medium">{item.title}</span>
-        <span className="typo-body-medium sm:typo-body-large text-text-secondary">{item.status}</span>
-      </li>
-    ))}
-  </ul>,
-]
+const TEAMS_BEFORE = ["events", "hr", "it", "social", "management"] as const
+// The teams as they are named on /team
+const TEAMS_AFTER = ["it", "designMarketing", "hr", "eventsPartnership"] as const
+const ASSOCIATION_BEFORE = ["adminCouncil", "guarantors", "coordination"] as const
+const ASSOCIATION_AFTER = ["board", "arbiters", "statute"] as const
+const REGISTER = [
+  { key: "apsEts", done: true },
+  { key: "runts", done: true },
+  { key: "albo", done: false },
+] as const
+
+/** The card's content beside each chapter */
+function ChapterVisual({ chapter }: { chapter: Chapter }) {
+  const t = useTranslations("storia.chapters")
+  switch (chapter) {
+    case "network":
+      return (
+        <Steps
+          items={[
+            { icon: telegram.src, label: t("network.steps.firstGroup") },
+            { icon: FiUser, label: t("network.steps.firstAdmins") },
+            { icon: FiUserCheck, label: t("network.steps.trial") },
+            { icon: FiUsers, label: t("network.steps.allCourses") },
+          ]}
+        />
+      )
+    case "space":
+      return (
+        <Steps
+          items={[
+            { icon: FiClipboard, label: t("space.steps.rules") },
+            { icon: FiUserCheck, label: t("space.steps.selectedNews") },
+            { icon: FiUsers, label: t("space.steps.independent") },
+          ]}
+        />
+      )
+    case "council":
+      return (
+        <Steps
+          items={[
+            { value: "5", label: t("council.steps.people") },
+            { value: "~25", label: t("council.steps.representatives") },
+            { value: "4", label: t("council.steps.compositions") },
+          ]}
+        />
+      )
+    case "teams":
+      return (
+        <BeforeAfter
+          before={{
+            title: t("teams.before.title"),
+            items: TEAMS_BEFORE.map((key) => t(`teams.before.items.${key}`)),
+          }}
+          after={{ title: t("teams.after.title"), items: TEAMS_AFTER.map((key) => t(`teams.after.items.${key}`)) }}
+        />
+      )
+    case "association":
+      return (
+        <BeforeAfter
+          before={{
+            title: t("association.before.title"),
+            items: ASSOCIATION_BEFORE.map((key) => t(`association.before.items.${key}`)),
+          }}
+          after={{
+            title: t("association.after.title"),
+            items: ASSOCIATION_AFTER.map((key) => t(`association.after.items.${key}`)),
+          }}
+        />
+      )
+    case "register":
+      return (
+        <ul className="grid w-full grid-cols-[auto_auto_minmax(0,1fr)] items-center gap-x-3 gap-y-3">
+          {REGISTER.map((item) => (
+            <li key={item.key} className="contents">
+              {item.done ? (
+                <FiCheck aria-label={t("register.reached")} className="size-5 text-blue-secondary" />
+              ) : (
+                <FiClock aria-label={t("register.notReached")} className="size-5 text-text-secondary" />
+              )}
+              <span className="typo-title-medium">{t(`register.items.${item.key}.title`)}</span>
+              <span className="typo-body-medium sm:typo-body-large text-text-secondary">
+                {t(`register.items.${item.key}.status`)}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )
+  }
+}
 
 export function Chapters() {
+  const t = useTranslations("storia.chapters")
   return (
-    <section id="capitoli" aria-label="La nostra storia completa" className={`${CONTAINER} scroll-mt-36`}>
+    <section id="capitoli" aria-label={t("label")} className={`${CONTAINER} scroll-mt-36`}>
       <ol>
         {chapters.map((chapter, index) => (
           <li
             id={`capitolo-${index + 1}`}
-            key={chapter.title}
-            className="relative grid scroll-mt-36 grid-cols-[3.5rem_minmax(0,1fr)] gap-x-6 pb-16 last:pb-0 sm:gap-x-10 sm:pb-24 xl:grid-cols-[3.5rem_minmax(0,7fr)_minmax(0,5fr)] xl:gap-x-16"
+            key={chapter}
+            className="relative grid scroll-mt-36 grid-cols-[3rem_minmax(0,1fr)] gap-x-4 pb-16 last:pb-0 sm:pb-24 md:grid-cols-[4rem_minmax(0,1fr)] md:gap-x-6 xl:grid-cols-[4rem_minmax(0,7fr)_minmax(0,5fr)] xl:gap-x-16"
           >
-            {/* The line runs down from this chapter's number to the next one's */}
+            {/* The line runs down from 8px under this chapter's number to 8px above the next one's */}
             {index < chapters.length - 1 && (
-              <ScrollFillLine className="absolute top-16 bottom-2 left-[calc(1.75rem-2px)] w-1" />
+              <FillLine
+                direction="down"
+                className="absolute top-14 bottom-2 left-[calc(1.5rem-2px)] w-1 md:top-18 md:left-[calc(2rem-2px)]"
+                fillClassName="bg-linear-to-b from-blue-secondary to-blue-primary"
+              />
             )}
-            {/* The chapter's number in a round glass badge, sitting on the line */}
-            <Glass
+            {/* The chapter's number in the timelines' tile */}
+            <span
               aria-hidden
-              className="typo-title-large flex size-14 items-center justify-center rounded-full border-white bg-white/70 p-0 text-blue-secondary tabular-nums"
+              className="typo-title-large flex size-12 items-center justify-center rounded-[23.5%] bg-background-blur text-blue-secondary tabular-nums md:size-16"
             >
               {String(index + 1).padStart(2, "0")}
-            </Glass>
-            <div className="flex min-w-0 flex-col gap-3 pt-2.5">
-              <h2 className="typo-headline-medium lg:typo-display-small text-balance">{chapter.title}</h2>
-              <p className={cn(SECTION_LEAD, "text-blue-secondary")}>{chapter.subtitle}</p>
-              <p className={cn(SECTION_LEAD, "mt-2 max-w-170")}>{chapter.description}</p>
+            </span>
+            <div className="flex min-w-0 flex-col gap-3 pt-2 md:pt-3">
+              <h2 className="typo-headline-medium lg:typo-display-small text-balance">{t(`${chapter}.title`)}</h2>
+              <p className={cn(SECTION_LEAD, "text-blue-secondary")}>{t(`${chapter}.subtitle`)}</p>
+              <p className={cn(SECTION_LEAD, "mt-2 max-w-170")}>{t(`${chapter}.description`)}</p>
             </div>
             <div className="col-start-2 mt-10 flex min-w-0 xl:col-start-3 xl:mt-0 xl:items-center xl:justify-center">
-              <VisualCard>{chapterVisuals[index]}</VisualCard>
+              <VisualCard>
+                <ChapterVisual chapter={chapter} />
+              </VisualCard>
             </div>
           </li>
         ))}

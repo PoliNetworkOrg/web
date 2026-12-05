@@ -43,6 +43,9 @@ export type SceneShape = {
   periodFan: number
 }
 
+/** The outer band of the page, in % of its width, that holds each looper (see `sceneSegment`, and the frames' loopers) */
+const LOOPER_EDGE = 30
+
 /** FNV-1a, to turn the pathname into a seed */
 function hash(str: string) {
   let h = 0x811c9dc5
@@ -86,7 +89,7 @@ function motionFor(rand: () => number, variant: SceneShape["variant"], depth: [n
  * Deterministically generates the shapes of one segment (a screen-ish tall
  * slice) of the page background, for pages that weren't drawn in Figma. Every
  * segment has the same composition as the Figma backgrounds: a teal star
- * overlapping a couple of blue blobs on one side, crossed by a looper, and a
+ * overlapping a couple of blue blobs on one side, a looper at that side's edge, and a
  * smaller counterweight on the other side. Sides alternate between segments,
  * everything else is jittered from a seed derived from the pathname and the
  * segment index, so each page gets its own (but stable across reloads) variation.
@@ -100,12 +103,19 @@ export function sceneSegment(pathname: string, index: number): SceneShape[] {
   const shapes: SceneShape[] = []
   /** `x` from -1 (left edge) to 1 (right edge) of the page, `y` in segments, `size` in `--bg-unit`s */
   const add = (variant: SceneShape["variant"], x: number, y: number, size: number, depth: [number, number]) => {
-    const height = variant === "looper" ? size * LOOPER_ASPECT : size
+    const looper = variant === "looper"
+    const height = looper ? size * LOOPER_ASPECT : size
     shapes.push({
       id: `${index}-${shapes.length}`,
       variant,
       box: {
-        left: `calc(${50 + x * 50}% - ${size / 2} * var(--bg-unit))`,
+        // A looper is held at its side's edge, whatever its rotation all of it within the outer 30% of the page: its
+        // single lines never cross the middle, and the next segment's, on the other side, can't reach it
+        left: looper
+          ? x < 0
+            ? `calc(${LOOPER_EDGE}% - ${size} * var(--bg-unit))`
+            : `${100 - LOOPER_EDGE}%`
+          : `calc(${50 + x * 50}% - ${size / 2} * var(--bg-unit))`,
         top: `calc(${index + y} * var(--bg-segment) - ${height / 2} * var(--bg-unit))`,
         width: `calc(${size} * var(--bg-unit))`,
         height: `calc(${height} * var(--bg-unit))`,
@@ -121,7 +131,7 @@ export function sceneSegment(pathname: string, index: number): SceneShape[] {
   add("big-blue", cx + side * between(-0.1, 0.15), cy - between(0, 0.2), between(650, 900), [-140, -60])
   add("big-teal", cx, cy, between(800, 1050), [-70, 30])
   add("small-blue", cx - side * between(0.1, 0.25), cy + between(0.05, 0.2), between(380, 520), [100, 200])
-  add("looper", cx + side * between(-0.3, 0.1), cy + between(-0.05, 0.2), between(1400, 1800), [-240, -140])
+  add("looper", side, cy + between(-0.05, 0.2), between(900, 1150), [-240, -140])
 
   // counterweight on the other side
   const ox = -side * between(0.55, 0.95)
@@ -162,16 +172,20 @@ type FigmaScene = { desktop: FigmaFrame; mobile: FigmaFrame }
 const FIGMA_SCENES: Record<string, FigmaScene> = {
   "/": { desktop: DESKTOP_FRAMES["/"], mobile: MOBILE_FRAMES["/"] },
   "/progetti": { desktop: DESKTOP_FRAMES["/progetti"], mobile: MOBILE_FRAMES["/progetti"] },
-  "/chi-siamo": { desktop: DESKTOP_FRAMES["/chi-siamo"], mobile: MOBILE_FRAMES["/chi-siamo"] },
-  // drawn on desktop only, after "Su di noi"
-  "/storia": { desktop: withFooter(DESKTOP_FRAMES["/storia"], DESKTOP_FOOTER), mobile: MOBILE_FRAMES["/chi-siamo"] },
+  "/noi": { desktop: DESKTOP_FRAMES["/noi"], mobile: MOBILE_FRAMES["/noi"] },
+  // drawn on desktop only, after "Su di noi": on phones it has Su di noi's frame, with an opening of its own
+  "/storia": { desktop: withFooter(DESKTOP_FRAMES["/storia"], DESKTOP_FOOTER), mobile: MOBILE_FRAMES["/storia"] },
   "/ringraziamenti": { desktop: DESKTOP_FRAMES["/ringraziamenti"], mobile: MOBILE_FRAMES["/ringraziamenti"] },
   "/struttura": { desktop: DESKTOP_FRAMES["/struttura"], mobile: MOBILE_FRAMES["/struttura"] },
   "/team": { desktop: DESKTOP_FRAMES["/team"], mobile: withFooter(MOBILE_FRAMES["/team"], MOBILE_FOOTER) },
   "/unisciti": { desktop: DESKTOP_FRAMES["/unisciti"], mobile: MOBILE_FRAMES["/unisciti"] },
   "/collabora": { desktop: DESKTOP_FRAMES["/collabora"], mobile: MOBILE_FRAMES["/collabora"] },
   "/contatti": { desktop: DESKTOP_FRAMES["/contatti"], mobile: MOBILE_FRAMES["/contatti"] },
-  "/gruppi": { desktop: DESKTOP_FRAMES["/gruppi"], mobile: MOBILE_FRAMES["/gruppi"] },
+  // drawn without the footer, which the groups pages used to hide: the standard one is added below
+  "/gruppi": {
+    desktop: withFooter(DESKTOP_FRAMES["/gruppi"], DESKTOP_FOOTER),
+    mobile: withFooter(MOBILE_FRAMES["/gruppi"], MOBILE_FOOTER),
+  },
   "/matricole": { desktop: DESKTOP_FRAMES["/matricole"], mobile: MOBILE_FRAMES["/matricole"] },
   // a full-screen guide, with the background of the guides
   "/matricole/guida": { desktop: DESKTOP_FRAMES["/guide"], mobile: withoutFooter(MOBILE_FRAMES["/guide"]) },
@@ -182,17 +196,12 @@ const FIGMA_SCENES: Record<string, FigmaScene> = {
     desktop: withFooter(DESKTOP_FRAMES["/documenti"], DESKTOP_FOOTER),
     mobile: MOBILE_FRAMES["/documenti"],
   },
-  // drawn on desktop only: on phones it keeps the background of the catalog
-  "/documenti/view": {
-    desktop: DESKTOP_FRAMES["/documenti/view"],
-    mobile: withoutFooter(MOBILE_FRAMES["/documenti"]),
-  },
   // the route `useRoutePathname` gives the 404 page
   "/_not-found": { desktop: DESKTOP_FRAMES["not-found"], mobile: MOBILE_FRAMES["not-found"] },
 }
 
 /** Sections whose pages all have the background of their root */
-const FIGMA_SECTIONS = ["/gruppi", "/guide", "/documenti/view"]
+const FIGMA_SECTIONS = ["/gruppi", "/guide"]
 
 const round = (n: number) => Number(n.toFixed(5))
 

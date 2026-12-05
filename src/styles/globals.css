@@ -15,7 +15,103 @@
   Tailwind never sees "sm:h-14" and friends in the source. Generate every prefixed variant here.
   tests/card-icon-classes.test.mjs fails if classes.ts gains a class that is missing from this list.
 */
-@source inline("{sm:,md:,lg:}{gap-2,gap-4,gap-6,h-6,h-10,h-12,h-14,h-16,h-32,h-44,w-6,w-10,w-12,w-14,w-16,w-32,w-44,p-3,p-6,p-8,px-8,py-4,typo-headline-extrasmall,typo-headline-medium,typo-label-large,typo-title-large}");
+@source inline("{sm:,md:,lg:}{gap-2,gap-4,gap-6,h-6,h-10,h-12,h-14,h-16,h-24,h-32,h-44,w-6,w-10,w-12,w-14,w-16,w-24,w-32,w-44,p-3,p-6,p-8,px-8,py-4,typo-headline-extrasmall,typo-headline-medium,typo-label-large,typo-title-large}");
+
+/*
+  A scrolling panel inside a glass surface (the PDF viewer's pages and thumbnails): a thin thumb on a clear track,
+  instead of the system's grey gutter. The page itself keeps the browser's scrollbar.
+
+  The standard properties wherever they work: the browser moves that thumb itself, as the panel scrolls. A thumb drawn
+  with ::-webkit-scrollbar is painted again on the page's own thread at every step of the scroll, and fell behind it
+  while that thread was busy drawing PDF pages. Only browsers without the standard properties (Safari) still draw it.
+*/
+@utility scrollbar-glass {
+  --scrollbar-thumb: color-mix(in oklab, var(--color-slate-900) 22%, transparent);
+  --scrollbar-thumb-hover: color-mix(in oklab, var(--color-slate-900) 38%, transparent);
+
+  @variant dark {
+    --scrollbar-thumb: color-mix(in oklab, white 22%, transparent);
+    --scrollbar-thumb-hover: color-mix(in oklab, white 38%, transparent);
+  }
+
+  /* Both or neither: Safari knows scrollbar-width alone, which would turn off its ::-webkit-scrollbar thumb */
+  @supports (scrollbar-color: auto) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+
+  @supports not (scrollbar-color: auto) {
+    &::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+    }
+
+    &::-webkit-scrollbar-track,
+    &::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+
+    /* The transparent border leaves a 4px thumb with room around it */
+    &::-webkit-scrollbar-thumb {
+      border: 4px solid transparent;
+      border-radius: 9999px;
+      background-clip: padding-box;
+      background-color: var(--scrollbar-thumb);
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+      background-color: var(--scrollbar-thumb-hover);
+    }
+  }
+}
+
+/*
+  The PDF's text layer: invisible copies of the page's words laid over the drawing, so they can be selected and searched.
+  PDF.js sizes each line to match the drawing, measured without the site's tracking: inherited from the body, it spread
+  the letters out, and selections and matches drifted right along the line.
+*/
+@layer components {
+  .textLayer {
+    letter-spacing: normal;
+    word-spacing: normal;
+  }
+
+  /* The layer is its own stacking context: it is the layer that blends with the drawing, so the drawn letters stay
+     black under the tint. Set by the viewer while it searches, rather than found with :has(mark), which the browser
+     checks again whenever a page's text is added */
+  .pdf-searching .textLayer {
+    mix-blend-mode: multiply;
+  }
+
+  /* A page of the viewer fills its box, whatever size it was drawn at: a drawing from before a resize stretches to the
+     new size, under the new one until it is done */
+  .pdf-page-fill {
+    position: absolute;
+    inset: 0;
+    /* biome-ignore lint/complexity/noImportantStyles: react-pdf writes these on the element; white hid the drawing below */
+    background-color: transparent !important;
+    /* biome-ignore lint/complexity/noImportantStyles: as above */
+    min-width: 0 !important;
+    /* biome-ignore lint/complexity/noImportantStyles: as above */
+    min-height: 0 !important;
+  }
+
+  .pdf-page-fill canvas {
+    /* biome-ignore lint/complexity/noImportantStyles: overrides the drawn size PDF.js writes on the element */
+    width: 100% !important;
+    /* biome-ignore lint/complexity/noImportantStyles: as above */
+    height: 100% !important;
+  }
+
+  /* The browser's <mark> would colour the invisible letters black: a second copy of the text over the drawing */
+  /* Every match faint, the one moved to strong: the viewer points --pdf-match-current at that one */
+  .textLayer mark {
+    --pdf-match-current: color-mix(in oklab, var(--color-yellow-400) 95%, transparent);
+    color: transparent;
+    background-color: color-mix(in oklab, var(--color-yellow-300) 35%, transparent);
+    border-radius: 2px;
+  }
+}
 
 @theme {
   --breakpoint-1xl: 85rem; /* 1360px */
@@ -23,6 +119,12 @@
 }
 
 @layer base {
+  /* What Safari shows past the top and bottom of the page when it is pulled (the rubber band). Without it the body's
+     pale grey showed there, white next to the blue shapes at the page's edges: a light blue between the two instead */
+  html {
+    background-color: color-mix(in oklab, var(--color-sky-200) 45%, var(--color-background));
+  }
+
   body {
     @apply bg-background text-text-primary typo-body-large;
   }
@@ -39,13 +141,5 @@
     overflow-y: auto !important;
     /* biome-ignore lint/complexity/noImportantStyles: necessary */
     margin-right: 0px !important;
-  }
-}
-
-@media (max-width: 767px) {
-  /* max-md */
-  .scroll-fade-x {
-    mask-image: linear-gradient(to right, transparent, black 28px, black calc(100% - 36px), transparent);
-    -webkit-mask-image: linear-gradient(to right, transparent, black 28px, black calc(100% - 28px), transparent);
   }
 }

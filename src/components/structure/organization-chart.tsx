@@ -1,19 +1,19 @@
 import type { IconType } from "react-icons"
 import { FiUsers } from "react-icons/fi"
 import { LuCrown, LuShield, LuShieldCheck, LuUserCog, LuUsersRound } from "react-icons/lu"
+import { useFormatter, useTranslations } from "use-intl"
+import { highlight } from "@/components/collabora/section"
 import { Glass } from "@/components/glass"
 import { GradientIcon } from "@/components/gradient-icon"
 import { CONTAINER } from "@/components/layout/page"
 import { cn } from "@/lib/utils"
 import { teamLeads } from "./constants"
 
-const teamNames = new Intl.ListFormat("it").format(teamLeads.map((lead) => lead.title.replace("Team lead ", "")))
-const CHART_LABEL = `Il Direttivo coordina i Capi admin e i Team. I Capi admin coordinano gli Admin. I Team sono guidati dai team lead ${teamNames}, con i rispettivi membri.`
-
 // Nodes are not links, so they have no hover state
 const TILE = "rounded-rectangles border-white/50 bg-background-blur text-text-primary"
 /** The chart's lines: 4px and rounded in the site's light blue, like the timelines. No arrows */
-const LINE = "rounded-full bg-blue-primary/25"
+// Opaque ink and square joins: translucent rounded segments darkened and bulged where the rails met.
+const LINE = "bg-[color-mix(in_oklab,var(--color-blue-primary)_25%,var(--color-background))]"
 
 /**
  * Every node of the chart: the same size, icon and title whatever its level. Only Membri Team, which gathers the
@@ -24,12 +24,12 @@ function Node({ icon, label, className }: { icon: IconType; label: string; class
     <Glass
       className={cn(
         TILE,
-        "flex h-36 w-full min-w-0 flex-col items-center justify-center gap-3 px-3 py-4 text-center",
+        "flex h-26 w-full min-w-0 flex-col items-center justify-center gap-2 px-3 py-3 text-center xl:h-36 xl:gap-3 xl:py-4",
         className
       )}
     >
-      <GradientIcon icon={icon} className="size-9 shrink-0" />
-      <span className="typo-title-medium text-balance">{label}</span>
+      <GradientIcon icon={icon} className="size-7 shrink-0 xl:size-9" />
+      <span className="typo-title-small xl:typo-title-medium text-balance">{label}</span>
     </Glass>
   )
 }
@@ -43,10 +43,11 @@ function VLine({ className }: { className?: string }) {
  * admins, a 4rem gap, then the four team leads (11rem each, 1.5rem apart) under Team.
  */
 function DesktopChart() {
+  const t = useTranslations("struttura.chart")
   return (
     <div className="hidden flex-col items-center xl:flex">
       <div className="w-44">
-        <Node icon={LuCrown} label="Direttivo" />
+        <Node icon={LuCrown} label={t("nodes.board")} />
       </div>
       <VLine />
       {/* Rail from the admins' column center (5.5rem) to Team's (11 + 4 + 24.25 = 39.25rem) */}
@@ -56,14 +57,14 @@ function DesktopChart() {
       <div className="flex w-[63.5rem] items-start gap-16">
         <div className="flex w-44 shrink-0 flex-col items-center">
           <VLine />
-          <Node icon={LuShieldCheck} label="Capi admin" />
+          <Node icon={LuShieldCheck} label={t("nodes.headAdmins")} />
           <VLine />
-          <Node icon={LuShield} label="Admin" />
+          <Node icon={LuShield} label={t("nodes.admins")} />
         </div>
         <div className="flex w-[48.5rem] flex-col items-center">
           <VLine />
           <div className="w-44">
-            <Node icon={LuUserCog} label="Team" />
+            <Node icon={LuUserCog} label={t("nodes.teams")} />
           </div>
           <VLine />
           {/* Rail over the four team leads, from the first one's center to the last one's */}
@@ -72,9 +73,9 @@ function DesktopChart() {
           </div>
           <ul className="grid w-full grid-cols-4 gap-6">
             {teamLeads.map((lead) => (
-              <li key={lead.title} className="flex flex-col items-center">
+              <li key={lead.key} className="flex flex-col items-center">
                 <VLine />
-                <Node icon={lead.icon} label={lead.title} />
+                <Node icon={lead.icon} label={t("teamLead", { team: t(`teamNames.${lead.key}`) })} />
                 <VLine />
               </li>
             ))}
@@ -83,7 +84,7 @@ function DesktopChart() {
             <span className={cn(LINE, "absolute inset-y-0 right-[calc(5.5rem-2px)] left-[calc(5.5rem-2px)]")} />
           </div>
           <VLine />
-          <Node icon={LuUsersRound} label="Membri Team" className="h-auto flex-row py-5" />
+          <Node icon={LuUsersRound} label={t("nodes.teamMembers")} className="h-auto flex-row py-5" />
         </div>
       </div>
     </div>
@@ -95,10 +96,11 @@ function DesktopChart() {
  * then Membri Team across both columns, reached by a line from the leads.
  */
 function MobileChart() {
+  const t = useTranslations("struttura.chart")
   return (
     <div className="mx-auto flex w-full max-w-xl flex-col items-center xl:hidden">
       <div className="w-[calc(50%-0.5rem)]">
-        <Node icon={LuCrown} label="Direttivo" />
+        <Node icon={LuCrown} label={t("nodes.board")} />
       </div>
       <VLine />
       {/* Rail between the two columns' centers */}
@@ -108,13 +110,13 @@ function MobileChart() {
       <div className="grid w-full grid-cols-2 gap-x-4">
         <div className="flex min-w-0 flex-col items-center">
           <VLine />
-          <Node icon={LuShieldCheck} label="Capi admin" />
+          <Node icon={LuShieldCheck} label={t("nodes.headAdmins")} />
           <VLine />
-          <Node icon={LuShield} label="Admin" />
+          <Node icon={LuShield} label={t("nodes.admins")} />
         </div>
         <div className="relative flex min-w-0 flex-col items-center">
           <VLine />
-          <Node icon={LuUserCog} label="Team" />
+          <Node icon={LuUserCog} label={t("nodes.teams")} />
           <VLine />
           {/* The leads hang off a line down their left side: across from under Team, then down past the last of
               them to Membri Team */}
@@ -122,9 +124,9 @@ function MobileChart() {
             <span aria-hidden className={cn(LINE, "absolute top-0 left-0 h-1 w-[calc(50%+2px)]")} />
             <span aria-hidden className={cn(LINE, "absolute top-0 bottom-0 left-0 w-1")} />
             {teamLeads.map((lead) => (
-              <li key={lead.title} className="relative min-w-0">
+              <li key={lead.key} className="relative min-w-0">
                 <span aria-hidden className={cn(LINE, "-translate-y-1/2 absolute top-1/2 right-full h-1 w-5")} />
-                <Node icon={lead.icon} label={lead.title} />
+                <Node icon={lead.icon} label={t("teamLead", { team: t(`teamNames.${lead.key}`) })} />
               </li>
             ))}
           </ul>
@@ -134,16 +136,19 @@ function MobileChart() {
       <div aria-hidden className="w-full pl-[calc(50%+0.5rem)]">
         <span className={cn(LINE, "block h-6 w-1")} />
       </div>
-      <Node icon={LuUsersRound} label="Membri Team" className="h-auto flex-row py-5" />
+      <Node icon={LuUsersRound} label={t("nodes.teamMembers")} className="h-auto flex-row py-5" />
     </div>
   )
 }
 
 export function OrganizationChart() {
+  const t = useTranslations("struttura.chart")
+  const format = useFormatter()
+  const teamNames = format.list(teamLeads.map((lead) => t(`teamNames.${lead.key}`)))
   return (
-    <section aria-label="Organigramma di PoliNetwork" className={cn(CONTAINER, "flex flex-col gap-10")}>
+    <section aria-label={t("label")} className={cn(CONTAINER, "flex flex-col gap-10")}>
       <div className="mx-auto flex w-full max-w-280 flex-col items-center gap-10">
-        <div role="img" aria-label={CHART_LABEL} className="w-full">
+        <div role="img" aria-label={t("description", { teams: teamNames })} className="w-full">
           <DesktopChart />
           <MobileChart />
         </div>
@@ -159,12 +164,8 @@ export function OrganizationChart() {
             <GradientIcon icon={FiUsers} className="size-10" />
           </Glass>
           <div className="flex min-w-0 flex-col gap-2">
-            <h3 className="typo-headline-small">Soci</h3>
-            <p className="typo-body-large text-pretty">
-              Essere socio è <span className="text-blue-secondary">compatibile con qualsiasi ruolo</span> all’interno di
-              PoliNetwork, e ogni persona può ricoprire{" "}
-              <span className="text-blue-secondary">più ruoli contemporaneamente</span>.
-            </p>
+            <h3 className="typo-headline-small">{t("members.title")}</h3>
+            <p className="typo-body-large text-pretty">{t.rich("members.text", { blue: highlight })}</p>
           </div>
         </Glass>
       </div>

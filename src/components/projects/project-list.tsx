@@ -1,5 +1,6 @@
 import { type ReactNode, useId, useState } from "react"
 import { FiArrowDown, FiArrowUp } from "react-icons/fi"
+import { useTranslations } from "use-intl"
 import { EMPTY_STATE } from "@/components/layout/page"
 import { PeekCarousel } from "../peek-carousel"
 import { Button } from "../ui/button"
@@ -20,6 +21,7 @@ export function ProjectList({
   initialCount?: number
   empty: ReactNode
 }) {
+  const t = useTranslations("progetti.list")
   const [expanded, setExpanded] = useState(false)
   const gridId = useId()
 
@@ -34,7 +36,7 @@ export function ProjectList({
         <ul id={gridId} className="grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,16rem),1fr))] gap-6">
           {visible.map((project) => (
             <li key={project.id} className="min-w-0">
-              <ProjectCard project={project} />
+              <ProjectCard project={project} hideIcons />
             </li>
           ))}
         </ul>
@@ -47,7 +49,7 @@ export function ProjectList({
             aria-controls={gridId}
             onClick={() => setExpanded((previous) => !previous)}
           >
-            {expanded ? "Mostra di meno" : `Mostra tutti (${projects.length})`}
+            {expanded ? t("showLess") : t("showAll", { count: projects.length })}
             {expanded ? <FiArrowUp aria-hidden="true" /> : <FiArrowDown aria-hidden="true" />}
           </Button>
         )}
@@ -56,7 +58,7 @@ export function ProjectList({
       <PeekCarousel
         items={projects}
         getKey={(project) => project.id}
-        render={(project) => <ProjectCard project={project} />}
+        render={(project) => <ProjectCard project={project} hideIcons />}
         className="md:hidden"
       />
     </>

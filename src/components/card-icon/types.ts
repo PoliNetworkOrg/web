@@ -19,6 +19,8 @@ export type ResponsiveCardSize = CardSize | ResponsiveCardSizeConfig
 
 export type SharedCardProps = {
   title: string
+  /** A short status beside the title, e.g. that the feature isn't live yet. */
+  badge?: string
   icon: GradientIconType | ImageSource
   size?: ResponsiveCardSize
   align?: CardAlign
@@ -30,6 +32,8 @@ export type SharedCardProps = {
   className?: string
   /** Overrides the title's type size from `size`, e.g. a smaller title on phones. */
   titleClassName?: string
+  /** With `align="inline"`: the icon on a light blue tile (the default), or alone in the blue gradient of the title. */
+  inlineIcon?: "tile" | "gradient"
 }
 
 export type CardIconProps = SharedCardProps & {

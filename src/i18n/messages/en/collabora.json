@@ -1,0 +1,112 @@
+{
+  "meta": {
+    "title": "Partner with us",
+    "description": "We make our infrastructure and expertise available to anyone with good ideas for PoliMi students"
+  },
+  "hero": {
+    "title": "Partner with us",
+    "description": "We make our infrastructure and expertise available to anyone with good ideas for PoliMi students"
+  },
+  "about": {
+    "title": "Who are we?",
+    "infrastructure": "PoliNetwork is <blue>the communications network for students</blue> at Politecnico di Milano.",
+    "groups": "We run <blue>more than 500 Telegram and WhatsApp groups</blue>, have a growing presence on social media, and maintain digital tools used every year by tens of thousands of engineering, architecture and design students.",
+    "reach": "Everyone who starts at PoliMi <blue>comes across PoliNetwork</blue> sooner or later. We even reach secondary school students and students at other universities.",
+    "story": "Discover our story",
+    "figures": {
+      "telegram": {
+        "description": "<blue>Members</blue> of our main Telegram group",
+        "mobile": "Members of our Telegram group"
+      },
+      "students": {
+        "description": "<blue>Students</blue> reached by PoliNetwork every year",
+        "mobile": "Students reached every year"
+      },
+      "event": {
+        "description": "<blue>People</blue> at our biggest event",
+        "mobile": "People at our biggest event"
+      },
+      "teams": {
+        "description": "<blue>Operational teams</blue> ready to collaborate",
+        "mobile": "Operational teams ready to collaborate"
+      }
+    }
+  },
+  "collaboration": {
+    "title": "What can we do together?",
+    "community": "Working with us means <blue>reaching this community directly</blue>. We don’t offer advertising or accept generic commercial promotions. We assess each partnership for its <blue>practical benefit to Politecnico di Milano students</blue> and its fit with the values in our Statute.",
+    "together": "If the project makes sense for our community, we’re happy to build it together!"
+  },
+  "association": {
+    "titleShort": "Are you an association?",
+    "title": "Are you a student association?",
+    "proposals": "If you’re part of the community at Politecnico di Milano or another university, we can explore <blue>joint events, ways to promote each other through our channels, or initiatives for students</blue>.",
+    "experience": "Our most successful collaborations have been with student groups that share some of our goals, including <blue>making university life easier and more rewarding for Politecnico di Milano students.</blue>"
+  },
+  "company": {
+    "title": "Are you a company?",
+    "access": "PoliNetwork is a direct gateway to the student community of Politecnico di Milano: thousands of students on technical and design programmes, from all over Italy, in every year of study. If you have <blue>an initiative that brings real value to students</blue>, we’re happy to consider it.",
+    "proposals": "We’re open to proposals for <blue>events, recruitment initiatives or projects that raise your profile</blue>. We consider every proposal in light of our independence and the trust students place in us. We won’t take on anything that would undermine that trust."
+  },
+  "photos": {
+    "label": "Our collaborations in photos",
+    "alt": {
+      "teamParco": "The PoliNetwork staff posing in a park",
+      "assembleaIntervento": "A candidate speaking at PoliNetwork’s members’ assembly",
+      "apematricoleGioco": "Students playing under the PoliNetwork flag at ApeMatricole",
+      "assembleaPresentazione": "A talk at PoliNetwork’s members’ assembly",
+      "swissAiWeeks": "A talk at the Swiss '{'ai'}' Weeks",
+      "assembleaPlatea": "PoliNetwork’s members listening to the candidates at the assembly",
+      "standStaff": "The PoliNetwork staff at the stand with the Poli Pauze board",
+      "assembleaGruppo": "Group photo at PoliNetwork’s members’ assembly",
+      "openDay": "Students in front of the Politecnico di Milano during the Open Day",
+      "assembleaSaluto": "A board member greeting the members at the assembly",
+      "swissAiWeeksTeam": "The PoliNetwork team at the Swiss '{'ai'}' Weeks",
+      "apematricoleBrindisi": "A PoliNetwork staff member raising a glass at ApeMatricole",
+      "assembleaCandidati": "The candidates for the board during the debate",
+      "festivalUniversitario": "The stands of the Festival Universitario 2026",
+      "pallavoloParco": "The PoliNetwork staff playing volleyball in a park",
+      "standIscrizioni": "The PoliNetwork staff welcoming a student at the stand",
+      "assembleaEstrazione": "PoliNetwork’s board spinning the prize wheel at the assembly",
+      "welcomeFest": "The crowd of students at the Welcome Fest",
+      "assembleaProposte": "PoliNetwork’s board going through the members’ proposals",
+      "swissAiWeeksLavoro": "The PoliNetwork team at work during the Swiss '{'ai'}' Weeks",
+      "eventoBandiera": "A PoliNetwork staff member on the phone, holding the association’s flag",
+      "assembleaCandidate": "Three candidates for PoliNetwork’s board",
+      "apematricoleStaff": "Group photo of the PoliNetwork staff at ApeMatricole",
+      "standLavagna": "The PoliNetwork staff at the stand with the sticky-note board",
+      "assembleaRelazione": "A staff member presenting their team’s work",
+      "welcomeCornice": "Three students posing in PoliNetwork’s “You are connected” frame",
+      "assembleaPubblico": "PoliNetwork’s members following the assembly",
+      "assembleaProgetto": "A board member presenting a project at the assembly",
+      "assembleaMicrofono": "A member speaking into the microphone at the assembly",
+      "assembleaApp": "The free classrooms app presented at the assembly",
+      "assembleaApplausi": "Members applauding a speech at the assembly",
+      "openDayStaff": "The PoliNetwork staff in front of the Politecnico di Milano",
+      "festivalTechLab": "The Tech Lab stand at the Festival Universitario 2026",
+      "apematricoleChiacchiere": "Students chatting at ApeMatricole",
+      "apematricoleCoppie": "A pairing game under the PoliNetwork sign at ApeMatricole",
+      "riunioneProposte": "PoliNetwork’s board presenting proposals to the members",
+      "riunioneDirettivo": "PoliNetwork’s board posing after the assembly"
+    }
+  },
+  "contact": {
+    "title": "How to reach us",
+    "steps": {
+      "email": {
+        "description": "Email us describing who you are and what you’d like to do",
+        "mobile": "Email us explaining who you are and what you’d like to do"
+      },
+      "vision": {
+        "title": "Share your vision",
+        "description": "What value does your project bring to Politecnico students?",
+        "mobile": "What value does the project bring to Poli students?"
+      },
+      "feedback": {
+        "title": "Get our feedback",
+        "description": "We reply as soon as we can<br></br>to every request",
+        "mobile": "We reply as soon as we can to every request!"
+      }
+    }
+  }
+}

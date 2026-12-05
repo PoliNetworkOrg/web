@@ -1,6 +1,7 @@
 // Writes the resized copies the site serves for each photo and logo in src/assets (`photo.640w.webp`, …), which
 // `import photo from "./photo.jpg?img"` picks up (see tools/vite-image-imports.ts). Run it after adding or replacing an
 // image listed below, then commit the copies: `node scripts/optimize-images.mjs`.
+// Pass an exact pattern from IMAGES to process just that family, e.g. 'icons/schools/*.png'.
 //
 // The files in src/assets are the masters the copies are made from, never served themselves. A master wider than it
 // can ever be shown is shrunk in place first, so the repository doesn't carry camera originals.
@@ -23,6 +24,9 @@ const IMAGES = [
   { files: "images/storia/*.jpg", min: 256, max: 1080 },
   // Photos up to the full width of a phone or tablet, a third of a large desktop
   { files: "images/collabora_*.jpg", min: 256, max: 2048 },
+  // Slides of the photo carousel on /collabora: 85vw on phones, half a tablet, a third of a desktop. Three widths are
+  // enough for a slide this size, and keep the repository light with this many photos
+  { files: "images/collabora/*.jpg", widths: [384, 828, 1200] },
   { files: "images/join/members.webp", min: 384, max: 2048 },
   { files: "images/ringraziamenti.webp", min: 384, max: 2048 },
   { files: "images/storia/site-desktop.webp", min: 256, max: 2048 },
@@ -60,7 +64,10 @@ async function shrink(file, width) {
 }
 
 let total = 0
-for (const { files, min, max, widths } of IMAGES) {
+const selected = process.argv.slice(2)
+const unknown = selected.filter((pattern) => !IMAGES.some((image) => image.files === pattern))
+if (unknown.length) throw new Error(`Unknown image patterns: ${unknown.join(", ")}`)
+for (const { files, min, max, widths } of IMAGES.filter((image) => !selected.length || selected.includes(image.files))) {
   for (const file of await expand(files)) {
     const widest = widths ? Math.max(...widths) : max
     let { width } = await sharp(file).metadata()

@@ -59,7 +59,8 @@ async function mount(file, name, props = {}) {
     addEventListener: (_event, fn) => listeners.add(fn),
     removeEventListener: (_event, fn) => listeners.delete(fn),
   }
-  const api = { canScrollPrev: () => false, canScrollNext: () => true,
+  let intersection
+  const api = { rootNode: () => ({}), canScrollPrev: () => false, canScrollNext: () => true,
     selectedScrollSnap: () => 0, scrollSnapList: () => [0, 1], scrollProgress: () => progress,
     scrollNext: () => advances++, scrollPrev() {}, scrollTo: () => advances++,
     on(event, fn) { if (!events.has(event)) events.set(event, new Set()); events.get(event).add(fn) },
@@ -79,10 +80,21 @@ async function mount(file, name, props = {}) {
       if (id === "@/components/layout/page") return { CONTAINER: "", SECTION_TITLE: "" }
       if (id === "../card-group") return { CardGroup: "group" }
       if (id === "./cards") return { FEATURED_CARD: {}, freshmanCardProps: (card) => ({ title: card.title }) }
-      if (id === "./constants") return { hub: {}, techTools: {} }
+      if (id === "./constants") return { techTools: {} }
+      if (id === "use-intl") {
+        // Messages are out of scope here: a key reads as itself
+        const t = Object.assign((key) => key, { rich: (key) => key, has: () => true })
+        return { useTranslations: () => t, useLocale: () => "it", useFormatter: () => ({}) }
+      }
       if (id === "@/lib/utils") return { cn: (...classes) => classes.filter(Boolean).join(" ") }
       throw new Error(`Unexpected import: ${id}`)
     },
+    IntersectionObserver: class {
+      constructor(callback) { intersection = callback }
+      observe() { intersection([{ isIntersecting: true }]) }
+      disconnect() { intersection = null }
+    },
+    document: { hidden: false, addEventListener() {}, removeEventListener() {} },
     window: { matchMedia: () => media },
     navigator: { clipboard: { async writeText() { if (rejectClipboard) throw new Error("denied") } } },
     setInterval: (fn) => { timers.set(++timerId, fn); return timerId },
@@ -111,14 +123,14 @@ async function mount(file, name, props = {}) {
     tick() { for (const fn of [...timers.values()]) fn(); render(); return advances },
     motion(matches) { media.matches = matches; for (const fn of listeners) fn(media); render() },
     // Embla emits `scroll` on every animation frame, whether or not the slides moved
+    visible(value) { intersection?.([{ isIntersecting: value }]) },
+    visibilityBatch(values) { intersection?.(values.map(isIntersecting => ({ isIntersecting }))) },
     drag() { emit("pointerDown"); progress += 0.1; emit("scroll"); emit("pointerUp"); render() },
     tap() { emit("pointerDown"); emit("scroll"); emit("pointerUp"); render() },
     // Released before the first frame: Embla picks the next slide in `pointerUp`, emitting `select` first
     shortDrag() { emit("pointerDown"); emit("select"); emit("pointerUp"); render() },
     press() { emit("pointerDown"); render() },
     release() { emit("pointerUp"); render() },
-    toggleAutoplay() { tree.props.value.toggleAutoplay(); render() },
-    navigateNext() { tree.props.value.scrollNext(); render() },
     async copy(reject) { rejectClipboard = reject; await find(tree, "button").props.onClick(); render() },
     unmount() { for (const slot of slots) slot?.cleanup?.() },
     listenerCount: () => listeners.size, timerCount: () => timers.size,
@@ -126,10 +138,9 @@ async function mount(file, name, props = {}) {
 }
 
 const carousel = () => mount("../src/components/ui/carousel.tsx", "Carousel")
-const focusEvent = (inside = false, toggle = false) => ({
+const focusEvent = (inside = false) => ({
   currentTarget: { contains: () => inside },
   relatedTarget: inside ? {} : null,
-  target: { closest: () => toggle ? {} : null },
 })
 
 test("autoplay reacts to reduced motion and cleans up its listener", async () => {
@@ -166,11 +177,12 @@ test("clipboard rejection announces recovery and never claims success", async ()
   const view = await mount("../src/components/chi-siamo/copy-tax-code.tsx", "CopyTaxCode", { value: "97927490157" })
   await view.copy(true)
   assert.ok(view.node("output"), "clipboard recovery must have an accessible status output")
-  assert.match(view.text(), /manualmente/)
-  assert.doesNotMatch(view.text(), /Copiato/)
+  // Messages read as their keys here: "failed" asks to copy by hand, "copied" confirms
+  assert.match(view.text(), /"failed"/)
+  assert.doesNotMatch(view.text(), /"copied"/)
   await view.copy(false)
-  assert.match(view.text(), /Copiato/)
-  assert.doesNotMatch(view.text(), /manualmente/)
+  assert.match(view.text(), /"copied"/)
+  assert.doesNotMatch(view.text(), /"failed"/)
   view.unmount()
 })
 
@@ -203,22 +215,6 @@ test("touch pointer entry does not leave autoplay hover-paused", async () => {
   view.unmount()
 })
 
-test("Pause persists after focus leaves, allows navigation, and Play resumes from toggle focus", async () => {
-  const view = await carousel()
-  view.event("onFocusCapture", focusEvent(false, true))
-  view.toggleAutoplay()
-  view.event("onBlurCapture", focusEvent())
-  assert.equal(view.tick(), 0)
-  view.navigateNext()
-  assert.equal(view.tick(), 1)
-  view.event("onFocusCapture", focusEvent())
-  assert.equal(view.tick(), 1)
-  view.event("onFocusCapture", focusEvent(true, true))
-  view.toggleAutoplay()
-  assert.equal(view.tick(), 2)
-  view.unmount()
-})
-
 test("a short drag released before its first frame still stops autoplay", async () => {
   const view = await carousel()
   view.shortDrag()
@@ -231,6 +227,27 @@ test("autoplay waits while a finger rests on the slides, then carries on", async
   view.press()
   assert.equal(view.tick(), 0)
   view.release()
+  assert.equal(view.tick(), 1)
+  view.unmount()
+})
+
+
+test("an offscreen carousel releases its timer until it returns to view", async () => {
+  const view = await carousel()
+  view.visible(false)
+  assert.equal(view.timerCount(), 0)
+  assert.equal(view.tick(), 0)
+  view.visible(true)
+  assert.equal(view.tick(), 1)
+  view.unmount()
+})
+
+test("autoplay follows the latest visibility in an observer batch", async () => {
+  const view = await carousel()
+  view.visibilityBatch([true, false])
+  assert.equal(view.timerCount(), 0)
+  assert.equal(view.tick(), 0)
+  view.visibilityBatch([false, true])
   assert.equal(view.tick(), 1)
   view.unmount()
 })

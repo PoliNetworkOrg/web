@@ -47,10 +47,21 @@ void test("cross-programme associations match every programme filter", () => {
 })
 
 void test("filter options come from the published associations, once each, sorted by name", () => {
-  const options = filterOptions([{ programmes: [informatica], campuses: [bovisa] }, { campuses: [bovisa] }, {}])
-  assert.deepEqual(options, {
+  const associations = [{ programmes: [informatica], campuses: [bovisa] }, { campuses: [bovisa] }, {}]
+  assert.deepEqual(filterOptions(associations, "it"), {
     programmes: [{ value: informatica.slug, label: "Informatica" }],
     campuses: [{ value: "bovisa", label: "Milano Bovisa" }],
   })
-  assert.deepEqual(filterOptions([{}]), { programmes: [], campuses: [] })
+  assert.deepEqual(filterOptions([{}], "it"), { programmes: [], campuses: [] })
+})
+
+void test("filter options are named in English on English pages, in Italian when the English name is empty", () => {
+  const untranslated = { slug: "como", nameIt: "Como", nameEn: "" }
+  assert.deepEqual(filterOptions([{ programmes: [informatica], campuses: [bovisa, untranslated] }], "en"), {
+    programmes: [{ value: informatica.slug, label: "Computer Science" }],
+    campuses: [
+      { value: "como", label: "Como" },
+      { value: "bovisa", label: "Milan Bovisa" },
+    ],
+  })
 })

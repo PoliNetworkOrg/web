@@ -1,0 +1,166 @@
+{
+  "meta": {
+    "title": "Gruppi",
+    "description": "Esplora i gruppi del Politecnico di Milano, dai gruppi didattici a quelli extra-curriculari."
+  },
+  "home": {
+    "title": "Gruppi",
+    "cards": {
+      "didattica": {
+        "title": "Gruppi Didattici",
+        "caption": "Ingegneria, Architettura, Design, e tutti i gruppi del tuo corso di studi.",
+        "cta": "Inizia"
+      },
+      "extra": {
+        "title": "Gruppi Extra",
+        "caption": "Affitti, mercatino, eventi, hobby e tutto ciò che riguarda la vita studentesca.",
+        "cta": "Esplora"
+      }
+    },
+    "description": "Trova i gruppi del tuo corso e quelli per vivere al meglio il Politecnico"
+  },
+  "didattica": {
+    "meta": {
+      "title": "Gruppi Didattici",
+      "description": "Trova i gruppi Telegram e WhatsApp del tuo corso di studi, partendo dalla tua scuola."
+    },
+    "caption": "Troviamo il tuo gruppo partendo dalla base!",
+    "schoolMeta": {
+      "description": "Trova i gruppi Telegram e WhatsApp della {school}."
+    },
+    "levelMeta": {
+      "title": "{level} - {school}",
+      "description": "Trova i gruppi Telegram e WhatsApp del tuo corso di {level} alla {school}."
+    },
+    "courseMeta": {
+      "title": "{course} - Gruppi",
+      "description": "Gruppi Telegram e WhatsApp per {course}, {level} alla {school}."
+    }
+  },
+  "extra": {
+    "meta": {
+      "title": "Gruppi Extra",
+      "description": "Affitti, mercatino, eventi, hobby e tutto ciò che riguarda la vita studentesca."
+    },
+    "title": "Gruppi Extra",
+    "empty": "Nessun gruppo extra disponibile al momento."
+  },
+  "wizard": {
+    "steps": {
+      "school": "Scuola",
+      "level": "Triennale/​Magistrale",
+      "course": "Corso",
+      "levelShort": "Laurea",
+      "groups": "Gruppi",
+      "guides": "Guide"
+    },
+    "back": "Indietro",
+    "close": "Chiudi",
+    "school": {
+      "title": "Seleziona la tua Scuola"
+    },
+    "level": {
+      "title": "A che punto del percorso sei?",
+      "caption": "Ottimo, {school}!"
+    },
+    "course": {
+      "title": "Quale corso segui?",
+      "caption": "Perfetto, cerchiamo tra i corsi della {level}!",
+      "empty": "Nessun corso disponibile al momento."
+    },
+    "filters": {
+      "allCampuses": "Tutti i Campus",
+      "allLanguages": "Tutte le lingue"
+    }
+  },
+  "schools": {
+    "industriale": "Scuola di Ingegneria Industriale e dell'Informazione",
+    "auic": "Scuola di Architettura, Urbanistica, Ingegneria delle Costruzioni",
+    "civile": "Scuola di Ingegneria Civile, Ambientale e Territoriale",
+    "design": "Scuola di Design"
+  },
+  "levels": {
+    "triennale": {
+      "name": "Triennale",
+      "inSentence": "triennale",
+      "degree": "Laurea Triennale"
+    },
+    "magistrale": {
+      "name": "Magistrale",
+      "inSentence": "magistrale",
+      "degree": "Laurea Magistrale"
+    },
+    "cicloUnico": {
+      "name": "Ciclo Unico",
+      "inSentence": "ciclo unico",
+      "degree": "Laurea Ciclo Unico"
+    }
+  },
+  "facets": {
+    "campus": {
+      "online": "Online",
+      "bovisa": "Bovisa",
+      "cremona": "Cremona",
+      "leonardo": "Leonardo",
+      "piacenza": "Piacenza",
+      "lecco": "Lecco",
+      "mantova": "Mantova",
+      "mixed": "Mixed"
+    },
+    "language": {
+      "ita": "ITA",
+      "eng": "ENG",
+      "mixed": "Mixed"
+    }
+  },
+  "result": {
+    "general": "Gruppi generali",
+    "count": "{count, plural, one {# gruppo} other {# gruppi}}",
+    "cohort": "Gruppi {cohort}",
+    "empty": "Nessun gruppo disponibile al momento per questo corso."
+  },
+  "card": {
+    "open": "{group} su {platform}",
+    "reportBroken": "Segnala il link {platform} di {group} come non funzionante"
+  },
+  "report": {
+    "open": "Segnala un gruppo o un link",
+    "choose": {
+      "title": "Quale problema vuoi segnalare?",
+      "broken": "Link non funzionante",
+      "missing": "Link mancante"
+    },
+    "done": {
+      "title": "Segnalazione inviata",
+      "description": "Grazie, la verificheremo al più presto.",
+      "close": "Chiudi"
+    },
+    "confirm": {
+      "title": "Conferma segnalazione",
+      "description": "Controlla i dettagli prima di inviarla.",
+      "summary": "Il link {platform} di “{group}” non funziona."
+    },
+    "error": "Non è stato possibile inviare la segnalazione. Riprova tra qualche minuto.",
+    "send": "Invia segnalazione",
+    "sending": "Invio…",
+    "broken": {
+      "title": "Segnala link non funzionante",
+      "description": "Cerca il gruppo a cui si riferisce la segnalazione."
+    },
+    "missing": {
+      "title": "Segnala link mancante",
+      "category": "Che tipo di gruppo manca?",
+      "didattica": "Didattica",
+      "extra": "Extra",
+      "school": "Da quale Scuola vuoi partire?",
+      "noCourses": "Nessun corso disponibile al momento.",
+      "specify": "Specifica il gruppo mancante"
+    },
+    "details": {
+      "title": "Cosa manca?",
+      "label": "Descrivi il gruppo o il link mancante",
+      "placeholderExtra": "Ad esempio: manca il gruppo Telegram del mercatino dell'usato...",
+      "placeholderCourse": "Ad esempio: manca il gruppo Telegram del corso..."
+    }
+  }
+}

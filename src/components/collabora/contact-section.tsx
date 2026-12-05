@@ -1,4 +1,5 @@
 import { Fragment } from "react"
+import { useTranslations } from "use-intl"
 import favoriteIcon from "@/assets/icons/collabora/favorite.svg?img"
 import mailIcon from "@/assets/icons/collabora/mail.svg?img"
 import promptSuggestionIcon from "@/assets/icons/collabora/prompt-suggestion.svg?img"
@@ -7,39 +8,31 @@ import { CONTAINER, SECTION_TITLE } from "@/components/layout/page"
 import { cn } from "@/lib/utils"
 import { InfoCard, type InfoCardData } from "./info-card"
 
-const cards: InfoCardData[] = [
+const EMAIL = "events@polinetwork.org"
+
+/** The steps; their texts are in `collabora.contact.steps` */
+const steps = [
   {
-    title: "events@polinetwork.org",
-    description: "Ci scrivi una mail descrivendo chi sei e cosa vorresti fare",
-    mobileDescription: "Ci scrivi una mail spiegando chi sei e cosa vorresti fare",
+    key: "email",
     icon: mailIcon,
     iconClassName: "mr-2.5 h-5.5 w-7 md:mr-0 md:h-12 md:w-15",
     descriptionClassName: "max-w-56",
     // The only step that is an action: it opens the mail client
-    href: "mailto:events@polinetwork.org",
+    href: `mailto:${EMAIL}`,
   },
   {
-    title: "Condividi la tua visione",
-    description: "Quale valore porta il tuo progetto agli studenti del Politecnico?",
-    mobileDescription: "Quale valore porta il progetto agli studenti del Poli?",
+    key: "vision",
     icon: favoriteIcon,
     iconClassName: "mr-2.5 h-5.5 w-6 md:mt-0.5 md:mr-0 md:ml-0.5 md:h-12.5 md:w-13.5",
     descriptionClassName: "max-w-65.75",
   },
   {
-    title: "Ricevi il nostro feedback",
-    description: (
-      <>
-        Rispondiamo al più presto
-        <br />a tutte le richieste
-      </>
-    ),
-    mobileDescription: "Rispondiamo al più presto a tutte le richieste!",
+    key: "feedback",
     icon: promptSuggestionIcon,
     iconClassName: "mr-2.5 h-5.5 w-7 md:mt-0.5 md:mr-0 md:h-11.75 md:w-15",
     descriptionClassName: "max-w-56",
   },
-]
+] as const
 
 /** Figma's connectors between the steps, vertical while the cards are stacked: they fill one after the other. */
 const connectorClassNames = [
@@ -48,9 +41,17 @@ const connectorClassNames = [
 ]
 
 export function ContactSection() {
+  const t = useTranslations("collabora.contact")
+  const cards: InfoCardData[] = steps.map(({ key, ...step }) => ({
+    ...step,
+    // The first step's title is the address it writes to
+    title: key === "email" ? EMAIL : t(`steps.${key}.title`),
+    description: t.rich(`steps.${key}.description`, { br: () => <br /> }),
+    mobileDescription: t(`steps.${key}.mobile`),
+  }))
   return (
     <section className={CONTAINER}>
-      <h2 className={cn(SECTION_TITLE, "mb-7.5 md:mb-9.25")}>Come contattarci</h2>
+      <h2 className={cn(SECTION_TITLE, "mb-7.5 max-lg:text-center md:mb-9.25")}>{t("title")}</h2>
 
       {/* A row of equal steps from lg (tighter padding until 3xl); stacked below, at Figma's card width */}
       <div className="flex flex-col items-center md:items-start lg:flex-row lg:items-stretch">
