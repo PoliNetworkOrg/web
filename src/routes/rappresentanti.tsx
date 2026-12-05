@@ -42,11 +42,13 @@ function RepresentativesPage() {
       <div className={CONTENT_SECTIONS}>
         <section aria-labelledby="organi" className={SECTION_STACK}>
           <div className="flex flex-col gap-6">
-            {/* The legend of the logo marking our admins, above the first names that carry it */}
-            <AdminLegend className="max-sm:justify-center" />
-            <h2 id="organi" className={sectionTitle}>
-              {t("bodies.title")}
-            </h2>
+            {/* The title on the left, the legend of the logo marking our admins on its right; above it on phones */}
+            <div className="flex flex-col-reverse gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <h2 id="organi" className={sectionTitle}>
+                {t("bodies.title")}
+              </h2>
+              <AdminLegend className="shrink-0 max-sm:justify-center" />
+            </div>
             <p className={sectionLead}>{t("bodies.lead")}</p>
           </div>
           <Bodies />
