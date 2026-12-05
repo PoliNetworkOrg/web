@@ -55,20 +55,39 @@ const CELL =
 function DayCell({ day, weekday }: { day: Day; weekday: string }) {
   const t = useTranslations("calendario")
   const saturday = day.weekday === 5 && day.fill !== "holiday"
-  const fill = day.tail === "lesson" ? "lesson" : day.fill
+  // The PDF paints a mixed day as a full-width base colour with the other category laid over its left part
+  const saturdayOnActivity = saturday && (day.tail === "activity" || day.fill === "activity")
+  const base = day.tail === "activity" ? "activity" : day.tail ? "lesson" : day.fill
+  const overlay =
+    day.tail === "activity" || day.tail === "lesson" ? day.fill : day.tail === "midterm" ? "midterm" : null
+  const overlayWidth = day.tail === "activity" ? (saturday ? "w-[78%]" : "w-[55%]") : "w-[62%]"
   const text = `${day.day} ${weekday}`
   const label = day.label ? t(`labels.${day.label}`) : null
   const site = day.graduation ? t(`sites.${day.graduation}`) : null
 
   return (
-    <li style={{ gridRow: day.day }} className={cn(CELL, FILL_CLASSES[fill])}>
-      {day.tail === "lesson" ? (
-        <span aria-hidden className={cn("absolute inset-y-0 left-0 w-[62%] rounded-r-md", FILL_CLASSES[day.fill])} />
-      ) : (
-        day.tail && <span aria-hidden className={cn("absolute inset-y-0 right-0 w-[26%]", TAIL_CLASSES[day.tail])} />
+    <li style={{ gridRow: day.day }} className={cn(CELL, FILL_CLASSES[base])}>
+      {overlay && (
+        <span
+          aria-hidden
+          className={cn(
+            "absolute inset-y-0 left-0 rounded-r-md",
+            overlayWidth,
+            overlay === "midterm" ? TAIL_CLASSES.midterm : FILL_CLASSES[overlay]
+          )}
+        />
       )}
       {saturday ? (
-        <span className={cn("relative flex h-full items-center rounded-md px-2", SATURDAY_CLASSES)}>{text}</span>
+        <span
+          className={cn(
+            "relative flex h-full items-center rounded-md px-2",
+            "min-w-fit",
+            saturdayOnActivity ? "w-[55%]" : "w-[45%]",
+            SATURDAY_CLASSES
+          )}
+        >
+          {text}
+        </span>
       ) : (
         <span className="relative px-2">{text}</span>
       )}
