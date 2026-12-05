@@ -1,0 +1,91 @@
+{
+  "meta": {
+    "title": "Academic calendar",
+    "description": "Lessons, exam sessions, midterms, graduations and holidays of the 2026/2027 academic year at Politecnico di Milano."
+  },
+  "sessions": {
+    "title": "Exam sessions",
+    "lead": "Three sessions, from January to September: note the dates and plan your studying.",
+    "weeks": "{count, plural, one {# week} other {# weeks}}"
+  },
+  "overview": {
+    "title": "The year at a glance",
+    "lead": "From 14 September 2026 to 11 September 2027: lessons, exams and breaks, in proportion to their days."
+  },
+  "highlights": {
+    "title": "Other dates to remember",
+    "lead": "Semesters, midterms, holidays and graduation days.",
+    "lessons": "Lessons",
+    "firstSemester": "1st semester",
+    "secondSemester": "2nd semester",
+    "midtermsLabel": "Midterms",
+    "breaks": "Holidays",
+    "graduations": "Graduations"
+  },
+  "days": {
+    "title": "Day by day",
+    "lead": "Every day of the academic year. Pick what matters to you and the rest fades: exam days are in green."
+  },
+  "legend": {
+    "label": "Highlight on the calendar"
+  },
+  "kinds": {
+    "exam": "Exams",
+    "oral": "Possible oral exams",
+    "midterm": "Midterms",
+    "activity": "Other activities",
+    "bachelor": "Bachelor’s graduations",
+    "master": "Master’s graduations",
+    "lesson": "Lessons",
+    "saturday": "Saturday",
+    "vacation": "Holidays",
+    "holiday": "Public holidays"
+  },
+  "sites": {
+    "milan": "Milan campuses",
+    "territorial": "Regional campuses",
+    "note": "Milan campuses: Leonardo, Bovisa Candiani, Bovisa Durando. Regional campuses: Cremona, Mantova, Piacenza, Lecco."
+  },
+  "jewish": "Jewish holiday, no exams",
+  "strip": {
+    "first": "1st semester",
+    "christmas": "Christmas",
+    "winter": "Exams",
+    "second": "2nd semester",
+    "summer": "Exams",
+    "break": "Holidays",
+    "september": "Exams"
+  },
+  "ranges": {
+    "winterSession": "Winter session",
+    "summerSession": "Summer session",
+    "septemberSession": "September session",
+    "winterActivity": "Other activities",
+    "summerActivity": "Other activities",
+    "septemberActivity": "Other activities",
+    "summerOral": "Possible oral exams",
+    "midterm1": "Midterms",
+    "midterm2": "Midterms",
+    "christmasBreak": "Christmas holidays",
+    "easterBreak": "Easter holidays",
+    "summerBreak": "Summer holidays"
+  },
+  "names": {
+    "firstSemester": "1st semester begins",
+    "secondSemester": "2nd semester begins",
+    "saintAmbrose": "Saint Ambrose",
+    "immaculate": "Immaculate Conception",
+    "christmas": "Christmas",
+    "stStephen": "Saint Stephen",
+    "newYear": "New Year’s Day",
+    "epiphany": "Epiphany",
+    "easterMonday": "Easter Monday",
+    "labourDay": "Labour Day",
+    "republicDay": "Republic Day",
+    "allSaints": "All Saints",
+    "easter": "Easter",
+    "liberation": "Liberation Day",
+    "assumption": "Ferragosto"
+  },
+  "source": "Source: the 2026/2027 academic calendar of Politecnico di Milano. The dot on a day marks a Jewish holiday, when no exams are set."
+}

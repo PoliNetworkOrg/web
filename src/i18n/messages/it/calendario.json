@@ -1,0 +1,91 @@
+{
+  "meta": {
+    "title": "Calendario accademico",
+    "description": "Lezioni, sessioni d’esame, prove in itinere, lauree e vacanze dell’anno accademico 2026/2027 del Politecnico di Milano."
+  },
+  "sessions": {
+    "title": "Sessioni d’esame",
+    "lead": "Tre sessioni, da gennaio a settembre: segna le date e organizza lo studio.",
+    "weeks": "{count, plural, one {# settimana} other {# settimane}}"
+  },
+  "overview": {
+    "title": "L’anno in un colpo d’occhio",
+    "lead": "Dal 14 settembre 2026 all’11 settembre 2027: lezioni, esami e pause, in proporzione ai giorni."
+  },
+  "highlights": {
+    "title": "Altre date da ricordare",
+    "lead": "Semestri, prove in itinere, vacanze e giorni di laurea.",
+    "lessons": "Lezioni",
+    "firstSemester": "1° semestre",
+    "secondSemester": "2° semestre",
+    "midtermsLabel": "Prove in itinere",
+    "breaks": "Vacanze",
+    "graduations": "Lauree"
+  },
+  "days": {
+    "title": "Giorno per giorno",
+    "lead": "Ogni giorno dell’anno accademico. Scegli cosa ti interessa e il resto sfuma: i giorni degli esami sono in verde."
+  },
+  "legend": {
+    "label": "Evidenzia nel calendario"
+  },
+  "kinds": {
+    "exam": "Esami",
+    "oral": "Eventuali orali",
+    "midterm": "Prove in itinere",
+    "activity": "Altre attività",
+    "bachelor": "Lauree di 1° livello",
+    "master": "Lauree magistrali",
+    "lesson": "Lezioni",
+    "saturday": "Sabato",
+    "vacation": "Vacanze",
+    "holiday": "Festività"
+  },
+  "sites": {
+    "milan": "Poli di Milano",
+    "territorial": "Poli territoriali",
+    "note": "Poli di Milano: Leonardo, Bovisa Candiani, Bovisa Durando. Poli territoriali: Cremona, Mantova, Piacenza, Lecco."
+  },
+  "jewish": "festività ebraica, nessun esame",
+  "strip": {
+    "first": "1° semestre",
+    "christmas": "Natale",
+    "winter": "Esami",
+    "second": "2° semestre",
+    "summer": "Esami",
+    "break": "Vacanze",
+    "september": "Esami"
+  },
+  "ranges": {
+    "winterSession": "Sessione invernale",
+    "summerSession": "Sessione estiva",
+    "septemberSession": "Sessione di settembre",
+    "winterActivity": "Altre attività",
+    "summerActivity": "Altre attività",
+    "septemberActivity": "Altre attività",
+    "summerOral": "Eventuali orali degli esami di profitto",
+    "midterm1": "Prove in itinere",
+    "midterm2": "Prove in itinere",
+    "christmasBreak": "Vacanze di Natale",
+    "easterBreak": "Vacanze di Pasqua",
+    "summerBreak": "Vacanze estive"
+  },
+  "names": {
+    "firstSemester": "Inizio del 1° semestre",
+    "secondSemester": "Inizio del 2° semestre",
+    "saintAmbrose": "Sant’Ambrogio",
+    "immaculate": "Immacolata",
+    "christmas": "Natale",
+    "stStephen": "Santo Stefano",
+    "newYear": "Capodanno",
+    "epiphany": "Epifania",
+    "easterMonday": "Lunedì dell’Angelo",
+    "labourDay": "Festa del lavoro",
+    "republicDay": "Festa della Repubblica",
+    "allSaints": "Ognissanti",
+    "easter": "Pasqua",
+    "liberation": "Festa della Liberazione",
+    "assumption": "Ferragosto"
+  },
+  "source": "Fonte: calendario accademico 2026/2027 del Politecnico di Milano. Il puntino sul giorno indica una festività ebraica, in cui non si fissano esami."
+}
