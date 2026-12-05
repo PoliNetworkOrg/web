@@ -52,8 +52,7 @@ export function Marker({ name }: { name: string }) {
     )
   return (
     <span className="flex size-4 shrink-0">
-      {/* Turning slowly on itself, as long as the reader hasn't asked for less motion */}
-      <Image src={logo} alt="" width={16} height={16} className="motion-safe:animate-[spin_6s_linear_infinite]" />
+      <Image src={logo} alt="" width={16} height={16} />
       <span className="sr-only">{t("admin")}</span>
     </span>
   )
