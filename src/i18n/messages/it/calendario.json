@@ -7,6 +7,11 @@
     "title": "Calendario",
     "description": "2026/2027"
   },
+  "download": {
+    "label": "Scarica il calendario",
+    "desktop": "Versione desktop",
+    "mobile": "Versione mobile"
+  },
   "bands": {
     "firstSemester": "1° semestre",
     "secondSemester": "2° semestre",

@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router"
 import { useTranslations } from "use-intl"
 import { Calendar } from "@/components/calendar/board"
+import { Downloads } from "@/components/calendar/downloads"
 import { CONTAINER, CONTENT_HERO, CONTENT_MAIN } from "@/components/layout/page"
 import { Hero } from "@/components/ui/hero"
 import { translate } from "@/i18n"
@@ -26,6 +27,7 @@ function CalendarPage() {
       </section>
       {/* Wider than the other pages' column: the PDF is a wide board of thirteen months side by side */}
       <section className="mx-auto w-full max-w-450 px-3 sm:px-6">
+        <Downloads />
         <Calendar />
       </section>
     </main>
