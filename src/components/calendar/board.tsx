@@ -55,18 +55,23 @@ const CELL =
 function DayCell({ day, weekday }: { day: Day; weekday: string }) {
   const t = useTranslations("calendario")
   const saturday = day.weekday === 5 && day.fill !== "holiday"
+  const fill = day.tail === "lesson" ? "lesson" : day.fill
   const text = `${day.day} ${weekday}`
   const label = day.label ? t(`labels.${day.label}`) : null
   const site = day.graduation ? t(`sites.${day.graduation}`) : null
 
   return (
-    <li style={{ gridRow: day.day }} className={cn(CELL, FILL_CLASSES[day.fill])}>
-      {saturday ? (
-        <span className={cn("flex h-full items-center rounded-md px-2", SATURDAY_CLASSES)}>{text}</span>
+    <li style={{ gridRow: day.day }} className={cn(CELL, FILL_CLASSES[fill])}>
+      {day.tail === "lesson" ? (
+        <span aria-hidden className={cn("absolute inset-y-0 left-0 w-[62%] rounded-r-md", FILL_CLASSES[day.fill])} />
       ) : (
-        <span className="px-2">{text}</span>
+        day.tail && <span aria-hidden className={cn("absolute inset-y-0 right-0 w-[26%]", TAIL_CLASSES[day.tail])} />
       )}
-      {day.tail && <span aria-hidden className={cn("absolute inset-y-0 right-0 w-[26%]", TAIL_CLASSES[day.tail])} />}
+      {saturday ? (
+        <span className={cn("relative flex h-full items-center rounded-md px-2", SATURDAY_CLASSES)}>{text}</span>
+      ) : (
+        <span className="relative px-2">{text}</span>
+      )}
       {(label || site) && (
         <span
           className={cn(

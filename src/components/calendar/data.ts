@@ -4,9 +4,9 @@
  */
 
 /** What fills a day's cell */
-export type Fill = "lesson" | "exam" | "oral" | "vacation" | "holiday" | "master" | "bachelor"
-/** The tail at the end of a cell: a midterm or another activity, on a day that is otherwise as the fill says */
-export type Tail = "midterm" | "activity"
+export type Fill = "lesson" | "exam" | "oral" | "vacation" | "holiday" | "master" | "bachelor" | "activity"
+/** The second category on a day the PDF prints with two colours */
+export type Tail = "midterm" | "activity" | "lesson"
 /** The small caption some days carry, as the PDF prints it (`calendario.labels.<key>`) */
 export type Label = "firstSemester" | "secondSemester" | "christmas" | "easter" | "easterMonday" | "jewish"
 /** Which campuses graduate that day (`calendario.sites.<key>`) */
@@ -35,13 +35,14 @@ const EXAM_SESSIONS: [string, string][] = [
   ["2027-06-10", "2027-07-31"],
   ["2027-08-25", "2027-09-09"],
 ]
-/** Days of "other activities": printed as an exam day with a light blue tail */
-const ACTIVITIES: [string, string][] = [
+const EXAMS_AND_LESSONS: [string, string][] = [["2026-11-03", "2026-11-06"]]
+const EXAMS_AND_ACTIVITIES: [string, string][] = [
   ["2027-01-07", "2027-01-09"],
   ["2027-02-18", "2027-02-20"],
   ["2027-06-07", "2027-06-09"],
-  ["2027-09-10", "2027-09-11"],
+  ["2027-09-10", "2027-09-10"],
 ]
+const ACTIVITY_ONLY = "2027-09-11"
 const MIDTERMS: [string, string][] = [
   ["2026-10-29", "2026-11-02"],
   ["2027-04-09", "2027-04-13"],
@@ -120,7 +121,9 @@ function dayOf(date: Date): Day {
   } else if (within(iso, VACATIONS)) day.fill = "vacation"
   else if (within(iso, ORAL_EXAMS)) day.fill = "oral"
   else if (within(iso, EXAM_SESSIONS)) day.fill = "exam"
-  else if (within(iso, ACTIVITIES)) Object.assign(day, { fill: "exam", tail: "activity" })
+  else if (within(iso, EXAMS_AND_LESSONS)) Object.assign(day, { fill: "exam", tail: "lesson" })
+  else if (within(iso, EXAMS_AND_ACTIVITIES)) Object.assign(day, { fill: "exam", tail: "activity" })
+  else if (iso === ACTIVITY_ONLY) day.fill = "activity"
   else if (within(iso, MIDTERMS)) day.tail = "midterm"
 
   if (JEWISH_HOLIDAYS.has(iso)) day.label = "jewish"
