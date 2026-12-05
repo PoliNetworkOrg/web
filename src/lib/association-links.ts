@@ -47,15 +47,16 @@ export function parseExtraLinks(value: unknown): ExtraLink[] | undefined {
 }
 
 /**
- * A visible label is only needed to tell links apart (repeated platform) or when the platform has no
- * recognizable icon (twitch/other). Single links keep the icon-only rendering.
+ * A visible label is only needed to tell links apart (repeated platform) or when the platform has no icon of its own
+ * (`hasIcon`, from the list's icon mapping: Twitch, "other" and any platform the site doesn't know yet). Single links
+ * with an icon keep the icon-only rendering.
  */
-export function withVisibleLabels(links: ExtraLink[]) {
+export function withVisibleLabels(links: ExtraLink[], hasIcon: (platform: string) => boolean) {
   const counts = new Map<string, number>()
   for (const { platform } of links) counts.set(platform, (counts.get(platform) ?? 0) + 1)
   return links.map((link) => ({
     ...link,
-    visibleLabel: (counts.get(link.platform) ?? 0) > 1 || link.platform === "twitch" || link.platform === "other",
+    visibleLabel: (counts.get(link.platform) ?? 0) > 1 || !hasIcon(link.platform),
   }))
 }
 

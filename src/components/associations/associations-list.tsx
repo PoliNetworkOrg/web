@@ -27,6 +27,10 @@ const LINK_CONFIG: { key: keyof AssociationLinks; label: string; icon: IconType;
   { key: "spotify", label: "Spotify", icon: FiMusic },
 ]
 
+/** The icon of a link's platform; a platform without one (Twitch, "other") gets the globe and its label next to it */
+const platformIcon = (platform: string) => LINK_CONFIG.find(({ key, mailto }) => key === platform && !mailto)?.icon
+const hasIcon = (platform: string) => platformIcon(platform) !== undefined
+
 const LOGO_CLASS = "size-10 shrink-0 rounded-full bg-white sm:size-12"
 
 /** First letter of the first two words: "Lista Aperta - Per il diritto…" → "LA" */
@@ -155,12 +159,12 @@ export function AssociationsList({ associations, openId }: { associations: Assoc
           ...(association.links.email
             ? [{ label: "Email", href: `mailto:${association.links.email}`, icon: FiMail }]
             : []),
-          ...withVisibleLabels(association.extraLinks).map((link, index) => ({
+          ...withVisibleLabels(association.extraLinks, hasIcon).map((link, index) => ({
             label: link.visibleLabel ? `${platformName(link.platform)}: ${link.label}` : platformName(link.platform),
             id: `${link.platform}-${index}`,
             text: link.visibleLabel ? link.label : undefined,
             href: link.url,
-            icon: LINK_CONFIG.find((config) => config.key === link.platform)?.icon ?? FiGlobe,
+            icon: platformIcon(link.platform) ?? FiGlobe,
           })),
         ]
       : LINK_CONFIG.filter(({ key }) => association.links[key]).map(({ key, label, icon, mailto }) => {

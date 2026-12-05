@@ -23,16 +23,25 @@ test("valid links pass through", () => {
   assert.equal(parseExtraLinks([link("twitch", "Live")])?.length, 1)
 })
 
-test("labels are visible only for repeated platforms and twitch/other", () => {
-  const out = withVisibleLabels([
-    link("website", "website"),
-    link("telegram", "Canale"),
-    link("telegram", "Gruppo"),
-    link("twitch", "Live"),
-  ])
+const ICONS = new Set(["website", "telegram"])
+const hasIcon = (platform) => ICONS.has(platform)
+
+test("labels are visible only for repeated platforms and platforms without an icon", () => {
+  const out = withVisibleLabels(
+    [link("website", "website"), link("telegram", "Canale"), link("telegram", "Gruppo"), link("twitch", "Live")],
+    hasIcon
+  )
   assert.deepEqual(
     out.map((l) => l.visibleLabel),
     [false, true, true, true]
+  )
+})
+
+test("a single link on a platform without an icon keeps its label", () => {
+  const out = withVisibleLabels([link("other", "Blog"), link("mastodon", "Mastodon")], hasIcon)
+  assert.deepEqual(
+    out.map((l) => l.visibleLabel),
+    [true, true]
   )
 })
 
