@@ -1,5 +1,5 @@
 import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router"
-import { type ReactNode, useEffect } from "react"
+import { type ReactNode, useRef } from "react"
 import { IntlProvider } from "use-intl"
 import dmSans from "@/assets/fonts/dm-sans-latin.woff2?url"
 import poppins from "@/assets/fonts/poppins-400-latin.woff2?url"
@@ -11,6 +11,7 @@ import { Footer } from "@/components/footer"
 import { Header } from "@/components/header/header"
 import { LanguageBanner } from "@/components/language/language-banner"
 import { NotFound } from "@/components/not-found"
+import { usePageReveal } from "@/components/reveal"
 import { ScrollProgress } from "@/components/scroll-effects"
 import { ThemeProvider } from "@/components/theme-provider"
 import { TIME_ZONE, translate } from "@/i18n"
@@ -19,7 +20,6 @@ import { loadMessages } from "@/i18n/messages"
 import { DYNAMIC_PAGE_HEADERS, missingPageMeta, pageMeta } from "@/lib/seo"
 import { fetchSiteOrigin } from "@/queries/functions"
 import appCss from "@/styles/globals.css?url"
-import { useRoutePathname } from "@/utils/use-route-pathname"
 
 /** The Latin files of the three typefaces: every page needs them to draw its text */
 const FONTS = [poppins, dmSans, redHatText]
@@ -137,40 +137,12 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
   )
 }
 
-/**
- * False until the first page has hydrated: that page is shown as it is (the server already rendered it, and hiding it
- * until the script loads would delay it), every page reached by navigating afterwards animates in.
- */
-const session: { navigated: boolean } = { navigated: false }
-
-/**
- * The page fades in whenever the first segment of the path changes (/noi → /team), not while moving inside a
- * section (the groups wizard keeps its card), so changing page reads as a change rather than as the old page scrolling.
- * Header, background and footer stay outside it.
- */
 function PageTransition({ children }: { children: ReactNode }) {
-  const section = useRoutePathname().split("/")[1] ?? ""
-  return <FadeIn key={section}>{children}</FadeIn>
-}
-
-/**
- * Only the opacity is animated: a transform on the wrapper would make it the containing block of the `position: fixed`
- * elements inside it (the groups report button), and would shift the page while the router scrolls to a `#hash` target.
- */
-function FadeIn({ children }: { children: ReactNode }) {
-  const animate = session.navigated
-  useEffect(() => {
-    session.navigated = true
-  }, [])
+  const ref = useRef<HTMLDivElement>(null)
+  usePageReveal(ref)
 
   return (
-    <div
-      className={
-        animate
-          ? "flex w-full flex-col items-center [--fade-duration:0.5s] motion-safe:animate-fade-in"
-          : "flex w-full flex-col items-center"
-      }
-    >
+    <div ref={ref} data-page-entry className="flex w-full flex-col items-center">
       {children}
     </div>
   )
