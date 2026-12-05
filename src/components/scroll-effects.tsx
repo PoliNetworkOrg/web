@@ -1,32 +1,27 @@
-import { motion, useScroll, useSpring, useTransform } from "motion/react"
 import type { ReactNode } from "react"
-import { useReducedMotion } from "@/utils/motion"
+import { cn } from "@/lib/utils"
+
+/*
+  Both effects are CSS scroll-driven animations (`.scroll-progress` and `.scroll-away` in animations.css): the
+  compositor moves them with the scroll itself, with no script reading the scroll position on every frame. Browsers
+  without scroll timelines show the bar hidden and the hero still.
+*/
 
 /** A thin bar under the top edge that fills as the page is read */
 export function ScrollProgress() {
-  const { scrollYProgress } = useScroll()
-  const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 28, restDelta: 0.001 })
-  const reduceMotion = useReducedMotion()
-  if (reduceMotion) return null
   return (
-    <motion.div
+    <div
       aria-hidden
-      style={{ scaleX }}
-      className="pointer-events-none fixed inset-x-0 top-0 z-100 h-0.75 origin-left bg-linear-to-r from-blue-secondary to-blue-primary"
+      className="scroll-progress pointer-events-none fixed inset-x-0 top-0 z-100 h-0.75 origin-left bg-linear-to-r from-blue-secondary to-blue-primary"
     />
   )
 }
 
-/** Content that drifts up, shrinks a little and fades while the page scrolls away from it, like a hero leaving */
+/**
+ * Content that drifts up and shrinks a little while the page scrolls away from it, like a hero leaving; its heading
+ * fades into a blur. The rest stays opaque: the hero's search and buttons stay readable and usable until they leave
+ * the screen, and an opacity on their wrapper would cut the search field's glass off from the page behind it.
+ */
 export function ScrollAway({ children, className }: { children: ReactNode; className?: string }) {
-  const { scrollY } = useScroll()
-  const y = useTransform(scrollY, [0, 600], [0, -80])
-  const opacity = useTransform(scrollY, [0, 500], [1, 0])
-  const scale = useTransform(scrollY, [0, 600], [1, 0.94])
-  const reduceMotion = useReducedMotion()
-  return (
-    <motion.div style={reduceMotion ? undefined : { y, opacity, scale }} className={className}>
-      {children}
-    </motion.div>
-  )
+  return <div className={cn("scroll-away", className)}>{children}</div>
 }

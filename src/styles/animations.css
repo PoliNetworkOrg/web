@@ -1,6 +1,7 @@
 :root {
   --ease-ui-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-ui-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @keyframes school-icon-hover {
@@ -311,14 +312,80 @@
   }
 }
 
-@keyframes page-title-enter {
+/*
+  Scroll reveals (src/components/reveal.tsx) and page titles come in from a blur: transparent, blurred and a little
+  low, settling over a long ease-out. Only opacity, transform and filter move, so the compositor runs them.
+*/
+@keyframes blur-enter {
   from {
-    translate: 0 8px;
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(16px);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   [data-page-entry] :where(h1) {
-    animation: page-title-enter 300ms var(--ease-ui-out);
+    animation: blur-enter 900ms var(--ease-reveal);
+  }
+
+  /* A hero's description follows its title */
+  [data-page-entry] :where(h1 + p) {
+    animation: blur-enter 900ms var(--ease-reveal) 120ms both;
+  }
+}
+
+/*
+  Scroll-driven (src/components/scroll-effects.tsx): the compositor ties these to the scroll position, no script runs
+  per frame. Without scroll timelines the bar stays hidden and the hero still; `animation-timeline` comes after the
+  `animation` shorthand, which resets it.
+*/
+@keyframes scroll-progress {
+  from {
+    scale: 0 1;
+  }
+}
+
+@keyframes hero-leave {
+  to {
+    transform: translateY(-80px) scale(0.94);
+  }
+}
+
+@keyframes hero-title-leave {
+  to {
+    opacity: 0;
+    filter: blur(12px);
+  }
+}
+
+.scroll-progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress {
+      display: block;
+      animation: scroll-progress linear both;
+      animation-timeline: scroll(root);
+    }
+
+    .scroll-away {
+      animation: hero-leave linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+
+    /* The title keeps its entrance and blurs away over the first part of the scroll */
+    [data-page-entry] .scroll-away > :where(h1) {
+      animation:
+        blur-enter 900ms var(--ease-reveal),
+        hero-title-leave linear both;
+      animation-timeline: auto, scroll(root);
+      animation-range:
+        normal,
+        0 70vh;
+    }
   }
 }
