@@ -58,12 +58,17 @@ export function Marker({ name }: { name: string }) {
   )
 }
 
-/** What the logo before a name means, read once at the top of the page */
+/** What the logo before a name means, read once at the top of the page: a light blue pill, in blue */
 export function AdminLegend({ className }: { className?: string }) {
   const t = useTranslations("rappresentanti")
   return (
-    <p className={cn("typo-label-medium flex items-center gap-2.5 text-text-secondary", className)}>
-      <Image src={logo} alt="" width={16} height={16} className="size-4 shrink-0" />
+    <p
+      className={cn(
+        "typo-label-large flex w-fit items-center gap-2.5 rounded-full border border-blue-primary/30 bg-white/60 px-4 py-2 text-blue-secondary backdrop-blur-sm dark:border-sky-300/30 dark:bg-white/5 dark:text-sky-300",
+        className
+      )}
+    >
+      <Image src={logo} alt="" width={20} height={20} className="size-5 shrink-0" />
       {t("admin")}
     </p>
   )

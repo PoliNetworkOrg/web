@@ -37,18 +37,16 @@ function RepresentativesPage() {
     <main className={CONTENT_MAIN}>
       <section className={cn(CONTAINER, CONTENT_HERO)}>
         <Hero title={t("meta.title")} description={t("meta.description")} />
+        {/* Under the hero, before any name: what the logo marking our admins means, for the whole page */}
+        <AdminLegend className="mx-auto mt-8 [animation-delay:90ms] motion-safe:animate-hero-enter" />
       </section>
 
       <div className={CONTENT_SECTIONS}>
         <section aria-labelledby="organi" className={SECTION_STACK}>
           <div className="flex flex-col gap-6">
-            {/* The title on the left, the legend of the logo marking our admins on its right; above it on phones */}
-            <div className="flex flex-col-reverse gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <h2 id="organi" className={sectionTitle}>
-                {t("bodies.title")}
-              </h2>
-              <AdminLegend className="shrink-0 max-sm:justify-center" />
-            </div>
+            <h2 id="organi" className={sectionTitle}>
+              {t("bodies.title")}
+            </h2>
             <p className={sectionLead}>{t("bodies.lead")}</p>
           </div>
           <Bodies />
