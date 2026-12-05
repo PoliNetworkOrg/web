@@ -93,7 +93,7 @@ export function Councils() {
   const active = schools.some((entry) => entry.school === selected) ? selected : schools[0]?.school
 
   return (
-    <div className="mx-auto flex w-full max-w-225 flex-col gap-9">
+    <div className="flex w-full flex-col gap-9">
       <div className="relative mx-auto w-full max-w-lg">
         <Input
           type="search"

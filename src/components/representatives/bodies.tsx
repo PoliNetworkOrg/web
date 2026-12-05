@@ -38,7 +38,7 @@ export function Bodies() {
   const t = useTranslations("rappresentanti")
   return (
     <AccordionList
-      className="mx-auto w-full max-w-225"
+      className="w-full"
       // The Academic Senate, the body most students look for, is open from the start
       defaultValue="senate"
       contentClassName="max-w-none"
