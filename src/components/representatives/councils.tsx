@@ -62,7 +62,7 @@ function CouncilDetails({ council, course, words }: { council: Council; course: 
       <div className="flex flex-col">
         <p className="typo-label-medium text-text-secondary uppercase">{t("coordinator")}</p>
         <p className="typo-title-medium mt-1 text-text-primary">{coordinator.name}</p>
-        {coordinator.email && <EmailLink name={coordinator.name} email={coordinator.email} className="mt-0.5" />}
+        <EmailLink name={coordinator.name} email={coordinator.email} className="mt-0.5" />
       </div>
     </div>
   )
