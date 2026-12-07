@@ -35,7 +35,7 @@ export const Route = createFileRoute("/sitemap.xml")({
       GET: async () => {
         // Each project's page too, the deprecated ones included: they are listed on /progetti, and several are the old
         // site's pages search engines already know. With the backend down there are none, and the rest still answers.
-        const projects = (await getAllProjects()).map(projectPath)
+        const projects = (await getAllProjects().catch(() => [])).map(projectPath)
         // Every page in every language, each listing all its versions so search engines know they are the same page
         const urls = [...ROUTES, ...projects].flatMap((route) => {
           const href = (locale: (typeof LOCALES)[number]) => new URL(localizePath(route, locale), SITE_URL).href

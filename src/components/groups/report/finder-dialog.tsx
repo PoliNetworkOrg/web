@@ -73,11 +73,11 @@ export function ReportFinderDialog({
     const requestId = ++requestIdRef.current
 
     setStatus("submitting")
-    const result = await reportGroupLinkFn({ data: input })
+    const result = await reportGroupLinkFn({ data: input }).catch(() => null)
     if (requestId !== requestIdRef.current) return // dialog was reset/closed meanwhile
 
     inFlightRef.current = false
-    if (result.ok) {
+    if (result?.ok) {
       setView("done")
       setStatus("idle")
       return

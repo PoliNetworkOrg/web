@@ -6,11 +6,17 @@
   "actions": {
     "back": "Indietro",
     "close": "Chiudi",
-    "select": "Seleziona"
+    "select": "Seleziona",
+    "retry": "Riprova"
   },
   "status": {
     "loading": "Caricamento…",
     "comingSoon": "Presto disponibile"
+  },
+  "errors": {
+    "pageTitle": "Impossibile caricare la pagina",
+    "pageDescription": "Si è verificato un problema. Riprova tra poco.",
+    "projects": "Al momento non è possibile caricare i progetti."
   },
   "carousel": {
     "goTo": "Vai alla slide {number}"

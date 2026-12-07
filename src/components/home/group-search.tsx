@@ -98,7 +98,7 @@ export function GroupSearch({ onSelect }: { onSelect?: (group: SearchGroup) => v
                 {!current ? (
                   <Spinner className="fill-blue-primary text-blue-primary/20" />
                 ) : current.groups === null ? (
-                  t("unavailable")
+                  <span role="alert">{t("unavailable")}</span>
                 ) : (
                   t("noResults")
                 )}

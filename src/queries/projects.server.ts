@@ -1,9 +1,14 @@
 import { trpc } from "@/lib/backend.server"
 import type { ProjectKey } from "@/lib/projects"
+import { backendRequest } from "@/queries/backend-request.server"
 
 const PROJECTS_TIMEOUT_MS = 15_000
 
-export async function getAllProjects() {
+export function getAllProjects() {
+  return backendRequest("projects", loadProjects)
+}
+
+async function loadProjects() {
   const controller = new AbortController()
   let timer: ReturnType<typeof setTimeout> | undefined
   try {
@@ -19,9 +24,6 @@ export async function getAllProjects() {
       trpc.web.projects.getAllProjects.query(undefined, { signal: controller.signal }),
       deadline,
     ])
-  } catch (error) {
-    console.error("Failed to fetch projects", error)
-    return []
   } finally {
     clearTimeout(timer)
   }

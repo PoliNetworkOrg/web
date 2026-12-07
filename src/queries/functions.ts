@@ -33,9 +33,10 @@ import { getAllProjects, getProject } from "./projects.server"
 export const fetchProjects = createServerFn().handler(() => getAllProjects())
 
 /** The first four live projects, in the order set from the admin dashboard */
-export const fetchFeaturedProjects = createServerFn().handler(async () =>
-  (await getAllProjects()).filter((project) => project.category !== "deprecated").slice(0, 4)
-)
+export const fetchFeaturedProjects = createServerFn().handler(async () => {
+  const projects = await getAllProjects().catch(() => null)
+  return projects?.filter((project) => project.category !== "deprecated").slice(0, 4) ?? null
+})
 
 /** The four tools shown on /storia, matched by name against the projects from the backend */
 const HISTORY_PROJECTS = [/graduatori/i, /\btol\b/i, /aule/i, /webeep/i]
@@ -43,7 +44,9 @@ const HISTORY_PROJECTS = [/graduatori/i, /\btol\b/i, /aule/i, /webeep/i]
 /** For each of `HISTORY_PROJECTS`, its project or `null`; a project matched once isn't matched twice */
 export const fetchHistoryProjects = createServerFn().handler(async () => {
   // Deprecated projects are left out, like on the home page
-  const projects = (await getAllProjects()).filter((project) => project.category !== "deprecated")
+  const all = await getAllProjects().catch(() => null)
+  if (!all) return null
+  const projects = all.filter((project) => project.category !== "deprecated")
   const used = new Set<Project["id"]>()
   return HISTORY_PROJECTS.map((match) => {
     const project = projects.find((candidate) => !used.has(candidate.id) && match.test(candidate.title))
