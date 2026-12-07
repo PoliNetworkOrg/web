@@ -15,9 +15,9 @@ function GroupCard({ group, secondary }: { group: MergedGroup; secondary?: boole
     <CardCourseGroup
       key={group.key}
       groupName={group.title}
-      waLink={group.waLink}
+      waJoinUrl={group.waJoinUrl}
       waGroupId={group.waGroupId}
-      tgLink={group.tgLink}
+      tgJoinUrl={group.tgJoinUrl}
       tgGroupId={group.tgGroupId}
       secondary={secondary}
     />
