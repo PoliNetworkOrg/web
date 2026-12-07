@@ -21,5 +21,37 @@
   "tabs": {
     "previous": "Previous tabs",
     "next": "Next tabs"
+  },
+  "glassTuner": {
+    "title": "Glass controls",
+    "reset": "Reset",
+    "apple": "Apple toolbar fit",
+    "figma": "Figma estimate",
+    "lens": "Lens",
+    "surface": "Surface",
+    "edges": "Edges and shadow",
+    "webglOnly": "Lens controls affect WebGL glass only, such as the floating header on supported devices.",
+    "fields": {
+      "shift": "Refraction",
+      "bezel": "Depth",
+      "curve": "Curve",
+      "dispersion": "Dispersion",
+      "scaling": "Size scaling",
+      "frost": "Frost",
+      "opacity": "Tint opacity",
+      "saturate": "Saturation",
+      "lift": "Shadow lift",
+      "rim": "Rim light",
+      "stroke": "Stroke",
+      "shadow": "Shadow",
+      "presence": "Contact shadow",
+      "elevation": "Elevation"
+    },
+    "elevation": {
+      "low": "Low",
+      "default": "Default",
+      "high": "High",
+      "extra-high": "Extra high"
+    }
   }
 }

@@ -21,5 +21,37 @@
   "tabs": {
     "previous": "Schede precedenti",
     "next": "Schede successive"
+  },
+  "glassTuner": {
+    "title": "Regolazioni del vetro",
+    "reset": "Ripristina",
+    "apple": "Barra Apple",
+    "figma": "Stima Figma",
+    "lens": "Lente",
+    "surface": "Superficie",
+    "edges": "Bordi e ombre",
+    "webglOnly": "Le regolazioni della lente si applicano al vetro WebGL, come quello della barra di navigazione sui dispositivi compatibili.",
+    "fields": {
+      "shift": "Rifrazione",
+      "bezel": "Profondità",
+      "curve": "Curvatura",
+      "dispersion": "Dispersione",
+      "scaling": "Scala con le dimensioni",
+      "frost": "Sfocatura",
+      "opacity": "Opacità della tinta",
+      "saturate": "Saturazione",
+      "lift": "Schiarisci le ombre",
+      "rim": "Luce sul bordo",
+      "stroke": "Contorno",
+      "shadow": "Ombra",
+      "presence": "Ombra di contatto",
+      "elevation": "Elevazione"
+    },
+    "elevation": {
+      "low": "Bassa",
+      "default": "Predefinita",
+      "high": "Alta",
+      "extra-high": "Molto alta"
+    }
   }
 }
