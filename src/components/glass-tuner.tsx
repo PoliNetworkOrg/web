@@ -14,25 +14,63 @@ const presets = {
   },
 } satisfies Record<string, GlassPreset>
 
+const tuningSchema = z.strictObject({
+  shape: SceneConfigSchema.shape.shape.unwrap().strict(),
+  surface: SceneConfigSchema.shape.surface.unwrap().strict(),
+  tint: SceneConfigSchema.shape.tint.unwrap().strict(),
+  edge: SceneConfigSchema.shape.edge.unwrap().strict(),
+})
 const tuningSections = {
-  shape: SceneConfigSchema.shape.shape.unwrap().shape,
-  surface: SceneConfigSchema.shape.surface.unwrap().shape,
-  tint: SceneConfigSchema.shape.tint.unwrap().shape,
-  edge: SceneConfigSchema.shape.edge.unwrap().shape,
+  shape: tuningSchema.shape.shape.shape,
+  surface: tuningSchema.shape.surface.shape,
+  tint: tuningSchema.shape.tint.shape,
+  edge: tuningSchema.shape.edge.shape,
 }
 
 type Section = keyof typeof tuningSections
 type Field = { [S in Section]: keyof (typeof tuningSections)[S] }[Section]
+type TransferFeedback = "exported" | "copied" | "imported" | "invalidJson" | "invalidSettings"
 const buttonClass = "rounded-md border border-text-primary/20 px-2 py-1 hover:bg-text-primary/10"
 
 export function GlassTuningProvider({ children, tint }: { children: ReactNode; tint: GlassPreset["tint"] }) {
   const t = useTranslations("common.glassTuner")
   const format = useFormatter()
   const [overrides, setOverrides] = useState<GlassPreset | null>(null)
+  const [transfer, setTransfer] = useState<{ text: string; feedback?: TransferFeedback }>({ text: "" })
   const scene = useMemo(
     () => SceneConfigSchema.parse(withPreset("regular", { ...overrides, tint: { ...tint, ...overrides?.tint } })),
     [overrides, tint]
   )
+
+  async function exportSettings() {
+    const { shape, surface, tint: tintSettings, edge } = scene
+    const text = JSON.stringify({ shape, surface, tint: tintSettings, edge }, null, 2)
+    const exported = { text, feedback: "exported" } as const
+    setTransfer(exported)
+    try {
+      await navigator.clipboard.writeText(text)
+      setTransfer((current) => (current === exported ? { text, feedback: "copied" } : current))
+    } catch {
+      // The JSON is still available in the text field if the browser blocks clipboard access.
+    }
+  }
+
+  function importSettings() {
+    let data: unknown
+    try {
+      data = JSON.parse(transfer.text)
+    } catch {
+      setTransfer({ ...transfer, feedback: "invalidJson" })
+      return
+    }
+    const settings = tuningSchema.safeParse(data)
+    if (!settings.success) {
+      setTransfer({ ...transfer, feedback: "invalidSettings" })
+      return
+    }
+    setOverrides(settings.data)
+    setTransfer({ ...transfer, feedback: "imported" })
+  }
 
   function setField(section: Section, key: Field, value: number | SceneConfig["edge"]["elevation"]) {
     setOverrides((current) => ({ ...current, [section]: { ...current?.[section], [key]: value } }))
@@ -89,6 +127,31 @@ export function GlassTuningProvider({ children, tint }: { children: ReactNode; t
             <button type="button" className={buttonClass} onClick={() => setOverrides(presets.figma)}>
               {t("figma")}
             </button>
+          </div>
+          <div className="grid gap-1.5">
+            <label className="grid gap-1">
+              <span className="font-semibold">{t("json.label")}</span>
+              <textarea
+                className="w-full rounded-md border border-text-primary/20 bg-background p-2 font-mono text-xs"
+                rows={3}
+                spellCheck={false}
+                aria-invalid={transfer.feedback === "invalidJson" || transfer.feedback === "invalidSettings"}
+                placeholder={t("json.placeholder")}
+                value={transfer.text}
+                onChange={(event) => setTransfer({ text: event.currentTarget.value })}
+              />
+            </label>
+            <div className="flex flex-wrap gap-1.5">
+              <button type="button" className={buttonClass} onClick={exportSettings}>
+                {t("json.export")}
+              </button>
+              <button type="button" className={buttonClass} onClick={importSettings}>
+                {t("json.import")}
+              </button>
+            </div>
+            <output className="text-xs" aria-live="polite">
+              {transfer.feedback && t(`json.${transfer.feedback}`)}
+            </output>
           </div>
           <fieldset className="grid gap-1">
             <legend className="mb-1 font-semibold">{t("lens")}</legend>

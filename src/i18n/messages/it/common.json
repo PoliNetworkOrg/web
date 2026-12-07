@@ -27,6 +27,17 @@
     "reset": "Ripristina",
     "apple": "Barra Apple",
     "figma": "Stima Figma",
+    "json": {
+      "label": "Configurazione JSON",
+      "placeholder": "Incolla qui una configurazione",
+      "export": "Esporta JSON",
+      "import": "Importa JSON",
+      "exported": "Puoi copiare il JSON dal campo.",
+      "copied": "JSON copiato negli appunti.",
+      "imported": "Configurazione applicata.",
+      "invalidJson": "Inserisci un JSON valido.",
+      "invalidSettings": "Usa una configurazione esportata con campi riconosciuti e valori entro i limiti dei cursori."
+    },
     "lens": "Lente",
     "surface": "Superficie",
     "edges": "Bordi e ombre",

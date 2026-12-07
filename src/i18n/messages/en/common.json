@@ -27,6 +27,17 @@
     "reset": "Reset",
     "apple": "Apple toolbar fit",
     "figma": "Figma estimate",
+    "json": {
+      "label": "Configuration JSON",
+      "placeholder": "Paste a configuration here",
+      "export": "Export JSON",
+      "import": "Import JSON",
+      "exported": "JSON is ready to copy from the field.",
+      "copied": "JSON copied to clipboard.",
+      "imported": "Configuration applied.",
+      "invalidJson": "Enter valid JSON.",
+      "invalidSettings": "Use an exported configuration with recognized fields and values within the slider ranges."
+    },
     "lens": "Lens",
     "surface": "Surface",
     "edges": "Edges and shadow",
