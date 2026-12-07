@@ -17,9 +17,9 @@ export function ExtraGroups({ groups: extraGroups }: { groups: MergedGroup[] }) 
             <CardCourseGroup
               key={g.key}
               groupName={g.title}
-              waLink={g.waLink}
+              waJoinUrl={g.waJoinUrl}
               waGroupId={g.waGroupId}
-              tgLink={g.tgLink}
+              tgJoinUrl={g.tgJoinUrl}
               tgGroupId={g.tgGroupId}
             />
           ))}
