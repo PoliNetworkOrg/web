@@ -9,6 +9,7 @@ export const headerMenuItems: HeaderMenuItem[] = [
     menu: [
       { key: "projects", href: "/progetti", icon: FiChevronRight },
       { key: "notes", href: MATERIALS_URL, icon: FiChevronRight },
+      { key: "calendar", href: "/calendario", icon: FiChevronRight },
       { key: "faq", href: "/faq", icon: FiChevronRight },
     ],
   },
@@ -18,6 +19,7 @@ export const headerMenuItems: HeaderMenuItem[] = [
       { key: "groups", href: "/gruppi", icon: FiChevronRight },
       { key: "freshmen", href: "/matricole", icon: FiChevronRight },
       { key: "associations", href: "/associazioni", icon: FiChevronRight },
+      { key: "representatives", href: "/rappresentanti", icon: FiChevronRight },
     ],
   },
   {

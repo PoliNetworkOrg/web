@@ -1,6 +1,7 @@
 // One file per namespace: a page, or a part of the site every page shares. Keep the keys of it/ and en/ identical.
 
 import associazioni from "./en/associazioni.json" with { type: "json" }
+import calendario from "./en/calendario.json" with { type: "json" }
 import chiSiamo from "./en/chiSiamo.json" with { type: "json" }
 import collabora from "./en/collabora.json" with { type: "json" }
 import common from "./en/common.json" with { type: "json" }
@@ -20,6 +21,7 @@ import notFound from "./en/notFound.json" with { type: "json" }
 import people from "./en/people.json" with { type: "json" }
 import privacy from "./en/privacy.json" with { type: "json" }
 import progetti from "./en/progetti.json" with { type: "json" }
+import rappresentanti from "./en/rappresentanti.json" with { type: "json" }
 import ringraziamenti from "./en/ringraziamenti.json" with { type: "json" }
 import segnalaProblema from "./en/segnalaProblema.json" with { type: "json" }
 import storia from "./en/storia.json" with { type: "json" }
@@ -51,6 +53,8 @@ const messages: Messages = {
   matricole,
   materiali,
   associazioni,
+  rappresentanti,
+  calendario,
   faq,
   progetti,
   documenti,

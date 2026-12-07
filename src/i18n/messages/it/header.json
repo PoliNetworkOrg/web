@@ -1,6 +1,7 @@
 {
   "menu": {
     "resources": "Risorse",
+    "calendar": "Calendario",
     "projects": "Progetti",
     "notes": "Appunti",
     "guides": "Guide",
@@ -10,6 +11,7 @@
     "groups": "Gruppi",
     "freshmen": "Matricole",
     "associations": "Associazioni",
+    "representatives": "Rappresentanti",
     "aboutUs": "Chi siamo",
     "about": "Su di noi",
     "history": "La nostra storia",

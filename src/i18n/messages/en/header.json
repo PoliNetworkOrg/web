@@ -1,6 +1,7 @@
 {
   "menu": {
     "resources": "Resources",
+    "calendar": "Calendar",
     "projects": "Projects",
     "notes": "Notes",
     "guides": "Guides",
@@ -10,6 +11,7 @@
     "groups": "Groups",
     "freshmen": "New students",
     "associations": "Associations",
+    "representatives": "Representatives",
     "aboutUs": "About us",
     "about": "Who we are",
     "history": "Our story",

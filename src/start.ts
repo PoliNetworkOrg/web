@@ -5,8 +5,9 @@ import { createMiddleware, createStart } from "@tanstack/react-start"
 import { DEFAULT_LOCALE, localizePath, splitLocalePath } from "@/i18n/config"
 import { STATIC_PAGE_HEADERS } from "@/lib/seo"
 
-// The pages were renamed in Italian: the old English URLs (shared links, bookmarks) go to the new ones
+// The old site's addresses (shared links, bookmarks, search results) go to the pages that replaced them
 const RENAMED: Record<string, string> = {
+  // The pages were renamed in Italian
   about: "struttura",
   associations: "associazioni",
   contact: "contatti",
@@ -15,12 +16,15 @@ const RENAMED: Record<string, string> = {
   groups: "gruppi",
   guides: "guide",
   join: "unisciti",
+  materials: "materiali",
   projects: "progetti",
+  // The old site's short address for the rankings, now presented by their project's page
+  graduatorie: "progetti/graduatorie-polimi",
 }
 
 /**
  * One URL per page. `/team/` and `//team` are `/team`, and a page's old English name is its Italian one, with whatever
- * follows it (`/projects/3?x=1` is `/progetti/3?x=1`, `/en/projects` is `/en/progetti`): each answers with a permanent
+ * follows it (`/projects/poliauth?x=1` is `/progetti/poliauth?x=1`, `/en/projects` is `/en/progetti`): each answers with a permanent
  * redirect, so links and search engines settle on a single address. Italian pages have no prefix: the old site's
  * `/it/…` is the page without it.
  */

@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router"
+import { createFileRoute, redirect } from "@tanstack/react-router"
 import { FiArrowLeft, FiArrowUpRight } from "react-icons/fi"
 import { useLocale, useTranslations } from "use-intl"
 import { Glass } from "@/components/glass"
@@ -19,18 +19,20 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardTitle } from "@/components/ui/card"
 import { translate } from "@/i18n"
 import { localized } from "@/i18n/localized"
+import { projectKey } from "@/lib/projects"
 import { missingPage, pageMeta } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 import { fetchProject } from "@/queries/functions"
 
 const CATEGORIES = ["news", "general", "deprecated"] as const
 
-export const Route = createFileRoute("/progetti/$id")({
+export const Route = createFileRoute("/progetti/$slug")({
   loader: async ({ params, context }) => {
-    // An id is a whole number written plainly: "+2" or " 2" name no project
-    const id = encodeURIComponent(params.id) === params.id ? Number(params.id) : Number.NaN
-    const project = Number.isSafeInteger(id) ? await fetchProject({ data: { id } }) : null
-    if (!project) throw missingPage({ title: translate(context, "progetti")("project.notFound") })
+    const key = projectKey(params.slug)
+    const project = key && (await fetchProject({ data: key }))
+    if (!key || !project) throw missingPage({ title: translate(context, "progetti")("project.notFound") })
+    // The pages were named by id before the slugs (`/progetti/17`): links already shared and indexed move for good
+    if ("id" in key) throw redirect({ to: "/progetti/$slug", params: { slug: project.slug }, statusCode: 301 })
     return project
   },
   head: ({ loaderData: project, match }) => ({

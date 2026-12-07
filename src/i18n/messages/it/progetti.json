@@ -89,5 +89,9 @@
       "title": "Scopri gli altri progetti",
       "lead": "Strumenti e app realizzati dagli studenti del Politecnico, per gli studenti del Politecnico."
     }
+  },
+  "platforms": {
+    "desktop": "App desktop",
+    "mobile": "App mobile"
   }
 }

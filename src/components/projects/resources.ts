@@ -1,6 +1,6 @@
 import type { IconType } from "react-icons"
 import { FaAndroid, FaApple, FaGithub, FaLinux, FaTelegram, FaWindows } from "react-icons/fa6"
-import { FiGlobe } from "react-icons/fi"
+import { FiGlobe, FiMonitor, FiSmartphone } from "react-icons/fi"
 import type { Locale } from "@/i18n/config"
 import type { Messages } from "@/i18n/messages"
 import type { ApiOutput } from "@/types"
@@ -70,4 +70,32 @@ export function getProjectResources(project: Project | ProjectWithResources, loc
       ? "telegram"
       : "web"
   return [{ key: "link", kind, label: null, href: project.link }]
+}
+
+/** The downloads that make a project a desktop app, and those that make it a mobile one */
+const PLATFORMS = {
+  desktop: ["windows", "macos", "linux"],
+  mobile: ["android", "ios"],
+} as const satisfies Record<string, ProjectResourceKind[]>
+
+export type ProjectPlatform = keyof typeof PLATFORMS
+
+export const platformIcons: Record<ProjectPlatform, IconType> = { desktop: FiMonitor, mobile: FiSmartphone }
+
+/**
+ * What a project's card names: its first resource's kind, or the whole platform when that first resource is a
+ * download and the project has one for another system of the same platform too (WeBeep Sync is a desktop app, not
+ * a Windows one, though Windows comes first).
+ */
+export function projectSummary(
+  resources: ProjectResource[]
+): { platform: ProjectPlatform } | { resource: ProjectResource } | null {
+  const [first] = resources
+  if (!first) return null
+  for (const [platform, kinds] of Object.entries(PLATFORMS) as [ProjectPlatform, readonly ProjectResourceKind[]][]) {
+    if (!kinds.includes(first.kind)) continue
+    if (new Set(resources.filter((resource) => kinds.includes(resource.kind)).map((r) => r.kind)).size > 1)
+      return { platform }
+  }
+  return { resource: first }
 }
