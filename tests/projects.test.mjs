@@ -68,6 +68,19 @@ test("a project is read by id or by slug, from the list when it can't be read on
   assert.equal(await getProject({ slug: "unknown" }), null)
 })
 
+test("a backend outage does not look like a missing project or expose upstream details", async (t) => {
+  const failure = new Error("upstream diagnostic")
+  const log = t.mock.method(console, "error", () => {})
+  globalThis.projectQuery = globalThis.projectsQuery = async () => { throw failure }
+
+  await assert.rejects(getProject({ slug: "webeepsync" }), (error) => {
+    assert.equal(error.message, "The backend request failed")
+    assert.equal(error.cause, undefined)
+    return true
+  })
+  assert.ok(log.mock.calls.some((call) => call.arguments.includes(failure)))
+})
+
 test("the sitemap lists every project's page in each language, and still answers with the backend down", async (t) => {
   const GET = sitemap.options.server.handlers.GET
   globalThis.projectsQuery = async () => projects

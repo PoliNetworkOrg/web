@@ -1,10 +1,6 @@
 import { trpc } from "@/lib/backend.server"
+import { backendRequest } from "@/queries/backend-request.server"
 
-export async function getAllAssociations() {
-  try {
-    return await trpc.web.associations.getAllAssociations.query()
-  } catch (error) {
-    console.error("Failed to fetch associations", error)
-    return []
-  }
+export function getAllAssociations() {
+  return backendRequest("associations", () => trpc.web.associations.getAllAssociations.query())
 }

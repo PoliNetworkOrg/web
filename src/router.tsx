@@ -1,5 +1,6 @@
 import { createRouter } from "@tanstack/react-router"
 import { NotFound } from "@/components/not-found"
+import { PageError } from "@/components/page-error"
 import { DEFAULT_LOCALE, localizePath, splitLocalePath } from "@/i18n/config"
 import { isWellFormedPathname, NOT_FOUND_PATH } from "@/utils/request-path"
 import { routeTree } from "./routeTree.gen"
@@ -13,6 +14,7 @@ export function getRouter() {
     // A missing page is always the same full-page 404, wherever in the tree it was found missing
     notFoundMode: "root",
     defaultNotFoundComponent: NotFound,
+    defaultErrorComponent: PageError,
     trailingSlash: "never",
     // /TEAM is not /team: a URL in another case is a missing page, as it always was
     caseSensitive: true,

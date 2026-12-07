@@ -6,11 +6,17 @@
   "actions": {
     "back": "Back",
     "close": "Close",
-    "select": "Select"
+    "select": "Select",
+    "retry": "Try again"
   },
   "status": {
     "loading": "Loading…",
     "comingSoon": "Coming soon"
+  },
+  "errors": {
+    "pageTitle": "This page couldn't load",
+    "pageDescription": "Something went wrong. Try again in a moment.",
+    "projects": "Projects couldn't load right now."
   },
   "carousel": {
     "goTo": "Go to slide {number}"

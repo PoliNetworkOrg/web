@@ -1,10 +1,6 @@
 import { trpc } from "@/lib/backend.server"
+import { backendRequest } from "@/queries/backend-request.server"
 
-export async function getAcknowledgements() {
-  try {
-    return await trpc.web.acknowledgements.getAll.query()
-  } catch (error) {
-    console.error("Failed to fetch acknowledgements", error)
-    return { website: [], projects: [] }
-  }
+export function getAcknowledgements() {
+  return backendRequest("acknowledgements", () => trpc.web.acknowledgements.getAll.query())
 }

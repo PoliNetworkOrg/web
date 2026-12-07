@@ -9,8 +9,9 @@ import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 /** `featured`: the first four live projects, in the order set from the admin dashboard (see `fetchFeaturedProjects`) */
-export function Projects({ featured }: { featured: Project[] }) {
+export function Projects({ featured }: { featured: Project[] | null }) {
   const t = useTranslations("home.projects")
+  const errors = useTranslations("common.errors")
   return (
     <section
       className={cn(
@@ -33,8 +34,9 @@ export function Projects({ featured }: { featured: Project[] }) {
         </Button>
       </div>
 
+      {featured === null && <p className="typo-body-large self-center text-center">{errors("projects")}</p>}
       {/* On the home the cards show no project logos */}
-      {featured.length > 0 && (
+      {featured && featured.length > 0 && (
         <div className="mx-auto flex w-full min-w-0 max-w-4xl flex-col gap-4 pt-8 xl:max-w-none xl:pt-0">
           <ul className="hidden w-full auto-rows-fr gap-6 md:grid md:grid-cols-2">
             {featured.map((project) => (
