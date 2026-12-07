@@ -13,17 +13,43 @@
     "thanks": "Qui trovi i loro nomi e ciò che hanno fatto,<accent>è il nostro modo <br></br>di dire grazie</accent>",
     "photoAlt": "Foto di gruppo di PoliNetwork"
   },
-  "website": {
-    "title": "Realizzazione del nuovo sito web",
-    "lead": "Pubblicato a dicembre 2026, è frutto del lavoro di designer e sviluppatori che hanno reso le informazioni su PoliNetwork più accessibili"
-  },
-  "projects": {
-    "title": "I progetti di PoliNetwork",
-    "lead": "Siamo grati ai molti studenti che negli anni hanno dedicato il loro tempo libero alla realizzazione di strumenti open source utili a tutta la comunità"
-  },
   "consulting": {
     "title": "Consulenza aziendale",
     "lead": "Abbiamo il supporto di professionisti che ci offrono consulenza fiscale, contabile, societaria e del lavoro",
     "studio": "Studio Cappa-Pometto"
+  },
+  "directory": {
+    "title": "Contributi a PoliNetwork",
+    "search": "Cerca una persona",
+    "groupBy": "Raggruppa i contributi",
+    "project": "Progetto",
+    "person": "Persona",
+    "empty": "Nessuna persona corrisponde alla ricerca.",
+    "projects": {
+      "website": "Redesign sito web",
+      "webeepSync": "WeBeep Sync",
+      "auth": "PoliNetwork Auth",
+      "infrastructure": "Infrastruttura",
+      "telegramBot": "Bot Telegram",
+      "liveAudience": "Live Audience",
+      "backend": "Backend",
+      "adminDashboard": "Dashboard Admin",
+      "aule": "Aule",
+      "other": "Altri contributi"
+    },
+    "groups": {
+      "design": "Design",
+      "development": "IT",
+      "management": "Project Manager"
+    },
+    "roles": {
+      "designSystem": "Design system",
+      "mainDesigner": "Main designer",
+      "mainDeveloper": "Main dev",
+      "developerReviewer": "Dev & reviewer",
+      "glassReviewer": "Glass & reviewer",
+      "developer": "Developer",
+      "designLead": "UI/UX lead"
+    }
   }
 }
