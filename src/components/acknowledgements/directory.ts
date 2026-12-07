@@ -1,5 +1,6 @@
 import type { Locale } from "@/i18n/config"
 import { inLocale } from "@/i18n/localized"
+import { projectPath } from "@/lib/projects"
 import type { ApiOutput } from "@/types"
 import { projectContributors, websiteGroups } from "./constants"
 
@@ -9,11 +10,14 @@ type ProjectKey = keyof typeof projectContributors
 type GroupKey = keyof typeof websiteGroups
 type RoleKey = Extract<(typeof websiteGroups)[GroupKey]["entries"][number], { role: string }>["role"]
 
-type Credit = { id: string | number; name: string; detail?: string }
+type Credit = { id: string | number; name: string; detail?: string; href?: string }
+
+export type ProjectCatalog = readonly { slug: string; title: string }[]
 
 export type CreditProject = {
   id: string
   title: string
+  href?: string
   groups: {
     id: string | number
     entries: Credit[]
@@ -29,14 +33,44 @@ type DirectoryMessage =
   | `groups.${GroupKey}`
   | `roles.${RoleKey}`
 
-const personKey = (name: string) => name.normalize("NFC").trim().replace(/\s+/g, " ").toLowerCase()
+export const personKey = (name: string) => name.normalize("NFC").trim().replace(/\s+/g, " ").toLowerCase()
 const searchable = (name: string) => personKey(name).normalize("NFD").replace(/\p{M}/gu, "")
+const catalogKey = (name: string) => searchable(name).replace(/[^a-z0-9]/g, "")
+
+const catalogNames = {
+  website: ["Redesign sito web", "Website redesign", "web"],
+  webeepSync: ["WeBeep Sync"],
+  auth: ["PoliNetwork Auth"],
+  infrastructure: ["Infrastruttura", "Infrastructure"],
+  telegramBot: ["Bot Telegram", "Telegram Bot"],
+  liveAudience: ["Live Audience"],
+  backend: ["PoliNetwork Backend", "Backend"],
+  adminDashboard: ["Dashboard Admin", "Admin Dashboard", "PoliNetwork Admin"],
+  aule: ["PoliAule", "Aule"],
+} satisfies Record<ProjectKey | "website", string[]>
 
 export function createDirectory(
   data: Acknowledgements | null,
   locale: Locale,
-  translate: (key: DirectoryMessage) => string
+  translate: (key: DirectoryMessage) => string,
+  projectCatalog: ProjectCatalog = []
 ): CreditProject[] {
+  const catalog = new Map(
+    projectCatalog.flatMap(
+      (project) =>
+        [
+          [catalogKey(project.title), project],
+          [catalogKey(project.slug), project],
+        ] as const
+    )
+  )
+  const hrefFor = (id: ProjectKey | "website") => {
+    for (const name of catalogNames[id]) {
+      const match = catalog.get(catalogKey(name))
+      if (match) return projectPath(match)
+    }
+  }
+
   const localizedCredit = ({ id, name, detail, detailEn }: WebsiteGroup["entries"][number]): Credit => ({
     id,
     name,
@@ -66,6 +100,7 @@ export function createDirectory(
     (id): CreditProject => ({
       id,
       title: translate(`projects.${id}`),
+      href: hrefFor(id),
       groups: [{ id, entries: projectContributors[id].map((name) => ({ id: name, name })) }],
     })
   )
@@ -77,15 +112,15 @@ export function createDirectory(
     .map(localizedCredit)
 
   return [
-    { id: "website", title: translate("projects.website"), groups },
+    { id: "website", title: translate("projects.website"), href: hrefFor("website"), groups },
     ...projects,
     { id: "other", title: translate("projects.other"), groups: [{ id: "other", entries: otherCredits }] },
   ].filter((project) => project.groups.some(({ entries }) => entries.length > 0))
 }
 
-export function filterDirectory(projects: CreditProject[], query: string): CreditProject[] {
+export function filterDirectory(projects: CreditProject[], query: string, selectedPerson?: string): CreditProject[] {
   const words = searchable(query).split(" ").filter(Boolean)
-  if (words.length === 0) return projects
+  if (!selectedPerson && words.length === 0) return projects
 
   return projects
     .map((project) => ({
@@ -94,6 +129,7 @@ export function filterDirectory(projects: CreditProject[], query: string): Credi
         .map((group) => ({
           ...group,
           entries: group.entries.filter(({ name }) => {
+            if (selectedPerson) return personKey(name) === selectedPerson
             const text = searchable(name)
             return words.every((word) => text.includes(word))
           }),
@@ -111,7 +147,12 @@ export function groupByPerson(projects: CreditProject[]) {
         const id = personKey(name)
         const person = people.get(id) ?? { id, name, contributions: new Map<string, Credit>() }
         const contributionId = JSON.stringify([project.id, detail || ""])
-        person.contributions.set(contributionId, { id: contributionId, name: project.title, detail })
+        person.contributions.set(contributionId, {
+          id: contributionId,
+          name: project.title,
+          detail,
+          href: project.href,
+        })
         people.set(id, person)
       }
     }

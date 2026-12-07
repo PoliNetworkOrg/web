@@ -4,14 +4,7 @@
     "description": "PoliNetwork esiste grazie al tempo, alle idee e alle competenze di centinaia di persone che hanno scelto di contribuire"
   },
   "hero": {
-    "title": "Ringraziamenti",
-    "description": "PoliNetwork esiste grazie al tempo, alle idee e alle competenze di centinaia di persone che hanno scelto di contribuire"
-  },
-  "intro": {
-    "label": "Introduzione",
-    "people": "Dal 2016 a oggi, sono moltissime le persone che, in diversi modi, hanno fatto crescere PoliNetwork e reso la vita universitaria più semplice per gli studenti del PoliMi.",
-    "thanks": "Qui trovi i loro nomi e ciò che hanno fatto,<accent>è il nostro modo <br></br>di dire grazie</accent>",
-    "photoAlt": "Foto di gruppo di PoliNetwork"
+    "title": "Ringraziamenti"
   },
   "consulting": {
     "title": "Consulenza aziendale",
@@ -50,6 +43,8 @@
       "glassReviewer": "Glass & reviewer",
       "developer": "Developer",
       "designLead": "UI/UX lead"
-    }
+    },
+    "thanks": "Qui trovi i loro nomi e ciò che hanno fatto. <accent>È il nostro modo di dire grazie.</accent>",
+    "clear": "Cancella ricerca"
   }
 }

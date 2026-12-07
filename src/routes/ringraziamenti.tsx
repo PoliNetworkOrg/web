@@ -1,13 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router"
-import { GoLaw } from "react-icons/go"
 import { useTranslations } from "use-intl"
-import groupPhoto from "@/assets/images/ringraziamenti.webp?img"
-import { CONSULTING_URL } from "@/components/acknowledgements/constants"
 import { AcknowledgementsDirectory } from "@/components/acknowledgements/directory-view"
-import { Glass } from "@/components/glass"
-import { Image } from "@/components/image"
-import { CONTAINER, PAGE_HERO, PAGE_MAIN, SECTION_LEAD, SECTION_STACK, SECTION_TITLE } from "@/components/layout/page"
-import { PhotoShapes, type PhotoShapesLayout } from "@/components/shapes"
+import { CONTAINER, CONTENT_MAIN, PAGE_HERO_TOP, SECTION_LEAD } from "@/components/layout/page"
 import { Hero } from "@/components/ui/hero"
 import { translate } from "@/i18n"
 import { pageMeta } from "@/lib/seo"
@@ -15,7 +9,6 @@ import { cn } from "@/lib/utils"
 import { fetchAcknowledgements } from "@/queries/functions"
 
 export const Route = createFileRoute("/ringraziamenti")({
-  // Read the latest credits from the admin dashboard (Web › Riconoscimenti).
   loader: () => fetchAcknowledgements(),
   head: ({ match }) => {
     const t = translate(match.context, "ringraziamenti")
@@ -24,85 +17,26 @@ export const Route = createFileRoute("/ringraziamenti")({
   component: AcknowledgementsPage,
 })
 
-const sectionTitle = cn(SECTION_TITLE, "text-center sm:text-start")
-const sectionLead = cn(SECTION_LEAD, "text-center max-sm:mx-auto sm:text-start")
-const glassPanel = "rounded-rectangles border-white/50 bg-background-blur p-6 min-[400px]:p-10"
-const accent = "text-blue-secondary dark:text-sky-300"
-
-const photoShapes: PhotoShapesLayout = {
-  width: 663,
-  height: 351,
-  shapes: [
-    { variant: "small-blue", x: 606, y: 289, w: 354, h: 354 },
-    {
-      variant: "looper",
-      x: 341,
-      y: 282,
-      w: 778,
-      h: 754,
-      matrix: [Math.SQRT1_2, -Math.SQRT1_2, Math.SQRT1_2, Math.SQRT1_2],
-    },
-  ],
-}
-
 function AcknowledgementsPage() {
   const t = useTranslations("ringraziamenti")
-  const acknowledgements = Route.useLoaderData()
+  const { acknowledgements, projectCatalog } = Route.useLoaderData()
 
   return (
-    <main className={PAGE_MAIN}>
-      <section className={cn(CONTAINER, PAGE_HERO)}>
-        <Hero title={t("hero.title")} description={t("hero.description")} />
-      </section>
-      <section
-        aria-label={t("intro.label")}
-        className={cn(CONTAINER, "grid items-center gap-10 lg:grid-cols-[720fr_663fr] lg:gap-16")}
-      >
-        <div className={cn(SECTION_LEAD, "flex flex-col gap-4 text-center lg:text-start")}>
-          <p>{t("intro.people")}</p>
-          <p>
-            {t.rich("intro.thanks", {
-              accent: (chunks) => <span className={cn("block", accent)}>{chunks}</span>,
-              br: () => <br className="sm:hidden" />,
+    <main className={CONTENT_MAIN}>
+      <div className={cn(CONTAINER, PAGE_HERO_TOP, "flex flex-col gap-10 md:gap-16")}>
+        <Hero title={t("hero.title")} description={t("meta.description")} />
+        <section aria-labelledby="crediti" className="flex flex-col gap-6">
+          <h2 id="crediti" className="sr-only">
+            {t("directory.title")}
+          </h2>
+          <p className={cn(SECTION_LEAD, "text-center")}>
+            {t.rich("directory.thanks", {
+              accent: (chunks) => <span className="text-blue-secondary dark:text-sky-300">{chunks}</span>,
             })}
           </p>
-        </div>
-        <div className="relative isolate mx-auto aspect-[663/351] w-full max-w-83 sm:max-w-166 lg:max-w-none">
-          <Image
-            src={groupPhoto}
-            alt={t("intro.photoAlt")}
-            fill
-            sizes="(min-width: 1440px) 663px, (min-width: 1024px) 45vw, (min-width: 640px) 664px, 332px"
-            className="rounded-images lg:rounded-rectangles"
-          />
-          <PhotoShapes mobile={photoShapes} desktop={photoShapes} />
-        </div>
-      </section>
-
-      <section aria-labelledby="crediti" className={SECTION_STACK}>
-        <h2 id="crediti" className="sr-only">
-          {t("directory.title")}
-        </h2>
-        <AcknowledgementsDirectory data={acknowledgements} />
-      </section>
-
-      <section
-        aria-labelledby="consulenza"
-        className={cn(CONTAINER, "grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16")}
-      >
-        <div className="flex flex-col gap-6">
-          <h2 id="consulenza" className={sectionTitle}>
-            {t("consulting.title")}
-          </h2>
-          <p className={cn(sectionLead, "max-w-150")}>{t("consulting.lead")}</p>
-        </div>
-        <Glass className={cn(glassPanel, "mx-auto w-fit lg:mx-0 lg:justify-self-end")}>
-          <a href={CONSULTING_URL} className={cn("typo-title-large flex items-center gap-4", accent)}>
-            <GoLaw className="size-8 shrink-0" aria-hidden />
-            <span className="underline underline-offset-4">{t("consulting.studio")}</span>
-          </a>
-        </Glass>
-      </section>
+          <AcknowledgementsDirectory data={acknowledgements} projectCatalog={projectCatalog} />
+        </section>
+      </div>
     </main>
   )
 }
