@@ -29,8 +29,8 @@ function CouncilTrigger({ council, course }: { council: Council; course: string 
 
 /**
  * A council once opened, from what one does most to least: the mailbox that reaches all its representatives, where the
- * School gives one, then its people, PoliNetwork's admins first and marked by its logo, each with their own email
- * under the name where it is published, then the professor who chairs it. The names a search found stand out.
+ * School gives one, followed by its representatives and the professor who chairs it. PoliNetwork's admins appear
+ * first and carry its logo. The names a search found stand out.
  */
 function CouncilDetails({ council, course, words }: { council: Council; course: string; words: string[] }) {
   const t = useTranslations("rappresentanti.councils")
@@ -43,23 +43,19 @@ function CouncilDetails({ council, course, words }: { council: Council; course: 
       {council.email && <EmailLink label={t("emailLabel", { course, email: council.email })} email={council.email} />}
       <PeopleList
         people={council.people}
-        // The marker centred on the name; the email under the name, past the marker (4) and the gap (2.5)
         item={(person) => (
-          <>
-            <span className="flex items-center gap-2.5">
-              <Marker name={person.name} />
-              <span
-                className={cn(
-                  // The same size as the names of the university bodies above
-                  "typo-title-medium text-pretty text-text-primary",
-                  nameMatches(person.name, words) && "font-semibold text-blue-secondary"
-                )}
-              >
-                {person.name}
-              </span>
+          <span className="flex items-center gap-2.5">
+            <Marker name={person.name} />
+            <span
+              className={cn(
+                // The same size as the names of the university bodies above
+                "typo-title-medium text-pretty text-text-primary",
+                nameMatches(person.name, words) && "font-semibold text-blue-secondary"
+              )}
+            >
+              {person.name}
             </span>
-            {person.email && <EmailLink name={person.name} email={person.email} className="mt-0.5 pl-6.5" />}
-          </>
+          </span>
         )}
       />
       {/* Three lines: what it is, who, and their email */}
