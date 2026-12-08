@@ -1,6 +1,7 @@
 import { FiCalendar, FiMapPin } from "react-icons/fi"
 import { useFormatter, useLocale, useTranslations } from "use-intl"
 import { Image } from "@/components/image"
+import { Badge } from "@/components/ui/badge"
 import { Carousel, CarouselContent, CarouselDots, CarouselItem } from "@/components/ui/carousel"
 import { localizePath } from "@/i18n/config"
 import { inLocale, localized } from "@/i18n/localized"
@@ -21,6 +22,7 @@ export function UpcomingEvents({ events }: { events: UpcomingEvent[] }) {
       <CarouselContent>
         {events.map((event) => {
           const description = localized(event, "description", locale)
+          const cancelled = event.status === "cancelled"
           const place = [
             event.online ? t("online") : event.venue,
             event.campus && inLocale(event.campus.nameIt, event.campus.nameEn, locale),
@@ -56,7 +58,8 @@ export function UpcomingEvents({ events }: { events: UpcomingEvent[] }) {
                       })}
                     </time>
                   </span>
-                  <span className="typo-title-small text-text-primary">
+                  {cancelled && <Badge className="self-start">{t("cancelled")}</Badge>}
+                  <span className={cn("typo-title-small text-text-primary", cancelled && "line-through")}>
                     {event.link ? (
                       <a
                         className="underline underline-offset-4"
@@ -83,6 +86,9 @@ export function UpcomingEvents({ events }: { events: UpcomingEvent[] }) {
                     >
                       {event.associationName}
                     </a>
+                    {event.coOrganizers.length > 0 && (
+                      <span>{t("with", { names: event.coOrganizers.map((co) => co.name).join(", ") })}</span>
+                    )}
                   </span>
                 </div>
               </div>

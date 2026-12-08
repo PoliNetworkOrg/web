@@ -2,6 +2,7 @@ import { FiArrowUpRight, FiMapPin } from "react-icons/fi"
 import { useFormatter, useLocale, useTranslations } from "use-intl"
 import { Glass } from "@/components/glass"
 import { Image } from "@/components/image"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTrigger } from "@/components/ui/dialog"
 import { inLocale, localized } from "@/i18n/localized"
@@ -13,6 +14,13 @@ export function EventCard({ event, compact = false }: { event: UpcomingEvent; co
   const format = useFormatter()
   const locale = useLocale()
   const description = localized(event, "description", locale)
+  const cancelled = event.status === "cancelled"
+  const organizers = [
+    event.associationName,
+    event.coOrganizers.length > 0 && t("with", { names: event.coOrganizers.map((co) => co.name).join(", ") }),
+  ]
+    .filter(Boolean)
+    .join(" ")
   const place = [
     event.online ? t("online") : event.venue,
     event.campus && inLocale(event.campus.nameIt, event.campus.nameEn, locale),
@@ -26,7 +34,7 @@ export function EventCard({ event, compact = false }: { event: UpcomingEvent; co
           {format.dateTime(new Date(event.startsAt), { hour: "2-digit", minute: "2-digit" })}
         </time>
         {" · "}
-        {event.associationName}
+        {organizers}
       </p>
       <p className="typo-body-small flex items-start gap-1.5 text-text-secondary">
         <FiMapPin aria-hidden className="mt-0.5 size-4 shrink-0" />
@@ -51,7 +59,16 @@ export function EventCard({ event, compact = false }: { event: UpcomingEvent; co
         </div>
       )}
       <div className={cn("wrap-break-word min-w-0 space-y-2.5", compact ? "p-4" : "p-5 sm:p-6")}>
-        <h3 className={cn(compact ? "typo-title-medium" : "typo-title-large", "text-balance")}>{event.title}</h3>
+        {cancelled && <Badge>{t("cancelled")}</Badge>}
+        <h3
+          className={cn(
+            compact ? "typo-title-medium" : "typo-title-large",
+            "text-balance",
+            cancelled && "text-text-secondary line-through"
+          )}
+        >
+          {event.title}
+        </h3>
         {metadata}
         {!compact && description && <p className="typo-body-medium line-clamp-2 max-w-[62ch]">{description}</p>}
         <Dialog>
@@ -62,6 +79,7 @@ export function EventCard({ event, compact = false }: { event: UpcomingEvent; co
           </DialogTrigger>
           <DialogContent className="max-w-xl">
             <DialogHeader title={event.title} />
+            {cancelled && <Badge className="self-start">{t("cancelled")}</Badge>}
             {event.poster && (
               <div className="relative aspect-video overflow-hidden rounded-rectangles">
                 <Image src={event.poster} alt="" fill className="object-contain" referrerPolicy="no-referrer" />

@@ -31,3 +31,18 @@ void test("malformed events are dropped one by one", () => {
     [event.id]
   )
 })
+
+void test("events from an older backend read as approved, without co-organizers", () => {
+  const [parsed] = parseUpcomingEvents([event])
+  assert.equal(parsed.status, "approved")
+  assert.deepEqual(parsed.coOrganizers, [])
+})
+
+void test("cancelled events, co-organizers and free-text venues without a campus are kept", () => {
+  const coOrganizers = [{ id: 4, name: "Associazione Beta" }]
+  const [parsed] = parseUpcomingEvents([{ ...event, status: "cancelled", campus: null, coOrganizers }])
+  assert.equal(parsed.status, "cancelled")
+  assert.equal(parsed.campus, null)
+  assert.deepEqual(parsed.coOrganizers, coOrganizers)
+  assert.deepEqual(parseUpcomingEvents([{ ...event, status: "draft" }]), [])
+})

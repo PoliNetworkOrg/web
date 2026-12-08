@@ -9,6 +9,8 @@
   "events": {
     "title": "Upcoming events",
     "online": "Online",
-    "placeTbd": "Venue to be announced"
+    "placeTbd": "Venue to be announced",
+    "cancelled": "Cancelled",
+    "with": "with {names}"
   }
 }

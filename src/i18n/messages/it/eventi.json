@@ -15,7 +15,9 @@
     "details": "Dettagli",
     "detailsFor": "Dettagli di {title}",
     "endsAt": "Termina il {date}",
-    "eventLink": "Vai al sito dell’evento"
+    "eventLink": "Vai al sito dell’evento",
+    "cancelled": "Annullato",
+    "with": "con {names}"
   },
   "agenda": {
     "previous": "Mese precedente",
