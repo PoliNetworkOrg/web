@@ -1,10 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router"
+import { getLevelsForSchool, SCHOOLS } from "@/components/wizard/constants"
 import { LOCALES, localizePath } from "@/i18n/config"
+import { documentsHref } from "@/lib/documents"
 import { projectPath } from "@/lib/projects"
 import { SITE_URL } from "@/lib/site.server"
+import { getDocumentCatalog } from "@/queries/documents.server"
+import { getVisibleGroups } from "@/queries/groups.server"
 import { getAllProjects } from "@/queries/projects.server"
+import { courseFacetsForLevel } from "@/utils/labels"
 
-/** The pages reachable from the navigation; the per-course pages are listed by their wizards */
+/** The pages reachable from the navigation */
 const ROUTES = [
   "/",
   "/noi",
@@ -26,19 +31,54 @@ const ROUTES = [
   "/faq",
   "/calendario",
   "/progetti",
+  documentsHref,
   "/privacy",
 ]
+
+/** Every school and level of the groups' wizard: they are fixed, and each has its own page */
+const WIZARD_ROUTES = SCHOOLS.flatMap((school) => [
+  `/gruppi/didattica/${school.slug}`,
+  ...getLevelsForSchool(school.slug).map((level) => `/gruppi/didattica/${school.slug}/${level.slug}`),
+])
+
+/** The page of each course with groups, the one people land on when they search for their course's group */
+async function coursePaths() {
+  const groups = await getVisibleGroups()
+  return SCHOOLS.flatMap((school) =>
+    getLevelsForSchool(school.slug).flatMap((level) =>
+      [...courseFacetsForLevel(groups, school.slug, level.slug).keys()]
+        .sort()
+        .map((course) => `/gruppi/didattica/${school.slug}/${level.slug}/${encodeURIComponent(course)}`)
+    )
+  )
+}
+
+/** The documents listed on /documenti. Unlisted ones are kept out of search results, so they stay out of here too. */
+async function documentPaths() {
+  const { categories } = await getDocumentCatalog()
+  return categories.flatMap((category) =>
+    category.documents.map((document) => `${documentsHref}/view/${encodeURIComponent(document.slug)}`)
+  )
+}
+
+const escapeXml = (text: string) => text.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`)
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
-        // Each project's page too, the deprecated ones included: they are listed on /progetti, and several are the old
+        // The pages made from the backend's data, asked for on each request so a new one is listed without a deploy.
+        // Each project's page includes the deprecated ones: they are listed on /progetti, and several are the old
         // site's pages search engines already know. With the backend down there are none, and the rest still answers.
-        const projects = (await getAllProjects()).map(projectPath)
+        const [projects, courses, documents] = await Promise.all([
+          getAllProjects().then((all) => all.map(projectPath)),
+          coursePaths(),
+          documentPaths(),
+        ])
         // Every page in every language, each listing all its versions so search engines know they are the same page
-        const urls = [...ROUTES, ...projects].flatMap((route) => {
-          const href = (locale: (typeof LOCALES)[number]) => new URL(localizePath(route, locale), SITE_URL).href
+        const urls = [...ROUTES, ...WIZARD_ROUTES, ...courses, ...projects, ...documents].flatMap((route) => {
+          const href = (locale: (typeof LOCALES)[number]) =>
+            escapeXml(new URL(localizePath(route, locale), SITE_URL).href)
           const alternates = LOCALES.map(
             (locale) => `<xhtml:link rel="alternate" hreflang="${locale}" href="${href(locale)}"/>`
           ).join("\n")
@@ -46,7 +86,12 @@ export const Route = createFileRoute("/sitemap.xml")({
         })
         return new Response(
           `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`,
-          { headers: { "Content-Type": "application/xml", "Cache-Control": "public, max-age=0, must-revalidate" } }
+          {
+            headers: {
+              "Content-Type": "application/xml; charset=utf-8",
+              "Cache-Control": "public, max-age=0, must-revalidate",
+            },
+          }
         )
       },
     },
