@@ -30,6 +30,7 @@ const creditSchema = z.object({
   name: z.string(),
   tag: z.string().nullable(),
   tagEn: z.string().nullable(),
+  contributorKey: z.string().nullish(),
 })
 
 const sectionSchema = z.object({

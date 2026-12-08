@@ -46,7 +46,7 @@ const photoShapes: PhotoShapesLayout = {
 
 function AcknowledgementsPage() {
   const t = useTranslations("ringraziamenti")
-  const { acknowledgements, projectCatalog } = Route.useLoaderData()
+  const acknowledgements = Route.useLoaderData()
 
   return (
     <main className={PAGE_MAIN}>
@@ -87,7 +87,7 @@ function AcknowledgementsPage() {
             {t("directory.error")}
           </p>
         ) : hasCredits(acknowledgements) ? (
-          <AcknowledgementsDirectory data={acknowledgements} projectCatalog={projectCatalog} />
+          <AcknowledgementsDirectory data={acknowledgements} />
         ) : (
           <p className={EMPTY_STATE}>{t("directory.none")}</p>
         )}

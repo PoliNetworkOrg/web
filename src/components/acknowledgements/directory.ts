@@ -1,6 +1,5 @@
 import type { Locale } from "@/i18n/config"
 import { inLocale } from "@/i18n/localized"
-import { projectPath } from "@/lib/projects"
 import type { AcknowledgementIcon, Acknowledgements } from "@/queries/acknowledgements.contract"
 
 export type { Acknowledgements } from "@/queries/acknowledgements.contract"
@@ -8,7 +7,7 @@ export type { Acknowledgements } from "@/queries/acknowledgements.contract"
 /** A chip: a person's name with the small label under it (their tag), or one of their contributions */
 export type Credit = { id: string | number; name: string; detail?: string; href?: string }
 
-export type ProjectCatalog = readonly { slug: string; title: string }[]
+type PersonCredit = Credit & { person: string }
 
 /**
  * A project card. `wide` projects (the ones with sections) take the full width with their sections side by side; the
@@ -19,12 +18,13 @@ export type CreditProject = {
   title: string
   href?: string
   wide: boolean
-  groups: { id: string; title?: string; icon?: AcknowledgementIcon; entries: Credit[] }[]
+  groups: { id: string; title?: string; icon?: AcknowledgementIcon; entries: PersonCredit[] }[]
 }
 
 export const personKey = (name: string) => name.normalize("NFC").trim().replace(/\s+/g, " ").toLowerCase()
 const searchable = (name: string) => personKey(name).normalize("NFD").replace(/\p{M}/gu, "")
-const catalogKey = (name: string) => searchable(name).replace(/[^a-z0-9]/g, "")
+
+export const manualPersonKey = (name: string) => `name:${personKey(name)}`
 
 /** Whether the admin dashboard lists anyone to thank */
 export const hasCredits = (data: Acknowledgements) =>
@@ -34,32 +34,19 @@ export const hasCredits = (data: Acknowledgements) =>
 
 /**
  * The projects from the admin dashboard (Web › Ringraziamenti) as cards, in their order, without empty sections or
- * projects. A project links to its own link, else to its page in the site's catalog when the names match.
+ * projects. A project links to the address set in the dashboard.
  */
-export function createDirectory(
-  data: Acknowledgements,
-  locale: Locale,
-  projectCatalog: ProjectCatalog = []
-): CreditProject[] {
-  const catalog = new Map(
-    projectCatalog.flatMap(
-      (project) =>
-        [
-          [catalogKey(project.title), project],
-          [catalogKey(project.slug), project],
-        ] as const
-    )
-  )
-  const catalogHref = (...names: string[]) => {
-    for (const name of names) {
-      const match = name && catalog.get(catalogKey(name))
-      if (match) return projectPath(match)
-    }
-    return undefined
-  }
-  const credit = ({ id, name, tag, tagEn }: Acknowledgements["projects"][number]["credits"][number]): Credit => ({
+export function createDirectory(data: Acknowledgements, locale: Locale): CreditProject[] {
+  const credit = ({
     id,
     name,
+    tag,
+    tagEn,
+    contributorKey,
+  }: Acknowledgements["projects"][number]["credits"][number]): PersonCredit => ({
+    id,
+    name,
+    person: contributorKey ? `linked:${contributorKey}` : manualPersonKey(name),
     detail: inLocale(tag, tagEn, locale) || undefined,
   })
 
@@ -79,7 +66,7 @@ export function createDirectory(
       return {
         id: project.id,
         title: inLocale(project.name, project.nameEn, locale),
-        href: project.url || catalogHref(project.name, project.nameEn),
+        href: project.url || undefined,
         wide: sections.length > 0,
         groups: [...direct, ...sections],
       }
@@ -98,8 +85,8 @@ export function filterDirectory(projects: CreditProject[], query: string, select
       groups: project.groups
         .map((group) => ({
           ...group,
-          entries: group.entries.filter(({ name }) => {
-            if (selectedPerson) return personKey(name) === selectedPerson
+          entries: group.entries.filter(({ name, person }) => {
+            if (selectedPerson) return person === selectedPerson
             const text = searchable(name)
             return words.every((word) => text.includes(word))
           }),
@@ -118,8 +105,7 @@ export function groupByPerson(projects: CreditProject[]) {
   const people = new Map<string, { id: string; name: string; contributions: Map<string, Credit> }>()
   for (const project of projects) {
     for (const group of project.groups) {
-      for (const { name, detail } of group.entries) {
-        const id = personKey(name)
+      for (const { name, detail, person: id } of group.entries) {
         const person = people.get(id) ?? { id, name, contributions: new Map<string, Credit>() }
         const role = [group.title, detail].filter(Boolean).join(" · ") || undefined
         const contributionId = JSON.stringify([project.id, group.id, detail ?? ""])

@@ -57,8 +57,8 @@ Until then, typecheck reports the missing contract. No temporary declaration pat
 `/ringraziamenti` reads `web.acknowledgements.list` at request time: the projects edited in the admin dashboard
 (Web › Ringraziamenti), each with its people directly under it or in sections, and an optional tag under each name.
 A project with sections is a full-width card with its sections side by side; one without is a narrower card in a
-grid. "Persona" lists each person once with the projects, sections and tags they appear in; picking a person in the
-project view opens it on them. When the backend can't be reached the page says so, and the consulting section stays.
+grid. A project title links only when the dashboard sets a URL. "Persona" lists linked People records separately
+even when their names match. Typed names are grouped by name. Picking a person in the project view opens it on them. When the backend can't be reached the page says so, and the consulting section stays.
 
 The pinned `@polinetwork/backend` predates `list`, so `src/queries/acknowledgements.server.ts` calls it without the
 router's types (`callBackend`) and parses the answer with `acknowledgements.contract.ts`, a copy of the backend's

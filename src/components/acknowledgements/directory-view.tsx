@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { BiCodeAlt, BiPalette } from "react-icons/bi"
 import {
   FiArrowUpRight,
@@ -32,8 +32,6 @@ import {
   createDirectory,
   filterDirectory,
   groupByPerson,
-  type ProjectCatalog,
-  personKey,
 } from "./directory"
 
 const accent = "text-blue-secondary dark:text-sky-300"
@@ -72,14 +70,14 @@ function CreditChips({
   onPerson,
   compact = false,
 }: {
-  entries: Credit[]
-  onPerson?: (person: string) => void
+  entries: (Credit & { person?: string })[]
+  onPerson?: (person: string, name: string) => void
   /** Closer chips, for the narrower cards */
   compact?: boolean
 }) {
   return (
     <ul className={cn("flex flex-wrap items-start gap-2.5", !compact && "lg:gap-5")}>
-      {entries.map(({ id, name, detail, href }) => {
+      {entries.map(({ id, name, detail, href, person }) => {
         const label = (
           <>
             {name}
@@ -88,10 +86,10 @@ function CreditChips({
         )
         return (
           <li key={id} className="max-w-full">
-            {onPerson ? (
+            {onPerson && person ? (
               <button
                 type="button"
-                onClick={() => onPerson(name)}
+                onClick={() => onPerson(person, name)}
                 className={cn("block text-start", interaction, chip)}
               >
                 {label}
@@ -122,7 +120,13 @@ function rows(projects: CreditProject[]) {
   return result
 }
 
-function ProjectCard({ project, onPerson }: { project: CreditProject; onPerson: (person: string) => void }) {
+function ProjectCard({
+  project,
+  onPerson,
+}: {
+  project: CreditProject
+  onPerson: (person: string, name: string) => void
+}) {
   return (
     <div className={card}>
       <h3 className={cn("typo-title-large wrap-anywhere lg:typo-headline-medium", accent)}>
@@ -158,28 +162,29 @@ function ProjectCard({ project, onPerson }: { project: CreditProject; onPerson: 
   )
 }
 
-export function AcknowledgementsDirectory({
-  data,
-  projectCatalog,
-}: {
-  data: Acknowledgements
-  projectCatalog: ProjectCatalog
-}) {
+export function AcknowledgementsDirectory({ data }: { data: Acknowledgements }) {
   const t = useTranslations("ringraziamenti")
   const locale = useLocale()
   const [tab, setTab] = useState("project")
   const [query, setQuery] = useState("")
   const [selectedPerson, setSelectedPerson] = useState<string>()
-  const projects = filterDirectory(createDirectory(data, locale, projectCatalog), query, selectedPerson)
+  const focusPerson = useRef<string | null>(null)
+  const projects = filterDirectory(createDirectory(data, locale), query, selectedPerson)
   const people = groupByPerson(projects)
 
   /** Picking a person shows what they did, by person; picking them again shows everyone */
-  function setPerson(name: string) {
-    const id = personKey(name)
+  function setPerson(id: string, name: string) {
     const unpick = id === selectedPerson
     setSelectedPerson(unpick ? undefined : id)
     setQuery(unpick ? "" : name)
     if (!unpick) setTab("person")
+  }
+
+  function openPerson(id: string, name: string) {
+    focusPerson.current = id
+    setSelectedPerson(id)
+    setQuery(name)
+    setTab("person")
   }
 
   function changeQuery(value: string) {
@@ -230,11 +235,11 @@ export function AcknowledgementsDirectory({
                 Array.isArray(row) ? (
                   <div key={row.map(({ id }) => id).join("-")} className={grid}>
                     {row.map((project) => (
-                      <ProjectCard key={project.id} project={project} onPerson={setPerson} />
+                      <ProjectCard key={project.id} project={project} onPerson={openPerson} />
                     ))}
                   </div>
                 ) : (
-                  <ProjectCard key={row.id} project={row} onPerson={setPerson} />
+                  <ProjectCard key={row.id} project={row} onPerson={openPerson} />
                 )
               )}
             </div>
@@ -253,7 +258,13 @@ export function AcknowledgementsDirectory({
                       type="button"
                       aria-pressed={selectedPerson === id}
                       className={cn("text-start", interaction)}
-                      onClick={() => setPerson(name)}
+                      ref={(button) => {
+                        if (button && focusPerson.current === id) {
+                          focusPerson.current = null
+                          button.focus()
+                        }
+                      }}
+                      onClick={() => setPerson(id, name)}
                     >
                       {name}
                     </button>
