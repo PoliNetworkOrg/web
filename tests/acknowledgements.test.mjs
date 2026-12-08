@@ -104,6 +104,26 @@ test("a project title links only when the dashboard sets a URL", () => {
   assert.equal(createDirectory({ projects: [cleared] }, "it")[0].href, undefined)
 })
 
+test("migrated catalog links work in both views and languages until the dashboard clears them", () => {
+  const migrated = {
+    ...data.projects[1],
+    name: "Webeepsync",
+    nameEn: "WeBeep Sync",
+    url: "/progetti/webeep-sync",
+  }
+  for (const locale of ["it", "en"]) {
+    const [project] = createDirectory({ projects: [migrated] }, locale)
+    const [person] = groupByPerson([project])
+    assert.equal(project.href, migrated.url)
+    assert.equal([...person.contributions.values()][0].href, migrated.url)
+
+    const [cleared] = createDirectory({ projects: [{ ...migrated, url: null }] }, locale)
+    const [clearedPerson] = groupByPerson([cleared])
+    assert.equal(cleared.href, undefined)
+    assert.equal([...clearedPerson.contributions.values()][0].href, undefined)
+  }
+})
+
 test("the search ignores accents and case, and a picked person keeps only their credits", () => {
   assert.deepEqual(names(filterDirectory(directory(), "niccolo")), ["Niccolò Rossi"])
   assert.deepEqual(names(filterDirectory(directory(), "  VERDI ")), ["Mario Verdi", "Mario  verdi"])
