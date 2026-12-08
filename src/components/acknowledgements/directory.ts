@@ -59,9 +59,15 @@ export function createDirectory(
     return match ? projectPath(match) : undefined
   }
 
-  const localizedCredit = ({ id, name, detail, detailEn }: WebsiteGroup["entries"][number]): Credit => {
-    const note = inLocale(detail, detailEn, locale) || undefined
-    return { id, name, detail: note, href: hrefFor(note) }
+  const localizedCredit = ({ id, name, detail, detailEn }: WebsiteGroup["entries"][number]): Credit => ({
+    id,
+    name,
+    detail: inLocale(detail, detailEn, locale) || undefined,
+  })
+  // A project credit's note names the project, so it links to the project's page when the catalog has it
+  const projectCredit = (entry: WebsiteGroup["entries"][number]): Credit => {
+    const credit = localizedCredit(entry)
+    return { ...credit, href: hrefFor(credit.detail) }
   }
 
   const projects: CreditProject[] = [
@@ -79,7 +85,7 @@ export function createDirectory(
     {
       id: "projects",
       title: translate("projects.projects"),
-      groups: [{ id: "projects", entries: data.projects.map(localizedCredit) }],
+      groups: [{ id: "projects", entries: data.projects.map(projectCredit) }],
     },
   ]
   return projects.filter((project) => project.groups.some(({ entries }) => entries.length > 0))
@@ -113,12 +119,17 @@ export function groupByPerson(projects: CreditProject[]) {
       for (const { name, detail, href } of group.entries) {
         const id = personKey(name)
         const person = people.get(id) ?? { id, name, contributions: new Map<string, Credit>() }
-        // A project credit's note names what the person worked on: it is the contribution, linked to its project
+        // A project credit's note names what the person worked on: it is the contribution, linked to its project.
+        // On the website the role group comes first, then the person's own note: "Designer · Design system".
         const contribution =
           project.id === "projects" && detail
             ? { name: detail, href }
-            : { name: project.title, detail, href: project.href }
-        const contributionId = JSON.stringify([project.id, contribution.name, contribution.detail || ""])
+            : {
+                name: project.title,
+                detail: [group.title, detail].filter(Boolean).join(" · ") || undefined,
+                href: project.href,
+              }
+        const contributionId = JSON.stringify([project.id, contribution.name, contribution.detail ?? ""])
         person.contributions.set(contributionId, { id: contributionId, ...contribution })
         people.set(id, person)
       }

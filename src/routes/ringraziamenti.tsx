@@ -1,10 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router"
+import { GoLaw } from "react-icons/go"
 import { useTranslations } from "use-intl"
 import groupPhoto from "@/assets/images/ringraziamenti.webp?img"
 import { hasCredits } from "@/components/acknowledgements/directory"
 import { AcknowledgementsDirectory } from "@/components/acknowledgements/directory-view"
+import { Glass } from "@/components/glass"
 import { Image } from "@/components/image"
-import { CONTAINER, PAGE_HERO, PAGE_MAIN, SECTION_LEAD } from "@/components/layout/page"
+import { CONTAINER, PAGE_HERO, PAGE_MAIN, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
 import { PhotoShapes, type PhotoShapesLayout } from "@/components/shapes"
 import { Hero } from "@/components/ui/hero"
 import { translate } from "@/i18n"
@@ -23,6 +25,7 @@ export const Route = createFileRoute("/ringraziamenti")({
 })
 
 const accent = "text-blue-secondary dark:text-sky-300"
+const CONSULTING_URL = "https://www.studiocappapometto.it/"
 
 const photoShapes: PhotoShapesLayout = {
   width: 663,
@@ -83,6 +86,32 @@ function AcknowledgementsPage() {
           <AcknowledgementsDirectory data={acknowledgements} projectCatalog={projectCatalog} />
         </section>
       )}
+
+      {/* Not a credit from the dashboard: it stays when the directory is empty or the backend is down */}
+      <section
+        aria-labelledby="consulenza"
+        className={cn(CONTAINER, "grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16")}
+      >
+        <div className="flex flex-col gap-6">
+          <h2 id="consulenza" className={cn(SECTION_TITLE, "text-center sm:text-start")}>
+            {t("consulting.title")}
+          </h2>
+          <p className={cn(SECTION_LEAD, "max-w-150 text-center max-sm:mx-auto sm:text-start")}>
+            {t("consulting.lead")}
+          </p>
+        </div>
+        <Glass
+          className={cn(
+            "rounded-rectangles border-white/50 bg-background-blur p-6 min-[400px]:p-10",
+            "mx-auto w-fit lg:mx-0 lg:justify-self-end"
+          )}
+        >
+          <a href={CONSULTING_URL} className={cn("typo-title-large flex items-center gap-4", accent)}>
+            <GoLaw className="size-8 shrink-0" aria-hidden />
+            <span className="underline underline-offset-4">{t("consulting.studio")}</span>
+          </a>
+        </Glass>
+      </section>
     </main>
   )
 }

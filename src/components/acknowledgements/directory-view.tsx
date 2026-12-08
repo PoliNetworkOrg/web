@@ -1,14 +1,15 @@
-import { useRef, useState } from "react"
+import { useState } from "react"
 import { BiCodeAlt, BiPalette } from "react-icons/bi"
-import { FiArrowUpRight, FiSearch, FiSettings, FiSmile, FiUsers, FiX } from "react-icons/fi"
-import { GoLaw } from "react-icons/go"
+import { FiArrowUpRight, FiSearch, FiSettings, FiSmile, FiUsers } from "react-icons/fi"
 import { LuMegaphone } from "react-icons/lu"
 import { useLocale, useTranslations } from "use-intl"
 import { Glass } from "@/components/glass"
+import { EMPTY_STATE } from "@/components/layout/page"
 import { Link } from "@/components/link"
 import TabsNavigation from "@/components/tabs"
 import { Tabs } from "@/components/tabs/tabs"
 import { TabsContent } from "@/components/tabs/tabs-content"
+import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
 import {
@@ -23,9 +24,13 @@ import {
 
 const accent = "text-blue-secondary dark:text-sky-300"
 const panel = "rounded-rectangles border-white/40 bg-background-blur dark:border-white/15"
+/**
+ * A card inside the directory's glass panel: the same surface without a blur of its own, since a backdrop blur
+ * nested in another one costs a layer per card on phones and adds nothing over the panel's
+ */
+const card = cn("flex min-w-0 flex-col gap-5 border p-4 lg:gap-6 lg:p-6", panel)
 const chip =
   "typo-title-medium wrap-anywhere rounded-rectangles border border-white/40 bg-background-blur px-3.5 py-1.5 dark:border-white/15"
-const CONSULTING_URL = "https://www.studiocappapometto.it/"
 
 const groupIcons = {
   settings: FiSettings,
@@ -84,7 +89,7 @@ function ProjectCard({ project, onPerson }: { project: CreditProject; onPerson: 
   const featured = project.id === "website"
   const width = featured ? "basis-full" : cardWidth(project.groups.flatMap(({ entries }) => entries))
   return (
-    <Glass className={cn(panel, "flex min-w-0 flex-col gap-5 p-4 lg:gap-6 lg:p-6", width)}>
+    <div className={cn(card, width)}>
       <h3 className={cn("typo-title-large wrap-anywhere lg:typo-headline-medium", accent)}>
         {project.href ? (
           <Link href={project.href} className={cn("inline-flex items-baseline gap-1", interaction)}>
@@ -112,7 +117,7 @@ function ProjectCard({ project, onPerson }: { project: CreditProject; onPerson: 
           )
         })}
       </div>
-    </Glass>
+    </div>
   )
 }
 
@@ -125,7 +130,6 @@ export function AcknowledgementsDirectory({
 }) {
   const t = useTranslations("ringraziamenti")
   const locale = useLocale()
-  const inputRef = useRef<HTMLInputElement>(null)
   const [query, setQuery] = useState("")
   const [selectedPerson, setSelectedPerson] = useState<string>()
   const projects = filterDirectory(
@@ -139,7 +143,6 @@ export function AcknowledgementsDirectory({
     const id = personKey(name)
     setSelectedPerson(id === selectedPerson ? undefined : id)
     setQuery(id === selectedPerson ? "" : name)
-    inputRef.current?.focus()
   }
 
   function changeQuery(value: string) {
@@ -148,41 +151,27 @@ export function AcknowledgementsDirectory({
   }
 
   const empty = (
-    <output className="typo-body-large block px-3 py-8 text-center text-text-secondary">{t("directory.empty")}</output>
+    <div className={EMPTY_STATE}>
+      <p>{t("directory.empty")}</p>
+      <Button variant="glass" className="mt-4" onClick={() => changeQuery("")}>
+        {t("directory.clear")}
+      </Button>
+    </div>
   )
 
   return (
     <Glass className={cn(panel, "p-3 sm:p-5 lg:p-6")}>
       <Tabs defaultValue="project" className="gap-5 lg:gap-9">
         <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
-          <div className="flex min-w-0 flex-1 items-center gap-2 sm:max-w-103">
+          <div className="min-w-0 flex-1 sm:max-w-103">
             <Input
-              ref={inputRef}
               type="search"
+              icon={<FiSearch className="size-5" />}
               aria-label={t("directory.search")}
               placeholder={t("directory.search")}
               value={query}
               onChange={(event) => changeQuery(event.target.value)}
-              icon={<FiSearch className="size-5" />}
-              className="typo-body-large min-w-0 py-3.5 sm:py-4 [&::-webkit-search-cancel-button]:hidden"
-              containerClassName="min-w-0 px-4 dark:border-white/15 dark:focus-within:bg-background-blur"
             />
-            {query && (
-              <button
-                type="button"
-                aria-label={t("directory.clear")}
-                className={cn(
-                  "flex size-11 shrink-0 items-center justify-center rounded-full bg-background-blur",
-                  interaction
-                )}
-                onClick={() => {
-                  changeQuery("")
-                  inputRef.current?.focus()
-                }}
-              >
-                <FiX aria-hidden className="size-5" />
-              </button>
-            )}
           </div>
           <div className="shrink-0">
             <TabsNavigation
@@ -196,34 +185,15 @@ export function AcknowledgementsDirectory({
         </div>
 
         <TabsContent value="project" className="focus-visible:ring-inset">
-          {/* TabsContent wraps its children in the box that rises in: the gap goes on a box of their own */}
-          <div className="flex flex-col gap-5 lg:gap-8">
-            {projects.length === 0 ? (
-              empty
-            ) : (
-              <div className={grid}>
-                {projects.map((project) => (
-                  <ProjectCard key={project.id} project={project} onPerson={setPerson} />
-                ))}
-              </div>
-            )}
-            {!query.trim() && (
-              <Glass
-                className={cn(
-                  panel,
-                  "mx-auto flex max-w-full flex-wrap items-center justify-center gap-x-12 gap-y-4 p-4 lg:p-6"
-                )}
-              >
-                <h3 className={cn("typo-title-large wrap-anywhere lg:typo-headline-medium text-center", accent)}>
-                  {t("consulting.title")}
-                </h3>
-                <a href={CONSULTING_URL} className={cn(interaction, chip, "inline-flex items-center gap-2.5")}>
-                  <GoLaw aria-hidden className="size-5 shrink-0" />
-                  {t("consulting.studio")}
-                </a>
-              </Glass>
-            )}
-          </div>
+          {projects.length === 0 ? (
+            empty
+          ) : (
+            <div className={grid}>
+              {projects.map((project) => (
+                <ProjectCard key={project.id} project={project} onPerson={setPerson} />
+              ))}
+            </div>
+          )}
         </TabsContent>
 
         <TabsContent value="person" className="focus-visible:ring-inset">
@@ -234,10 +204,7 @@ export function AcknowledgementsDirectory({
               {people.map(({ id, name, contributions }) => {
                 const entries = [...contributions.values()]
                 return (
-                  <Glass
-                    key={id}
-                    className={cn(panel, "flex min-w-0 flex-col gap-5 p-4 lg:gap-6 lg:p-6", cardWidth(entries))}
-                  >
+                  <div key={id} className={cn(card, cardWidth(entries))}>
                     <h3 className={cn("typo-title-large wrap-anywhere lg:typo-headline-medium", accent)}>
                       <button
                         type="button"
@@ -249,7 +216,7 @@ export function AcknowledgementsDirectory({
                       </button>
                     </h3>
                     <CreditChips entries={entries} />
-                  </Glass>
+                  </div>
                 )
               })}
             </div>

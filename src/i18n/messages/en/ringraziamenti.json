@@ -19,7 +19,7 @@
     "groupBy": "Group contributions",
     "project": "Project",
     "person": "Person",
-    "empty": "No one matches your search.",
+    "empty": "No one matches your search. Try other words.",
     "projects": {
       "website": "Website redesign",
       "projects": "PoliNetwork’s projects"
@@ -28,6 +28,7 @@
   },
   "consulting": {
     "title": "Business consulting",
+    "lead": "We are supported by professionals who advise us on tax, accounting, corporate and employment matters",
     "studio": "Studio Cappa-Pometto"
   }
 }

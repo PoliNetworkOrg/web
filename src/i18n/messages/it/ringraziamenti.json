@@ -19,7 +19,7 @@
     "groupBy": "Raggruppa i contributi",
     "project": "Progetto",
     "person": "Persona",
-    "empty": "Nessuna persona corrisponde alla ricerca.",
+    "empty": "Nessuna persona corrisponde alla ricerca. Prova con altre parole.",
     "projects": {
       "website": "Redesign sito web",
       "projects": "I progetti di PoliNetwork"
@@ -28,6 +28,7 @@
   },
   "consulting": {
     "title": "Consulenza aziendale",
+    "lead": "Abbiamo il supporto di professionisti che ci offrono consulenza fiscale, contabile, societaria e del lavoro",
     "studio": "Studio Cappa-Pometto"
   }
 }
