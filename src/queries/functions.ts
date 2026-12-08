@@ -59,11 +59,8 @@ export const fetchProject = createServerFn()
 export const fetchFaqs = createServerFn().handler(() => getAllFaqs())
 export const fetchAssociationsPage = createServerFn().handler(async () => {
   const [associations, events] = await Promise.all([getAllAssociations(), getUpcomingEvents()])
-  return { associations, events: (events ?? []).slice(0, 6), portalUrl: associationPortalUrl() }
+  return { associations, events: events.slice(0, 6), portalUrl: associationPortalUrl() }
 })
-export const fetchEventCalendar = createServerFn().handler(async () => ({
-  events: await getUpcomingEvents(),
-}))
 export const fetchAcknowledgements = createServerFn().handler(() => getAcknowledgements())
 export const fetchFreshmanContent = createServerFn().handler(() => getFreshmanContent())
 export const fetchDocumentCatalog = createServerFn().handler(() => getDocumentCatalog())

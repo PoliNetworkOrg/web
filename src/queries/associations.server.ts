@@ -32,11 +32,11 @@ type UpcomingEventsClient = { web: { associations: { getUpcomingEvents: { query(
 
 export async function getUpcomingEvents() {
   try {
+    // SAFETY: the shape is checked by `parseUpcomingEvents`; a backend without the procedure throws and yields [].
     const client = trpc as unknown as UpcomingEventsClient
-    const events = await client.web.associations.getUpcomingEvents.query()
-    return Array.isArray(events) ? parseUpcomingEvents(events) : null
+    return parseUpcomingEvents(await client.web.associations.getUpcomingEvents.query())
   } catch (error) {
     console.error("Failed to fetch association events", error)
-    return null
+    return []
   }
 }
