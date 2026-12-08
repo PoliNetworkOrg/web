@@ -22,35 +22,12 @@
     "empty": "No one matches your search.",
     "projects": {
       "website": "Website redesign",
-      "webeepSync": "WeBeep Sync",
-      "auth": "PoliNetwork Auth",
-      "infrastructure": "Infrastructure",
-      "telegramBot": "Telegram bot",
-      "liveAudience": "Live Audience",
-      "backend": "Backend",
-      "adminDashboard": "Admin dashboard",
-      "aule": "Classrooms",
-      "other": "Other contributions"
-    },
-    "groups": {
-      "design": "Design",
-      "development": "IT",
-      "management": "Project Manager"
-    },
-    "roles": {
-      "designSystem": "Design system",
-      "mainDesigner": "Main designer",
-      "mainDeveloper": "Main dev",
-      "developerReviewer": "Dev & reviewer",
-      "glassReviewer": "Glass & reviewer",
-      "developer": "Developer",
-      "designLead": "UI/UX lead"
+      "projects": "PoliNetwork’s projects"
     },
     "clear": "Clear search"
   },
   "consulting": {
     "title": "Business consulting",
-    "lead": "We are supported by professionals who advise us on tax, accounting, corporate and employment matters",
     "studio": "Studio Cappa-Pometto"
   }
 }

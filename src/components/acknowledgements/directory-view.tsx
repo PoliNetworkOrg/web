@@ -1,16 +1,18 @@
-import * as Tabs from "@radix-ui/react-tabs"
 import { useRef, useState } from "react"
 import { BiCodeAlt, BiPalette } from "react-icons/bi"
-import { FiArrowUpRight, FiLayers, FiSearch, FiSettings, FiSmile, FiUser, FiUsers, FiX } from "react-icons/fi"
+import { FiArrowUpRight, FiSearch, FiSettings, FiSmile, FiUsers, FiX } from "react-icons/fi"
 import { GoLaw } from "react-icons/go"
 import { LuMegaphone } from "react-icons/lu"
 import { useLocale, useTranslations } from "use-intl"
 import { Glass } from "@/components/glass"
 import { Link } from "@/components/link"
+import TabsNavigation from "@/components/tabs"
+import { Tabs } from "@/components/tabs/tabs"
+import { TabsContent } from "@/components/tabs/tabs-content"
 import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
-import { CONSULTING_URL } from "./constants"
 import {
+  type Acknowledgements,
   type CreditProject,
   createDirectory,
   filterDirectory,
@@ -23,8 +25,7 @@ const accent = "text-blue-secondary dark:text-sky-300"
 const panel = "rounded-rectangles border-white/40 bg-background-blur dark:border-white/15"
 const chip =
   "typo-title-medium wrap-anywhere rounded-rectangles border border-white/40 bg-background-blur px-3.5 py-1.5 dark:border-white/15"
-const tab =
-  "typo-title-medium flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full px-3 text-text-secondary outline-none focus-visible:ring-2 focus-visible:ring-blue-secondary focus-visible:ring-inset data-[state=active]:bg-background-blur data-[state=active]:text-text-primary sm:gap-3.5"
+const CONSULTING_URL = "https://www.studiocappapometto.it/"
 
 const groupIcons = {
   settings: FiSettings,
@@ -119,7 +120,7 @@ export function AcknowledgementsDirectory({
   data,
   projectCatalog,
 }: {
-  data: Parameters<typeof createDirectory>[0]
+  data: Acknowledgements
   projectCatalog: ProjectCatalog
 }) {
   const t = useTranslations("ringraziamenti")
@@ -152,7 +153,7 @@ export function AcknowledgementsDirectory({
 
   return (
     <Glass className={cn(panel, "p-3 sm:p-5 lg:p-6")}>
-      <Tabs.Root defaultValue="project" className="flex flex-col gap-5 lg:gap-9">
+      <Tabs defaultValue="project" className="gap-5 lg:gap-9">
         <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
           <div className="flex min-w-0 flex-1 items-center gap-2 sm:max-w-103">
             <Input
@@ -183,50 +184,49 @@ export function AcknowledgementsDirectory({
               </button>
             )}
           </div>
-          <Tabs.List
-            aria-label={t("directory.groupBy")}
-            className="flex shrink-0 gap-1 rounded-full border border-white/40 bg-background-blur p-1.5 sm:gap-2 dark:border-white/15"
-          >
-            <Tabs.Trigger value="project" className={tab}>
-              <FiLayers aria-hidden className="size-6 shrink-0" />
-              {t("directory.project")}
-            </Tabs.Trigger>
-            <Tabs.Trigger value="person" className={tab}>
-              <FiUser aria-hidden className="size-6 shrink-0" />
-              {t("directory.person")}
-            </Tabs.Trigger>
-          </Tabs.List>
+          <div className="shrink-0">
+            <TabsNavigation
+              aria-label={t("directory.groupBy")}
+              items={[
+                { value: "project", label: t("directory.project") },
+                { value: "person", label: t("directory.person") },
+              ]}
+            />
+          </div>
         </div>
 
-        <Tabs.Content value="project" className="flex flex-col gap-5 data-[state=inactive]:hidden lg:gap-8">
-          {projects.length === 0 ? (
-            empty
-          ) : (
-            <div className={grid}>
-              {projects.map((project) => (
-                <ProjectCard key={project.id} project={project} onPerson={setPerson} />
-              ))}
-            </div>
-          )}
-          {!query.trim() && (
-            <Glass
-              className={cn(
-                panel,
-                "mx-auto flex max-w-full flex-wrap items-center justify-center gap-x-12 gap-y-4 p-4 lg:p-6"
-              )}
-            >
-              <h3 className={cn("typo-title-large wrap-anywhere lg:typo-headline-medium text-center", accent)}>
-                {t("consulting.title")}
-              </h3>
-              <a href={CONSULTING_URL} className={cn(interaction, chip, "inline-flex items-center gap-2.5")}>
-                <GoLaw aria-hidden className="size-5 shrink-0" />
-                {t("consulting.studio")}
-              </a>
-            </Glass>
-          )}
-        </Tabs.Content>
+        <TabsContent value="project" className="focus-visible:ring-inset">
+          {/* TabsContent wraps its children in the box that rises in: the gap goes on a box of their own */}
+          <div className="flex flex-col gap-5 lg:gap-8">
+            {projects.length === 0 ? (
+              empty
+            ) : (
+              <div className={grid}>
+                {projects.map((project) => (
+                  <ProjectCard key={project.id} project={project} onPerson={setPerson} />
+                ))}
+              </div>
+            )}
+            {!query.trim() && (
+              <Glass
+                className={cn(
+                  panel,
+                  "mx-auto flex max-w-full flex-wrap items-center justify-center gap-x-12 gap-y-4 p-4 lg:p-6"
+                )}
+              >
+                <h3 className={cn("typo-title-large wrap-anywhere lg:typo-headline-medium text-center", accent)}>
+                  {t("consulting.title")}
+                </h3>
+                <a href={CONSULTING_URL} className={cn(interaction, chip, "inline-flex items-center gap-2.5")}>
+                  <GoLaw aria-hidden className="size-5 shrink-0" />
+                  {t("consulting.studio")}
+                </a>
+              </Glass>
+            )}
+          </div>
+        </TabsContent>
 
-        <Tabs.Content value="person" className="data-[state=inactive]:hidden">
+        <TabsContent value="person" className="focus-visible:ring-inset">
           {people.length === 0 ? (
             empty
           ) : (
@@ -254,8 +254,8 @@ export function AcknowledgementsDirectory({
               })}
             </div>
           )}
-        </Tabs.Content>
-      </Tabs.Root>
+        </TabsContent>
+      </Tabs>
     </Glass>
   )
 }

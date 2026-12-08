@@ -22,35 +22,12 @@
     "empty": "Nessuna persona corrisponde alla ricerca.",
     "projects": {
       "website": "Redesign sito web",
-      "webeepSync": "WeBeep Sync",
-      "auth": "PoliNetwork Auth",
-      "infrastructure": "Infrastruttura",
-      "telegramBot": "Bot Telegram",
-      "liveAudience": "Live Audience",
-      "backend": "Backend",
-      "adminDashboard": "Dashboard Admin",
-      "aule": "Aule",
-      "other": "Altri contributi"
-    },
-    "groups": {
-      "design": "Design",
-      "development": "IT",
-      "management": "Project Manager"
-    },
-    "roles": {
-      "designSystem": "Design system",
-      "mainDesigner": "Main designer",
-      "mainDeveloper": "Main dev",
-      "developerReviewer": "Dev & reviewer",
-      "glassReviewer": "Glass & reviewer",
-      "developer": "Developer",
-      "designLead": "UI/UX lead"
+      "projects": "I progetti di PoliNetwork"
     },
     "clear": "Cancella ricerca"
   },
   "consulting": {
     "title": "Consulenza aziendale",
-    "lead": "Abbiamo il supporto di professionisti che ci offrono consulenza fiscale, contabile, societaria e del lavoro",
     "studio": "Studio Cappa-Pometto"
   }
 }

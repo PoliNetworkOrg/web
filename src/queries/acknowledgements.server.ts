@@ -6,7 +6,7 @@ async function getCredits() {
     return await trpc.web.acknowledgements.getAll.query()
   } catch (error) {
     console.error("Failed to fetch acknowledgements", error)
-    return null
+    return { website: [], projects: [] }
   }
 }
 
