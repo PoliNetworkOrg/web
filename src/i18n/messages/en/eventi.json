@@ -1,0 +1,27 @@
+{
+  "title": "Events",
+  "description": "Talks, workshops and meetups from student associations.",
+  "dateLabel": "{weekday} · {month}",
+  "empty": "There are no upcoming events at the moment.",
+  "unavailable": "Events are currently unavailable. Please try again later.",
+  "views": {
+    "label": "Event view",
+    "cards": "Cards",
+    "agenda": "Agenda"
+  },
+  "card": {
+    "online": "Online",
+    "placeTbd": "Venue to be announced",
+    "details": "Details",
+    "detailsFor": "Details for {title}",
+    "endsAt": "Ends on {date}",
+    "eventLink": "Visit the event website"
+  },
+  "agenda": {
+    "previous": "Previous month",
+    "next": "Next month",
+    "dayWithEvents": "{date}, {count, plural, one {# event} other {# events}}",
+    "emptyDay": "There are no events on this date.",
+    "nextEventDay": "Next day with events"
+  }
+}

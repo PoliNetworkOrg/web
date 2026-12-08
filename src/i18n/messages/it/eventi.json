@@ -1,0 +1,27 @@
+{
+  "title": "Eventi",
+  "description": "Incontri, laboratori e appuntamenti delle associazioni studentesche.",
+  "dateLabel": "{weekday} · {month}",
+  "empty": "Al momento non ci sono eventi in programma.",
+  "unavailable": "Gli eventi non sono disponibili al momento. Riprova più tardi.",
+  "views": {
+    "label": "Visualizzazione eventi",
+    "cards": "Schede",
+    "agenda": "Agenda"
+  },
+  "card": {
+    "online": "Online",
+    "placeTbd": "Luogo da definire",
+    "details": "Dettagli",
+    "detailsFor": "Dettagli di {title}",
+    "endsAt": "Termina il {date}",
+    "eventLink": "Vai al sito dell’evento"
+  },
+  "agenda": {
+    "previous": "Mese precedente",
+    "next": "Mese successivo",
+    "dayWithEvents": "{date}, {count, plural, one {# evento} other {# eventi}}",
+    "emptyDay": "Nessun appuntamento in questa data.",
+    "nextEventDay": "Prossimo giorno con eventi"
+  }
+}

@@ -8,6 +8,8 @@ The association cards keep the same layout as the public site: logo, name, descr
 
 `getUpcomingEvents` (`src/queries/associations.server.ts`) calls `web.associations.getUpcomingEvents`, which the published SDK does not type yet, through an untyped view of the same client; `src/lib/association-events.ts` validates each event and drops malformed ones. With a backend that lacks the procedure the call fails, the page logs it and shows no events section. The section "Prossimi eventi" ("Upcoming events") lists up to six approved events, soonest first (times in Europe/Rome, written in the page language); each links to `/associazioni?associazione=<id>#associazione-<id>` (`/en/associazioni…` in English), which opens and scrolls to that association. The event cards scroll horizontally when they do not fit in one row. The page text lives in `src/i18n/messages/{it,en}/associazioni.json`.
 
+The dedicated `/eventi` page uses the same public feed without the carousel limit. Its default Cards tab groups the upcoming events by date and scrolls vertically. The Agenda tab shows the month and the selected day's schedule together. The academic calendar remains a separate page.
+
 `pnpm test` runs the Node tests in `tests/` (including published payload parsing).
 
 The public page links representatives to `/dashboard/associations` on `ADMIN_URL` (default `https://admin.polinetwork.org`). Registration, representative approvals, private evidence and draft content belong to the backend/admin portal; this website receives only the approved public version.
