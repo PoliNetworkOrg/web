@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import test from "node:test"
-import { isHttpUrl, parseExtraLinks, platformName, withVisibleLabels } from "../src/lib/association-links.ts"
+import { extraLinkName, isHttpUrl, parseExtraLinks } from "../src/lib/association-links.ts"
 
 const link = (platform, label, url = "https://example.com/x") => ({ platform, label, url })
 
@@ -23,30 +23,13 @@ test("valid links pass through", () => {
   assert.equal(parseExtraLinks([link("twitch", "Live")])?.length, 1)
 })
 
-const ICONS = new Set(["website", "telegram"])
-const hasIcon = (platform) => ICONS.has(platform)
-
-test("labels are visible only for repeated platforms and platforms without an icon", () => {
-  const out = withVisibleLabels(
-    [link("website", "website"), link("telegram", "Canale"), link("telegram", "Gruppo"), link("twitch", "Live")],
-    hasIcon
-  )
+test("accessible names distinguish links with the same icon", () => {
   assert.deepEqual(
-    out.map((l) => l.visibleLabel),
-    [false, true, true, true]
+    [link("website", "Web"), link("telegram", "Canale"), link("telegram", "Gruppo"), link("twitch", "Live"), link("other", "Blog")].map(extraLinkName),
+    ["Web", "Telegram: Canale", "Telegram: Gruppo", "Twitch: Live", "Link: Blog"]
   )
 })
 
-test("a single link on a platform without an icon keeps its label", () => {
-  const out = withVisibleLabels([link("other", "Blog"), link("mastodon", "Mastodon")], hasIcon)
-  assert.deepEqual(
-    out.map((l) => l.visibleLabel),
-    [true, true]
-  )
-})
-
-test("platform names and image helpers", () => {
-  assert.equal(platformName("twitch"), "Twitch")
-  assert.equal(platformName("unknown"), "Link")
+test("image helper only accepts HTTP(S) URLs", () => {
   assert.equal(isHttpUrl("javascript:alert(1)"), false)
 })

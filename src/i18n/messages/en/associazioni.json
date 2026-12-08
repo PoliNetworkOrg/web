@@ -3,26 +3,9 @@
     "title": "Associations",
     "description": "Discover the student associations at Politecnico di Milano"
   },
-  "listLabel": "List of associations",
+  "listLabel": "Meet the associations",
   "empty": "The associations aren't available right now. Please try again later.",
   "portal": "Do you represent an association? <link>Register it or request access to its profile</link>.",
-  "filters": {
-    "allProgrammes": "All programmes",
-    "allCampuses": "All campuses",
-    "noMatch": "No association matches the filters. Associations open to every programme appear for each one."
-  },
-  "details": {
-    "allProgrammes": "All programmes",
-    "tagsLabel": "Programmes and campuses",
-    "contacts": "Contacts",
-    "contactFunctions": {
-      "presidency": "Presidency",
-      "events": "Events",
-      "collaborations": "Collaborations",
-      "communications": "Communications",
-      "other": "Contact"
-    }
-  },
   "events": {
     "title": "Upcoming events",
     "online": "Online",

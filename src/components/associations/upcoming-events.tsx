@@ -1,9 +1,11 @@
 import { FiCalendar, FiMapPin } from "react-icons/fi"
 import { useFormatter, useLocale, useTranslations } from "use-intl"
+import { Image } from "@/components/image"
+import { Carousel, CarouselContent, CarouselDots, CarouselItem } from "@/components/ui/carousel"
 import { localizePath } from "@/i18n/config"
-import { localized } from "@/i18n/localized"
+import { inLocale, localized } from "@/i18n/localized"
 import type { UpcomingEvent } from "@/lib/association-events"
-import { nameIn } from "@/lib/association-registry"
+import { cn } from "@/lib/utils"
 
 /**
  * Approved events of the associations, soonest first; each links to its association's profile below. Times read as
@@ -15,52 +17,84 @@ export function UpcomingEvents({ events }: { events: UpcomingEvent[] }) {
   const locale = useLocale()
 
   return (
-    <ul className="grid gap-4 md:grid-cols-2">
-      {events.map((event) => {
-        const description = localized(event, "description", locale)
-        const place = [event.online ? t("online") : event.venue, event.campus && nameIn(event.campus, locale)]
-          .filter(Boolean)
-          .join(" · ")
-        return (
-          <li key={event.id} className="flex flex-col gap-2 rounded-rectangles bg-white/60 p-5">
-            <span className="flex items-center gap-2 text-sm text-text-secondary">
-              <FiCalendar aria-hidden className="size-4 shrink-0" />
-              <time dateTime={event.startsAt}>
-                {format.dateTime(new Date(event.startsAt), {
-                  weekday: "short",
-                  day: "numeric",
-                  month: "short",
-                  hour: "2-digit",
-                  minute: "2-digit",
-                })}
-              </time>
-            </span>
-            <span className="typo-title-small text-text-primary">
-              {event.link ? (
-                <a className="underline underline-offset-4" href={event.link} target="_blank" rel="noopener noreferrer">
-                  {event.title}
-                </a>
-              ) : (
-                event.title
-              )}
-            </span>
-            {description && <p className="line-clamp-3 text-pretty">{description}</p>}
-            <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-text-secondary">
-              <span className="flex items-center gap-1">
-                <FiMapPin aria-hidden className="size-4 shrink-0" />
-                {place || t("placeTbd")}
-              </span>
-              {/* A full load, so the server opens the association: the site's `Link` takes no search parameters */}
-              <a
-                className="underline underline-offset-4"
-                href={`${localizePath("/associazioni", locale)}?associazione=${event.associationId}#associazione-${event.associationId}`}
-              >
-                {event.associationName}
-              </a>
-            </span>
-          </li>
-        )
-      })}
-    </ul>
+    <Carousel opts={{ align: "start" }} autoplay={false}>
+      <CarouselContent>
+        {events.map((event) => {
+          const description = localized(event, "description", locale)
+          const place = [
+            event.online ? t("online") : event.venue,
+            event.campus && inLocale(event.campus.nameIt, event.campus.nameEn, locale),
+          ]
+            .filter(Boolean)
+            .join(" · ")
+          return (
+            <CarouselItem
+              key={event.id}
+              className={cn(events.length === 1 ? "basis-full" : "basis-[85%]", "md:basis-1/2 xl:basis-1/3")}
+            >
+              <div className="grid h-full grid-cols-5 overflow-hidden rounded-rectangles bg-white/60">
+                {event.poster && (
+                  <div className="relative col-span-2 bg-blue-secondary/5">
+                    <Image src={event.poster} alt="" fill className="object-cover" referrerPolicy="no-referrer" />
+                  </div>
+                )}
+                <div
+                  className={cn(
+                    "wrap-break-word flex min-w-0 flex-col gap-2 p-4 sm:p-5",
+                    event.poster ? "col-span-3" : "col-span-full"
+                  )}
+                >
+                  <span className="flex items-center gap-2 text-sm text-text-secondary">
+                    <FiCalendar aria-hidden className="size-4 shrink-0" />
+                    <time dateTime={event.startsAt}>
+                      {format.dateTime(new Date(event.startsAt), {
+                        weekday: "short",
+                        day: "numeric",
+                        month: "short",
+                        hour: "2-digit",
+                        minute: "2-digit",
+                      })}
+                    </time>
+                  </span>
+                  <span className="typo-title-small text-text-primary">
+                    {event.link ? (
+                      <a
+                        className="underline underline-offset-4"
+                        href={event.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {event.title}
+                      </a>
+                    ) : (
+                      event.title
+                    )}
+                  </span>
+                  {description && <p className="line-clamp-3 text-pretty">{description}</p>}
+                  <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-text-secondary">
+                    <span className="flex items-center gap-1">
+                      <FiMapPin aria-hidden className="size-4 shrink-0" />
+                      {place || t("placeTbd")}
+                    </span>
+                    {/* A full load, so the server opens the association: the site's `Link` takes no search parameters */}
+                    <a
+                      className="underline underline-offset-4"
+                      href={`${localizePath("/associazioni", locale)}?associazione=${event.associationId}#associazione-${event.associationId}`}
+                    >
+                      {event.associationName}
+                    </a>
+                  </span>
+                </div>
+              </div>
+            </CarouselItem>
+          )
+        })}
+      </CarouselContent>
+      {events.length > 1 && (
+        <div className={cn("mt-6 h-4", events.length === 2 && "md:hidden", events.length === 3 && "xl:hidden")}>
+          <CarouselDots />
+        </div>
+      )}
+    </Carousel>
   )
 }

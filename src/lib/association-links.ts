@@ -12,7 +12,6 @@ const extraLinksSchema = z.array(
 
 export type ExtraLink = z.infer<typeof extraLinksSchema>[number]
 
-/** Platforms without a default name in the legacy link list: the label is the only meaningful text. */
 const PLATFORM_NAMES: Record<string, string> = {
   website: "Web",
   facebook: "Facebook",
@@ -27,7 +26,7 @@ const PLATFORM_NAMES: Record<string, string> = {
   other: "Link",
 }
 
-export function platformName(platform: string) {
+function platformName(platform: string) {
   return PLATFORM_NAMES[platform] ?? "Link"
 }
 
@@ -46,18 +45,10 @@ export function parseExtraLinks(value: unknown): ExtraLink[] | undefined {
   return result.data
 }
 
-/**
- * A visible label is only needed to tell links apart (repeated platform) or when the platform has no icon of its own
- * (`hasIcon`, from the list's icon mapping: Twitch, "other" and any platform the site doesn't know yet). Single links
- * with an icon keep the icon-only rendering.
- */
-export function withVisibleLabels(links: ExtraLink[], hasIcon: (platform: string) => boolean) {
-  const counts = new Map<string, number>()
-  for (const { platform } of links) counts.set(platform, (counts.get(platform) ?? 0) + 1)
-  return links.map((link) => ({
-    ...link,
-    visibleLabel: (counts.get(link.platform) ?? 0) > 1 || !hasIcon(link.platform),
-  }))
+/** The accessible name and tooltip distinguish links that share an icon. */
+export function extraLinkName({ platform, label }: ExtraLink) {
+  const name = platformName(platform)
+  return name.toLowerCase() === label.toLowerCase() ? label : `${name}: ${label}`
 }
 
 export function isHttpUrl(value: string) {

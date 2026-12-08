@@ -2,7 +2,7 @@ import { useNavigate, useSearch } from "@tanstack/react-router"
 import { useTranslations } from "use-intl"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 
-export const ALL = "all"
+const ALL = "all"
 
 export type FilterOption = { value: string; label: string }
 
@@ -13,7 +13,7 @@ type FilterSelectProps = {
   onChange: (value: string) => void
 }
 
-export function FilterSelect({ label, value, options, onChange }: FilterSelectProps) {
+function FilterSelect({ label, value, options, onChange }: FilterSelectProps) {
   return (
     <Select value={value} onValueChange={onChange}>
       {/* larghezza fissa dal wrapper: testo a sinistra, freccia attaccata al bordo destro */}

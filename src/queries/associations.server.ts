@@ -1,7 +1,6 @@
 import { env } from "@/env.server"
 import { parseUpcomingEvents } from "@/lib/association-events"
 import { parseExtraLinks } from "@/lib/association-links"
-import { parseRegistryFields } from "@/lib/association-registry"
 import { trpc } from "@/lib/backend.server"
 
 export async function getAllAssociations() {
@@ -9,10 +8,13 @@ export async function getAllAssociations() {
     const associations = await trpc.web.associations.getAllAssociations.query()
     // The published SDK predates repeated platform links. Validate the additive field, with old-server fallback.
     return associations.map((association) => ({
-      ...association,
+      id: association.id,
+      name: association.name,
+      logo: association.logo,
+      descriptionIt: association.descriptionIt,
+      descriptionEn: association.descriptionEn,
+      links: association.links,
       extraLinks: parseExtraLinks((association as { extraLinks?: unknown }).extraLinks),
-      // Programmes, campuses and public contacts are absent from older backends and from the published SDK's types.
-      ...parseRegistryFields(association as Record<string, unknown>),
     }))
   } catch (error) {
     console.error("Failed to fetch associations", error)
