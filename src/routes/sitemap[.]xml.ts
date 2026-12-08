@@ -61,6 +61,25 @@ async function documentPaths() {
   )
 }
 
+/** How long the sitemap waits for the courses or the documents, as long as `getAllProjects` waits for the projects */
+const SECTION_TIMEOUT_MS = 15_000
+
+/** The section's pages, or none once it takes longer than that: a stalled backend never holds up the rest */
+async function withinDeadline(name: string, section: Promise<string[]>): Promise<string[]> {
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const deadline = new Promise<string[]>((resolve) => {
+    timer = setTimeout(() => {
+      console.error(`The sitemap's ${name} timed out`)
+      resolve([])
+    }, SECTION_TIMEOUT_MS)
+  })
+  try {
+    return await Promise.race([section, deadline])
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
 const escapeXml = (text: string) => text.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`)
 
 export const Route = createFileRoute("/sitemap.xml")({
@@ -72,8 +91,8 @@ export const Route = createFileRoute("/sitemap.xml")({
         // site's pages search engines already know. With the backend down there are none, and the rest still answers.
         const [projects, courses, documents] = await Promise.all([
           getAllProjects().then((all) => all.map(projectPath)),
-          coursePaths(),
-          documentPaths(),
+          withinDeadline("courses", coursePaths()),
+          withinDeadline("documents", documentPaths()),
         ])
         // Every page in every language, each listing all its versions so search engines know they are the same page
         const urls = [...ROUTES, ...WIZARD_ROUTES, ...courses, ...projects, ...documents].flatMap((route) => {
