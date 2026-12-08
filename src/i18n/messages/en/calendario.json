@@ -15,12 +15,10 @@
   "events": {
     "title": "Association events",
     "description": "Discover upcoming events from student associations at Politecnico di Milano.",
-    "previous": "Previous months",
-    "next": "Next months",
-    "range": "{start} – {end}",
     "count": "{count, plural, one {# event} other {# events}}",
     "openDay": "{date}, {count}",
-    "empty": "There are no events scheduled for these months.",
+    "empty": "There are no events scheduled within the academic calendar dates.",
+    "legend": "Association events",
     "unavailable": "The events calendar is currently unavailable. Please try again later.",
     "online": "Online",
     "placeTbd": "Venue to be announced"

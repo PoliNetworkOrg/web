@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import test from "node:test"
-import { calendarDayKey, calendarMonth, groupCalendarEvents } from "../src/lib/event-calendar.ts"
+import { calendarDayKey, groupCalendarEvents } from "../src/lib/event-calendar.ts"
 
 const MILAN = "Europe/Rome"
 const dateKey = calendarDayKey(MILAN)
@@ -23,10 +23,4 @@ test("groups every event on its local start day, ordered by instant despite diff
     "early", "late", "noon-0", "noon-1", "noon-2", "noon-3", "noon-4",
   ])
   assert.equal(events[0].id, "late")
-})
-
-test("month navigation crosses the year and includes leap day", () => {
-  const december = new Date("2027-12-01T12:00:00Z")
-  assert.equal(calendarMonth(december, 1).toISOString(), "2028-01-01T12:00:00.000Z")
-  assert.equal(calendarMonth(december, 3, 0).getUTCDate(), 29)
 })

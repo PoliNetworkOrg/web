@@ -20,7 +20,3 @@ export function groupCalendarEvents(events: UpcomingEvent[], timeZone: string) {
   }
   return byDay
 }
-
-export function calendarMonth(anchor: Date, offset: number, day = 1) {
-  return new Date(Date.UTC(anchor.getUTCFullYear(), anchor.getUTCMonth() + offset, day, 12))
-}

@@ -15,12 +15,10 @@
   "events": {
     "title": "Eventi delle associazioni",
     "description": "Scopri i prossimi eventi delle associazioni studentesche del Politecnico di Milano.",
-    "previous": "Mesi precedenti",
-    "next": "Mesi successivi",
-    "range": "{start} – {end}",
     "count": "{count, plural, one {# evento} other {# eventi}}",
     "openDay": "{date}, {count}",
-    "empty": "Non ci sono eventi in programma in questi mesi.",
+    "empty": "Non ci sono eventi in programma nelle date del calendario accademico.",
+    "legend": "Eventi delle associazioni",
     "unavailable": "Il calendario degli eventi non è disponibile al momento. Riprova più tardi.",
     "online": "Online",
     "placeTbd": "Luogo da definire"

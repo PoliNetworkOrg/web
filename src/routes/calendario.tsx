@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router"
 import { useTranslations } from "use-intl"
 import { Calendar } from "@/components/calendar/board"
 import { Downloads } from "@/components/calendar/downloads"
-import { EventCalendar } from "@/components/calendar/event-calendar"
 import { CONTAINER, CONTENT_HERO, CONTENT_MAIN } from "@/components/layout/page"
 import TabsNavigation from "@/components/tabs"
 import { Tabs } from "@/components/tabs/tabs"
@@ -62,7 +61,7 @@ function CalendarPage() {
             <Calendar />
           </TabsContent>
           <TabsContent value="events" className="w-full">
-            {calendar && <EventCalendar key={calendar.month} month={calendar.month} events={calendar.events} />}
+            {calendar && <Calendar events={calendar.events} />}
           </TabsContent>
         </Tabs>
       </section>

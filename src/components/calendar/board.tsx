@@ -2,12 +2,16 @@ import type { CSSProperties } from "react"
 import { LuGraduationCap } from "react-icons/lu"
 import { useFormatter, useTranslations } from "use-intl"
 import { Glass } from "@/components/glass"
+import { TIME_ZONE } from "@/i18n"
+import type { UpcomingEvent } from "@/lib/association-events"
+import { groupCalendarEvents } from "@/lib/event-calendar"
 import { cn } from "@/lib/utils"
 import { buildMonths, type Day, type Month, parseDate } from "./data"
+import { EventDay } from "./event-day"
 import { FILL_CLASSES, SATURDAY_CLASSES, TAIL_CLASSES } from "./styles"
 
 const MONTHS = buildMonths()
-const _ROWS = Array.from({ length: 31 }, (_, index) => index + 1)
+const CALENDAR_DAYS = new Set(MONTHS.flatMap((month) => month.days.map((day) => day.iso)))
 
 /**
  * The months in the groups of the PDF's phone edition, three at a time (the summer four), each under its own band:
@@ -52,7 +56,7 @@ const LEGEND = [
 const CELL =
   "relative flex h-5.5 items-center overflow-hidden whitespace-nowrap rounded-md text-[11px] uppercase leading-none 2xl:h-5 2xl:text-[10px]"
 
-function DayCell({ day, weekday }: { day: Day; weekday: string }) {
+function DayCell({ day, weekday, events }: { day: Day; weekday: string; events?: UpcomingEvent[] }) {
   const t = useTranslations("calendario")
   const saturday = day.weekday === 5 && day.fill !== "holiday"
   // The PDF paints a mixed day as a full-width base colour with the other category laid over its left part
@@ -65,8 +69,8 @@ function DayCell({ day, weekday }: { day: Day; weekday: string }) {
   const label = day.label ? t(`labels.${day.label}`) : null
   const site = day.graduation ? t(`sites.${day.graduation}`) : null
 
-  return (
-    <li style={{ gridRow: day.day }} className={cn(CELL, FILL_CLASSES[base])}>
+  const content = (
+    <>
       {overlay && (
         <span
           aria-hidden
@@ -102,11 +106,23 @@ function DayCell({ day, weekday }: { day: Day; weekday: string }) {
           {site ?? label}
         </span>
       )}
+    </>
+  )
+
+  return (
+    <li style={{ gridRow: day.day }} className={cn(CELL, FILL_CLASSES[base])}>
+      {events?.length ? (
+        <EventDay date={parseDate(day.iso)} events={events}>
+          {content}
+        </EventDay>
+      ) : (
+        content
+      )}
     </li>
   )
 }
 
-function MonthColumn({ month }: { month: Month }) {
+function MonthColumn({ month, eventsByDay }: { month: Month; eventsByDay?: Map<string, UpcomingEvent[]> }) {
   const format = useFormatter()
   return (
     <ol
@@ -114,16 +130,23 @@ function MonthColumn({ month }: { month: Month }) {
       className="grid grid-rows-[repeat(31,minmax(0,1fr))] gap-y-0.75"
     >
       {month.days.map((day) => (
-        <DayCell key={day.iso} day={day} weekday={format.dateTime(parseDate(day.iso), { weekday: "short" })} />
+        <DayCell
+          key={day.iso}
+          day={day}
+          weekday={format.dateTime(parseDate(day.iso), { weekday: "short" })}
+          events={eventsByDay?.get(day.iso)}
+        />
       ))}
     </ol>
   )
 }
 
 /** The Politecnico's calendar as the PDF prints it: bands, months with each day on its own line, then the legend */
-export function Calendar() {
+export function Calendar({ events }: { events?: UpcomingEvent[] | null }) {
   const t = useTranslations("calendario")
   const format = useFormatter()
+  const eventsByDay = events ? groupCalendarEvents(events, TIME_ZONE) : undefined
+  const hasEvents = eventsByDay && [...eventsByDay.keys()].some((day) => CALENDAR_DAYS.has(day))
 
   return (
     <Glass className="mx-auto w-full max-w-450 overflow-hidden rounded-rectangles border-white/50 bg-background-blur p-3 sm:p-5">
@@ -168,13 +191,18 @@ export function Calendar() {
                 style={{ gridTemplateColumns: `repeat(${months.length}, minmax(0, 1fr))` }}
               >
                 {months.map((month) => (
-                  <MonthColumn key={month.key} month={month} />
+                  <MonthColumn key={month.key} month={month} eventsByDay={eventsByDay} />
                 ))}
               </div>
             </div>
           )
         })}
       </div>
+      {events !== undefined && !hasEvents && (
+        <p className="mt-4 px-1 text-sm text-text-secondary">
+          {t(events === null ? "events.unavailable" : "events.empty")}
+        </p>
+      )}
       <h2 className="typo-title-large mt-6 px-1 text-text-primary uppercase">{t("legend.title")}</h2>
       <ul className="typo-label-small mt-3 flex flex-wrap items-center gap-x-5 gap-y-2.5 px-1 text-text-primary uppercase">
         {LEGEND.map(({ key, swatch }) => (
@@ -183,6 +211,12 @@ export function Calendar() {
             {t(`legend.${key}`)}
           </li>
         ))}
+        {hasEvents && (
+          <li className="flex items-center gap-2">
+            <span aria-hidden className="h-4 w-3.5 shrink-0 rounded-full bg-blue-secondary" />
+            {t("events.legend")}
+          </li>
+        )}
       </ul>
       <dl className="typo-body-small mt-4 flex flex-col gap-1 px-1 text-text-secondary uppercase">
         <div className="flex gap-3">
