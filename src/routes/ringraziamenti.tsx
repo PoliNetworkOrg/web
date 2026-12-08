@@ -1,22 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router"
-import type { IconType } from "react-icons"
-import { BiCodeAlt, BiPalette } from "react-icons/bi"
-import { FiSettings, FiSmile, FiUsers } from "react-icons/fi"
 import { GoLaw } from "react-icons/go"
-import { LuMegaphone } from "react-icons/lu"
-import { useLocale, useTranslations } from "use-intl"
+import { useTranslations } from "use-intl"
 import groupPhoto from "@/assets/images/ringraziamenti.webp?img"
+import { hasCredits } from "@/components/acknowledgements/directory"
+import { AcknowledgementsDirectory } from "@/components/acknowledgements/directory-view"
 import { Glass } from "@/components/glass"
 import { Image } from "@/components/image"
-import { CONTAINER, PAGE_HERO, PAGE_MAIN, SECTION_LEAD, SECTION_STACK, SECTION_TITLE } from "@/components/layout/page"
+import { CONTAINER, PAGE_HERO, PAGE_MAIN, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
 import { PhotoShapes, type PhotoShapesLayout } from "@/components/shapes"
 import { Hero } from "@/components/ui/hero"
 import { translate } from "@/i18n"
-import { inLocale } from "@/i18n/localized"
 import { pageMeta } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 import { fetchAcknowledgements } from "@/queries/functions"
-import type { ApiOutput } from "@/types"
 
 export const Route = createFileRoute("/ringraziamenti")({
   // The credits are edited from the admin dashboard (Web › Riconoscimenti), so each request reads the latest ones.
@@ -28,10 +24,8 @@ export const Route = createFileRoute("/ringraziamenti")({
   component: AcknowledgementsPage,
 })
 
-const sectionTitle = cn(SECTION_TITLE, "text-center sm:text-start")
-const sectionLead = cn(SECTION_LEAD, "text-center max-sm:mx-auto sm:text-start")
-const glassPanel = "rounded-rectangles border-white/50 bg-background-blur p-6 min-[400px]:p-10"
 const accent = "text-blue-secondary dark:text-sky-300"
+const CONSULTING_URL = "https://www.studiocappapometto.it/"
 
 const photoShapes: PhotoShapesLayout = {
   width: 663,
@@ -49,45 +43,9 @@ const photoShapes: PhotoShapesLayout = {
   ],
 }
 
-type Acknowledgements = ApiOutput["web"]["acknowledgements"]["getAll"]
-type Credit = Acknowledgements["projects"][number]
-
-/** The backend's role group icons, drawn as in the Figma frames. */
-const groupIcons = {
-  settings: FiSettings,
-  palette: BiPalette,
-  code: BiCodeAlt,
-  smile: FiSmile,
-  users: FiUsers,
-  megaphone: LuMegaphone,
-} satisfies Record<Acknowledgements["website"][number]["icon"], IconType>
-
-function CreditList({ credits, className }: { credits: readonly Credit[]; className: string }) {
-  const locale = useLocale()
-  return (
-    <ul className={cn("grid list-disc gap-x-6 gap-y-4 pl-4", className)}>
-      {credits.map(({ id, name, detail: detailIt, detailEn }) => {
-        const detail = inLocale(detailIt, detailEn, locale)
-        return (
-          <li key={id} className="min-w-0 pl-0.5 marker:text-blue-secondary dark:marker:text-sky-300">
-            <span className="typo-title-medium wrap-break-word block">{name}</span>
-            {detail && (
-              <span className={cn("typo-label-medium wrap-break-word mt-0.5 block uppercase", accent)}>{detail}</span>
-            )}
-          </li>
-        )
-      })}
-    </ul>
-  )
-}
-
 function AcknowledgementsPage() {
   const t = useTranslations("ringraziamenti")
-  const locale = useLocale()
-  const acknowledgements = Route.useLoaderData()
-  // A group or a section without people is not shown.
-  const websiteGroups = acknowledgements.website.filter((group) => group.entries.length > 0)
-  const projectCredits = acknowledgements.projects
+  const { acknowledgements, projectCatalog } = Route.useLoaderData()
 
   return (
     <main className={PAGE_MAIN}>
@@ -119,60 +77,36 @@ function AcknowledgementsPage() {
         </div>
       </section>
 
-      {websiteGroups.length > 0 && (
-        <section aria-labelledby="nuovo-sito" className={SECTION_STACK}>
-          <div className="flex flex-col gap-6">
-            <h2 id="nuovo-sito" className={sectionTitle}>
-              {t("website.title")}
-            </h2>
-            <p className={cn(sectionLead, "max-w-200")}>{t("website.lead")}</p>
-          </div>
-          <Glass className={cn(glassPanel, "flex flex-col gap-10")}>
-            {websiteGroups.map(({ id, title, titleEn, icon, entries }) => {
-              const Icon = groupIcons[icon] ?? FiSmile
-              return (
-                <div key={id} className="flex flex-col gap-4">
-                  <h3 className={cn("typo-title-large flex items-center gap-2.5 uppercase", accent)}>
-                    <Icon className="size-5 shrink-0" aria-hidden />
-                    {inLocale(title, titleEn, locale)}
-                  </h3>
-                  <CreditList credits={entries} className="grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5" />
-                </div>
-              )
-            })}
-          </Glass>
+      {/* A failed request, or a dashboard with no one listed, leaves out the directory */}
+      {hasCredits(acknowledgements) && (
+        <section aria-labelledby="crediti" className={CONTAINER}>
+          <h2 id="crediti" className="sr-only">
+            {t("directory.title")}
+          </h2>
+          <AcknowledgementsDirectory data={acknowledgements} projectCatalog={projectCatalog} />
         </section>
       )}
 
-      {projectCredits.length > 0 && (
-        <section aria-labelledby="progetti" className={SECTION_STACK}>
-          <div className="flex flex-col gap-6">
-            <h2 id="progetti" className={sectionTitle}>
-              {t("projects.title")}
-            </h2>
-            <p className={cn(sectionLead, "max-w-200")}>{t("projects.lead")}</p>
-          </div>
-          <Glass className={glassPanel}>
-            <CreditList credits={projectCredits} className="grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5" />
-          </Glass>
-        </section>
-      )}
-
+      {/* Not a credit from the dashboard: it stays when the directory is empty or the backend is down */}
       <section
         aria-labelledby="consulenza"
         className={cn(CONTAINER, "grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16")}
       >
         <div className="flex flex-col gap-6">
-          <h2 id="consulenza" className={sectionTitle}>
+          <h2 id="consulenza" className={cn(SECTION_TITLE, "text-center sm:text-start")}>
             {t("consulting.title")}
           </h2>
-          <p className={cn(sectionLead, "max-w-150")}>{t("consulting.lead")}</p>
+          <p className={cn(SECTION_LEAD, "max-w-150 text-center max-sm:mx-auto sm:text-start")}>
+            {t("consulting.lead")}
+          </p>
         </div>
-        <Glass className={cn(glassPanel, "mx-auto w-fit lg:mx-0 lg:justify-self-end")}>
-          <a
-            href="https://www.studiocappapometto.it/"
-            className={cn("typo-title-large flex items-center gap-4", accent)}
-          >
+        <Glass
+          className={cn(
+            "rounded-rectangles border-white/50 bg-background-blur p-6 min-[400px]:p-10",
+            "mx-auto w-fit lg:mx-0 lg:justify-self-end"
+          )}
+        >
+          <a href={CONSULTING_URL} className={cn("typo-title-large flex items-center gap-4", accent)}>
             <GoLaw className="size-8 shrink-0" aria-hidden />
             <span className="underline underline-offset-4">{t("consulting.studio")}</span>
           </a>
