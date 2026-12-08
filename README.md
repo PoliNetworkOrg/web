@@ -61,6 +61,10 @@ grid. A project's name links to the URL set for it in the dashboard, in both vie
 plain text. "Persona" groups people by name, ignoring spacing and case. Picking a person in the project view opens it
 on them. When the backend can't be reached the page says so, and the consulting section stays.
 
+Deploy the website, dashboard and [backend #199](https://github.com/PoliNetworkOrg/backend/pull/199) together. The
+backend applies migration `0061_web_acknowledgement_projects` and replaces the procedures used by the earlier
+website and dashboard.
+
 The pinned `@polinetwork/backend` predates `list`, so `src/queries/acknowledgements.server.ts` calls it without the
 router's types (`callBackend`) and parses the answer with `acknowledgements.contract.ts`, a copy of the backend's
 shapes. Once a release with `list` is published, update the dependency and read the types from it instead.
