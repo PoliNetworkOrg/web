@@ -26,13 +26,28 @@
 }
 
 /*
-  In the dark theme the blobs glow the deep blue of the logo, tinted by a filter on each image (see `Shape`), painted
-  once into the layer the animation moves rather than on every frame; the loopers' white lines, which barely show on
-  the light page, are dimmed so they don't take over a dark one. All unset in the light theme. The filters were tuned
-  on screen: Chrome doesn't apply them in sRGB, so they can't be worked out on paper.
+  The dark theme recolors the shapes with Figma's dark variables. The images hold the light colors at Figma's 40%
+  opacity, so the blobs and the static loopers go through an SVG filter that repaints them in a theme color (see
+  `ShapeTints` in components/shapes.tsx), applied to each image and so painted once into the layer the animation moves.
+  All unset in the light theme, which draws the images as they are.
 */
 .dark {
-  --blob-tint-blue: hue-rotate(10deg) saturate(1.6) brightness(0.75);
-  --blob-tint-teal: hue-rotate(30deg) saturate(1.6) brightness(0.7);
-  --looper-opacity: 0.45;
+  --shape-tint-blue: url(#shape-tint-blue);
+  --shape-tint-teal: url(#shape-tint-teal);
+  --shape-tint-looper: url(#shape-tint-looper);
+}
+
+/*
+  A line of the animated loopers (see background/looper.tsx). In the dark theme Figma strokes it with a gradient that
+  fades both ends into background-blur-looper: the image becomes the mask of that gradient, its 40% opacity included.
+*/
+.looper-line {
+  background-image: var(--looper-line);
+  background-size: 100% 100%;
+}
+
+.dark .looper-line {
+  background-image: linear-gradient(transparent, var(--color-background-blur-looper) 30% 70%, transparent);
+  mask-image: var(--looper-line);
+  mask-size: 100% 100%;
 }

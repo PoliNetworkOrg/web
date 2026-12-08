@@ -65,6 +65,7 @@ const twMerge = extendTailwindMerge({
             "text-muted",
             "text-accent-darkbg",
             "text-accent-lightbg",
+            "text-accent-variable",
             "logo",
             "card-foreground",
           ],

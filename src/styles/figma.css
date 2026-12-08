@@ -10,16 +10,21 @@
   /* neutrals */
   --figma-background: var(--color-slate-100);
   --figma-background-blur: color-mix(in oklab, var(--color-slate-50) 40%, transparent);
+  /* the lines of the background loopers: the light theme draws them from the image, see background.css */
+  --figma-background-blur-looper: color-mix(in oklab, var(--color-slate-50) 40%, transparent);
   --figma-grey: var(--color-slate-300);
   --figma-text-primary: var(--color-slate-950);
   --figma-text-secondary: var(--color-slate-500);
   --figma-text-accent-darkbg: var(--color-slate-100);
   --figma-text-accent-lightbg: var(--color-slate-900);
+  /* text on glass that follows the theme, never on buttons */
+  --figma-text-accent-variable: var(--color-slate-900);
   /* not in Figma: small print that must pass AA on glass, where text-secondary (4.3:1) doesn't */
   --figma-text-muted: var(--color-slate-600);
   /* not in Figma: the fill of raised surfaces (dialogs, hovered tiles) and the rim of glass panels, used with an opacity */
   --figma-surface: var(--color-white);
   --figma-edge: var(--color-white);
+  /* logo blue in Figma */
   --figma-logo: #1156ae;
   /* accents */
   --figma-red: var(--color-rose-600);
@@ -44,34 +49,32 @@
 
 .dark {
   /*
-    A deep blue night, every color a shade of the logo's blue (#1156ae): a near-black page with the blobs glowing blue
-    through panels that are darker than the page, rimmed by a faint light edge. Accent fills are deep enough to carry
-    light text (button-primary is the logo's blue, lifted for contrast), accent text is a light blue.
+    The "Dark Theme" mode of Figma's "Color usage" collection. Only what differs from the light theme is here: the
+    accent fills (blue-primary, blue-tertiary), the text on them, the buttons and the radii are the same in both.
   */
   color-scheme: dark;
   /* neutrals */
-  --figma-background: #040c1b;
-  --figma-background-blur: color-mix(in srgb, #02050d 55%, transparent);
-  --figma-grey: #213147;
-  --figma-text-primary: #eef2f9;
-  --figma-text-secondary: #8896ab;
-  /* text on the accent fills: blue-secondary is light here, button-primary and blue-tertiary are dark */
-  --figma-text-accent-darkbg: #030f23;
-  --figma-text-accent-lightbg: #f3f7fe;
-  --figma-text-muted: #a5b2c5;
-  --figma-surface: #102138;
+  /* tw-slate/950-less-saturation in Figma */
+  --figma-background: #0d0f1c;
+  /* background-blur-cards in Figma */
+  --figma-background-blur: color-mix(in oklab, var(--color-slate-700) 40%, transparent);
+  --figma-background-blur-looper: color-mix(in oklab, var(--figma-blue-primary) 70%, transparent);
+  --figma-grey: var(--color-slate-400);
+  --figma-text-primary: var(--color-slate-50);
+  --figma-text-secondary: var(--color-slate-400);
+  --figma-text-accent-variable: var(--color-slate-100);
+  --figma-text-muted: var(--color-slate-300);
+  --figma-surface: var(--color-slate-700);
   /* white at 20%: `border-edge/50` gives the 10% rim of a dark glass panel */
-  --figma-edge: color-mix(in srgb, #ffffff 20%, transparent);
-  --figma-logo: #6ea6f5;
+  --figma-edge: color-mix(in oklab, var(--color-white) 20%, transparent);
+  /* logo blue in Figma */
+  --figma-logo: #1a78f0;
   /* accents */
-  --figma-red: #ff637e;
-  --figma-green: #00d492;
-  --figma-blue-primary: #266cc9;
-  --figma-blue-primary-blur: color-mix(in srgb, #266cc9 30%, transparent);
-  --figma-blue-secondary: #9fc7fe;
-  --figma-blue-tertiary: #093164;
-  --figma-blue-tertiary-blur: color-mix(in srgb, #093164 40%, transparent);
-  /* buttons and radius are the same as in the light theme */
+  --figma-red: var(--color-rose-800);
+  --figma-green: var(--color-emerald-600);
+  --figma-blue-primary-blur: color-mix(in oklab, var(--color-blue-600) 35%, transparent);
+  --figma-blue-secondary: var(--color-sky-400);
+  --figma-blue-tertiary-blur: color-mix(in oklab, var(--color-blue-600) 20%, transparent);
 }
 
 /* 
@@ -82,11 +85,13 @@
   /* neutrals */
   --color-background: var(--figma-background);
   --color-background-blur: var(--figma-background-blur);
+  --color-background-blur-looper: var(--figma-background-blur-looper);
   --color-grey: var(--figma-grey);
   --color-text-primary: var(--figma-text-primary);
   --color-text-secondary: var(--figma-text-secondary);
   --color-text-accent-darkbg: var(--figma-text-accent-darkbg);
   --color-text-accent-lightbg: var(--figma-text-accent-lightbg);
+  --color-text-accent-variable: var(--figma-text-accent-variable);
   --color-text-muted: var(--figma-text-muted);
   --color-surface: var(--figma-surface);
   --color-edge: var(--figma-edge);

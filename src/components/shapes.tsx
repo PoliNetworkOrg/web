@@ -30,13 +30,47 @@ export type ShapeProps = {
   style?: CSSProperties
 }
 
+/** The theme color each shape is painted in, the variable Figma fills (or strokes, for the looper) it with */
+const TINTS = {
+  "big-blue": { id: "blue", color: "--color-blue-primary-blur" },
+  "small-blue": { id: "blue", color: "--color-blue-primary-blur" },
+  "big-teal": { id: "teal", color: "--color-blue-tertiary-blur" },
+  looper: { id: "looper", color: "--color-background-blur-looper" },
+} as const satisfies Record<ShapeVariant, { id: string; color: string }>
+
+/** The shapes' images are drawn at Figma's 40% opacity, which the theme colors already include */
+const IMAGE_OPACITY = 0.4
+
 /**
- * Adds the theme's tint to a blob's filter (see background.css): the tints are only set in the dark theme, and an
- * unset `var()` with an empty fallback drops out, leaving the light theme's images without a filter.
+ * The SVG filters the dark theme recolors the shapes with (see background.css): each paints the image's shape in
+ * its theme color. Rendered once per page, they read the colors from the theme, so they follow it.
  */
-const withBlobTint = (variant: BlobVariant, style?: CSSProperties): CSSProperties => ({
+export function ShapeTints() {
+  const tints = [...new Map(Object.values(TINTS).map((tint) => [tint.id, tint])).values()]
+  return (
+    <svg aria-hidden="true" width="0" height="0" className="absolute">
+      <defs>
+        {tints.map(({ id, color }) => (
+          <filter key={id} id={`shape-tint-${id}`} colorInterpolationFilters="sRGB">
+            <feFlood style={{ floodColor: `var(${color})` }} />
+            <feComposite in2="SourceAlpha" operator="in" />
+            <feComponentTransfer>
+              <feFuncA type="linear" slope={1 / IMAGE_OPACITY} />
+            </feComponentTransfer>
+          </filter>
+        ))}
+      </defs>
+    </svg>
+  )
+}
+
+/**
+ * Adds the theme's tint to a shape's filter: the tints are only set in the dark theme, and an unset `var()` with an
+ * empty fallback drops out, leaving the light theme's images without a filter.
+ */
+const withTint = (variant: ShapeVariant, style?: CSSProperties): CSSProperties => ({
   ...style,
-  filter: `${style?.filter ?? ""} var(--blob-tint-${variant === "big-teal" ? "teal" : "blue"},)`.trim(),
+  filter: `${style?.filter ?? ""} var(--shape-tint-${TINTS[variant].id},)`.trim(),
 })
 
 /**
@@ -52,8 +86,7 @@ export const Shape: React.FC<ShapeProps> = ({ variant, src, className, style }) 
     aria-hidden
     alt=""
     className={cn(className, "-z-10 absolute max-w-none select-none")}
-    // the looper's white lines suit both themes
-    style={variant === "looper" ? style : withBlobTint(variant, style)}
+    style={withTint(variant, style)}
   />
 )
 

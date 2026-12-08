@@ -9,6 +9,7 @@ import { ConditionalFooter } from "@/components/conditional-footer"
 import { Footer } from "@/components/footer"
 import { Header } from "@/components/header/header"
 import { NotFound } from "@/components/not-found"
+import { ShapeTints } from "@/components/shapes"
 import { ThemeProvider } from "@/components/theme-provider"
 import { DEFAULT_DESCRIPTION, DYNAMIC_PAGE_HEADERS, missingPageMeta, pageMeta } from "@/lib/seo"
 import { fetchSiteOrigin } from "@/queries/functions"
@@ -78,6 +79,7 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
           {/* Outside the page wrapper: inside it, Chromium did not blur the content behind the fixed header's glass */}
           <Header />
           <div className="relative isolate flex min-h-screen w-full flex-col items-center justify-start overflow-clip">
+            <ShapeTints />
             <Background />
             <PageTransition>{children}</PageTransition>
             <ConditionalFooter>

@@ -54,16 +54,15 @@ export function Looper({ className, style }: { className?: string; style?: CSSPr
       {PIVOTS.map(([x, y], i) => (
         <span
           key={`${x}-${y}`}
-          className="absolute"
+          // drawn, and recolored by the theme, in background.css
+          className="looper-line absolute"
           style={{
             left: percent(LINE.x / VIEW.width),
             top: percent(LINE.y / VIEW.height),
             width: percent(LINE.width / VIEW.width),
             height: percent(LINE.height / VIEW.height),
-            backgroundImage: `url(${line.src})`,
-            backgroundSize: "100% 100%",
-            // dimmed by the theme, see background.css
-            opacity: `calc(${(i + 1) / PIVOTS.length} * var(--looper-opacity, 1))`,
+            ["--looper-line" as string]: `url(${line.src})`,
+            opacity: (i + 1) / PIVOTS.length,
             transformOrigin: `${percent((x - LINE.x) / LINE.width)} ${percent((y - LINE.y) / LINE.height)}`,
             transform: `rotate(${lineAngle(i, 0)}deg)`,
           }}
