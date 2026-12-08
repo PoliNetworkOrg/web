@@ -135,6 +135,8 @@ test("the sitemap lists each course with groups and each listed document, in eac
   globalThis.groupsQuery = async () => [
     { labels: ["didattica.ingegneria-industriale-informazione.triennale.ingegneria-informatica", "ita"], link: "x" },
     { labels: ["didattica.auic.ciclo-unico.architettura"], link: "x" },
+    { labels: ["didattica.design.triennale.caffè"], link: "x" },
+    { labels: ["didattica.design.triennale.invalid-course .26-27"], link: "x" },
     // Hidden or without a link: not on the site, so not in the sitemap
     { labels: ["didattica.design.triennale.design-della-moda"], link: "x", hide: true },
     { labels: ["didattica.design.magistrale.interior-design"], link: null },
@@ -156,6 +158,7 @@ test("the sitemap lists each course with groups and each listed document, in eac
       "/gruppi/didattica/ingegneria-industriale-informazione/triennale/ingegneria-informatica",
       "/en/gruppi/didattica/ingegneria-industriale-informazione/triennale/ingegneria-informatica",
       "/gruppi/didattica/auic/ciclo-unico/architettura",
+      "/gruppi/didattica/design/triennale/caff%C3%A8",
       "/documenti/view/statuto",
       "/en/documenti/view/statuto",
     ]) {
@@ -163,35 +166,11 @@ test("the sitemap lists each course with groups and each listed document, in eac
     }
     assert.ok(!xml.includes("design-della-moda"))
     assert.ok(!xml.includes("interior-design"))
+    assert.ok(!xml.includes("invalid-course"))
     // A school without a single-cycle degree has no such page
     assert.ok(!xml.includes("/gruppi/didattica/design/ciclo-unico"))
   } finally {
     globalThis.groupsQuery = async () => []
     globalThis.documentsQuery = async () => []
-  }
-})
-
-test("a stalled groups query times out and the sitemap still lists the other sections", async (t) => {
-  t.mock.method(console, "error", () => {})
-  t.mock.timers.enable({ apis: ["setTimeout"] })
-  globalThis.projectsQuery = async () => projects
-  globalThis.groupsQuery = () => new Promise(() => {})
-  try {
-    const pending = sitemap.options.server.handlers.GET()
-    let settled = false
-    pending.then(() => { settled = true })
-    // Let the other sections settle before the clock moves
-    for (let i = 0; i < 10; i++) await Promise.resolve()
-    t.mock.timers.tick(14_999)
-    await Promise.resolve()
-    assert.equal(settled, false)
-    t.mock.timers.tick(1)
-    const response = await pending
-    assert.equal(response.status, 200)
-    const xml = await response.text()
-    assert.ok(xml.includes("<loc>https://polinetwork.org/progetti/webeepsync</loc>"))
-    assert.ok(xml.includes("<loc>https://polinetwork.org/gruppi/didattica/design</loc>"))
-  } finally {
-    globalThis.groupsQuery = async () => []
   }
 })

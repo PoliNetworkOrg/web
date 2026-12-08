@@ -6,9 +6,9 @@ import { trpc } from "@/lib/backend.server"
  */
 export type Catalog = { categories: DocumentCategory[]; backendUnavailable: boolean }
 
-async function loadCatalog(): Promise<Catalog> {
+async function loadCatalog(signal?: AbortSignal): Promise<Catalog> {
   try {
-    const catalog = await trpc.web.documents.getCatalog.query()
+    const catalog = await trpc.web.documents.getCatalog.query(undefined, { signal })
     const categories = catalog.map((category) => ({
       id: category.slug,
       title: category.title,
@@ -29,8 +29,8 @@ async function loadCatalog(): Promise<Catalog> {
   }
 }
 
-export async function getDocumentCatalog(): Promise<Catalog> {
-  return loadCatalog()
+export async function getDocumentCatalog(signal?: AbortSignal): Promise<Catalog> {
+  return loadCatalog(signal)
 }
 
 /** The backend's slug rule: anything else cannot name a document, and would only be rejected as bad input. */

@@ -8,6 +8,7 @@ import { getDocumentCatalog } from "@/queries/documents.server"
 import { getVisibleGroups } from "@/queries/groups.server"
 import { getAllProjects } from "@/queries/projects.server"
 import { courseFacetsForLevel } from "@/utils/labels"
+import { isWellFormedPathname } from "@/utils/request-path"
 
 /** The pages reachable from the navigation */
 const ROUTES = [
@@ -42,20 +43,21 @@ const WIZARD_ROUTES = SCHOOLS.flatMap((school) => [
 ])
 
 /** The page of each course with groups, the one people land on when they search for their course's group */
-async function coursePaths() {
-  const groups = await getVisibleGroups()
+async function coursePaths(signal: AbortSignal) {
+  const groups = await getVisibleGroups(signal)
   return SCHOOLS.flatMap((school) =>
     getLevelsForSchool(school.slug).flatMap((level) =>
       [...courseFacetsForLevel(groups, school.slug, level.slug).keys()]
         .sort()
         .map((course) => `/gruppi/didattica/${school.slug}/${level.slug}/${encodeURIComponent(course)}`)
+        .filter(isWellFormedPathname)
     )
   )
 }
 
 /** The documents listed on /documenti. Unlisted ones are kept out of search results, so they stay out of here too. */
-async function documentPaths() {
-  const { categories } = await getDocumentCatalog()
+async function documentPaths(signal: AbortSignal) {
+  const { categories } = await getDocumentCatalog(signal)
   return categories.flatMap((category) =>
     category.documents.map((document) => `${documentsHref}/view/${encodeURIComponent(document.slug)}`)
   )
@@ -65,16 +67,18 @@ async function documentPaths() {
 const SECTION_TIMEOUT_MS = 15_000
 
 /** The section's pages, or none once it takes longer than that: a stalled backend never holds up the rest */
-async function withinDeadline(name: string, section: Promise<string[]>): Promise<string[]> {
+async function withinDeadline(name: string, section: (signal: AbortSignal) => Promise<string[]>): Promise<string[]> {
+  const controller = new AbortController()
   let timer: ReturnType<typeof setTimeout> | undefined
   const deadline = new Promise<string[]>((resolve) => {
     timer = setTimeout(() => {
       console.error(`The sitemap's ${name} timed out`)
+      controller.abort()
       resolve([])
     }, SECTION_TIMEOUT_MS)
   })
   try {
-    return await Promise.race([section, deadline])
+    return await Promise.race([section(controller.signal), deadline])
   } finally {
     clearTimeout(timer)
   }
@@ -91,8 +95,8 @@ export const Route = createFileRoute("/sitemap.xml")({
         // site's pages search engines already know. With the backend down there are none, and the rest still answers.
         const [projects, courses, documents] = await Promise.all([
           getAllProjects().then((all) => all.map(projectPath)),
-          withinDeadline("courses", coursePaths()),
-          withinDeadline("documents", documentPaths()),
+          withinDeadline("courses", coursePaths),
+          withinDeadline("documents", documentPaths),
         ])
         // Every page in every language, each listing all its versions so search engines know they are the same page
         const urls = [...ROUTES, ...WIZARD_ROUTES, ...courses, ...projects, ...documents].flatMap((route) => {
