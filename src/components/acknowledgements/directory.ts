@@ -46,7 +46,7 @@ export function createDirectory(data: Acknowledgements, locale: Locale): CreditP
   }: Acknowledgements["projects"][number]["credits"][number]): PersonCredit => ({
     id,
     name,
-    person: contributorKey ? `linked:${contributorKey}` : manualPersonKey(name),
+    person: contributorKey === null ? manualPersonKey(name) : `linked:${contributorKey}`,
     detail: inLocale(tag, tagEn, locale) || undefined,
   })
 

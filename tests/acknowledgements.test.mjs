@@ -173,3 +173,17 @@ test("linked homonyms stay separate and selecting one keeps only that record's c
 })
 
 const contributionIds = (projects) => projects.flatMap(({ groups }) => groups.flatMap(({ entries }) => entries.map(({ id }) => id)))
+
+test("every credit declares a non-empty contributor key or explicitly uses a manual name", async () => {
+  const { acknowledgementsSchema } = await import("../src/queries/acknowledgements.contract.ts")
+  const input = (row) => ({ projects: [{ ...data.projects[1], credits: [row] }] })
+  const manual = credit(30, "Mario Verdi")
+  const { contributorKey, ...withoutKey } = manual
+  assert.equal(acknowledgementsSchema.safeParse(input(withoutKey)).success, false)
+  assert.equal(acknowledgementsSchema.safeParse(input({ ...manual, contributorKey: "" })).success, false)
+  assert.equal(acknowledgementsSchema.parse(input(manual)).projects[0].credits[0].contributorKey, contributorKey)
+  assert.equal(
+    acknowledgementsSchema.parse(input({ ...manual, contributorKey: "opaque-a" })).projects[0].credits[0].contributorKey,
+    "opaque-a"
+  )
+})
