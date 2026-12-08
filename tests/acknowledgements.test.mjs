@@ -18,11 +18,11 @@ registerHooks({
   },
 })
 
-const { createDirectory, filterDirectory, groupByPerson, hasCredits, manualPersonKey } = await import(
+const { createDirectory, filterDirectory, groupByPerson, hasCredits, personKey } = await import(
   "../src/components/acknowledgements/directory.ts"
 )
 
-const credit = (id, name, tag = null, tagEn = null, contributorKey = null) => ({ id, name, tag, tagEn, contributorKey })
+const credit = (id, name, tag = null, tagEn = null) => ({ id, name, tag, tagEn })
 const data = {
   projects: [
     {
@@ -104,20 +104,20 @@ test("a project title links only when the dashboard sets a URL", () => {
   assert.equal(createDirectory({ projects: [cleared] }, "it")[0].href, undefined)
 })
 
-test("migrated catalog links work in both views and languages until the dashboard clears them", () => {
-  const migrated = {
+test("a dashboard URL links the project in both views and languages until the dashboard clears it", () => {
+  const linked = {
     ...data.projects[1],
     name: "Webeepsync",
     nameEn: "WeBeep Sync",
-    url: "/progetti/webeep-sync",
+    url: "https://github.com/PoliNetworkOrg/WeBeepSync",
   }
   for (const locale of ["it", "en"]) {
-    const [project] = createDirectory({ projects: [migrated] }, locale)
+    const [project] = createDirectory({ projects: [linked] }, locale)
     const [person] = groupByPerson([project])
-    assert.equal(project.href, migrated.url)
-    assert.equal([...person.contributions.values()][0].href, migrated.url)
+    assert.equal(project.href, linked.url)
+    assert.equal([...person.contributions.values()][0].href, linked.url)
 
-    const [cleared] = createDirectory({ projects: [{ ...migrated, url: null }] }, locale)
+    const [cleared] = createDirectory({ projects: [{ ...linked, url: null }] }, locale)
     const [clearedPerson] = groupByPerson([cleared])
     assert.equal(cleared.href, undefined)
     assert.equal([...clearedPerson.contributions.values()][0].href, undefined)
@@ -128,7 +128,7 @@ test("the search ignores accents and case, and a picked person keeps only their 
   assert.deepEqual(names(filterDirectory(directory(), "niccolo")), ["Niccolò Rossi"])
   assert.deepEqual(names(filterDirectory(directory(), "  VERDI ")), ["Mario Verdi", "Mario  verdi"])
   assert.deepEqual(filterDirectory(directory(), "nobody"), [])
-  const picked = filterDirectory(directory(), "Lorenzo Corallo", manualPersonKey("lorenzo  corallo"))
+  const picked = filterDirectory(directory(), "Lorenzo Corallo", personKey("lorenzo  corallo"))
   assert.deepEqual(names(picked), ["Lorenzo Corallo", "Lorenzo Corallo"])
   // Empty sections are dropped once filtered, and the card keeps its width
   assert.deepEqual(
@@ -158,32 +158,29 @@ test("by person, each person lists the projects they worked on with their sectio
 })
 
 
-test("linked homonyms stay separate and selecting one keeps only that record's credits", () => {
-  const cards = createDirectory({
-    projects: [
-      { ...data.projects[1], credits: [credit(21, "Mario Verdi", "Design", null, "opaque-a"), credit(22, "Mario Verdi", "IT", null, "opaque-b")] },
-      { ...data.projects[2], credits: [credit(23, "Mario Verdi", "Lead", null, "opaque-a"), credit(24, "Mario Verdi")] },
-    ],
-  }, "it")
+const creditIds = (projects) =>
+  projects.flatMap(({ groups }) => groups.flatMap(({ entries }) => entries.map(({ id }) => id)))
+
+test("credits with the same name are one person, and picking them keeps all their credits", () => {
+  const cards = createDirectory(
+    {
+      projects: [
+        { ...data.projects[1], credits: [credit(21, "Mario Verdi", "Design"), credit(22, "Mario Verdi", "IT")] },
+        { ...data.projects[2], credits: [credit(23, "Mario Verdi", "Lead"), credit(24, " mario  VERDI ")] },
+      ],
+    },
+    "it"
+  )
   const people = groupByPerson(cards)
-  assert.deepEqual(people.map(({ id, contributions }) => [id, contributions.size]), [
-    ["linked:opaque-a", 2], ["linked:opaque-b", 1], ["name:mario verdi", 1],
-  ])
-  assert.deepEqual(contributionIds(filterDirectory(cards, "Mario Verdi", "linked:opaque-b")), [22])
+  assert.deepEqual(
+    people.map(({ id, contributions }) => [id, contributions.size]),
+    [["mario verdi", 4]]
+  )
+  assert.deepEqual(creditIds(filterDirectory(cards, "Mario Verdi", personKey("Mario Verdi"))), [21, 22, 23, 24])
 })
 
-const contributionIds = (projects) => projects.flatMap(({ groups }) => groups.flatMap(({ entries }) => entries.map(({ id }) => id)))
-
-test("every credit declares a non-empty contributor key or explicitly uses a manual name", async () => {
+test("the contract reads credits without a contributor key", async () => {
   const { acknowledgementsSchema } = await import("../src/queries/acknowledgements.contract.ts")
-  const input = (row) => ({ projects: [{ ...data.projects[1], credits: [row] }] })
-  const manual = credit(30, "Mario Verdi")
-  const { contributorKey, ...withoutKey } = manual
-  assert.equal(acknowledgementsSchema.safeParse(input(withoutKey)).success, false)
-  assert.equal(acknowledgementsSchema.safeParse(input({ ...manual, contributorKey: "" })).success, false)
-  assert.equal(acknowledgementsSchema.parse(input(manual)).projects[0].credits[0].contributorKey, contributorKey)
-  assert.equal(
-    acknowledgementsSchema.parse(input({ ...manual, contributorKey: "opaque-a" })).projects[0].credits[0].contributorKey,
-    "opaque-a"
-  )
+  const input = { projects: [{ ...data.projects[1], credits: [credit(30, "Mario Verdi", "Lead")] }] }
+  assert.deepEqual(acknowledgementsSchema.parse(input).projects[0].credits, [credit(30, "Mario Verdi", "Lead")])
 })

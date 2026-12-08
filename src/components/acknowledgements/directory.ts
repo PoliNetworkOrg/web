@@ -21,10 +21,9 @@ export type CreditProject = {
   groups: { id: string; title?: string; icon?: AcknowledgementIcon; entries: PersonCredit[] }[]
 }
 
+/** A person is their name: credits with the same name, whatever the spacing or case, are one person */
 export const personKey = (name: string) => name.normalize("NFC").trim().replace(/\s+/g, " ").toLowerCase()
 const searchable = (name: string) => personKey(name).normalize("NFD").replace(/\p{M}/gu, "")
-
-export const manualPersonKey = (name: string) => `name:${personKey(name)}`
 
 /** Whether the admin dashboard lists anyone to thank */
 export const hasCredits = (data: Acknowledgements) =>
@@ -37,16 +36,10 @@ export const hasCredits = (data: Acknowledgements) =>
  * projects. A project links to the address set in the dashboard.
  */
 export function createDirectory(data: Acknowledgements, locale: Locale): CreditProject[] {
-  const credit = ({
+  const credit = ({ id, name, tag, tagEn }: Acknowledgements["projects"][number]["credits"][number]): PersonCredit => ({
     id,
     name,
-    tag,
-    tagEn,
-    contributorKey,
-  }: Acknowledgements["projects"][number]["credits"][number]): PersonCredit => ({
-    id,
-    name,
-    person: contributorKey === null ? manualPersonKey(name) : `linked:${contributorKey}`,
+    person: personKey(name),
     detail: inLocale(tag, tagEn, locale) || undefined,
   })
 

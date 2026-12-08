@@ -30,8 +30,6 @@ const creditSchema = z.object({
   name: z.string(),
   tag: z.string().nullable(),
   tagEn: z.string().nullable(),
-  /** The backend always emits a non-empty opaque key for a People link and null for a name typed by hand. */
-  contributorKey: z.string().min(1).nullable(),
 })
 
 const sectionSchema = z.object({
