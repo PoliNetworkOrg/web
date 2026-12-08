@@ -7,6 +7,24 @@
     "title": "Calendario",
     "description": "2026/2027"
   },
+  "views": {
+    "label": "Viste del calendario",
+    "academic": "Accademico",
+    "events": "Eventi"
+  },
+  "events": {
+    "title": "Eventi delle associazioni",
+    "description": "Scopri i prossimi eventi delle associazioni studentesche del Politecnico di Milano.",
+    "previous": "Mesi precedenti",
+    "next": "Mesi successivi",
+    "range": "{start} – {end}",
+    "count": "{count, plural, one {# evento} other {# eventi}}",
+    "openDay": "{date}, {count}",
+    "empty": "Non ci sono eventi in programma in questi mesi.",
+    "unavailable": "Il calendario degli eventi non è disponibile al momento. Riprova più tardi.",
+    "online": "Online",
+    "placeTbd": "Luogo da definire"
+  },
   "download": {
     "label": "Scarica il calendario",
     "desktop": "Versione desktop",

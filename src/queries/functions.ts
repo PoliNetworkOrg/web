@@ -3,6 +3,7 @@ import { z } from "zod"
 import type { Project } from "@/components/projects/resources"
 import { TIME_ZONE } from "@/i18n"
 import { LOCALES } from "@/i18n/config"
+import { calendarDayKey } from "@/lib/event-calendar"
 import type { GroupLinkReportInput } from "@/queries/types"
 import {
   courseCohortFromLabels,
@@ -59,8 +60,12 @@ export const fetchProject = createServerFn()
 export const fetchFaqs = createServerFn().handler(() => getAllFaqs())
 export const fetchAssociationsPage = createServerFn().handler(async () => {
   const [associations, events] = await Promise.all([getAllAssociations(), getUpcomingEvents()])
-  return { associations, events: events.slice(0, 6), portalUrl: associationPortalUrl() }
+  return { associations, events: (events ?? []).slice(0, 6), portalUrl: associationPortalUrl() }
 })
+export const fetchEventCalendar = createServerFn().handler(async () => ({
+  month: calendarDayKey(TIME_ZONE)(new Date()).slice(0, 7),
+  events: await getUpcomingEvents(),
+}))
 export const fetchAcknowledgements = createServerFn().handler(() => getAcknowledgements())
 export const fetchFreshmanContent = createServerFn().handler(() => getFreshmanContent())
 export const fetchDocumentCatalog = createServerFn().handler(() => getDocumentCatalog())
