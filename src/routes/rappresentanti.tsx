@@ -12,6 +12,7 @@ import {
 import { Bodies } from "@/components/representatives/bodies"
 import { DECREE_URL } from "@/components/representatives/constants"
 import { Councils } from "@/components/representatives/councils"
+import { AdminLegend } from "@/components/representatives/people"
 import { Hero } from "@/components/ui/hero"
 import { translate } from "@/i18n"
 import { pageMeta, STATIC_PAGE_HEADERS } from "@/lib/seo"
@@ -36,6 +37,8 @@ function RepresentativesPage() {
     <main className={CONTENT_MAIN}>
       <section className={cn(CONTAINER, CONTENT_HERO)}>
         <Hero title={t("meta.title")} description={t("meta.description")} />
+        {/* Under the hero, before any name: what the logo marking our admins means, for the whole page */}
+        <AdminLegend className="mx-auto mt-8 [animation-delay:90ms] motion-safe:animate-hero-enter" />
       </section>
 
       <div className={CONTENT_SECTIONS}>

@@ -7,9 +7,8 @@ import type { Messages } from "@/i18n/messages"
  *
  * Each council's `email` is the course's official mailbox for its representatives, as listed by its School: `null`
  * where the School gives none, and the card has no button to write to them all. Its `coordinator` is the professor
- * who chairs it, as the School's "Consigli di Corsi di Studio" page names them, with the email only where that page
- * gives one. A representative's own email comes from the School's page on its representatives, from the course's
- * site or from astrapolimi.it: none where no one publishes it.
+ * who chairs it, as the School's "Consigli di Corsi di Studio" page names them, with the email that page gives, or
+ * else the one on their department's staff page. Student representatives are listed by name.
  */
 export const DECREE_URL =
   "https://www.polimi.it/fileadmin/user_upload/Il-Politecnico/governance/organi-di-ateneo/rappresentanti-studenti/votazioni-studentesche/DR_Proclamazione_Eletti_.pdf"
@@ -32,6 +31,7 @@ export const POLINETWORK_ADMINS: ReadonlySet<string> = new Set([
   "Giuseppe Edoardo Bucci",
   "Elisa Califano",
   "Daniel Jordan Calvi",
+  "Silvia Capezzuto",
   "Vincenzo Di Capua",
   "Marco Carabelli",
   "Silvia Caravaggi",
@@ -45,6 +45,7 @@ export const POLINETWORK_ADMINS: ReadonlySet<string> = new Set([
   "Blerta Kacorri",
   "Giovanna London",
   "Francesco Lucini",
+  "Giulia Marchi",
   "Giovanni Miccio",
   "Beatrice Mozzi",
   "Matteo Oltrecolli",
@@ -55,6 +56,7 @@ export const POLINETWORK_ADMINS: ReadonlySet<string> = new Set([
   "Giorgia Rapuano",
   "Federica Rosaci",
   "Andrea Rovera",
+  "Leonardo Sacchi",
   "Ilaria Sanna",
   "Chiara Santovito",
   "Bianca Sellaroli",
@@ -70,15 +72,12 @@ export type School = (typeof SCHOOLS)[number]
 
 type CouncilKey = keyof Messages["rappresentanti"]["councils"]["names"]
 
-/** Someone with a name, and the email they can be written to when it is published */
-export type Contact = { name: string; email?: string }
-
 export type Council = {
   key: CouncilKey
   school: School
   email: string | null
-  coordinator: Contact
-  people: Contact[]
+  coordinator: { name: string; email: string }
+  people: { name: string }[]
 }
 
 /** The degree programme councils (Consigli di Corso di Studio), by School; their names are under `councils.names` */
@@ -232,13 +231,13 @@ export const councils: Council[] = [
     email: "rappresentantistudenti-ccselettronica@polimi.it",
     coordinator: { name: "Daniele Ielmini", email: "daniele.ielmini@polimi.it" },
     people: [
-      { name: "Dionigi Barigozzi", email: "dionigi.barigozzi@mail.polimi.it" },
-      { name: "Michele Maria Bianchi", email: "michelemaria1.bianchi@mail.polimi.it" },
-      { name: "Daniel Jordan Calvi", email: "danieljordan.calvi@mail.polimi.it" },
-      { name: "Federico Chiesa", email: "federico1.chiesa@mail.polimi.it" },
-      { name: "Vittorio Deodati", email: "vittorio.deodati@mail.polimi.it" },
-      { name: "Damiano Pasquini", email: "damiano.pasquini@mail.polimi.it" },
-      { name: "Alessandro Maria Pini", email: "alessandromaria.pini@mail.polimi.it" },
+      { name: "Dionigi Barigozzi" },
+      { name: "Michele Maria Bianchi" },
+      { name: "Daniel Jordan Calvi" },
+      { name: "Federico Chiesa" },
+      { name: "Vittorio Deodati" },
+      { name: "Damiano Pasquini" },
+      { name: "Alessandro Maria Pini" },
     ],
   },
   {
@@ -286,32 +285,32 @@ export const councils: Council[] = [
     email: "rappresentantistudenti-ccsinformatica@polimi.it",
     coordinator: { name: "Marco Brambilla", email: "marco.brambilla@polimi.it" },
     people: [
-      { name: "Ciro Amore", email: "ciro.amore@mail.polimi.it" },
-      { name: "Carlo Arnone", email: "carlo.arnone@mail.polimi.it" },
-      { name: "Giulia Blanchetti", email: "giulia.blanchetti@mail.polimi.it" },
-      { name: "Vittoria Casati", email: "vittoria.casati@mail.polimi.it" },
+      { name: "Ciro Amore" },
+      { name: "Carlo Arnone" },
+      { name: "Giulia Blanchetti" },
+      { name: "Vittoria Casati" },
       { name: "Gregorio Celoria" },
-      { name: "Ionut Cenusa", email: "ionut.cenusa@mail.polimi.it" },
-      { name: "Camilla De Bernardi", email: "camilla.debernardi@mail.polimi.it" },
-      { name: "Elia Falzoni", email: "elia.falzoni@mail.polimi.it" },
-      { name: "Riccardo Fantini", email: "riccardo.fantini@mail.polimi.it" },
-      { name: "Fabio Marco Floris", email: "fabiomarco.floris@mail.polimi.it" },
-      { name: "Denisa Minodora Gherman", email: "denisaminodora.gherman@mail.polimi.it" },
-      { name: "Federico Miccoli", email: "federico.miccoli@mail.polimi.it" },
+      { name: "Ionut Cenusa" },
+      { name: "Camilla De Bernardi" },
+      { name: "Elia Falzoni" },
+      { name: "Riccardo Fantini" },
+      { name: "Fabio Marco Floris" },
+      { name: "Denisa Minodora Gherman" },
+      { name: "Federico Miccoli" },
       { name: "Andrea Carlos Muratori" },
-      { name: "Edoardo Occhipinti", email: "edoardo.occhipinti@mail.polimi.it" },
-      { name: "Carmine Pacilio", email: "carmine.pacilio@mail.polimi.it" },
-      { name: "Lucrezia Eugenia Palagi", email: "lucreziaeugenia.palagi@mail.polimi.it" },
-      { name: "Niccolò Papini", email: "niccolo.papini@mail.polimi.it" },
-      { name: "Sara Patano", email: "sara.patano@mail.polimi.it" },
+      { name: "Edoardo Occhipinti" },
+      { name: "Carmine Pacilio" },
+      { name: "Lucrezia Eugenia Palagi" },
+      { name: "Niccolò Papini" },
+      { name: "Sara Patano" },
       { name: "Giacomo Pauletti" },
-      { name: "Sebastiano Piccione", email: "sebastiano.piccione@mail.polimi.it" },
+      { name: "Sebastiano Piccione" },
       { name: "Francesca Dora Pieruz" },
-      { name: "Chiara Santovito", email: "chiara1.santovito@mail.polimi.it" },
+      { name: "Chiara Santovito" },
       { name: "Marco Secone" },
-      { name: "Carlo Vincenzo Serrano", email: "carlovincenzo.serrano@mail.polimi.it" },
-      { name: "Luca Simei", email: "luca.simei@mail.polimi.it" },
-      { name: "Lisa Wium", email: "lisa.wium@mail.polimi.it" },
+      { name: "Carlo Vincenzo Serrano" },
+      { name: "Luca Simei" },
+      { name: "Lisa Wium" },
     ],
   },
   {
@@ -429,10 +428,7 @@ export const councils: Council[] = [
     school: "ingindinf",
     email: null,
     coordinator: { name: "Luca Bascetta", email: "luca.bascetta@polimi.it" },
-    people: [
-      { name: "Maria Koimtzoglou", email: "maria.koimtzoglou@mail.polimi.it" },
-      { name: "Diletta Masperi", email: "diletta.masperi@mail.polimi.it" },
-    ],
+    people: [{ name: "Maria Koimtzoglou" }, { name: "Diletta Masperi" }],
   },
   {
     key: "civile",
@@ -480,13 +476,13 @@ export const councils: Council[] = [
     school: "icat",
     email: "rappresentantistudenti-ccsgeoinformatica@polimi.it",
     coordinator: { name: "Giovanna Venuti", email: "giovanna.venuti@polimi.it" },
-    people: [{ name: "Arianna Boisseau", email: "arianna.boisseau@mail.polimi.it" }],
+    people: [{ name: "Arianna Boisseau" }],
   },
   {
     key: "pda",
     school: "auic",
     email: "rappresentantistudenti-pda@polimi.it",
-    coordinator: { name: "Emilia Corradi" },
+    coordinator: { name: "Emilia Corradi", email: "emilia.corradi@polimi.it" },
     people: [
       { name: "Fatima Afandiyeva" },
       { name: "Thomas Arrigotti" },
@@ -531,14 +527,14 @@ export const councils: Council[] = [
     key: "urbanistica",
     school: "auic",
     email: "rappresentantistudenti-ucap@polimi.it",
-    coordinator: { name: "Andrea Arcidiacono" },
+    coordinator: { name: "Andrea Arcidiacono", email: "andrea.arcidiacono@polimi.it" },
     people: [{ name: "Erica Ausilio" }, { name: "Maria Luiza De Oliveira Rizzuto" }],
   },
   {
     key: "edile",
     school: "auic",
     email: "rappresentantistudenti-iec@polimi.it",
-    coordinator: { name: "Fulvio Re Cecconi" },
+    coordinator: { name: "Fulvio Re Cecconi", email: "fulvio.rececconi@polimi.it" },
     people: [
       { name: "Samuele Sergio Carlotti" },
       { name: "David Gryka" },
@@ -550,49 +546,49 @@ export const councils: Council[] = [
     key: "adc",
     school: "auic",
     email: "rappresentantistudenti-cos@polimi.it",
-    coordinator: { name: "Lorenza Petrini" },
+    coordinator: { name: "Lorenza Petrini", email: "lorenza.petrini@polimi.it" },
     people: [{ name: "Simone Faustini" }, { name: "Giulia Mondoni" }],
   },
   {
     key: "aud",
     school: "auic",
     email: "rappresentantistudenti-adu@polimi.it",
-    coordinator: { name: "Luca Monica" },
+    coordinator: { name: "Luca Monica", email: "luca.monica@polimi.it" },
     people: [{ name: "Luca Lombardi" }, { name: "Benedetta Tei" }],
   },
   {
     key: "uppd",
     school: "auic",
     email: "rappresentantistudenti-uppd@polimi.it",
-    coordinator: { name: "Alessandro Coppola" },
+    coordinator: { name: "Alessandro Coppola", email: "alessandro.coppola@polimi.it" },
     people: [{ name: "Valentina Lucibello Piani" }],
   },
   {
     key: "mbe",
     school: "auic",
     email: "rappresentantistudenti-mbe@polimi.it",
-    coordinator: { name: "Cinzia Talamo" },
+    coordinator: { name: "Cinzia Talamo", email: "cinzia.talamo@polimi.it" },
     people: [{ name: "Wiktoria Oktawia Krawczyk" }],
   },
   {
     key: "bes",
     school: "auic",
     email: "rappresentantistudenti-ise@polimi.it",
-    coordinator: { name: "Giuliana Iannaccone" },
+    coordinator: { name: "Giuliana Iannaccone", email: "giuliana.iannaccone@polimi.it" },
     people: [{ name: "Mara Antonini" }, { name: "Margherita De Flammineis" }],
   },
   {
     key: "archengLecco",
     school: "auic",
     email: "rappresentantistudenti-bae@polimi.it",
-    coordinator: { name: "Graziano Salvalai" },
+    coordinator: { name: "Graziano Salvalai", email: "graziano.salvalai@polimi.it" },
     people: [{ name: "Subha Srimathy Sivaswamy Uma" }],
   },
   {
     key: "edilearchLecco",
     school: "auic",
     email: "rappresentantistudenti-eda@polimi.it",
-    coordinator: { name: "Laura Elisabetta Malighetti" },
+    coordinator: { name: "Laura Elisabetta Malighetti", email: "laura.malighetti@polimi.it" },
     people: [
       { name: "Vanessa Corneo" },
       { name: "Luisa Serena Danciu" },
@@ -605,77 +601,77 @@ export const councils: Council[] = [
     key: "adhMantova",
     school: "auic",
     email: "rappresentantistudenti-adh@polimi.it",
-    coordinator: { name: "Carlo Peraboni" },
+    coordinator: { name: "Carlo Peraboni", email: "carlo.peraboni@polimi.it" },
     people: [{ name: "Aldana Fernanda Silvera" }],
   },
   {
     key: "sald",
     school: "auic",
     email: "rappresentantistudenti-sal@polimi.it",
-    coordinator: { name: "Matteo Umberto Poli" },
+    coordinator: { name: "Matteo Umberto Poli", email: "matteo.poli@polimi.it" },
     people: [{ name: "Anna Paula Díaz Mejía" }],
   },
   {
     key: "landscape",
     school: "auic",
     email: "rappresentantistudenti-lha@polimi.it",
-    coordinator: { name: "Federico Zanfi" },
+    coordinator: { name: "Federico Zanfi", email: "federico.zanfi@polimi.it" },
     people: [{ name: "Alessandra Medaglia" }],
   },
   {
     key: "prodotto",
     school: "design",
     email: "rappresentantistudenti-ccsprodotto@polimi.it",
-    coordinator: { name: "Venanzio Arquilla" },
+    coordinator: { name: "Venanzio Arquilla", email: "venanzio.arquilla@polimi.it" },
     people: [
-      { name: "Alessia Binaghi", email: "alessia.binaghi@mail.polimi.it" },
-      { name: "Margherita Cagno", email: "margherita.cagno@mail.polimi.it" },
-      { name: "Susanna Ciocca", email: "susanna.ciocca@mail.polimi.it" },
-      { name: "Giada Cecilia Fusillo", email: "giadacecilia.fusillo@mail.polimi.it" },
-      { name: "Matteo Oltrecolli", email: "matteo.oltrecolli@mail.polimi.it" },
-      { name: "Pietro Maria Riganti", email: "pietromaria.riganti@mail.polimi.it" },
-      { name: "Stella Rossa", email: "stella.rossa@mail.polimi.it" },
-      { name: "Pietro Toso", email: "pietro.toso@mail.polimi.it" },
-      { name: "Margherita Zoggia", email: "margherita.zoggia@mail.polimi.it" },
+      { name: "Alessia Binaghi" },
+      { name: "Margherita Cagno" },
+      { name: "Susanna Ciocca" },
+      { name: "Giada Cecilia Fusillo" },
+      { name: "Matteo Oltrecolli" },
+      { name: "Pietro Maria Riganti" },
+      { name: "Stella Rossa" },
+      { name: "Pietro Toso" },
+      { name: "Margherita Zoggia" },
     ],
   },
   {
     key: "interni",
     school: "design",
     email: "rappresentantistudenti-ccsinterni@polimi.it",
-    coordinator: { name: "Francesco Scullica" },
+    coordinator: { name: "Francesco Scullica", email: "francesco.scullica@polimi.it" },
     people: [
-      { name: "Davide Boeri", email: "davide.boeri@mail.polimi.it" },
-      { name: "Elisa Califano", email: "elisa.califano@mail.polimi.it" },
-      { name: "Silvia Capezzuto", email: "silvia.capezzuto@mail.polimi.it" },
-      { name: "Raffaele Carella", email: "raffaele.carella@mail.polimi.it" },
-      { name: "Cecilia Colaluce", email: "cecilia.colaluce@mail.polimi.it" },
-      { name: "Federica Elena Di Majo", email: "federicaelena.dimajo@mail.polimi.it" },
-      { name: "Giulia Marchi", email: "giulia2.marchi@mail.polimi.it" },
+      { name: "Davide Boeri" },
+      { name: "Elisa Califano" },
+      { name: "Silvia Capezzuto" },
+      { name: "Raffaele Carella" },
+      { name: "Cecilia Colaluce" },
+      { name: "Federica Elena Di Majo" },
+      { name: "Giulia Marchi" },
     ],
   },
   {
     key: "moda",
     school: "design",
     email: "rappresentantistudenti-ccsmoda@polimi.it",
-    coordinator: { name: "Giovanni Conti" },
+    coordinator: { name: "Giovanni Conti", email: "giovanni.conti@polimi.it" },
     people: [
-      { name: "Margherita Caon", email: "margherita.caon@mail.polimi.it" },
+      { name: "Margherita Caon" },
       { name: "Enrico Maria Forlani" },
-      { name: "Caterina Pernarella", email: "caterina.pernarella@mail.polimi.it" },
-      { name: "Maria Grazia Raffaglio", email: "mariagrazia.raffaglio@mail.polimi.it" },
+      { name: "Caterina Pernarella" },
+      { name: "Maria Grazia Raffaglio" },
     ],
   },
   {
     key: "comunicazione",
     school: "design",
     email: "rappresentantistudenti-ccscomunicazione@polimi.it",
-    coordinator: { name: "Elena Caratti" },
+    coordinator: { name: "Elena Caratti", email: "elena.caratti@polimi.it" },
     people: [
-      { name: "Daria Christiana Apalaghiei", email: "dariachristiana.apalaghiei@mail.polimi.it" },
-      { name: "Chiara Buda", email: "chiara.buda@mail.polimi.it" },
-      { name: "Riccardo Maria Santarelli", email: "riccardomaria.santarelli@mail.polimi.it" },
-      { name: "Maria Elena Vetere", email: "mariaelena.vetere@mail.polimi.it" },
+      { name: "Daria Christiana Apalaghiei" },
+      { name: "Chiara Buda" },
+      { name: "Riccardo Maria Santarelli" },
+      { name: "Maria Elena Vetere" },
     ],
   },
   {
@@ -683,29 +679,25 @@ export const councils: Council[] = [
     school: "design",
     email: "rappresentantistudenti-ccsdesignengineering@polimi.it",
     coordinator: { name: "Barbara Del Curto", email: "barbara.delcurto@polimi.it" },
-    people: [{ name: "Lucia Sacchi", email: "lucia.sacchi@mail.polimi.it" }],
+    people: [{ name: "Lucia Sacchi" }],
   },
   {
     key: "pssd",
     school: "design",
     email: "rappresentantistudenti-ccspssd@polimi.it",
-    coordinator: { name: "Daniela Sangiorgi" },
-    people: [
-      { name: "Bethany Hope Cummings", email: "bethanyhope.cummings@mail.polimi.it" },
-      { name: "Julian Friedrich", email: "julian.friedrich@mail.polimi.it" },
-      { name: "Francesco Lucini", email: "francesco.lucini@mail.polimi.it" },
-    ],
+    coordinator: { name: "Daniela Sangiorgi", email: "daniela.sangiorgi@polimi.it" },
+    people: [{ name: "Bethany Hope Cummings" }, { name: "Julian Friedrich" }, { name: "Francesco Lucini" }],
   },
   {
     key: "digital",
     school: "design",
     email: null,
-    coordinator: { name: "Davide Spallazzo" },
+    coordinator: { name: "Davide Spallazzo", email: "davide.spallazzo@polimi.it" },
     people: [
-      { name: "Tommaso Luca Laurenza", email: "tommasoluca.laurenza@mail.polimi.it" },
-      { name: "Sabrina Maida", email: "sabrina.maida@mail.polimi.it" },
-      { name: "Egle Restivo", email: "egle.restivo@mail.polimi.it" },
-      { name: "Daniele Tomaselli", email: "daniele1.tomaselli@mail.polimi.it" },
+      { name: "Tommaso Luca Laurenza" },
+      { name: "Sabrina Maida" },
+      { name: "Egle Restivo" },
+      { name: "Daniele Tomaselli" },
     ],
   },
 ]
@@ -722,7 +714,10 @@ export type Member = { name: string; list: keyof typeof LISTS }
 
 type BodyKey = keyof Messages["rappresentanti"]["bodies"]["names"]
 
-/** The university-wide bodies, elected by list; their names are under `bodies.names` */
+/**
+ * The university-wide bodies, elected by list, with the seats taken over since the decree as the representatives' own
+ * census lists them; their names are under `bodies.names`
+ */
 export const bodies: { key: BodyKey; members: Member[] }[] = [
   {
     key: "senate",
@@ -745,7 +740,7 @@ export const bodies: { key: BodyKey; members: Member[] }[] = [
     members: [
       { name: "Alice Nava", list: "a" },
       { name: "Luca Lombardi", list: "b" },
-      { name: "Paolo Rainoldi", list: "b" },
+      { name: "Beatrice Mozzi", list: "b" },
       { name: "Erica Ausilio", list: "c" },
       { name: "David Gryka", list: "d" },
     ],
@@ -765,16 +760,16 @@ export const bodies: { key: BodyKey; members: Member[] }[] = [
     members: [
       { name: "Alice Fogagnolo", list: "a" },
       { name: "Maria Tocci", list: "a" },
-      { name: "Maria Cristina Zambon", list: "b" },
+      { name: "Matteo Cisilino", list: "b" },
       { name: "Tommaso Bonucci", list: "c" },
-      { name: "Giovanni Montefoschi", list: "d" },
+      { name: "Francesco Brambilla", list: "c" },
     ],
   },
   {
     key: "jointIngindinf",
     members: [
       { name: "Lucia Conti", list: "a" },
-      { name: "Elia Falzoni", list: "b" },
+      { name: "Gabriele Repetto", list: "b" },
       { name: "Anna Soletti", list: "b" },
       { name: "Francesca Speriani", list: "c" },
       { name: "Giuseppe Cirimele", list: "d" },

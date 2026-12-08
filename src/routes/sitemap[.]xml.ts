@@ -24,6 +24,7 @@ const ROUTES = [
   "/associazioni",
   "/rappresentanti",
   "/faq",
+  "/calendario",
   "/progetti",
   "/privacy",
 ]

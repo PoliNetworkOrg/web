@@ -214,8 +214,14 @@ export const arbiters: Tenure[] = [
     ],
   },
   { name: "Giacomo Marra", offices: [{ role: "president", from: "2024", current: true }] },
-  // Le loro cariche interne non sono state comunicate: si aggiungono con `role`
-  { name: "Nicolò Rovaris", offices: [{ from: "2024", current: true }] },
+  {
+    name: "Nicolò Rovaris",
+    offices: [
+      { from: "2024", to: "2026" },
+      { role: "secretary", from: "2026", current: true },
+    ],
+  },
+  // La sua carica interna non è stata comunicata: si aggiunge con `role`
   { name: "Luca Riva", offices: [{ from: "2024", current: true }] },
 ]
 

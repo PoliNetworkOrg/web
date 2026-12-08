@@ -9,6 +9,7 @@ export const headerMenuItems: HeaderMenuItem[] = [
     menu: [
       { key: "projects", href: "/progetti", icon: FiChevronRight },
       { key: "notes", href: MATERIALS_URL, icon: FiChevronRight },
+      { key: "calendar", href: "/calendario", icon: FiChevronRight },
       { key: "faq", href: "/faq", icon: FiChevronRight },
     ],
   },

@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs"
 import { runInNewContext } from "node:vm"
 import test from "node:test"
 import { transformWithOxc } from "vite"
+import { councils as publishedCouncils } from "../src/components/representatives/constants.ts"
 
 async function load(path, globals = {}) {
   const source = readFileSync(new URL(path, import.meta.url), "utf8")
@@ -24,6 +25,12 @@ const councils = [
 const names = { informatica: "Ingegneria Informatica", pda: "Progettazione dell’Architettura" }
 const course = (council) => names[council.key]
 const keys = (words) => Array.from(filterCouncils(councils, searchWords(words), course), (council) => council.key)
+
+test("published council data omits individual student email addresses", () => {
+  for (const council of publishedCouncils) {
+    assert.ok(council.people.every((person) => !("email" in person)), council.key)
+  }
+})
 
 test("an empty search keeps every council", () => {
   assert.deepEqual(keys("   "), ["informatica", "pda"])
