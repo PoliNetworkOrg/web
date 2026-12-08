@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "title": "Calendario accademico 2026/2027",
+    "description": "Lezioni, sessioni d’esame, prove in itinere, lauree e vacanze dell’anno accademico 2026/2027 del Politecnico di Milano."
+  },
+  "hero": {
+    "title": "Calendario",
+    "description": "2026/2027"
+  },
+  "download": {
+    "label": "Scarica il calendario",
+    "desktop": "Versione desktop",
+    "mobile": "Versione mobile"
+  },
+  "bands": {
+    "firstSemester": "1° semestre",
+    "secondSemester": "2° semestre",
+    "exams": "Sessione d’esame",
+    "summerBreak": "Vacanze estive"
+  },
+  "legend": {
+    "title": "Legenda",
+    "lesson": "Lezione",
+    "exam": "Esami",
+    "midterm": "Prove in itinere",
+    "activity": "Altre attività",
+    "master": "Lauree magistrali",
+    "bachelor": "Lauree 1° livello",
+    "saturday": "Sabato",
+    "holiday": "Festività",
+    "vacation": "Vacanze",
+    "oral": "Eventuali orali esami di profitto"
+  },
+  "labels": {
+    "firstSemester": "Inizio 1 sem.",
+    "secondSemester": "Inizio 2 sem.",
+    "christmas": "Natale",
+    "easter": "Pasqua",
+    "easterMonday": "Lun. Angelo",
+    "jewish": "Fest. ebr"
+  },
+  "sites": {
+    "milan": "Milano",
+    "territorial": "Territ."
+  },
+  "notes": {
+    "territorial": "Poli territoriali (Cremona, Mantova, Piacenza, Lecco)",
+    "milan": "Poli di Milano (Leonardo, Bovisa Candiani, Bovisa Durando)"
+  }
+}

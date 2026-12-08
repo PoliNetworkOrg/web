@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "title": "Documents",
+    "description": "All the documents you're looking for, in one place."
+  },
+  "languageNote": "The documents are available in Italian only.",
+  "empty": {
+    "unavailable": "The documents aren't available right now. Please try again later.",
+    "none": "No documents have been published yet."
+  },
+  "download": "Download {title}",
+  "backToDocuments": "Back to documents",
+  "unavailable": {
+    "title": "Document temporarily unavailable",
+    "description": "We can't reach the document archive right now. Please try again in a few minutes.",
+    "retry": "Try again"
+  },
+  "viewer": {
+    "loading": "Loading the viewer…",
+    "fit": {
+      "label": "Page fit",
+      "actual": "Actual size",
+      "width": "Fit to width",
+      "height": "Fit to page",
+      "short": {
+        "actual": "Actual size",
+        "width": "Width",
+        "height": "Whole page"
+      }
+    },
+    "zoom": {
+      "label": "Zoom",
+      "in": "Zoom in",
+      "reset": "Reset zoom",
+      "out": "Zoom out",
+      "error": "This page can't be shown at this zoom level. Try zooming out or downloading the PDF."
+    },
+    "search": {
+      "label": "Search the document",
+      "searching": "Searching…",
+      "error": "The document couldn't be searched. Please try again.",
+      "results": "{current} of {total} results",
+      "none": "No results",
+      "previous": "Previous result",
+      "next": "Next result",
+      "close": "Close the search"
+    },
+    "pages": {
+      "label": "Document pages",
+      "toggle": "Page thumbnails",
+      "previous": "Previous page",
+      "next": "Next page",
+      "countLong": "Page {page} of {total}",
+      "goTo": "Go to page {page}",
+      "thumbnailError": "Preview unavailable"
+    },
+    "twoPages": "Two-page view",
+    "preview": "PDF preview",
+    "loadingDocument": "Loading the PDF…",
+    "documentError": "The PDF can't be shown. You can download it with the button at the top.",
+    "loadingPage": "Loading the page…",
+    "pageError": "This page can't be shown. You can download the PDF with the button at the top."
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "keepInTouch": "Restiamo in contatto!",
+  "legal": {
+    "title": "Legale",
+    "documentsLabel": "Statuto, regolamenti e informative",
+    "documents": "Documenti",
+    "privacyLabel": "Come trattiamo i tuoi dati",
+    "privacy": "Informativa sulla privacy",
+    "termsLabel": "Le regole per usare il sito",
+    "terms": "Termini e condizioni"
+  },
+  "contacts": {
+    "title": "Parla con noi",
+    "events": "Per collaborazioni ed eventi",
+    "questions": "Per domande e richieste"
+  },
+  "join": {
+    "title": "Sei interessato?",
+    "cta": "Unisciti a noi!"
+  },
+  "report": {
+    "title": "Qualche problema?",
+    "cta": "Segnalalo"
+  },
+  "support": {
+    "cta": "Sostienici!",
+    "taxCode": "C.F. {code}"
+  },
+  "copyright": "© PoliNetwork APS 2016–{year}",
+  "rights": "Tutti i diritti riservati"
+}

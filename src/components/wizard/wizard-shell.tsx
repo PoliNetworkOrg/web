@@ -1,10 +1,24 @@
 import { useRouter } from "@tanstack/react-router"
 import type { ReactNode } from "react"
 import { FiArrowLeft, FiX } from "react-icons/fi"
+import { useTranslations } from "use-intl"
 import { ButtonIcon } from "@/components/button-icon"
+import type { Messages } from "@/i18n/messages"
 import { cn } from "@/lib/utils"
+import { matchesRoutePrefix } from "@/utils/route-match"
+import { useRoutePathname } from "@/utils/use-route-pathname"
 
-const STEPS = ["Scuola", "Triennale/​Magistrale", "Corso"] as const
+type StepKey = keyof Messages["gruppi"]["wizard"]["steps"]
+
+/** `short`: the label on phones, where four steps don't leave "TRIENNALE/MAGISTRALE" room for its longest word */
+const STEPS: { key: StepKey; short?: StepKey }[] = [
+  { key: "school" },
+  { key: "level", short: "levelShort" },
+  { key: "course" },
+]
+
+/** The last step, the result the flow leads to: the course's groups, or its guides */
+const resultStep = (pathname: string): StepKey => (matchesRoutePrefix(pathname, "/guide") ? "guides" : "groups")
 
 type WizardShellProps = {
   activeStep: number
@@ -28,6 +42,8 @@ export function WizardShell({
   children,
 }: WizardShellProps) {
   const router = useRouter()
+  const t = useTranslations("gruppi.wizard")
+  const steps = [...STEPS, { key: resultStep(useRoutePathname()) }]
 
   // The card around the step is `WizardFrame`, rendered by the flow's layout so it persists between steps
   return (
@@ -38,24 +54,31 @@ export function WizardShell({
           icon={FiArrowLeft}
           iconClassName="size-5"
           className="md:rounded-full md:bg-surface/60 md:backdrop-blur-none"
-          aria-label="Indietro"
+          aria-label={t("back")}
           onClick={() => (backHref ? router.navigate({ href: backHref, replace: true }) : router.history.back())}
         />
 
-        <ol className="flex min-w-0 flex-1 items-end justify-between gap-1 md:gap-4">
-          {STEPS.map((label, index) => (
+        <ol className="flex min-w-0 flex-1 items-end justify-between gap-1 max-[339px]:gap-px md:gap-4">
+          {steps.map(({ key, short }, index) => (
             <li
-              key={label}
+              key={key}
               aria-current={index === activeStep ? "step" : undefined}
               className={cn(
                 "md:typo-label-large typo-label-medium border-b-5 pb-2 text-center uppercase md:flex-1",
-                // Below 340px "MAGISTRALE" is wider than its column at 12px: 11px without tracking still fits
+                // Below 340px the four labels are wider than the bar at 12px: 11px without tracking still fits
                 "max-[339px]:typo-label-small max-[339px]:tracking-normal",
                 index === 1 ? "min-w-0 flex-1" : "shrink-0 whitespace-nowrap md:whitespace-normal",
                 index <= activeStep ? "border-blue-primary text-blue-primary" : "border-edge/40 text-text-secondary"
               )}
             >
-              {label}
+              {short ? (
+                <>
+                  <span className="sm:hidden">{t(`steps.${short}`)}</span>
+                  <span className="max-sm:hidden">{t(`steps.${key}`)}</span>
+                </>
+              ) : (
+                t(`steps.${key}`)
+              )}
             </li>
           ))}
         </ol>
@@ -65,7 +88,7 @@ export function WizardShell({
           icon={FiX}
           iconClassName="size-5"
           className="md:rounded-full md:bg-surface/60 md:backdrop-blur-none"
-          aria-label="Chiudi"
+          aria-label={t("close")}
           onClick={() => router.navigate({ href: closeHref })}
         />
       </div>

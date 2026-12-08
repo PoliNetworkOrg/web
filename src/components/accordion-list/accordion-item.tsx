@@ -7,9 +7,11 @@ import { cn } from "@/lib/utils"
 export function AccordionItem({ className, children, ...props }: React.ComponentProps<typeof AccordionPrimitive.Item>) {
   return (
     <AccordionPrimitive.Item data-slot="accordion-item" className="overflow-hidden" {...props}>
+      {/* No backdrop blur: a list of blurred cards over the moving background was re-blurred on every frame, which made
+          opening, hovering and scrolling stutter. A denser fill keeps the glass look over the (already blurred) shapes */}
       <Glass
         className={cn(
-          "group/accordion relative overflow-hidden rounded-3xl border-edge/50 bg-background-blur p-0 text-card-foreground",
+          "group/accordion relative overflow-hidden rounded-3xl border-edge/50 bg-surface/55 p-0 text-card-foreground backdrop-blur-none",
           className
         )}
       >

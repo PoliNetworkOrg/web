@@ -9,7 +9,7 @@ type CardMediaImageProps = { src: ImageSource; className: string } & (
 export function CardMediaImage(props: CardMediaImageProps) {
   const { src, className } = props
   if (props.fill) {
-    return <Image src={src} alt="" fill sizes={props.sizes} className={className} />
+    return <Image data-card-media src={src} alt="" fill sizes={props.sizes} className={className} />
   }
-  return <Image src={src} alt="" width={props.width} height={props.height} className={className} />
+  return <Image data-card-media src={src} alt="" width={props.width} height={props.height} className={className} />
 }

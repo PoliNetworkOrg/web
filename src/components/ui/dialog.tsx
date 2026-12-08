@@ -1,6 +1,7 @@
 import { Dialog as DialogPrimitive } from "radix-ui"
 import type * as React from "react"
 import { FiArrowLeft, FiX } from "react-icons/fi"
+import { useTranslations } from "use-intl"
 import { Shape } from "@/components/shapes"
 import { cn } from "@/lib/utils"
 
@@ -88,11 +89,12 @@ function DialogHeader({
   onBack?: () => void
   showClose?: boolean
 }) {
+  const t = useTranslations("common.actions")
   return (
     <div data-slot="dialog-header" className={cn("flex flex-col gap-1.5", className)} {...props}>
       <div className="flex items-center gap-2">
         {onBack ? (
-          <DialogHeaderIconSlot aria-label="Indietro" onClick={onBack}>
+          <DialogHeaderIconSlot aria-label={t("back")} onClick={onBack}>
             <FiArrowLeft className="size-4" />
           </DialogHeaderIconSlot>
         ) : (
@@ -101,7 +103,7 @@ function DialogHeader({
         <DialogTitle className={cn("min-w-0 flex-1 text-center", titleClassName)}>{title}</DialogTitle>
         {showClose ? (
           <DialogPrimitive.Close asChild>
-            <DialogHeaderIconSlot aria-label="Chiudi">
+            <DialogHeaderIconSlot aria-label={t("close")}>
               <FiX className="size-4" />
             </DialogHeaderIconSlot>
           </DialogPrimitive.Close>

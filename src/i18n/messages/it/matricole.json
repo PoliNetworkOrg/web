@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "title": "Matricole",
+    "description": "Risorse utili, guide e strumenti per le matricole del Politecnico di Milano."
+  },
+  "hero": {
+    "description": "Ecco una raccolta curata di risorse utili, guide e strumenti per supportare il tuo percorso."
+  },
+  "unavailable": "Le risorse per le matricole non sono disponibili al momento. Riprova più tardi.",
+  "guides": {
+    "title": "Guide e Utility",
+    "hub": {
+      "title": "Telegram Hub",
+      "description": "Unisciti alla più grande rete di studenti del Poli su Telegram. Gruppi specifici per ogni esigenza, dai libri alla ricerca della casa."
+    },
+    "techTools": {
+      "title": "Tech Tools",
+      "description": "Una serie di Tools sviluppati dagli studenti del Politecnico di Milano."
+    }
+  },
+  "faqs": {
+    "title": "Domande Frequenti tra le Matricole"
+  },
+  "guida": {
+    "meta": {
+      "title": "Guida della Matricola",
+      "description": "Controlla l'ultima versione disponibile e scarica il PDF."
+    },
+    "back": "Matricole",
+    "title": "Guida della Matricola",
+    "lead": "Controlla l'ultima versione disponibile e scarica il PDF aggiornato.",
+    "version": "Versione Attuale",
+    "releasedOn": "Rilasciata il: {date}",
+    "download": "Scarica l'ultima versione (PDF)"
+  }
+}

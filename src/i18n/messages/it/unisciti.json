@@ -1,0 +1,106 @@
+{
+  "meta": {
+    "title": "Unisciti a noi",
+    "description": "Nessuna simulazione, solo progetti reali. Scopri come entrare in PoliNetwork come admin, membro di un team operativo o socio."
+  },
+  "hero": {
+    "title": "Unisciti a noi",
+    "description": "Nessuna simulazione, solo progetti reali. Scopri come fare la differenza per migliaia di studenti del PoliMi"
+  },
+  "intro": {
+    "title": "Cosa significa far parte di PoliNetwork",
+    "students": "PoliNetwork è gestita interamente da <blue>studenti del Politecnico di Milano</blue>.",
+    "volunteers": "Tutto ciò che funziona, funziona perché c’è qualcuno che lo costruisce e lo mantiene: studenti che moderano centinaia di gruppi ogni giorno, sviluppano strumenti, gestiscono comunicazione, recruiting ed eventi. <blue>Su base volontaria, senza compenso economico.</blue>",
+    "impact": "PoliNetwork è un <blue>progetto con impatto reale e misurabile</blue>. Nel corso del tempo, si ottengono competenze difficilmente acquisibili altrove e il <blue>tipo di esperienza che spesso si cerca dopo la laurea, ma che qui è disponibile durante.</blue>",
+    "ways": "Ci sono tre modi per fare parte di PoliNetwork: <blue>diventare admin</blue>, <blue>entrare in uno dei team operativi</blue> o <blue>diventare socio</blue>."
+  },
+  "admin": {
+    "title": "Diventa Admin",
+    "presence": "Un admin è la presenza di PoliNetwork nei gruppi ogni giorno.",
+    "skills": "Non servono competenze specifiche ma solamente <blue>conoscenza del Politecnico, disponibilità a rispondere e pazienza</blue> con le domande che si ripetono ogni anno.",
+    "community": "Chi diventa admin entra a far parte di una community di centinaia di studenti distribuiti su tutti i corsi e tutte le sedi del PoliMi, con cui <blue>condivide l’esperienza di tenere in piedi qualcosa di concreto e utile</blue>.",
+    "cards": {
+      "answers": {
+        "title": "Risponde",
+        "description": "Alle domande delle matricole sulla burocrazia universitaria"
+      },
+      "removes": {
+        "title": "Rimuove",
+        "description": "I messaggi di spam o che vanno contro il regolamento"
+      },
+      "moderates": {
+        "title": "Regola",
+        "description": "Le conversazioni mantenendo il gruppo in ordine"
+      },
+      "strengthens": {
+        "title": "Rafforza",
+        "description": "Il funzionamento del gruppo e la sua utilità"
+      }
+    },
+    "stepsTitle": "Ti interessano questi compiti?",
+    "steps": {
+      "activity": {
+        "title": "Dimostra la tua attività e disponibilità",
+        "description": "All’avvio dell’anno accademico, con i gruppi matricole. In seguito, il recruiting avviene per segnalazione dei Capi Admin o del team HR."
+      },
+      "interview": {
+        "title": "Fai un colloquio iniziale con il team HR",
+        "description": "Una chiacchierata breve e informale pensata per capire motivazione e disponibilità."
+      },
+      "headAdmin": {
+        "title": "Incontra il Capo Admin del tuo corso",
+        "description": "Fungerà da punto di riferimento per qualsiasi dubbio sulla gestione del gruppo."
+      }
+    },
+    "firstStep": "Il primo passo è farti conoscere nel <blue>gruppo del tuo corso</blue>, rispondendo a chi ha bisogno. Se vuoi proporti, scrivi al team HR: ti diremo come continuare.",
+    "contact": "Scrivi al team HR",
+    "emailSubject": "Candidatura admin"
+  },
+  "teams": {
+    "title": "Entra in un Team",
+    "role": "Entrare in un team significa avere un <blue>ruolo operativo con deliverable reali</blue>, non essere osservatori di un progetto altrui.",
+    "experience": "<blue>Non servono esperienze pregresse per tutti i ruoli</blue>. Serve chiarezza su cosa si sa fare, disponibilità a lavorare in modo autonomo e apertura ad occuparsi di cose nuove.",
+    "building": "PoliNetwork è in una fase di costruzione attiva: <blue>chi entra adesso ha l’opportunità di definire come funzionerà nel medio periodo</blue>, invece di limitarsi a eseguire procedure già consolidate.",
+    "discover": "Scopri i team e come entrarci",
+    "cards": {
+      "development": {
+        "title": "Sviluppo Tecnico",
+        "description": "Realizza prodotti digitali in produzione, usati da migliaia di persone"
+      },
+      "communication": {
+        "title": "Comunicazione",
+        "description": "Gestisce la comunicazione e l’identità visiva dell’associazione: Instagram, grafiche di eventi…"
+      },
+      "hr": {
+        "title": "Gestione HR",
+        "description": "Struttura i processi di recruiting e onboarding e gestisce i volontari del network"
+      },
+      "eventsPartnership": {
+        "title": "Eventi/Partnership",
+        "description": "Organizza eventi e costruisce collaborazioni con aziende e associazioni esterne"
+      }
+    }
+  },
+  "membership": {
+    "titleShort": "Diventa Socio",
+    "title": "Diventa Socio di PoliNetwork",
+    "rights": "Il tesseramento è il modo per fare parte di PoliNetwork in modo formale, con <blue>diritto di voto</blue> nelle Assemblee dei Soci, di candidarsi alle elezioni del direttivo e <blue>accesso ai benefit</blue> dell’associazione.",
+    "openTo": "<blue>È aperto ai membri attivi</blue> dell’organizzazione: admin e componenti dei team operativi.",
+    "steps": {
+      "statute": "Consulta lo Statuto dell’Associazione",
+      "regulations": "Leggi il Regolamento Interno",
+      "privacy": "Dai un'occhiata all'informativa privacy",
+      "email": "Invia una mail a {email}",
+      "wait": "Attendi la nostra risposta"
+    },
+    "emailSubject": "Richiesta ammissione sotto la qualifica di socio",
+    "emailTips": {
+      "address": "Utilizza preferibilmente un indirizzo PoliMi valido.",
+      "subject": "Oggetto: “{subject}”.",
+      "details": "Inserisci ogni informazione utile da avere, ad esempio il tuo username Telegram.",
+      "roles": "Se ricopri già ruoli in PoliNetwork, specificali."
+    },
+    "admission": "Secondo le modalità descritte nella sezione “Ammissione” dello statuto.",
+    "photoAlt": "Lo staff di PoliNetwork in posa su una scalinata, con la bandiera dell’associazione"
+  }
+}

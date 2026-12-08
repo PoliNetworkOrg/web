@@ -1,15 +1,20 @@
+import type { Messages } from "@/i18n/messages"
+
+/** The key of a menu entry's label in the `header.menu` messages */
+export type HeaderMenuKey = keyof Messages["header"]["menu"]
+
 export type HeaderSubmenuItem = {
-  title: string
+  key: HeaderMenuKey
   href: string
   icon: React.ElementType
 }
 
 export type HeaderMenuItem =
   | {
-      title: string
+      key: HeaderMenuKey
       href: string
     }
   | {
-      title: string
+      key: HeaderMenuKey
       menu: HeaderSubmenuItem[]
     }

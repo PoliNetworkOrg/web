@@ -1,34 +1,32 @@
 import { createFileRoute } from "@tanstack/react-router"
-import type { IconType } from "react-icons"
-import { BiCodeAlt, BiPalette } from "react-icons/bi"
-import { FiSettings, FiSmile, FiUsers } from "react-icons/fi"
 import { GoLaw } from "react-icons/go"
-import { LuMegaphone } from "react-icons/lu"
+import { useTranslations } from "use-intl"
 import groupPhoto from "@/assets/images/ringraziamenti.webp?img"
+import { hasCredits } from "@/components/acknowledgements/directory"
+import { AcknowledgementsDirectory } from "@/components/acknowledgements/directory-view"
 import { Glass } from "@/components/glass"
 import { Image } from "@/components/image"
-import { CONTAINER, PAGE_HERO, PAGE_MAIN, SECTION_LEAD, SECTION_STACK, SECTION_TITLE } from "@/components/layout/page"
+import { CONTAINER, EMPTY_STATE, PAGE_HERO, PAGE_MAIN, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
 import { PhotoShapes, type PhotoShapesLayout } from "@/components/shapes"
 import { Hero } from "@/components/ui/hero"
+import { translate } from "@/i18n"
 import { pageMeta } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 import { fetchAcknowledgements } from "@/queries/functions"
-import type { ApiOutput } from "@/types"
-
-const description =
-  "PoliNetwork esiste grazie al tempo, alle idee e alle competenze di centinaia di persone che hanno scelto di contribuire"
 
 export const Route = createFileRoute("/ringraziamenti")({
-  // The credits are edited from the admin dashboard (Web › Riconoscimenti), so each request reads the latest ones.
+  // The credits are edited from the admin dashboard (Web › Ringraziamenti), so each request reads the latest ones.
   loader: () => fetchAcknowledgements(),
-  head: () => ({ meta: pageMeta({ title: "Ringraziamenti", description }) }),
+  pendingComponent: AcknowledgementsPending,
+  head: ({ match }) => {
+    const t = translate(match.context, "ringraziamenti")
+    return { meta: pageMeta({ title: t("meta.title"), description: t("meta.description") }) }
+  },
   component: AcknowledgementsPage,
 })
 
-const sectionTitle = cn(SECTION_TITLE, "text-center sm:text-start")
-const sectionLead = cn(SECTION_LEAD, "text-center max-sm:mx-auto sm:text-start")
-const glassPanel = "rounded-rectangles border-edge/50 bg-background-blur p-6 min-[400px]:p-10"
 const accent = "text-blue-secondary"
+const CONSULTING_URL = "https://www.studiocappapometto.it/"
 
 const photoShapes: PhotoShapesLayout = {
   width: 663,
@@ -46,67 +44,32 @@ const photoShapes: PhotoShapesLayout = {
   ],
 }
 
-type Acknowledgements = ApiOutput["web"]["acknowledgements"]["getAll"]
-type Credit = Acknowledgements["projects"][number]
-
-/** The backend's role group icons, drawn as in the Figma frames. */
-const groupIcons = {
-  settings: FiSettings,
-  palette: BiPalette,
-  code: BiCodeAlt,
-  smile: FiSmile,
-  users: FiUsers,
-  megaphone: LuMegaphone,
-} satisfies Record<Acknowledgements["website"][number]["icon"], IconType>
-
-function CreditList({ credits, className }: { credits: readonly Credit[]; className: string }) {
-  return (
-    <ul className={cn("grid list-disc gap-x-6 gap-y-4 pl-4", className)}>
-      {credits.map(({ id, name, detail }) => (
-        <li key={id} className="min-w-0 pl-0.5 marker:text-blue-secondary">
-          <span className="typo-title-medium wrap-break-word block">{name}</span>
-          {detail && (
-            <span className={cn("typo-label-medium wrap-break-word mt-0.5 block uppercase", accent)}>{detail}</span>
-          )}
-        </li>
-      ))}
-    </ul>
-  )
-}
-
 function AcknowledgementsPage() {
+  const t = useTranslations("ringraziamenti")
   const acknowledgements = Route.useLoaderData()
-  // A group or a section without people is not shown.
-  const websiteGroups = acknowledgements.website.filter((group) => group.entries.length > 0)
-  const projectCredits = acknowledgements.projects
 
   return (
-    <main className={cn(PAGE_MAIN, "md:gap-40 xl:gap-60")}>
+    <main className={PAGE_MAIN}>
       <section className={cn(CONTAINER, PAGE_HERO)}>
-        <Hero title="Ringraziamenti" description={description} />
+        <Hero title={t("hero.title")} description={t("hero.description")} />
       </section>
-
       <section
-        aria-label="Introduzione"
+        aria-label={t("intro.label")}
         className={cn(CONTAINER, "grid items-center gap-10 lg:grid-cols-[720fr_663fr] lg:gap-16")}
       >
         <div className={cn(SECTION_LEAD, "flex flex-col gap-4 text-center lg:text-start")}>
+          <p>{t("intro.people")}</p>
           <p>
-            Dal 2016 a oggi, sono moltissime le persone che, in diversi modi, hanno fatto crescere PoliNetwork e reso la
-            vita universitaria più semplice per gli studenti del PoliMi.
-          </p>
-          <p>
-            Qui trovi i loro nomi e ciò che hanno fatto,
-            <span className={cn("block", accent)}>
-              è il nostro modo <br className="sm:hidden" />
-              di dire grazie
-            </span>
+            {t.rich("intro.thanks", {
+              accent: (chunks) => <span className={cn("block", accent)}>{chunks}</span>,
+              br: () => <br className="sm:hidden" />,
+            })}
           </p>
         </div>
         <div className="relative isolate mx-auto aspect-[663/351] w-full max-w-83 sm:max-w-166 lg:max-w-none">
           <Image
             src={groupPhoto}
-            alt="Foto di gruppo di PoliNetwork"
+            alt={t("intro.photoAlt")}
             fill
             sizes="(min-width: 1440px) 663px, (min-width: 1024px) 45vw, (min-width: 640px) 664px, 332px"
             className="rounded-images lg:rounded-rectangles"
@@ -115,69 +78,68 @@ function AcknowledgementsPage() {
         </div>
       </section>
 
-      {websiteGroups.length > 0 && (
-        <section aria-labelledby="nuovo-sito" className={SECTION_STACK}>
-          <div className="flex flex-col gap-6">
-            <h2 id="nuovo-sito" className={sectionTitle}>
-              Realizzazione del nuovo sito web
-            </h2>
-            <p className={cn(sectionLead, "max-w-200")}>
-              Pubblicato a dicembre 2026, è frutto del lavoro di designer e sviluppatori che hanno reso le informazioni
-              su PoliNetwork più accessibili
-            </p>
-          </div>
-          <Glass className={cn(glassPanel, "flex flex-col gap-10")}>
-            {websiteGroups.map(({ id, title, icon, entries }) => {
-              const Icon = groupIcons[icon] ?? FiSmile
-              return (
-                <div key={id} className="flex flex-col gap-4">
-                  <h3 className={cn("typo-title-large flex items-center gap-2.5 uppercase", accent)}>
-                    <Icon className="size-5 shrink-0" aria-hidden />
-                    {title}
-                  </h3>
-                  <CreditList credits={entries} className="grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5" />
-                </div>
-              )
-            })}
-          </Glass>
-        </section>
-      )}
+      <section aria-labelledby="crediti" className={CONTAINER}>
+        <h2 id="crediti" className="sr-only">
+          {t("directory.title")}
+        </h2>
+        {acknowledgements === null ? (
+          <p role="alert" className={EMPTY_STATE}>
+            {t("directory.error")}
+          </p>
+        ) : hasCredits(acknowledgements) ? (
+          <AcknowledgementsDirectory data={acknowledgements} />
+        ) : (
+          <p className={EMPTY_STATE}>{t("directory.none")}</p>
+        )}
+      </section>
 
-      {projectCredits.length > 0 && (
-        <section aria-labelledby="progetti" className={SECTION_STACK}>
-          <div className="flex flex-col gap-6">
-            <h2 id="progetti" className={sectionTitle}>
-              I progetti di PoliNetwork
-            </h2>
-            <p className={cn(sectionLead, "max-w-200")}>
-              Siamo grati ai molti studenti che negli anni hanno dedicato il loro tempo libero alla realizzazione di
-              strumenti open source utili a tutta la comunità
-            </p>
-          </div>
-          <Glass className={glassPanel}>
-            <CreditList credits={projectCredits} className="grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5" />
-          </Glass>
-        </section>
-      )}
-
+      {/* Not a credit from the dashboard: it stays when the directory is empty or the backend is down */}
       <section
         aria-labelledby="consulenza"
         className={cn(CONTAINER, "grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16")}
       >
         <div className="flex flex-col gap-6">
-          <h2 id="consulenza" className={sectionTitle}>
-            Consulenza aziendale
+          <h2 id="consulenza" className={cn(SECTION_TITLE, "text-center sm:text-start")}>
+            {t("consulting.title")}
           </h2>
-          <p className={cn(sectionLead, "max-w-150")}>
-            Abbiamo il supporto di professionisti che ci offrono consulenza fiscale, contabile, societaria e del lavoro
+          <p className={cn(SECTION_LEAD, "max-w-150 text-center max-sm:mx-auto sm:text-start")}>
+            {t("consulting.lead")}
           </p>
         </div>
-        <Glass className={cn(glassPanel, "mx-auto w-fit lg:mx-0 lg:justify-self-end")}>
-          <p className={cn("typo-title-large flex items-center gap-4", accent)}>
+        <Glass
+          className={cn(
+            "rounded-rectangles border-edge/50 bg-background-blur p-6 min-[400px]:p-10",
+            "mx-auto w-fit lg:mx-0 lg:justify-self-end"
+          )}
+        >
+          <a href={CONSULTING_URL} className={cn("typo-title-large flex items-center gap-4", accent)}>
             <GoLaw className="size-8 shrink-0" aria-hidden />
-            Studio Cappa-Pometto
-          </p>
+            <span className="underline underline-offset-4">{t("consulting.studio")}</span>
+          </a>
         </Glass>
+      </section>
+    </main>
+  )
+}
+
+/** While a client-side navigation loads the credits: the hero, then the directory's panel as placeholder cards */
+function AcknowledgementsPending() {
+  const t = useTranslations("ringraziamenti")
+  return (
+    <main className={PAGE_MAIN}>
+      <section className={cn(CONTAINER, PAGE_HERO)}>
+        <Hero title={t("hero.title")} description={t("hero.description")} />
+      </section>
+      <section className={CONTAINER} aria-busy="true">
+        <output className="sr-only">{t("directory.loading")}</output>
+        <div aria-hidden className="flex flex-col gap-3 lg:gap-8">
+          <div className="h-72 animate-pulse rounded-rectangles bg-slate-200/60 dark:bg-white/10" />
+          <div className="grid gap-3 sm:grid-cols-2 lg:gap-8 xl:grid-cols-3">
+            {[0, 1, 2].map((key) => (
+              <div key={key} className="h-40 animate-pulse rounded-rectangles bg-slate-200/60 dark:bg-white/10" />
+            ))}
+          </div>
+        </div>
       </section>
     </main>
   )

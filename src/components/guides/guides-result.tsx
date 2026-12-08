@@ -1,4 +1,5 @@
 import { notFound } from "@tanstack/react-router"
+import { useTranslations } from "use-intl"
 import AccordionList from "@/components/accordion-list"
 import { COURSE_GUIDES } from "@/components/guides/constants"
 import { EMPTY_STATE } from "@/components/layout/page"
@@ -10,6 +11,7 @@ import { createStepHref } from "@/utils/step-href"
 const stepHref = createStepHref("/guide/corso")
 
 export function GuidesResult({ school: schoolSlug, level, course }: { school: string; level: string; course: string }) {
+  const t = useTranslations()
   const school = getSchool(schoolSlug)
   const currentLevel = getLevel(schoolSlug, level)
   // The route's loader has already answered 404 for an unknown school, level or course
@@ -24,16 +26,12 @@ export function GuidesResult({ school: schoolSlug, level, course }: { school: st
     <WizardShell
       activeStep={3}
       title={courseName}
-      caption={`Laurea ${currentLevel.name}`}
+      caption={t(`gruppi.levels.${currentLevel.key}.degree`)}
       captionPosition="above"
       backHref={stepHref({ school: schoolSlug, level })}
       closeHref="/guide"
     >
-      {guides.length > 0 ? (
-        <AccordionList items={guides} />
-      ) : (
-        <p className={EMPTY_STATE}>Nessuna guida disponibile al momento per questo corso.</p>
-      )}
+      {guides.length > 0 ? <AccordionList items={guides} /> : <p className={EMPTY_STATE}>{t("guide.course.empty")}</p>}
     </WizardShell>
   )
 }

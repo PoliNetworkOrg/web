@@ -1,18 +1,22 @@
 import { z } from "zod"
+import type { Messages } from "@/i18n/messages"
+
+/** The key of a validation error in the `segnalaProblema.errors` messages: the server words it in the page's language */
+export type ReportErrorKey = keyof Messages["segnalaProblema"]["errors"]
+const error = (key: ReportErrorKey) => key
 
 export const problemReportSchema = z.object({
-  email: z.string().trim().pipe(z.email("Inserisci un indirizzo email valido.").max(254)),
+  email: z
+    .string()
+    .trim()
+    .pipe(z.email(error("emailInvalid")).max(254, error("emailInvalid"))),
   subject: z
     .string()
     .trim()
-    .min(5, "Scrivi un oggetto di almeno 5 caratteri.")
-    .max(120, "Usa al massimo 120 caratteri.")
-    .refine((value) => !/[\r\n]/.test(value), "L’oggetto deve stare su una sola riga."),
-  description: z
-    .string()
-    .trim()
-    .min(20, "Descrivi il problema con almeno 20 caratteri.")
-    .max(5000, "Usa al massimo 5000 caratteri."),
+    .min(5, error("subjectTooShort"))
+    .max(120, error("subjectTooLong"))
+    .refine((value) => !/[\r\n]/.test(value), error("subjectOneLine")),
+  description: z.string().trim().min(20, error("descriptionTooShort")).max(5000, error("descriptionTooLong")),
 })
 export type ReportValues = Record<"email" | "subject" | "description", string>
 export type ReportState = {

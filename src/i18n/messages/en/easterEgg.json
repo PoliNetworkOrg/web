@@ -1,0 +1,19 @@
+{
+  "title": "???",
+  "dialogueLabel": "Dialogue",
+  "script": {
+    "phoneBuzz": "(A phone buzzes behind the tree.)",
+    "lookingForClassroom": "Back and forth. Looking for your classroom?",
+    "pinnedMessage": "There’s a pinned message in the class chat.",
+    "classMoved": "It says class has moved here.",
+    "postedTomorrow": "It was posted tomorrow.",
+    "silence": "...",
+    "wantEgg": "Want an egg?",
+    "yes": "Yes",
+    "no": "No",
+    "ifItBuzzes": "If it buzzes, let it.",
+    "receivedEgg": "(You received an egg.)",
+    "quietBehindTree": "(There’s no sound from behind the tree anymore.)",
+    "goBack": "(Do you want to go back?)"
+  }
+}

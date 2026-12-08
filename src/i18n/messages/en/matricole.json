@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "title": "New students",
+    "description": "Useful resources, guides and tools for first-year students at Politecnico di Milano."
+  },
+  "hero": {
+    "description": "A curated collection of useful resources, guides and tools to support you through your studies."
+  },
+  "unavailable": "Resources for first-year students aren’t available right now. Please try again later.",
+  "guides": {
+    "title": "Guides and Tools",
+    "hub": {
+      "title": "Telegram Hub",
+      "description": "Join the largest network of Poli students on Telegram. Dedicated groups for every need, from books to house hunting."
+    },
+    "techTools": {
+      "title": "Tech Tools",
+      "description": "A set of tools built by students of Politecnico di Milano."
+    }
+  },
+  "faqs": {
+    "title": "Frequently asked questions from first-year students"
+  },
+  "guida": {
+    "meta": {
+      "title": "Guide for first-year students",
+      "description": "Check the latest edition and download the PDF (in Italian)."
+    },
+    "back": "New students",
+    "title": "Guide for first-year students",
+    "lead": "Find the latest edition of the guide and download the PDF (in Italian).",
+    "version": "Current version",
+    "releasedOn": "Published on {date}",
+    "download": "Download the latest version (PDF)"
+  }
+}

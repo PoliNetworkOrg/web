@@ -1,6 +1,8 @@
 import { createServerFn } from "@tanstack/react-start"
 import { z } from "zod"
 import type { Project } from "@/components/projects/resources"
+import { TIME_ZONE } from "@/i18n"
+import { LOCALES } from "@/i18n/config"
 import type { GroupLinkReportInput } from "@/queries/types"
 import {
   courseCohortFromLabels,
@@ -51,8 +53,8 @@ export const fetchHistoryProjects = createServerFn().handler(async () => {
 })
 
 export const fetchProject = createServerFn()
-  .validator(z.object({ id: z.number().int() }))
-  .handler(({ data }) => getProject(data.id))
+  .validator(z.union([z.object({ id: z.number().int() }), z.object({ slug: z.string().max(200) })]))
+  .handler(({ data }) => getProject(data))
 
 export const fetchFaqs = createServerFn().handler(() => getAllFaqs())
 export const fetchAssociations = createServerFn().handler(() => getAllAssociations())
@@ -153,11 +155,15 @@ const FALLBACK_GUIDA = {
 }
 
 /** The latest Guida della Matricola, with its date written out on the server so it reads the same for everyone */
-export const fetchGuidaMatricolaView = createServerFn().handler(async () => {
-  const guida = (await getLatestGuidaMatricola()) ?? FALLBACK_GUIDA
-  return {
-    version: guida.version,
-    url: guida.url,
-    releasedOn: new Intl.DateTimeFormat("it-IT", { dateStyle: "long" }).format(new Date(guida.date)),
-  }
-})
+export const fetchGuidaMatricolaView = createServerFn()
+  .validator(z.object({ locale: z.enum(LOCALES) }))
+  .handler(async ({ data }) => {
+    const guida = (await getLatestGuidaMatricola()) ?? FALLBACK_GUIDA
+    return {
+      version: guida.version,
+      url: guida.url,
+      releasedOn: new Intl.DateTimeFormat(data.locale, { dateStyle: "long", timeZone: TIME_ZONE }).format(
+        new Date(guida.date)
+      ),
+    }
+  })

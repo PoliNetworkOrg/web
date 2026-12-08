@@ -11,13 +11,22 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AssociazioniRouteImport } from './routes/associazioni'
+import { Route as CalendarioRouteImport } from './routes/calendario'
 import { Route as ChiSiamoRouteImport } from './routes/chi-siamo'
 import { Route as CollaboraRouteImport } from './routes/collabora'
 import { Route as ContattiRouteImport } from './routes/contatti'
+import { Route as DocumentiRouteRouteImport } from './routes/documenti/route'
+import { Route as EggRouteImport } from './routes/egg'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as GruppiRouteRouteImport } from './routes/gruppi/route'
+import { Route as GuideRouteRouteImport } from './routes/guide/route'
+import { Route as MaterialiRouteImport } from './routes/materiali'
+import { Route as NoiRouteImport } from './routes/noi'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as RappresentantiRouteImport } from './routes/rappresentanti'
 import { Route as RingraziamentiRouteImport } from './routes/ringraziamenti'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as RulesRouteImport } from './routes/rules'
 import { Route as SegnalaProblemaRouteImport } from './routes/segnala-problema'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StoriaRouteImport } from './routes/storia'
@@ -34,7 +43,7 @@ import { Route as GuideGeneraliRouteImport } from './routes/guide/generali'
 import { Route as MatricoleIndexRouteImport } from './routes/matricole/index'
 import { Route as MatricoleGuidaRouteImport } from './routes/matricole/guida'
 import { Route as ProgettiIndexRouteImport } from './routes/progetti/index'
-import { Route as ProgettiIdRouteImport } from './routes/progetti/$id'
+import { Route as ProgettiSlugRouteImport } from './routes/progetti/$slug'
 import { Route as DocumentiFileSlugRouteImport } from './routes/documenti/file.$slug'
 import { Route as DocumentiViewSlugRouteImport } from './routes/documenti/view.$slug'
 import { Route as GruppiDidatticaIndexRouteImport } from './routes/gruppi/didattica/index'
@@ -56,6 +65,11 @@ const AssociazioniRoute = AssociazioniRouteImport.update({
   path: '/associazioni',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CalendarioRoute = CalendarioRouteImport.update({
+  id: '/calendario',
+  path: '/calendario',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ChiSiamoRoute = ChiSiamoRouteImport.update({
   id: '/chi-siamo',
   path: '/chi-siamo',
@@ -71,6 +85,16 @@ const ContattiRoute = ContattiRouteImport.update({
   path: '/contatti',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DocumentiRouteRoute = DocumentiRouteRouteImport.update({
+  id: '/documenti',
+  path: '/documenti',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EggRoute = EggRouteImport.update({
+  id: '/egg',
+  path: '/egg',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
@@ -81,6 +105,31 @@ const GruppiRouteRoute = GruppiRouteRouteImport.update({
   path: '/gruppi',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GuideRouteRoute = GuideRouteRouteImport.update({
+  id: '/guide',
+  path: '/guide',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MaterialiRoute = MaterialiRouteImport.update({
+  id: '/materiali',
+  path: '/materiali',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NoiRoute = NoiRouteImport.update({
+  id: '/noi',
+  path: '/noi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RappresentantiRoute = RappresentantiRouteImport.update({
+  id: '/rappresentanti',
+  path: '/rappresentanti',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RingraziamentiRoute = RingraziamentiRouteImport.update({
   id: '/ringraziamenti',
   path: '/ringraziamenti',
@@ -89,6 +138,11 @@ const RingraziamentiRoute = RingraziamentiRouteImport.update({
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
   id: '/robots.txt',
   path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RulesRoute = RulesRouteImport.update({
+  id: '/rules',
+  path: '/rules',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SegnalaProblemaRoute = SegnalaProblemaRouteImport.update({
@@ -122,9 +176,9 @@ const UniscitiRoute = UniscitiRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocumentiIndexRoute = DocumentiIndexRouteImport.update({
-  id: '/documenti/',
-  path: '/documenti/',
-  getParentRoute: () => rootRouteImport,
+  id: '/',
+  path: '/',
+  getParentRoute: () => DocumentiRouteRoute,
 } as any)
 const GruppiIndexRoute = GruppiIndexRouteImport.update({
   id: '/',
@@ -142,19 +196,19 @@ const GruppiExtraRoute = GruppiExtraRouteImport.update({
   getParentRoute: () => GruppiRouteRoute,
 } as any)
 const GuideIndexRoute = GuideIndexRouteImport.update({
-  id: '/guide/',
-  path: '/guide/',
-  getParentRoute: () => rootRouteImport,
+  id: '/',
+  path: '/',
+  getParentRoute: () => GuideRouteRoute,
 } as any)
 const GuideCorsoRouteRoute = GuideCorsoRouteRouteImport.update({
-  id: '/guide/corso',
-  path: '/guide/corso',
-  getParentRoute: () => rootRouteImport,
+  id: '/corso',
+  path: '/corso',
+  getParentRoute: () => GuideRouteRoute,
 } as any)
 const GuideGeneraliRoute = GuideGeneraliRouteImport.update({
-  id: '/guide/generali',
-  path: '/guide/generali',
-  getParentRoute: () => rootRouteImport,
+  id: '/generali',
+  path: '/generali',
+  getParentRoute: () => GuideRouteRoute,
 } as any)
 const MatricoleIndexRoute = MatricoleIndexRouteImport.update({
   id: '/matricole/',
@@ -171,20 +225,20 @@ const ProgettiIndexRoute = ProgettiIndexRouteImport.update({
   path: '/progetti/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProgettiIdRoute = ProgettiIdRouteImport.update({
-  id: '/progetti/$id',
-  path: '/progetti/$id',
+const ProgettiSlugRoute = ProgettiSlugRouteImport.update({
+  id: '/progetti/$slug',
+  path: '/progetti/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocumentiFileSlugRoute = DocumentiFileSlugRouteImport.update({
-  id: '/documenti/file/$slug',
-  path: '/documenti/file/$slug',
-  getParentRoute: () => rootRouteImport,
+  id: '/file/$slug',
+  path: '/file/$slug',
+  getParentRoute: () => DocumentiRouteRoute,
 } as any)
 const DocumentiViewSlugRoute = DocumentiViewSlugRouteImport.update({
-  id: '/documenti/view/$slug',
-  path: '/documenti/view/$slug',
-  getParentRoute: () => rootRouteImport,
+  id: '/view/$slug',
+  path: '/view/$slug',
+  getParentRoute: () => DocumentiRouteRoute,
 } as any)
 const GruppiDidatticaIndexRoute = GruppiDidatticaIndexRouteImport.update({
   id: '/',
@@ -234,14 +288,23 @@ const GuideCorsoSchoolLevelCourseRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/documenti': typeof DocumentiRouteRouteWithChildren
   '/gruppi': typeof GruppiRouteRouteWithChildren
+  '/guide': typeof GuideRouteRouteWithChildren
   '/associazioni': typeof AssociazioniRoute
+  '/calendario': typeof CalendarioRoute
   '/chi-siamo': typeof ChiSiamoRoute
   '/collabora': typeof CollaboraRoute
   '/contatti': typeof ContattiRoute
+  '/egg': typeof EggRoute
   '/faq': typeof FaqRoute
+  '/materiali': typeof MaterialiRoute
+  '/noi': typeof NoiRoute
+  '/privacy': typeof PrivacyRoute
+  '/rappresentanti': typeof RappresentantiRoute
   '/ringraziamenti': typeof RingraziamentiRoute
   '/robots.txt': typeof RobotsDottxtRoute
+  '/rules': typeof RulesRoute
   '/segnala-problema': typeof SegnalaProblemaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/storia': typeof StoriaRoute
@@ -253,7 +316,7 @@ export interface FileRoutesByFullPath {
   '/gruppi/extra': typeof GruppiExtraRoute
   '/guide/generali': typeof GuideGeneraliRoute
   '/matricole/guida': typeof MatricoleGuidaRoute
-  '/progetti/$id': typeof ProgettiIdRoute
+  '/progetti/$slug': typeof ProgettiSlugRoute
   '/documenti/': typeof DocumentiIndexRoute
   '/gruppi/': typeof GruppiIndexRoute
   '/guide/': typeof GuideIndexRoute
@@ -273,12 +336,19 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/associazioni': typeof AssociazioniRoute
+  '/calendario': typeof CalendarioRoute
   '/chi-siamo': typeof ChiSiamoRoute
   '/collabora': typeof CollaboraRoute
   '/contatti': typeof ContattiRoute
+  '/egg': typeof EggRoute
   '/faq': typeof FaqRoute
+  '/materiali': typeof MaterialiRoute
+  '/noi': typeof NoiRoute
+  '/privacy': typeof PrivacyRoute
+  '/rappresentanti': typeof RappresentantiRoute
   '/ringraziamenti': typeof RingraziamentiRoute
   '/robots.txt': typeof RobotsDottxtRoute
+  '/rules': typeof RulesRoute
   '/segnala-problema': typeof SegnalaProblemaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/storia': typeof StoriaRoute
@@ -288,7 +358,7 @@ export interface FileRoutesByTo {
   '/gruppi/extra': typeof GruppiExtraRoute
   '/guide/generali': typeof GuideGeneraliRoute
   '/matricole/guida': typeof MatricoleGuidaRoute
-  '/progetti/$id': typeof ProgettiIdRoute
+  '/progetti/$slug': typeof ProgettiSlugRoute
   '/documenti': typeof DocumentiIndexRoute
   '/gruppi': typeof GruppiIndexRoute
   '/guide': typeof GuideIndexRoute
@@ -308,14 +378,23 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/documenti': typeof DocumentiRouteRouteWithChildren
   '/gruppi': typeof GruppiRouteRouteWithChildren
+  '/guide': typeof GuideRouteRouteWithChildren
   '/associazioni': typeof AssociazioniRoute
+  '/calendario': typeof CalendarioRoute
   '/chi-siamo': typeof ChiSiamoRoute
   '/collabora': typeof CollaboraRoute
   '/contatti': typeof ContattiRoute
+  '/egg': typeof EggRoute
   '/faq': typeof FaqRoute
+  '/materiali': typeof MaterialiRoute
+  '/noi': typeof NoiRoute
+  '/privacy': typeof PrivacyRoute
+  '/rappresentanti': typeof RappresentantiRoute
   '/ringraziamenti': typeof RingraziamentiRoute
   '/robots.txt': typeof RobotsDottxtRoute
+  '/rules': typeof RulesRoute
   '/segnala-problema': typeof SegnalaProblemaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/storia': typeof StoriaRoute
@@ -327,7 +406,7 @@ export interface FileRoutesById {
   '/gruppi/extra': typeof GruppiExtraRoute
   '/guide/generali': typeof GuideGeneraliRoute
   '/matricole/guida': typeof MatricoleGuidaRoute
-  '/progetti/$id': typeof ProgettiIdRoute
+  '/progetti/$slug': typeof ProgettiSlugRoute
   '/documenti/': typeof DocumentiIndexRoute
   '/gruppi/': typeof GruppiIndexRoute
   '/guide/': typeof GuideIndexRoute
@@ -348,14 +427,23 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/documenti'
     | '/gruppi'
+    | '/guide'
     | '/associazioni'
+    | '/calendario'
     | '/chi-siamo'
     | '/collabora'
     | '/contatti'
+    | '/egg'
     | '/faq'
+    | '/materiali'
+    | '/noi'
+    | '/privacy'
+    | '/rappresentanti'
     | '/ringraziamenti'
     | '/robots.txt'
+    | '/rules'
     | '/segnala-problema'
     | '/sitemap.xml'
     | '/storia'
@@ -367,7 +455,7 @@ export interface FileRouteTypes {
     | '/gruppi/extra'
     | '/guide/generali'
     | '/matricole/guida'
-    | '/progetti/$id'
+    | '/progetti/$slug'
     | '/documenti/'
     | '/gruppi/'
     | '/guide/'
@@ -387,12 +475,19 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/associazioni'
+    | '/calendario'
     | '/chi-siamo'
     | '/collabora'
     | '/contatti'
+    | '/egg'
     | '/faq'
+    | '/materiali'
+    | '/noi'
+    | '/privacy'
+    | '/rappresentanti'
     | '/ringraziamenti'
     | '/robots.txt'
+    | '/rules'
     | '/segnala-problema'
     | '/sitemap.xml'
     | '/storia'
@@ -402,7 +497,7 @@ export interface FileRouteTypes {
     | '/gruppi/extra'
     | '/guide/generali'
     | '/matricole/guida'
-    | '/progetti/$id'
+    | '/progetti/$slug'
     | '/documenti'
     | '/gruppi'
     | '/guide'
@@ -421,14 +516,23 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/documenti'
     | '/gruppi'
+    | '/guide'
     | '/associazioni'
+    | '/calendario'
     | '/chi-siamo'
     | '/collabora'
     | '/contatti'
+    | '/egg'
     | '/faq'
+    | '/materiali'
+    | '/noi'
+    | '/privacy'
+    | '/rappresentanti'
     | '/ringraziamenti'
     | '/robots.txt'
+    | '/rules'
     | '/segnala-problema'
     | '/sitemap.xml'
     | '/storia'
@@ -440,7 +544,7 @@ export interface FileRouteTypes {
     | '/gruppi/extra'
     | '/guide/generali'
     | '/matricole/guida'
-    | '/progetti/$id'
+    | '/progetti/$slug'
     | '/documenti/'
     | '/gruppi/'
     | '/guide/'
@@ -460,30 +564,33 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DocumentiRouteRoute: typeof DocumentiRouteRouteWithChildren
   GruppiRouteRoute: typeof GruppiRouteRouteWithChildren
+  GuideRouteRoute: typeof GuideRouteRouteWithChildren
   AssociazioniRoute: typeof AssociazioniRoute
+  CalendarioRoute: typeof CalendarioRoute
   ChiSiamoRoute: typeof ChiSiamoRoute
   CollaboraRoute: typeof CollaboraRoute
   ContattiRoute: typeof ContattiRoute
+  EggRoute: typeof EggRoute
   FaqRoute: typeof FaqRoute
+  MaterialiRoute: typeof MaterialiRoute
+  NoiRoute: typeof NoiRoute
+  PrivacyRoute: typeof PrivacyRoute
+  RappresentantiRoute: typeof RappresentantiRoute
   RingraziamentiRoute: typeof RingraziamentiRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
+  RulesRoute: typeof RulesRoute
   SegnalaProblemaRoute: typeof SegnalaProblemaRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StoriaRoute: typeof StoriaRoute
   StrutturaRoute: typeof StrutturaRoute
   TeamRoute: typeof TeamRoute
   UniscitiRoute: typeof UniscitiRoute
-  GuideCorsoRouteRoute: typeof GuideCorsoRouteRouteWithChildren
-  GuideGeneraliRoute: typeof GuideGeneraliRoute
   MatricoleGuidaRoute: typeof MatricoleGuidaRoute
-  ProgettiIdRoute: typeof ProgettiIdRoute
-  DocumentiIndexRoute: typeof DocumentiIndexRoute
-  GuideIndexRoute: typeof GuideIndexRoute
+  ProgettiSlugRoute: typeof ProgettiSlugRoute
   MatricoleIndexRoute: typeof MatricoleIndexRoute
   ProgettiIndexRoute: typeof ProgettiIndexRoute
-  DocumentiFileSlugRoute: typeof DocumentiFileSlugRoute
-  DocumentiViewSlugRoute: typeof DocumentiViewSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -500,6 +607,13 @@ declare module '@tanstack/react-router' {
       path: '/associazioni'
       fullPath: '/associazioni'
       preLoaderRoute: typeof AssociazioniRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calendario': {
+      id: '/calendario'
+      path: '/calendario'
+      fullPath: '/calendario'
+      preLoaderRoute: typeof CalendarioRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/chi-siamo': {
@@ -523,6 +637,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContattiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/documenti': {
+      id: '/documenti'
+      path: '/documenti'
+      fullPath: '/documenti'
+      preLoaderRoute: typeof DocumentiRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/egg': {
+      id: '/egg'
+      path: '/egg'
+      fullPath: '/egg'
+      preLoaderRoute: typeof EggRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/faq': {
       id: '/faq'
       path: '/faq'
@@ -537,6 +665,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GruppiRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/guide': {
+      id: '/guide'
+      path: '/guide'
+      fullPath: '/guide'
+      preLoaderRoute: typeof GuideRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/materiali': {
+      id: '/materiali'
+      path: '/materiali'
+      fullPath: '/materiali'
+      preLoaderRoute: typeof MaterialiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/noi': {
+      id: '/noi'
+      path: '/noi'
+      fullPath: '/noi'
+      preLoaderRoute: typeof NoiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rappresentanti': {
+      id: '/rappresentanti'
+      path: '/rappresentanti'
+      fullPath: '/rappresentanti'
+      preLoaderRoute: typeof RappresentantiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/ringraziamenti': {
       id: '/ringraziamenti'
       path: '/ringraziamenti'
@@ -549,6 +712,13 @@ declare module '@tanstack/react-router' {
       path: '/robots.txt'
       fullPath: '/robots.txt'
       preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rules': {
+      id: '/rules'
+      path: '/rules'
+      fullPath: '/rules'
+      preLoaderRoute: typeof RulesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/segnala-problema': {
@@ -595,10 +765,10 @@ declare module '@tanstack/react-router' {
     }
     '/documenti/': {
       id: '/documenti/'
-      path: '/documenti'
+      path: '/'
       fullPath: '/documenti/'
       preLoaderRoute: typeof DocumentiIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof DocumentiRouteRoute
     }
     '/gruppi/': {
       id: '/gruppi/'
@@ -623,24 +793,24 @@ declare module '@tanstack/react-router' {
     }
     '/guide/': {
       id: '/guide/'
-      path: '/guide'
+      path: '/'
       fullPath: '/guide/'
       preLoaderRoute: typeof GuideIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof GuideRouteRoute
     }
     '/guide/corso': {
       id: '/guide/corso'
-      path: '/guide/corso'
+      path: '/corso'
       fullPath: '/guide/corso'
       preLoaderRoute: typeof GuideCorsoRouteRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof GuideRouteRoute
     }
     '/guide/generali': {
       id: '/guide/generali'
-      path: '/guide/generali'
+      path: '/generali'
       fullPath: '/guide/generali'
       preLoaderRoute: typeof GuideGeneraliRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof GuideRouteRoute
     }
     '/matricole/': {
       id: '/matricole/'
@@ -663,26 +833,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProgettiIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/progetti/$id': {
-      id: '/progetti/$id'
-      path: '/progetti/$id'
-      fullPath: '/progetti/$id'
-      preLoaderRoute: typeof ProgettiIdRouteImport
+    '/progetti/$slug': {
+      id: '/progetti/$slug'
+      path: '/progetti/$slug'
+      fullPath: '/progetti/$slug'
+      preLoaderRoute: typeof ProgettiSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/documenti/file/$slug': {
       id: '/documenti/file/$slug'
-      path: '/documenti/file/$slug'
+      path: '/file/$slug'
       fullPath: '/documenti/file/$slug'
       preLoaderRoute: typeof DocumentiFileSlugRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof DocumentiRouteRoute
     }
     '/documenti/view/$slug': {
       id: '/documenti/view/$slug'
-      path: '/documenti/view/$slug'
+      path: '/view/$slug'
       fullPath: '/documenti/view/$slug'
       preLoaderRoute: typeof DocumentiViewSlugRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof DocumentiRouteRoute
     }
     '/gruppi/didattica/': {
       id: '/gruppi/didattica/'
@@ -743,6 +913,22 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface DocumentiRouteRouteChildren {
+  DocumentiIndexRoute: typeof DocumentiIndexRoute
+  DocumentiFileSlugRoute: typeof DocumentiFileSlugRoute
+  DocumentiViewSlugRoute: typeof DocumentiViewSlugRoute
+}
+
+const DocumentiRouteRouteChildren: DocumentiRouteRouteChildren = {
+  DocumentiIndexRoute: DocumentiIndexRoute,
+  DocumentiFileSlugRoute: DocumentiFileSlugRoute,
+  DocumentiViewSlugRoute: DocumentiViewSlugRoute,
+}
+
+const DocumentiRouteRouteWithChildren = DocumentiRouteRoute._addFileChildren(
+  DocumentiRouteRouteChildren,
+)
+
 interface GruppiDidatticaRouteRouteChildren {
   GruppiDidatticaIndexRoute: typeof GruppiDidatticaIndexRoute
   GruppiDidatticaSchoolIndexRoute: typeof GruppiDidatticaSchoolIndexRoute
@@ -794,32 +980,51 @@ const GuideCorsoRouteRouteWithChildren = GuideCorsoRouteRoute._addFileChildren(
   GuideCorsoRouteRouteChildren,
 )
 
+interface GuideRouteRouteChildren {
+  GuideCorsoRouteRoute: typeof GuideCorsoRouteRouteWithChildren
+  GuideGeneraliRoute: typeof GuideGeneraliRoute
+  GuideIndexRoute: typeof GuideIndexRoute
+}
+
+const GuideRouteRouteChildren: GuideRouteRouteChildren = {
+  GuideCorsoRouteRoute: GuideCorsoRouteRouteWithChildren,
+  GuideGeneraliRoute: GuideGeneraliRoute,
+  GuideIndexRoute: GuideIndexRoute,
+}
+
+const GuideRouteRouteWithChildren = GuideRouteRoute._addFileChildren(
+  GuideRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DocumentiRouteRoute: DocumentiRouteRouteWithChildren,
   GruppiRouteRoute: GruppiRouteRouteWithChildren,
+  GuideRouteRoute: GuideRouteRouteWithChildren,
   AssociazioniRoute: AssociazioniRoute,
+  CalendarioRoute: CalendarioRoute,
   ChiSiamoRoute: ChiSiamoRoute,
   CollaboraRoute: CollaboraRoute,
   ContattiRoute: ContattiRoute,
+  EggRoute: EggRoute,
   FaqRoute: FaqRoute,
+  MaterialiRoute: MaterialiRoute,
+  NoiRoute: NoiRoute,
+  PrivacyRoute: PrivacyRoute,
+  RappresentantiRoute: RappresentantiRoute,
   RingraziamentiRoute: RingraziamentiRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
+  RulesRoute: RulesRoute,
   SegnalaProblemaRoute: SegnalaProblemaRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StoriaRoute: StoriaRoute,
   StrutturaRoute: StrutturaRoute,
   TeamRoute: TeamRoute,
   UniscitiRoute: UniscitiRoute,
-  GuideCorsoRouteRoute: GuideCorsoRouteRouteWithChildren,
-  GuideGeneraliRoute: GuideGeneraliRoute,
   MatricoleGuidaRoute: MatricoleGuidaRoute,
-  ProgettiIdRoute: ProgettiIdRoute,
-  DocumentiIndexRoute: DocumentiIndexRoute,
-  GuideIndexRoute: GuideIndexRoute,
+  ProgettiSlugRoute: ProgettiSlugRoute,
   MatricoleIndexRoute: MatricoleIndexRoute,
   ProgettiIndexRoute: ProgettiIndexRoute,
-  DocumentiFileSlugRoute: DocumentiFileSlugRoute,
-  DocumentiViewSlugRoute: DocumentiViewSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

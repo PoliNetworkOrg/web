@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "title": "Guides",
+    "description": "Explore the guides to Politecnico di Milano, from general ones to those for your degree programme."
+  },
+  "hero": {
+    "title": "Guides",
+    "description": "A collection of guides written by PoliNetwork members"
+  },
+  "cards": {
+    "general": {
+      "title": "General Guides",
+      "caption": "Useful information about student administration offices, services, enrolment and life at PoliMi.",
+      "cta": "Explore"
+    },
+    "course": {
+      "title": "Guides for your programme",
+      "caption": "Study plans, exams and everything about your degree programme.",
+      "cta": "Start"
+    }
+  },
+  "general": {
+    "meta": {
+      "title": "General Guides",
+      "description": "The general guides to Politecnico di Milano."
+    },
+    "title": "General Guides",
+    "empty": "No guides available at the moment."
+  },
+  "course": {
+    "meta": {
+      "title": "Guides for your programme",
+      "description": "Find guides for your degree programme. Start by choosing your school."
+    },
+    "caption": "Let’s find your guide. Start by choosing your school!",
+    "schoolMeta": {
+      "description": "Find guides for students at the {school}."
+    },
+    "levelMeta": {
+      "title": "{level} - {school}",
+      "description": "Find the guides for your {level} programme at the {school}."
+    },
+    "courseMeta": {
+      "title": "{course} - Guides",
+      "description": "Guides for {course}, {level} at the {school}."
+    },
+    "empty": "No guides available for this programme at the moment."
+  }
+}

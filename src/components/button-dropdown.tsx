@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 
 export interface DropdownOption {
@@ -15,17 +16,18 @@ export interface ButtonDropdownProps {
 }
 
 export function DropdownButton({
-  placeholder = "Select",
+  placeholder,
   options,
   value,
   onChange,
   className,
   size = "default",
 }: ButtonDropdownProps) {
+  const t = useTranslations("common.actions")
   return (
     <Select value={value} onValueChange={onChange}>
       <SelectTrigger className={className} size={size}>
-        <SelectValue placeholder={placeholder} />
+        <SelectValue placeholder={placeholder ?? t("select")} />
       </SelectTrigger>
       <SelectContent>
         {options.map((option) => (

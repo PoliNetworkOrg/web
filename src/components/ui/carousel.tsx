@@ -1,6 +1,6 @@
 import useEmblaCarousel, { type UseEmblaCarouselType } from "embla-carousel-react"
 import * as React from "react"
-import { FiPause, FiPlay } from "react-icons/fi"
+import { useTranslations } from "use-intl"
 import { cn } from "@/lib/utils"
 
 type CarouselApi = UseEmblaCarouselType[1]
@@ -28,11 +28,6 @@ type CarouselContextProps = {
   canScrollNext: boolean
   selectedIndex: number
   scrollSnaps: number[]
-  /** Autoplay is enabled and motion isn't reduced, so the carousel can move by itself. */
-  canAutoplay: boolean
-  /** Autoplay was turned off by the user (Pause, or a drag) and only resumes when they choose Play. */
-  stopped: boolean
-  toggleAutoplay: () => void
 } & CarouselProps
 
 const CarouselContext = React.createContext<CarouselContextProps | null>(null)
@@ -73,16 +68,12 @@ function Carousel({
   const [canScrollNext, setCanScrollNext] = React.useState(false)
   const [selectedIndex, setSelectedIndex] = React.useState(0)
   const [scrollSnaps, setScrollSnaps] = React.useState<number[]>([])
-  // Autoplay pauses while the pointer or focus is inside, and stops until the user picks Play once they press Pause
-  // or drag the carousel
+  // Autoplay pauses while the pointer or focus is inside, and stops for good once the user drags the carousel
   const [hovered, setHovered] = React.useState(false)
   const [focused, setFocused] = React.useState(false)
   const paused = hovered || focused
   const [stopped, setStopped] = React.useState(false)
   const [reducedMotion, setReducedMotion] = React.useState(false)
-  const canAutoplay = autoplay !== false && !reducedMotion
-
-  const toggleAutoplay = React.useCallback(() => setStopped((stopped) => !stopped), [])
 
   const onSelect = React.useCallback((api: CarouselApi) => {
     if (!api) return
@@ -180,18 +171,30 @@ function Carousel({
   }, [])
 
   React.useEffect(() => {
-    if (!api || autoplay === false || reducedMotion || paused || stopped) return
-    const interval = setInterval(() => {
-      // Inactive at this breakpoint (a grid instead) or nothing to scroll: stay put
-      if (api.scrollSnapList().length <= 1) return
-      // Never move the slides under a finger, or the press would read as a drag
-      if (press.current) return
-      // At the end, go back to the first card rather than stopping
-      if (api.canScrollNext()) api.scrollNext()
-      else api.scrollTo(0)
-    }, autoplay)
-    return () => clearInterval(interval)
-  }, [api, autoplay, reducedMotion, paused, stopped])
+    if (!api || autoplay === false || reducedMotion || paused || stopped || scrollSnaps.length < 2) return
+    let interval: ReturnType<typeof setInterval> | undefined
+    let visible = false
+    const sync = () => {
+      clearInterval(interval)
+      if (!visible || document.hidden) return
+      interval = setInterval(() => {
+        if (press.current) return
+        if (api.canScrollNext()) api.scrollNext()
+        else api.scrollTo(0)
+      }, autoplay)
+    }
+    const observer = new IntersectionObserver((entries) => {
+      visible = entries.at(-1)?.isIntersecting ?? false
+      sync()
+    })
+    observer.observe(api.rootNode())
+    document.addEventListener("visibilitychange", sync)
+    return () => {
+      clearInterval(interval)
+      observer.disconnect()
+      document.removeEventListener("visibilitychange", sync)
+    }
+  }, [api, autoplay, reducedMotion, paused, stopped, scrollSnaps.length])
 
   return (
     <CarouselContext.Provider
@@ -206,9 +209,6 @@ function Carousel({
         canScrollNext,
         selectedIndex,
         scrollSnaps,
-        canAutoplay,
-        stopped,
-        toggleAutoplay,
       }}
     >
       <section
@@ -224,9 +224,7 @@ function Carousel({
           onPointerLeave?.(event)
         }}
         onFocusCapture={(event) => {
-          // Focus on the Pause/Play control doesn't pause, so Play takes effect at once; anywhere else inside does
-          const target = event.target as Element
-          setFocused(!target.closest('[data-slot="carousel-autoplay-toggle"]'))
+          setFocused(true)
           onFocusCapture?.(event)
         }}
         onBlurCapture={(event) => {
@@ -266,39 +264,89 @@ function CarouselItem({ className, ...props }: React.ComponentProps<"fieldset">)
   )
 }
 
-function CarouselDots({ className, ...props }: React.ComponentProps<"div">) {
-  const { api, scrollSnaps, selectedIndex, canAutoplay, stopped, toggleAutoplay } = useCarousel()
+/** How many dots show before the dots' row is measured (on the server, and on the first render) */
+const INITIAL_DOTS = 7
+/** A dot's box and the gap between two, in px (`size-4`, `gap-1.5`) */
+const DOT = 16
+const DOT_GAP = 6
 
-  if (scrollSnaps.length <= 1) return null
+function CarouselDots({ className, ...props }: React.ComponentProps<"div">) {
+  const { api, scrollSnaps, selectedIndex } = useCarousel()
+  const t = useTranslations("common.carousel")
+  // As many dots as the row's width holds, an odd number so the selected one can sit in the middle
+  const row = React.useRef<HTMLDivElement>(null)
+  const [fit, setFit] = React.useState(INITIAL_DOTS)
+  const hasDots = scrollSnaps.length > 1
+  React.useEffect(() => {
+    const element = row.current
+    if (!element) return
+    const observer = new ResizeObserver(([entry]) => {
+      if (!entry) return
+      const count = Math.max(3, Math.floor((entry.contentRect.width + DOT_GAP) / (DOT + DOT_GAP)))
+      setFit(count % 2 ? count : count - 1)
+    })
+    observer.observe(element)
+    return () => observer.disconnect()
+    // The row only exists once there are two slides or more
+  }, [hasDots])
+
+  // When the slide changes while a dot has focus (the arrow keys move the slides, not the focus), the focus follows the
+  // selected dot: the one it was on may have slid out of the window, out of sight behind its edges
+  const dots = React.useRef<(HTMLButtonElement | null)[]>([])
+  React.useEffect(() => {
+    const selected = dots.current[selectedIndex]
+    const focused = document.activeElement
+    if (selected && focused !== selected && focused instanceof HTMLElement && row.current?.contains(focused)) {
+      selected.focus({ preventScroll: true })
+    }
+  }, [selectedIndex])
+
+  if (!hasDots) return null
+
+  // With more dots than fit, a window of them follows the selected one, kept in the middle until either end
+  const windowed = scrollSnaps.length > fit
+  const first = windowed ? Math.min(Math.max(selectedIndex - Math.floor(fit / 2), 0), scrollSnaps.length - fit) : 0
+  const last = windowed ? first + fit - 1 : scrollSnaps.length - 1
 
   return (
-    <div data-slot="carousel-dots" className={cn("flex items-center justify-center gap-1.5", className)} {...props}>
-      {canAutoplay && (
-        <button
-          type="button"
-          data-slot="carousel-autoplay-toggle"
-          aria-label={stopped ? "Avvia lo scorrimento automatico" : "Metti in pausa lo scorrimento automatico"}
-          onClick={toggleAutoplay}
-          // Same height as the current dot; the pseudo-element enlarges the hit area like the dots'
-          className="after:-inset-1.5 relative mr-1.5 flex size-4 shrink-0 items-center justify-center rounded-full text-blue-primary after:absolute after:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-secondary"
+    <div ref={row} data-slot="carousel-dots" className={cn("-my-2 py-2", className)} {...props}>
+      <div
+        className={cn("mx-auto overflow-hidden", !windowed && "w-fit")}
+        style={windowed ? { width: fit * DOT + (fit - 1) * DOT_GAP } : undefined}
+      >
+        <div
+          className="flex items-center gap-1.5 motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out"
+          style={windowed ? { transform: `translateX(-${first * (DOT + DOT_GAP)}px)` } : undefined}
         >
-          {stopped ? <FiPlay aria-hidden className="size-3" /> : <FiPause aria-hidden className="size-3" />}
-        </button>
-      )}
-      {scrollSnaps.map((_, index) => (
-        <button
-          // Snap positions aren't unique (they can repeat with `containScroll: false`); the list is index-addressed anyway
-          // biome-ignore lint/suspicious/noArrayIndexKey: one dot per snap index
-          key={index}
-          type="button"
-          aria-label={`Vai alla slide ${index + 1}`}
-          aria-current={selectedIndex === index}
-          onClick={() => api?.scrollTo(index)}
-          className="group after:-inset-y-2 relative grid size-4 shrink-0 place-items-center rounded-full outline-none after:absolute after:inset-x-0 focus-visible:ring-2 focus-visible:ring-blue-secondary focus-visible:ring-offset-2"
-        >
-          <span className="group-hover:glass-glow size-4 rounded-full border border-text-secondary bg-background-blur group-aria-[current=true]:border-blue-primary group-aria-[current=true]:bg-blue-primary motion-safe:scale-75 motion-safe:transition-transform motion-safe:group-aria-[current=true]:scale-100 motion-reduce:size-3 motion-reduce:group-aria-[current=true]:size-4" />
-        </button>
-      ))}
+          {scrollSnaps.map((_, index) => {
+            // The dots at the window's edges shrink when more lie beyond them
+            const edge =
+              windowed && ((index === first && first > 0) || (index === last && last < scrollSnaps.length - 1))
+            return (
+              <button
+                // Snap positions aren't unique (they can repeat with `containScroll: false`); the list is index-addressed
+                // biome-ignore lint/suspicious/noArrayIndexKey: one dot per snap index
+                key={index}
+                ref={(element) => {
+                  dots.current[index] = element
+                }}
+                type="button"
+                aria-label={t("goTo", { number: index + 1 })}
+                aria-current={selectedIndex === index}
+                // Dots outside the window are out of sight, so out of the tab order too
+                tabIndex={index < first || index > last ? -1 : undefined}
+                onClick={() => api?.scrollTo(index)}
+                className={cn(
+                  "group after:-inset-y-2 relative grid size-4 shrink-0 place-items-center rounded-full outline-none after:absolute after:inset-x-0 focus-visible:ring-2 focus-visible:ring-blue-secondary focus-visible:ring-offset-2 motion-safe:transition-transform",
+                  edge && "scale-50"
+                )}
+              >
+                <span className="group-hover:glass-glow size-4 rounded-full border border-text-secondary bg-background-blur group-aria-[current=true]:border-blue-primary group-aria-[current=true]:bg-blue-primary motion-safe:scale-75 motion-safe:transition-transform motion-safe:group-aria-[current=true]:scale-100 motion-reduce:size-3 motion-reduce:group-aria-[current=true]:size-4" />
+              </button>
+            )
+          })}
+        </div>
+      </div>
     </div>
   )
 }

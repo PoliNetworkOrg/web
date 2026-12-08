@@ -1,6 +1,5 @@
-/** The association's public documents, linked from /unisciti and the documents catalog. */
-export const statuteHref = "https://github.com/PoliNetworkOrg/Statuto/blob/main/full.pdf"
-/** The Raccolta dei Regolamenti Interni (RRI), where polinet.cc/rri redirects. */
-export const regulationsHref = "https://polinetwork.org/files/RaccoltaRegolamentiInterni.pdf"
-/** The members' privacy notice is section 3 of the RRI, on page 13. */
-export const memberPrivacyHref = `${regulationsHref}#page=13`
+/** Association documents are always reached through the current catalog, rather than old PDF copies. */
+export const documentsHref = "/documenti"
+export const statuteHref = documentsHref
+export const regulationsHref = documentsHref
+export const memberPrivacyHref = documentsHref

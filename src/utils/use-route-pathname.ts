@@ -1,7 +1,5 @@
 import { isNotFound, useRouterState } from "@tanstack/react-router"
-
-/** The path given to a URL that matches no page: it matches no section either */
-const NOT_FOUND = "/_not-found"
+import { NOT_FOUND_PATH } from "./request-path"
 
 /**
  * The path of the page being shown, for UI in the root layout that changes by section.
@@ -17,7 +15,7 @@ export function useRoutePathname(): string {
       // A loader that found its content missing leaves only the root, holding what was thrown
       if (state.matches.some((match) => isNotFound(match.error))) return state.location.pathname
       const leaf = state.matches.at(-1)
-      if (!leaf || state.matches.some((match) => match._notFound)) return NOT_FOUND
+      if (!leaf || state.matches.some((match) => match._notFound)) return NOT_FOUND_PATH
       return leaf.pathname.length > 1 ? leaf.pathname.replace(/\/$/, "") : leaf.pathname
     },
   })

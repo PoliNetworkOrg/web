@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "title": "Struttura",
+    "description": "Un’organizzazione pensata per durare: scopri l’organigramma, il Direttivo, gli organi associativi e i ruoli di PoliNetwork APS."
+  },
+  "hero": {
+    "title": "Struttura",
+    "description": "Un’organizzazione pensata per durare"
+  },
+  "sections": {
+    "board": "Il Direttivo in carica",
+    "roles": "Probiviri e responsabili dei team",
+    "association": "Come funziona l’associazione",
+    "participation": "Trova il tuo posto in PoliNetwork",
+    "legal": "Forma giuridica e documenti associativi"
+  },
+  "chart": {
+    "label": "Organigramma di PoliNetwork",
+    "description": "Il Direttivo coordina i Capi admin e i Team. I Capi admin coordinano gli Admin. I Team sono guidati dai team lead {teams}, con i rispettivi membri.",
+    "nodes": {
+      "board": "Direttivo",
+      "headAdmins": "Capi admin",
+      "admins": "Admin",
+      "teams": "Team",
+      "teamMembers": "Membri Team"
+    },
+    "teamLead": "Team lead {team}",
+    "teamNames": {
+      "hr": "HR",
+      "it": "IT",
+      "designMarketing": "Design & Marketing",
+      "eventsPartnership": "Eventi & Partnership"
+    },
+    "members": {
+      "title": "Soci",
+      "text": "Essere socio è <blue>compatibile con qualsiasi ruolo</blue> all’interno di PoliNetwork, e ogni persona può ricoprire <blue>più ruoli contemporaneamente</blue>."
+    }
+  },
+  "boardMember": {
+    "linkedin": "{name} su LinkedIn (si apre in una nuova scheda)"
+  },
+  "currentRoles": {
+    "arbiters": "Collegio dei Probiviri",
+    "teamLink": "{team}: scopri il team",
+    "allRoles": "Tutti gli incarichi dal 2016"
+  },
+  "bodies": {
+    "assembly": {
+      "title": "Assemblea dei Soci",
+      "description": "È <blue>l’organo sovrano</blue> di PoliNetwork. Si riunisce almeno una volta l’anno per approvare il bilancio consuntivo e, ogni due anni, per <blue>eleggere il Consiglio Direttivo e il Collegio dei Probiviri</blue>. Approva eventuali modifiche allo Statuto. Ogni socio ha diritto di voto e può candidarsi direttamente a entrambi gli organi."
+    },
+    "board": {
+      "title": "Consiglio Direttivo",
+      "description": "È <blue>l’organo esecutivo e di garanzia</blue> dell’associazione. Vigila sulle attività di PoliNetwork per preservare i valori dello Statuto, gestisce le finanze e i rapporti istituzionali con partner esterni, emana i regolamenti interni. Approva o respinge le linee d’azione proposte dai team, senza gestire direttamente le loro attività quotidiane."
+    },
+    "arbiters": {
+      "title": "Collegio dei Probiviri",
+      "description": "È <blue>l’organo di garanzia interna</blue>, indipendente dal Consiglio Direttivo. Interviene in caso di controversie tra membri o organi dell’associazione e di contestazioni sulle elezioni, e vigila sul rispetto dello Statuto e dei regolamenti quando è in gioco l’imparzialità del Direttivo stesso. Viene eletto dall’Assemblea dei Soci con lo stesso mandato biennale del Direttivo."
+    },
+    "teams": {
+      "title": "I team",
+      "description": "Sono <blue>i quattro team operativi</blue> di PoliNetwork: IT (sito, strumenti per gli studenti e progetti open source), HR (reclutamento e gestione delle persone), Design & Marketing (social, grafica e branding) ed Events & Partnership (eventi e partnership esterne). Entrare in un team significa <blue>contribuire alla crescita dell’associazione</blue> e acquisire competenze concrete."
+    }
+  },
+  "participation": {
+    "teams": {
+      "title": "I team operativi",
+      "description": "PoliNetwork lavora attraverso <blue>quattro team</blue>, ciascuno con un proprio ambito di responsabilità e un team lead che risponde al Consiglio Direttivo."
+    },
+    "members": {
+      "title": "I Soci",
+      "description": "I soci sono i <blue>membri formali</blue> dell’associazione. Votano in Assemblea, eleggono Consiglio Direttivo e Collegio dei Probiviri e possono candidarsi a entrambi gli organi."
+    },
+    "admins": {
+      "title": "Rete Admin",
+      "description": "Gli admin sono la <blue>rete di moderazione dei gruppi</blue>, organizzata per corso di laurea e sede. Ogni area ha un Capo Admin che coordina gli admin e fa da riferimento per le situazioni più complesse."
+    }
+  },
+  "legal": {
+    "title": "Forma giuridica",
+    "text": "Come ogni ente del Terzo Settore, PoliNetwork ha uno statuto e dei regolamenti che ne definiscono il funzionamento. Sono pubblici: puoi consultarli quando vuoi, insieme agli altri documenti dell’associazione.",
+    "documents": "I nostri documenti",
+    "facts": {
+      "aps": {
+        "title": "Associazione di promozione sociale",
+        "description": "PoliNetwork è costituita come <blue>PoliNetwork APS</blue> (Associazione di Promozione Sociale), Ente del Terzo Settore."
+      },
+      "seat": {
+        "title": "Sede legale",
+        "description": "Milano"
+      },
+      "independence": {
+        "title": "Indipendenza",
+        "description": "È <blue>indipendente dal Politecnico di Milano</blue> per scelta: questa indipendenza permette di gestire l’infrastruttura in autonomia e di rispondere alle esigenze degli studenti senza vincoli istituzionali."
+      }
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "meta": {
+    "title": "Collabora con noi",
+    "description": "Mettiamo la nostra infrastruttura e i nostri talenti a disposizione di chi ha buone idee per gli studenti del PoliMi"
+  },
+  "hero": {
+    "title": "Collabora con noi",
+    "description": "Mettiamo la nostra infrastruttura e i nostri talenti a disposizione di chi ha buone idee per gli studenti del PoliMi"
+  },
+  "about": {
+    "title": "Chi siamo?",
+    "infrastructure": "PoliNetwork è <blue>l'infrastruttura di comunicazione studentesca</blue> del Politecnico di Milano.",
+    "groups": "Gestiamo <blue>oltre 500 gruppi Telegram e WhatsApp</blue>, una presenza social in crescita e strumenti digitali usati ogni anno da decine di migliaia di studenti di ingegneria, architettura e design.",
+    "reach": "Chi entra al PoliMi, prima o poi, <blue>incontra PoliNetwork</blue>: e persino studenti delle scuole superiori o di altri atenei.",
+    "story": "Scopri la nostra storia",
+    "figures": {
+      "telegram": {
+        "description": "<blue>Membri</blue> del nostro gruppo Telegram principale",
+        "mobile": "Membri del nostro gruppo Telegram"
+      },
+      "students": {
+        "description": "<blue>Studenti</blue> raggiunti da PoliNetwork ogni anno",
+        "mobile": "Studenti raggiunti ogni anno"
+      },
+      "event": {
+        "description": "<blue>Persone</blue> nel nostro evento più grande",
+        "mobile": "Persone al nostro evento più grande"
+      },
+      "teams": {
+        "description": "<blue>Team Operativi</blue> pronti a collaborare",
+        "mobile": "Team operativi pronti a collaborare"
+      }
+    }
+  },
+  "collaboration": {
+    "title": "Cosa possiamo fare insieme?",
+    "community": "Collaborare con noi significa <blue>accedere a questa community in modo diretto</blue>. Non siamo un canale pubblicitario e non accettiamo promozioni commerciali generiche: ogni collaborazione viene valutata in termini di <blue>valore concreto per gli studenti del Politecnico</blue> e nel rispetto dei valori sanciti dal nostro statuto.",
+    "together": "Se il progetto ha senso per la nostra community, siamo disponibili a costruirlo insieme!"
+  },
+  "association": {
+    "titleShort": "Sei un’associazione?",
+    "title": "Sei un’associazione studentesca?",
+    "proposals": "Se fai parte dell'ecosistema universitario del Politecnico di Milano o di un'altra università, possiamo valutare collaborazioni su <blue>eventi congiunti, visibilità reciproca sui canali o iniziative rivolte agli studenti</blue>.",
+    "experience": "Le collaborazioni più efficaci che abbiamo avuto nel tempo sono nate da gruppi studenteschi che condividevano una parte degli obiettivi che perseguiamo: <blue>rendere la vita universitaria meno complicata e più ricca per chi studia al Politecnico.</blue>"
+  },
+  "company": {
+    "title": "Sei un’azienda?",
+    "access": "PoliNetwork è un punto di accesso diretto alla community studentesca del Politecnico di Milano: migliaia di studenti di corsi tecnici e progettuali, da tutta Italia, in tutti gli anni di corso. Se hai <blue>un'iniziativa che porta valore reale agli studenti</blue>, siamo disponibili a valutarla.",
+    "proposals": "Siamo aperti a proposte su <blue>eventi, iniziative di recruiting o progetti di visibilità</blue>. Ogni proposta viene discussa nel rispetto della nostra indipendenza: non facciamo cose che compromettono la fiducia che gli studenti ripongono in noi."
+  },
+  "photos": {
+    "label": "Le nostre collaborazioni in foto",
+    "alt": {
+      "teamParco": "Lo staff di PoliNetwork in posa in un parco",
+      "assembleaIntervento": "Un candidato parla all’assemblea dei soci di PoliNetwork",
+      "apematricoleGioco": "Studenti giocano sotto la bandiera di PoliNetwork all’ApeMatricole",
+      "assembleaPresentazione": "Una presentazione all’assemblea dei soci di PoliNetwork",
+      "swissAiWeeks": "Una presentazione alle Swiss '{'ai'}' Weeks",
+      "assembleaPlatea": "I soci di PoliNetwork in aula ascoltano i candidati all’assemblea",
+      "standStaff": "Lo staff di PoliNetwork allo stand con la lavagna Poli Pauze",
+      "assembleaGruppo": "Foto di gruppo all’assemblea dei soci di PoliNetwork",
+      "openDay": "Studenti davanti al Politecnico di Milano durante l’Open Day",
+      "assembleaSaluto": "Un membro del direttivo saluta i soci all’assemblea",
+      "swissAiWeeksTeam": "Il team di PoliNetwork alle Swiss '{'ai'}' Weeks",
+      "apematricoleBrindisi": "Una ragazza dello staff di PoliNetwork brinda all’ApeMatricole",
+      "assembleaCandidati": "I candidati al consiglio direttivo durante il dibattito",
+      "festivalUniversitario": "Gli stand del Festival Universitario 2026",
+      "pallavoloParco": "Lo staff di PoliNetwork gioca a pallavolo in un parco",
+      "standIscrizioni": "Lo staff di PoliNetwork accoglie uno studente allo stand",
+      "assembleaEstrazione": "Il direttivo di PoliNetwork gira la ruota dell’estrazione all’assemblea",
+      "welcomeFest": "La folla di studenti al Welcome Fest",
+      "assembleaProposte": "Il direttivo di PoliNetwork commenta le proposte dei soci",
+      "swissAiWeeksLavoro": "Il team di PoliNetwork al lavoro durante le Swiss '{'ai'}' Weeks",
+      "eventoBandiera": "Un membro dello staff di PoliNetwork al telefono con la bandiera dell’associazione",
+      "assembleaCandidate": "Tre candidate al consiglio direttivo di PoliNetwork",
+      "apematricoleStaff": "Foto di gruppo dello staff di PoliNetwork all’ApeMatricole",
+      "standLavagna": "Lo staff di PoliNetwork allo stand con la lavagna dei post-it",
+      "assembleaRelazione": "Un membro dello staff presenta il lavoro del suo team",
+      "welcomeCornice": "Tre studenti in posa nella cornice “You are connected” di PoliNetwork",
+      "assembleaPubblico": "I soci di PoliNetwork seguono l’assemblea",
+      "assembleaProgetto": "Un membro del direttivo presenta un progetto all’assemblea",
+      "assembleaMicrofono": "Una socia parla al microfono durante l’assemblea",
+      "assembleaApp": "La presentazione dell’app delle aule libere all’assemblea",
+      "assembleaApplausi": "I soci applaudono un intervento all’assemblea",
+      "openDayStaff": "Lo staff di PoliNetwork davanti al Politecnico di Milano",
+      "festivalTechLab": "Lo stand del Tech Lab al Festival Universitario 2026",
+      "apematricoleChiacchiere": "Studenti chiacchierano all’ApeMatricole",
+      "apematricoleCoppie": "Il gioco a coppie sotto il cartello di PoliNetwork all’ApeMatricole",
+      "riunioneProposte": "Il direttivo di PoliNetwork presenta le proposte ai soci",
+      "riunioneDirettivo": "Il direttivo di PoliNetwork in posa dopo l’assemblea"
+    }
+  },
+  "contact": {
+    "title": "Come contattarci",
+    "steps": {
+      "email": {
+        "description": "Ci scrivi una mail descrivendo chi sei e cosa vorresti fare",
+        "mobile": "Ci scrivi una mail spiegando chi sei e cosa vorresti fare"
+      },
+      "vision": {
+        "title": "Condividi la tua visione",
+        "description": "Quale valore porta il tuo progetto agli studenti del Politecnico?",
+        "mobile": "Quale valore porta il progetto agli studenti del Poli?"
+      },
+      "feedback": {
+        "title": "Ricevi il nostro feedback",
+        "description": "Rispondiamo al più presto<br></br>a tutte le richieste",
+        "mobile": "Rispondiamo al più presto a tutte le richieste!"
+      }
+    }
+  }
+}

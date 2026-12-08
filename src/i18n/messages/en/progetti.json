@@ -1,0 +1,97 @@
+{
+  "meta": {
+    "title": "Projects",
+    "description": "Explore and contribute to student projects"
+  },
+  "news": {
+    "title": "Latest from the community",
+    "lead": "See the latest ideas shared by Politecnico di Milano students.",
+    "empty": "Nothing new right now. Got an idea? <highlight>Share it with us</highlight> below."
+  },
+  "collection": {
+    "title": "Explore the full collection of projects",
+    "searchPlaceholder": "Search for a project",
+    "searchLabel": "Search for a project by name or description",
+    "results": "{count, plural, one {# project found} other {# projects found}}",
+    "noMatch": "No project matches “{query}”.",
+    "empty": "There are no projects here yet. <highlight>Suggest the first one</highlight> below."
+  },
+  "upload": {
+    "title": "Got an idea?",
+    "lead": "Suggest a new project or a website improvement. The PoliNetwork team will help you build it and publish it here if it’s <highlight>open source, useful to the community and not run for profit</highlight>.",
+    "contacts": "Contact us"
+  },
+  "deprecated": {
+    "title": "Inactive projects",
+    "lead": "Here you’ll find projects that are no longer active or updated. You can help revive them, improve them or use them as a starting point for new ideas.",
+    "empty": "There are no inactive projects at the moment."
+  },
+  "list": {
+    "showLess": "Show less",
+    "showAll": "Show all ({count})"
+  },
+  "resources": {
+    "web": {
+      "title": "Web",
+      "description": "Use it right in your browser, with nothing to install.",
+      "cta": "Open the website"
+    },
+    "telegram": {
+      "title": "Telegram",
+      "description": "You'll find it on Telegram, with nothing else to install.",
+      "cta": "Open in Telegram"
+    },
+    "windows": {
+      "title": "Windows",
+      "description": "Download the installer for Windows.",
+      "cta": "Download for Windows"
+    },
+    "macos": {
+      "title": "macOS",
+      "description": "Download the app for macOS.",
+      "cta": "Download for macOS"
+    },
+    "linux": {
+      "title": "Linux",
+      "description": "Download the package for Linux.",
+      "cta": "Download for Linux"
+    },
+    "android": {
+      "title": "Android",
+      "description": "Install the app on Android.",
+      "cta": "Download for Android"
+    },
+    "ios": {
+      "title": "iOS",
+      "description": "Install the app on iPhone and iPad.",
+      "cta": "Download for iOS"
+    },
+    "source": {
+      "title": "Source code",
+      "description": "Browse the code, follow the README and contribute to the project.",
+      "cta": "Go to the repository"
+    }
+  },
+  "project": {
+    "notFound": "Project not found",
+    "allProjects": "All projects",
+    "categories": {
+      "news": "New community project",
+      "general": "Community project",
+      "deprecated": "No longer maintained"
+    },
+    "usage": {
+      "title": "How to use it",
+      "leadMany": "Choose the version that suits you best.",
+      "leadOne": "Open the project and follow the instructions to get started."
+    },
+    "more": {
+      "title": "Explore more projects",
+      "lead": "Tools and apps made by Politecnico students, for Politecnico students."
+    }
+  },
+  "platforms": {
+    "desktop": "Desktop app",
+    "mobile": "Mobile app"
+  }
+}

@@ -1,4 +1,5 @@
 import { FiArrowLeft, FiX } from "react-icons/fi"
+import { useTranslations } from "use-intl"
 import { CONTAINER, PAGE_HERO_TOP } from "@/components/layout/page"
 import { Link } from "@/components/link"
 import { cn } from "@/lib/utils"
@@ -30,9 +31,10 @@ export function FlowHeader({
   replaceBack?: boolean
   closeHref?: string
 }) {
+  const t = useTranslations("common.actions")
   return (
     <header className="grid grid-cols-[2.5rem_minmax(0,1fr)_2.5rem] items-start gap-3 md:items-center md:gap-6">
-      <Link href={backHref} replace={replaceBack} aria-label="Indietro" className={iconLinkClass}>
+      <Link href={backHref} replace={replaceBack} aria-label={t("back")} className={iconLinkClass}>
         <FiArrowLeft className="size-5" />
       </Link>
       <div className="flex flex-col items-center gap-1 text-center">
@@ -40,7 +42,7 @@ export function FlowHeader({
         {subtitle && <p className="typo-label-large md:typo-headline-small text-text-secondary">{subtitle}</p>}
       </div>
       {closeHref && (
-        <Link href={closeHref} aria-label="Chiudi" className={iconLinkClass}>
+        <Link href={closeHref} aria-label={t("close")} className={iconLinkClass}>
           <FiX className="size-5" />
         </Link>
       )}
