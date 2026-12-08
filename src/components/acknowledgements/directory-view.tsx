@@ -1,6 +1,18 @@
 import { useState } from "react"
 import { BiCodeAlt, BiPalette } from "react-icons/bi"
-import { FiArrowUpRight, FiSearch, FiSettings, FiSmile, FiUsers } from "react-icons/fi"
+import {
+  FiArrowUpRight,
+  FiBookOpen,
+  FiCamera,
+  FiHeart,
+  FiSearch,
+  FiServer,
+  FiSettings,
+  FiShield,
+  FiSmile,
+  FiStar,
+  FiUsers,
+} from "react-icons/fi"
 import { LuMegaphone } from "react-icons/lu"
 import { useLocale, useTranslations } from "use-intl"
 import { Glass } from "@/components/glass"
@@ -12,8 +24,10 @@ import { TabsContent } from "@/components/tabs/tabs-content"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
+import type { AcknowledgementIcon } from "@/queries/acknowledgements.contract"
 import {
   type Acknowledgements,
+  type Credit,
   type CreditProject,
   createDirectory,
   filterDirectory,
@@ -39,21 +53,32 @@ const groupIcons = {
   smile: FiSmile,
   users: FiUsers,
   megaphone: LuMegaphone,
-}
+  server: FiServer,
+  shield: FiShield,
+  book: FiBookOpen,
+  camera: FiCamera,
+  heart: FiHeart,
+  star: FiStar,
+} satisfies Record<AcknowledgementIcon, unknown>
 
-type Credit = CreditProject["groups"][number]["entries"][number]
-const grid = "flex flex-wrap items-stretch gap-3 lg:gap-8"
+/** Wide cards take a row each; narrower ones share rows, three to a row on large screens */
+const stack = "flex flex-col gap-3 lg:gap-8"
+const grid = "grid items-start gap-3 sm:grid-cols-2 lg:gap-8 xl:grid-cols-3"
 const interaction =
   "cursor-pointer rounded-sm underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-blue-secondary"
 
-function cardWidth(entries: Credit[]) {
-  const wide = entries.length > 6 || (entries.length >= 4 && entries.some(({ name }) => name.length > 24))
-  return cn("grow basis-full sm:basis-[45%]", !wide && "xl:basis-[30%]")
-}
-
-function CreditChips({ entries, onPerson }: { entries: Credit[]; onPerson?: (person: string) => void }) {
+function CreditChips({
+  entries,
+  onPerson,
+  compact = false,
+}: {
+  entries: Credit[]
+  onPerson?: (person: string) => void
+  /** Closer chips, for the narrower cards */
+  compact?: boolean
+}) {
   return (
-    <ul className="flex flex-wrap items-start gap-2.5 lg:gap-5">
+    <ul className={cn("flex flex-wrap items-start gap-2.5", !compact && "lg:gap-5")}>
       {entries.map(({ id, name, detail, href }) => {
         const label = (
           <>
@@ -85,11 +110,21 @@ function CreditChips({ entries, onPerson }: { entries: Credit[]; onPerson?: (per
   )
 }
 
+/** Consecutive narrow cards in one grid, each wide card on its own, in the order of the page */
+function rows(projects: CreditProject[]) {
+  const result: (CreditProject | CreditProject[])[] = []
+  for (const project of projects) {
+    const last = result.at(-1)
+    if (project.wide) result.push(project)
+    else if (Array.isArray(last)) last.push(project)
+    else result.push([project])
+  }
+  return result
+}
+
 function ProjectCard({ project, onPerson }: { project: CreditProject; onPerson: (person: string) => void }) {
-  const featured = project.id === "website"
-  const width = featured ? "basis-full" : cardWidth(project.groups.flatMap(({ entries }) => entries))
   return (
-    <div className={cn(card, width)}>
+    <div className={card}>
       <h3 className={cn("typo-title-large wrap-anywhere lg:typo-headline-medium", accent)}>
         {project.href ? (
           <Link href={project.href} className={cn("inline-flex items-baseline gap-1", interaction)}>
@@ -100,19 +135,21 @@ function ProjectCard({ project, onPerson }: { project: CreditProject; onPerson: 
           project.title
         )}
       </h3>
-      <div className={cn("grid gap-x-6 gap-y-5 lg:gap-y-6", featured && "md:grid-cols-2")}>
+      <div className={cn("grid gap-x-6 gap-y-5 lg:gap-y-6", project.wide && "md:grid-cols-2")}>
         {project.groups.map(({ id, title, icon, entries }) => {
-          if (!entries.length) return null
           const Icon = icon && groupIcons[icon]
           return (
-            <div key={id} className="flex min-w-0 flex-col gap-3 lg:gap-4">
+            <div
+              key={id}
+              className={cn("flex min-w-0 flex-col gap-3 lg:gap-4", !title && project.wide && "md:col-span-2")}
+            >
               {title && (
                 <h4 className="typo-title-large flex items-center gap-2">
                   {Icon && <Icon aria-hidden className="size-5 shrink-0" />}
                   {title}
                 </h4>
               )}
-              <CreditChips entries={entries} onPerson={onPerson} />
+              <CreditChips entries={entries} onPerson={onPerson} compact={!project.wide} />
             </div>
           )
         })}
@@ -130,19 +167,19 @@ export function AcknowledgementsDirectory({
 }) {
   const t = useTranslations("ringraziamenti")
   const locale = useLocale()
+  const [tab, setTab] = useState("project")
   const [query, setQuery] = useState("")
   const [selectedPerson, setSelectedPerson] = useState<string>()
-  const projects = filterDirectory(
-    createDirectory(data, locale, (key) => t(`directory.${key}`), projectCatalog),
-    query,
-    selectedPerson
-  )
+  const projects = filterDirectory(createDirectory(data, locale, projectCatalog), query, selectedPerson)
   const people = groupByPerson(projects)
 
+  /** Picking a person shows what they did, by person; picking them again shows everyone */
   function setPerson(name: string) {
     const id = personKey(name)
-    setSelectedPerson(id === selectedPerson ? undefined : id)
-    setQuery(id === selectedPerson ? "" : name)
+    const unpick = id === selectedPerson
+    setSelectedPerson(unpick ? undefined : id)
+    setQuery(unpick ? "" : name)
+    if (!unpick) setTab("person")
   }
 
   function changeQuery(value: string) {
@@ -161,7 +198,7 @@ export function AcknowledgementsDirectory({
 
   return (
     <Glass className={cn(panel, "p-3 sm:p-5 lg:p-6")}>
-      <Tabs defaultValue="project" className="gap-5 lg:gap-9">
+      <Tabs value={tab} onValueChange={setTab} className="gap-5 lg:gap-9">
         <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
           <div className="min-w-0 flex-1 sm:max-w-103">
             <Input
@@ -188,10 +225,18 @@ export function AcknowledgementsDirectory({
           {projects.length === 0 ? (
             empty
           ) : (
-            <div className={grid}>
-              {projects.map((project) => (
-                <ProjectCard key={project.id} project={project} onPerson={setPerson} />
-              ))}
+            <div className={stack}>
+              {rows(projects).map((row) =>
+                Array.isArray(row) ? (
+                  <div key={row.map(({ id }) => id).join("-")} className={grid}>
+                    {row.map((project) => (
+                      <ProjectCard key={project.id} project={project} onPerson={setPerson} />
+                    ))}
+                  </div>
+                ) : (
+                  <ProjectCard key={row.id} project={row} onPerson={setPerson} />
+                )
+              )}
             </div>
           )}
         </TabsContent>
@@ -201,24 +246,21 @@ export function AcknowledgementsDirectory({
             empty
           ) : (
             <div className={grid}>
-              {people.map(({ id, name, contributions }) => {
-                const entries = [...contributions.values()]
-                return (
-                  <div key={id} className={cn(card, cardWidth(entries))}>
-                    <h3 className={cn("typo-title-large wrap-anywhere lg:typo-headline-medium", accent)}>
-                      <button
-                        type="button"
-                        aria-pressed={selectedPerson === id}
-                        className={cn("text-start", interaction)}
-                        onClick={() => setPerson(name)}
-                      >
-                        {name}
-                      </button>
-                    </h3>
-                    <CreditChips entries={entries} />
-                  </div>
-                )
-              })}
+              {people.map(({ id, name, contributions }) => (
+                <div key={id} className={card}>
+                  <h3 className={cn("typo-title-large wrap-anywhere lg:typo-headline-medium", accent)}>
+                    <button
+                      type="button"
+                      aria-pressed={selectedPerson === id}
+                      className={cn("text-start", interaction)}
+                      onClick={() => setPerson(name)}
+                    >
+                      {name}
+                    </button>
+                  </h3>
+                  <CreditChips entries={[...contributions.values()]} compact />
+                </div>
+              ))}
             </div>
           )}
         </TabsContent>

@@ -20,11 +20,10 @@
     "project": "Project",
     "person": "Person",
     "empty": "No one matches your search. Try other words.",
-    "projects": {
-      "website": "Website redesign",
-      "projects": "PoliNetwork’s projects"
-    },
-    "clear": "Clear search"
+    "clear": "Clear search",
+    "error": "We couldn't load the thanks. Please try again in a few minutes.",
+    "none": "Thanks by project are coming soon.",
+    "loading": "Loading the thanks…"
   },
   "consulting": {
     "title": "Business consulting",

@@ -6,7 +6,7 @@ import { hasCredits } from "@/components/acknowledgements/directory"
 import { AcknowledgementsDirectory } from "@/components/acknowledgements/directory-view"
 import { Glass } from "@/components/glass"
 import { Image } from "@/components/image"
-import { CONTAINER, PAGE_HERO, PAGE_MAIN, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
+import { CONTAINER, EMPTY_STATE, PAGE_HERO, PAGE_MAIN, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
 import { PhotoShapes, type PhotoShapesLayout } from "@/components/shapes"
 import { Hero } from "@/components/ui/hero"
 import { translate } from "@/i18n"
@@ -15,8 +15,9 @@ import { cn } from "@/lib/utils"
 import { fetchAcknowledgements } from "@/queries/functions"
 
 export const Route = createFileRoute("/ringraziamenti")({
-  // The credits are edited from the admin dashboard (Web › Riconoscimenti), so each request reads the latest ones.
+  // The credits are edited from the admin dashboard (Web › Ringraziamenti), so each request reads the latest ones.
   loader: () => fetchAcknowledgements(),
+  pendingComponent: AcknowledgementsPending,
   head: ({ match }) => {
     const t = translate(match.context, "ringraziamenti")
     return { meta: pageMeta({ title: t("meta.title"), description: t("meta.description") }) }
@@ -77,15 +78,20 @@ function AcknowledgementsPage() {
         </div>
       </section>
 
-      {/* A failed request, or a dashboard with no one listed, leaves out the directory */}
-      {hasCredits(acknowledgements) && (
-        <section aria-labelledby="crediti" className={CONTAINER}>
-          <h2 id="crediti" className="sr-only">
-            {t("directory.title")}
-          </h2>
+      <section aria-labelledby="crediti" className={CONTAINER}>
+        <h2 id="crediti" className="sr-only">
+          {t("directory.title")}
+        </h2>
+        {acknowledgements === null ? (
+          <p role="alert" className={EMPTY_STATE}>
+            {t("directory.error")}
+          </p>
+        ) : hasCredits(acknowledgements) ? (
           <AcknowledgementsDirectory data={acknowledgements} projectCatalog={projectCatalog} />
-        </section>
-      )}
+        ) : (
+          <p className={EMPTY_STATE}>{t("directory.none")}</p>
+        )}
+      </section>
 
       {/* Not a credit from the dashboard: it stays when the directory is empty or the backend is down */}
       <section
@@ -111,6 +117,29 @@ function AcknowledgementsPage() {
             <span className="underline underline-offset-4">{t("consulting.studio")}</span>
           </a>
         </Glass>
+      </section>
+    </main>
+  )
+}
+
+/** While a client-side navigation loads the credits: the hero, then the directory's panel as placeholder cards */
+function AcknowledgementsPending() {
+  const t = useTranslations("ringraziamenti")
+  return (
+    <main className={PAGE_MAIN}>
+      <section className={cn(CONTAINER, PAGE_HERO)}>
+        <Hero title={t("hero.title")} description={t("hero.description")} />
+      </section>
+      <section className={CONTAINER} aria-busy="true">
+        <output className="sr-only">{t("directory.loading")}</output>
+        <div aria-hidden className="flex flex-col gap-3 lg:gap-8">
+          <div className="h-72 animate-pulse rounded-rectangles bg-slate-200/60 dark:bg-white/10" />
+          <div className="grid gap-3 sm:grid-cols-2 lg:gap-8 xl:grid-cols-3">
+            {[0, 1, 2].map((key) => (
+              <div key={key} className="h-40 animate-pulse rounded-rectangles bg-slate-200/60 dark:bg-white/10" />
+            ))}
+          </div>
+        </div>
       </section>
     </main>
   )

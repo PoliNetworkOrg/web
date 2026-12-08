@@ -51,3 +51,15 @@ This integration requires a running backend with the Freshman router and migrati
 `@polinetwork/backend@1.4.0` does not yet include the Freshman type contract: once the updated package is
 published, update the dependency and lockfile, then run `pnpm check`, `pnpm typecheck` and `pnpm build`.
 Until then, typecheck reports the missing contract. No temporary declaration patches are included.
+
+## Thanks page
+
+`/ringraziamenti` reads `web.acknowledgements.list` at request time: the projects edited in the admin dashboard
+(Web › Ringraziamenti), each with its people directly under it or in sections, and an optional tag under each name.
+A project with sections is a full-width card with its sections side by side; one without is a narrower card in a
+grid. "Persona" lists each person once with the projects, sections and tags they appear in; picking a person in the
+project view opens it on them. When the backend can't be reached the page says so, and the consulting section stays.
+
+The pinned `@polinetwork/backend` predates `list`, so `src/queries/acknowledgements.server.ts` calls it without the
+router's types (`callBackend`) and parses the answer with `acknowledgements.contract.ts`, a copy of the backend's
+shapes. Once a release with `list` is published, update the dependency and read the types from it instead.

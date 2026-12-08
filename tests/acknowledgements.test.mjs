@@ -22,83 +22,120 @@ const { createDirectory, filterDirectory, groupByPerson, hasCredits, personKey }
   "../src/components/acknowledgements/directory.ts"
 )
 
-const entry = (id, name, detail = null, detailEn = null) => ({ id, name, detail, detailEn })
+const credit = (id, name, tag = null, tagEn = null) => ({ id, name, tag, tagEn })
 const data = {
-  website: [
-    { id: 1, title: "Project manager", titleEn: "Project manager", icon: "settings", entries: [entry(1, "Lorenzo Corallo")] },
+  projects: [
+    {
+      id: 1,
+      name: "Redesign Sito Web",
+      nameEn: "Website redesign",
+      url: null,
+      credits: [],
+      sections: [
+        { id: 1, name: "Design", nameEn: "", icon: "palette", credits: [credit(1, "Caterina Viola", "Design system")] },
+        {
+          id: 2,
+          name: "Sviluppo",
+          nameEn: "Development",
+          icon: "code",
+          credits: [credit(2, "Lorenzo Corallo", "Dev & reviewer", "Dev and reviewer"), credit(3, "Niccolò Rossi")],
+        },
+        { id: 3, name: "Vuota", nameEn: "", icon: null, credits: [] },
+      ],
+    },
     {
       id: 2,
-      title: "Sviluppatori",
-      titleEn: "Developers",
-      icon: "code",
-      entries: [entry(2, "Lorenzo Corallo", "Frontend"), entry(3, "Niccolò Rossi")],
+      name: "WeBeepSync",
+      nameEn: "",
+      url: null,
+      credits: [credit(10, "Lorenzo Corallo"), credit(11, "Mario Verdi")],
+      sections: [],
     },
-    { id: 3, title: "Vuoto", titleEn: "Empty", icon: "users", entries: [] },
-  ],
-  projects: [
-    entry(10, "Lorenzo Corallo", "PoliAule"),
-    entry(11, "Mario Verdi", "WeBeep Sync"),
-    entry(12, "Mario Verdi", "Bot Telegram", "Telegram bot"),
-    entry(13, "Federica Marino"),
+    {
+      id: 3,
+      name: "PoliNetwork Auth",
+      nameEn: "",
+      url: "https://github.com/PoliNetworkOrg/auth",
+      credits: [credit(12, "Mario  verdi", "Lead")],
+      sections: [],
+    },
+    { id: 4, name: "Vuoto", nameEn: "", url: null, credits: [], sections: [] },
   ],
 }
-const titles = { "projects.website": "Redesign sito web", "projects.projects": "I progetti di PoliNetwork" }
 const catalog = [
-  { slug: "poliaule", title: "PoliAule" },
-  { slug: "webeep-sync", title: "WeBeepSync" },
+  { slug: "redesign-sito-web", title: "Redesign sito web" },
+  { slug: "webeep-sync", title: "WeBeep Sync" },
 ]
-const directory = (locale = "it") => createDirectory(data, locale, (key) => titles[key], catalog)
+const directory = (locale = "it") => createDirectory(data, locale, catalog)
 const names = (projects) => projects.flatMap(({ groups }) => groups.flatMap(({ entries }) => entries.map((e) => e.name)))
 
-test("the dashboard's credits become the website card, without empty groups, and the projects card", () => {
-  const [website, projects] = directory()
-  assert.equal(website.id, "website")
+test("projects become cards in their order: wide with sections, narrow without, never empty", () => {
+  const cards = directory()
   assert.deepEqual(
-    website.groups.map(({ title }) => title),
-    ["Project manager", "Sviluppatori", "Vuoto"]
+    cards.map(({ title, wide }) => [title, wide]),
+    [
+      ["Redesign Sito Web", true],
+      ["WeBeepSync", false],
+      ["PoliNetwork Auth", false],
+    ]
   )
-  assert.equal(projects.groups[0].entries.length, 4)
-  assert.equal(directory("en")[0].groups[1].title, "Developers")
+  assert.deepEqual(
+    cards[0].groups.map(({ title, icon }) => [title, icon]),
+    [
+      ["Design", "palette"],
+      ["Sviluppo", "code"],
+    ]
+  )
+  assert.equal(cards[1].groups[0].title, undefined)
+  assert.equal(cards[0].groups[1].entries[0].detail, "Dev & reviewer")
+  const english = directory("en")
+  assert.equal(english[0].title, "Website redesign")
+  assert.equal(english[0].groups[1].title, "Development")
+  assert.equal(english[0].groups[1].entries[0].detail, "Dev and reviewer")
+  // An English text left empty shows the Italian one
+  assert.equal(english[0].groups[0].entries[0].detail, "Design system")
   assert.equal(hasCredits(data), true)
-  assert.equal(hasCredits({ website: [{ ...data.website[2] }], projects: [] }), false)
-  assert.deepEqual(createDirectory({ website: [], projects: [] }, "it", (key) => titles[key]), [])
+  assert.equal(hasCredits({ projects: [data.projects[3]] }), false)
+  assert.deepEqual(createDirectory({ projects: [] }, "it"), [])
 })
 
-test("a project credit links to its project when the catalog has it, by title or slug, ignoring spacing and case", () => {
-  const credits = directory()[1].groups[0].entries
-  assert.equal(credits[0].href, "/progetti/poliaule")
-  assert.equal(credits[1].href, "/progetti/webeep-sync")
-  assert.equal(credits[2].href, undefined)
-  assert.equal(directory("en")[1].groups[0].entries[2].detail, "Telegram bot")
-  // A role on the website is not a project
-  assert.equal(directory()[0].groups[1].entries[0].href, undefined)
+test("a project links to its own link, else to its page in the catalog by name or slug", () => {
+  const [website, webeep, auth] = directory()
+  assert.equal(website.href, "/progetti/redesign-sito-web")
+  assert.equal(webeep.href, "/progetti/webeep-sync")
+  assert.equal(auth.href, "https://github.com/PoliNetworkOrg/auth")
+  assert.equal(createDirectory(data, "it")[1].href, undefined)
 })
 
 test("the search ignores accents and case, and a picked person keeps only their credits", () => {
   assert.deepEqual(names(filterDirectory(directory(), "niccolo")), ["Niccolò Rossi"])
-  assert.deepEqual(names(filterDirectory(directory(), "  VERDI ")), ["Mario Verdi", "Mario Verdi"])
+  assert.deepEqual(names(filterDirectory(directory(), "  VERDI ")), ["Mario Verdi", "Mario  verdi"])
   assert.deepEqual(filterDirectory(directory(), "nobody"), [])
   const picked = filterDirectory(directory(), "Lorenzo Corallo", personKey("lorenzo  corallo"))
-  assert.deepEqual(names(picked), ["Lorenzo Corallo", "Lorenzo Corallo", "Lorenzo Corallo"])
-  // Empty groups are dropped once filtered
+  assert.deepEqual(names(picked), ["Lorenzo Corallo", "Lorenzo Corallo"])
+  // Empty sections are dropped once filtered, and the card keeps its width
   assert.deepEqual(
     picked[0].groups.map(({ title }) => title),
-    ["Project manager", "Sviluppatori"]
+    ["Sviluppo"]
   )
+  assert.equal(picked[0].wide, true)
 })
 
-test("by person, each website credit keeps its role and the people with most contributions come first", () => {
+test("by person, each person lists the projects they worked on with their section and tag", () => {
   const people = groupByPerson(directory())
   assert.deepEqual(
     people.map(({ name }) => name),
-    ["Lorenzo Corallo", "Mario Verdi", "Niccolò Rossi", "Federica Marino"]
+    ["Lorenzo Corallo", "Mario Verdi", "Caterina Viola", "Niccolò Rossi"]
   )
-  const lorenzo = [...people[0].contributions.values()].map(({ name, detail, href }) => ({ name, detail, href }))
-  assert.deepEqual(lorenzo, [
-    { name: "Redesign sito web", detail: "Project manager", href: undefined },
-    { name: "Redesign sito web", detail: "Sviluppatori · Frontend", href: undefined },
-    { name: "PoliAule", detail: undefined, href: "/progetti/poliaule" },
+  const contributions = (person) =>
+    [...person.contributions.values()].map(({ name, detail, href }) => ({ name, detail, href }))
+  assert.deepEqual(contributions(people[0]), [
+    { name: "Redesign Sito Web", detail: "Sviluppo · Dev & reviewer", href: "/progetti/redesign-sito-web" },
+    { name: "WeBeepSync", detail: undefined, href: "/progetti/webeep-sync" },
   ])
-  const federica = [...people[3].contributions.values()]
-  assert.equal(federica[0].name, "I progetti di PoliNetwork")
+  // The same person written with other spacing or case is one person
+  assert.deepEqual(contributions(people[1]), [
+    { name: "WeBeepSync", detail: undefined, href: "/progetti/webeep-sync" },
+    { name: "PoliNetwork Auth", detail: "Lead", href: "https://github.com/PoliNetworkOrg/auth" },
+  ])
 })
