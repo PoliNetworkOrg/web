@@ -4,12 +4,14 @@
     "description": "PoliNetwork exists thanks to the time, ideas and skills of hundreds of people who chose to contribute"
   },
   "hero": {
-    "title": "Acknowledgements"
+    "title": "Acknowledgements",
+    "description": "PoliNetwork exists thanks to the time, ideas and skills of hundreds of people who chose to contribute"
   },
-  "consulting": {
-    "title": "Business consulting",
-    "lead": "We are supported by professionals who advise us on tax, accounting, corporate and employment matters",
-    "studio": "Studio Cappa-Pometto"
+  "intro": {
+    "label": "Introduction",
+    "people": "Since 2016, many people have helped PoliNetwork grow in different ways and made university life easier for PoliMi students.",
+    "thanks": "Here you’ll find their names and what they did. <accent>It’s our way <br></br>of saying thank you</accent>",
+    "photoAlt": "PoliNetwork group photo"
   },
   "directory": {
     "title": "Contributions to PoliNetwork",
@@ -44,7 +46,11 @@
       "developer": "Developer",
       "designLead": "UI/UX lead"
     },
-    "thanks": "Here you’ll find their names and what they did. <accent>It’s our way of saying thank you.</accent>",
     "clear": "Clear search"
+  },
+  "consulting": {
+    "title": "Business consulting",
+    "lead": "We are supported by professionals who advise us on tax, accounting, corporate and employment matters",
+    "studio": "Studio Cappa-Pometto"
   }
 }

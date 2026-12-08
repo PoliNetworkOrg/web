@@ -4,12 +4,14 @@
     "description": "PoliNetwork esiste grazie al tempo, alle idee e alle competenze di centinaia di persone che hanno scelto di contribuire"
   },
   "hero": {
-    "title": "Ringraziamenti"
+    "title": "Ringraziamenti",
+    "description": "PoliNetwork esiste grazie al tempo, alle idee e alle competenze di centinaia di persone che hanno scelto di contribuire"
   },
-  "consulting": {
-    "title": "Consulenza aziendale",
-    "lead": "Abbiamo il supporto di professionisti che ci offrono consulenza fiscale, contabile, societaria e del lavoro",
-    "studio": "Studio Cappa-Pometto"
+  "intro": {
+    "label": "Introduzione",
+    "people": "Dal 2016 a oggi, sono moltissime le persone che, in diversi modi, hanno fatto crescere PoliNetwork e reso la vita universitaria più semplice per gli studenti del PoliMi.",
+    "thanks": "Qui trovi i loro nomi e ciò che hanno fatto,<accent>è il nostro modo <br></br>di dire grazie</accent>",
+    "photoAlt": "Foto di gruppo di PoliNetwork"
   },
   "directory": {
     "title": "Contributi a PoliNetwork",
@@ -44,7 +46,11 @@
       "developer": "Developer",
       "designLead": "UI/UX lead"
     },
-    "thanks": "Qui trovi i loro nomi e ciò che hanno fatto. <accent>È il nostro modo di dire grazie.</accent>",
     "clear": "Cancella ricerca"
+  },
+  "consulting": {
+    "title": "Consulenza aziendale",
+    "lead": "Abbiamo il supporto di professionisti che ci offrono consulenza fiscale, contabile, societaria e del lavoro",
+    "studio": "Studio Cappa-Pometto"
   }
 }

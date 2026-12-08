@@ -157,5 +157,6 @@ export function groupByPerson(projects: CreditProject[]) {
       }
     }
   }
-  return [...people.values()]
+  // As in the Figma, the people with the most contributions come first; the sort keeps the directory order otherwise.
+  return [...people.values()].sort((a, b) => b.contributions.size - a.contributions.size)
 }

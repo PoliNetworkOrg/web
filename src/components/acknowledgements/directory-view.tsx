@@ -24,7 +24,7 @@ const panel = "rounded-rectangles border-white/40 bg-background-blur dark:border
 const chip =
   "typo-title-medium wrap-anywhere rounded-rectangles border border-white/40 bg-background-blur px-3.5 py-1.5 dark:border-white/15"
 const tab =
-  "typo-title-medium flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full px-3 text-text-secondary focus-visible:outline-2 focus-visible:outline-sky-600 data-[state=active]:bg-background-blur data-[state=active]:text-text-primary sm:gap-3.5"
+  "typo-title-medium flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full px-3 text-text-secondary outline-none focus-visible:ring-2 focus-visible:ring-blue-secondary focus-visible:ring-inset data-[state=active]:bg-background-blur data-[state=active]:text-text-primary sm:gap-3.5"
 
 const groupIcons = {
   settings: FiSettings,
@@ -36,9 +36,9 @@ const groupIcons = {
 }
 
 type Credit = CreditProject["groups"][number]["entries"][number]
-const grid = "flex flex-wrap items-stretch gap-3 lg:gap-6"
+const grid = "flex flex-wrap items-stretch gap-3 lg:gap-8"
 const interaction =
-  "cursor-pointer rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-sky-600"
+  "cursor-pointer rounded-sm underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-blue-secondary"
 
 function cardWidth(entries: Credit[]) {
   const wide = entries.length > 6 || (entries.length >= 4 && entries.some(({ name }) => name.length > 24))
@@ -47,7 +47,7 @@ function cardWidth(entries: Credit[]) {
 
 function CreditChips({ entries, onPerson }: { entries: Credit[]; onPerson?: (person: string) => void }) {
   return (
-    <ul className="flex flex-wrap items-start gap-2.5 lg:gap-4">
+    <ul className="flex flex-wrap items-start gap-2.5 lg:gap-5">
       {entries.map(({ id, name, detail, href }) => {
         const label = (
           <>
@@ -83,7 +83,7 @@ function ProjectCard({ project, onPerson }: { project: CreditProject; onPerson: 
   const featured = project.id === "website"
   const width = featured ? "basis-full" : cardWidth(project.groups.flatMap(({ entries }) => entries))
   return (
-    <Glass className={cn(panel, "flex min-w-0 flex-col gap-5 p-4 lg:p-6", width)}>
+    <Glass className={cn(panel, "flex min-w-0 flex-col gap-5 p-4 lg:gap-6 lg:p-6", width)}>
       <h3 className={cn("typo-title-large wrap-anywhere lg:typo-headline-medium", accent)}>
         {project.href ? (
           <Link href={project.href} className={cn("inline-flex items-baseline gap-1", interaction)}>
@@ -94,12 +94,12 @@ function ProjectCard({ project, onPerson }: { project: CreditProject; onPerson: 
           project.title
         )}
       </h3>
-      <div className={cn("grid gap-x-6 gap-y-5", featured && "md:grid-cols-2")}>
+      <div className={cn("grid gap-x-6 gap-y-5 lg:gap-y-6", featured && "md:grid-cols-2")}>
         {project.groups.map(({ id, title, icon, entries }) => {
           if (!entries.length) return null
           const Icon = icon && groupIcons[icon]
           return (
-            <div key={id} className="flex min-w-0 flex-col gap-3">
+            <div key={id} className="flex min-w-0 flex-col gap-3 lg:gap-4">
               {title && (
                 <h4 className="typo-title-large flex items-center gap-2">
                   {Icon && <Icon aria-hidden className="size-5 shrink-0" />}
@@ -152,7 +152,7 @@ export function AcknowledgementsDirectory({
 
   return (
     <Glass className={cn(panel, "p-3 sm:p-5 lg:p-6")}>
-      <Tabs.Root defaultValue="project" className="flex flex-col gap-5 lg:gap-8">
+      <Tabs.Root defaultValue="project" className="flex flex-col gap-5 lg:gap-9">
         <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
           <div className="flex min-w-0 flex-1 items-center gap-2 sm:max-w-103">
             <Input
@@ -164,7 +164,7 @@ export function AcknowledgementsDirectory({
               onChange={(event) => changeQuery(event.target.value)}
               icon={<FiSearch className="size-5" />}
               className="typo-body-large min-w-0 py-3.5 sm:py-4 [&::-webkit-search-cancel-button]:hidden"
-              containerClassName="min-w-0 px-4 focus-within:ring-2 focus-within:ring-sky-600 dark:border-white/15 dark:focus-within:bg-background-blur"
+              containerClassName="min-w-0 px-4 dark:border-white/15 dark:focus-within:bg-background-blur"
             />
             {query && (
               <button
@@ -188,11 +188,11 @@ export function AcknowledgementsDirectory({
             className="flex shrink-0 gap-1 rounded-full border border-white/40 bg-background-blur p-1.5 sm:gap-2 dark:border-white/15"
           >
             <Tabs.Trigger value="project" className={tab}>
-              <FiLayers aria-hidden className="size-5 shrink-0" />
+              <FiLayers aria-hidden className="size-6 shrink-0" />
               {t("directory.project")}
             </Tabs.Trigger>
             <Tabs.Trigger value="person" className={tab}>
-              <FiUser aria-hidden className="size-5 shrink-0" />
+              <FiUser aria-hidden className="size-6 shrink-0" />
               {t("directory.person")}
             </Tabs.Trigger>
           </Tabs.List>
@@ -208,6 +208,22 @@ export function AcknowledgementsDirectory({
               ))}
             </div>
           )}
+          {!query.trim() && (
+            <Glass
+              className={cn(
+                panel,
+                "mx-auto flex max-w-full flex-wrap items-center justify-center gap-x-12 gap-y-4 p-4 lg:p-6"
+              )}
+            >
+              <h3 className={cn("typo-title-large wrap-anywhere lg:typo-headline-medium text-center", accent)}>
+                {t("consulting.title")}
+              </h3>
+              <a href={CONSULTING_URL} className={cn(interaction, chip, "inline-flex items-center gap-2.5")}>
+                <GoLaw aria-hidden className="size-5 shrink-0" />
+                {t("consulting.studio")}
+              </a>
+            </Glass>
+          )}
         </Tabs.Content>
 
         <Tabs.Content value="person" className="data-[state=inactive]:hidden">
@@ -218,7 +234,10 @@ export function AcknowledgementsDirectory({
               {people.map(({ id, name, contributions }) => {
                 const entries = [...contributions.values()]
                 return (
-                  <Glass key={id} className={cn(panel, "flex min-w-0 flex-col gap-4 p-4 lg:p-6", cardWidth(entries))}>
+                  <Glass
+                    key={id}
+                    className={cn(panel, "flex min-w-0 flex-col gap-5 p-4 lg:gap-6 lg:p-6", cardWidth(entries))}
+                  >
                     <h3 className={cn("typo-title-large wrap-anywhere lg:typo-headline-medium", accent)}>
                       <button
                         type="button"
@@ -236,21 +255,6 @@ export function AcknowledgementsDirectory({
             </div>
           )}
         </Tabs.Content>
-        {!query.trim() && (
-          <Glass className={cn(panel, "flex flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6")}>
-            <div className="flex min-w-0 items-start gap-3">
-              <GoLaw aria-hidden className={cn("mt-0.5 size-6 shrink-0", accent)} />
-              <div>
-                <h3 className="typo-title-large">{t("consulting.title")}</h3>
-                <p className="typo-body-medium mt-1 max-w-140 text-text-secondary">{t("consulting.lead")}</p>
-              </div>
-            </div>
-            <a href={CONSULTING_URL} className={cn(chip, "inline-flex items-center gap-2", interaction)}>
-              {t("consulting.studio")}
-              <FiArrowUpRight aria-hidden className="size-4 shrink-0" />
-            </a>
-          </Glass>
-        )}
       </Tabs.Root>
     </Glass>
   )
