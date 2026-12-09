@@ -30,8 +30,8 @@ importers:
         specifier: ^11.1.0
         version: 11.1.0(@polinetwork/auth-kit@1.3.0)(@trpc/server@11.5.1(typescript@7.0.2))(zod@4.6.7)
       '@polinetwork/glass':
-        specifier: ^0.2.0
-        version: 0.2.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        specifier: ^0.3.0
+        version: 0.3.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@radix-ui/react-accordion':
         specifier: ^1.3.1
         version: 1.3.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
@@ -1013,8 +1013,8 @@ packages:
       socket.io-client:
         optional: true
 
-  '@polinetwork/glass@0.2.0':
-    resolution: {integrity: sha512-mlwNsAa3mz7kbpSkGfwgYPlSpyxDSFQHuRgkVp5nK5MFLSLbPwO/UPi2DLkHuN2tYvdEAvrAh1TldWtb9+grgQ==}
+  '@polinetwork/glass@0.3.0':
+    resolution: {integrity: sha512-JvgPHaYEBipvah30AoOnPW7AlvcXZ/Uu2yNcFkd/5ONFxuPOyIQRGOC6ruEGal5x9MBGVrksZkwvIO5OwbpyfA==}
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
@@ -4189,7 +4189,7 @@ snapshots:
     optionalDependencies:
       '@polinetwork/auth-kit': 1.3.0
 
-  '@polinetwork/glass@0.2.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+  '@polinetwork/glass@0.3.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
     dependencies:
       motion: 12.43.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       react: 19.3.0
