@@ -44,7 +44,7 @@ export const Route = createRootRoute({
     // Previews need an absolute URL for the image
     const absolute = (path: string) => (origin ? new URL(path, origin).href : path)
     const logo = absolute(LOGO_PATH)
-    // The same page in each language, for search engines. A missing page has no other version.
+    // The page's own address, then the same page in each language, for search engines. A missing page has neither.
     const leaf = matches.at(-1)
     const found = !missing && leaf && !matches.some((m) => m._notFound)
     const path = leaf && leaf.pathname.length > 1 ? leaf.pathname.replace(/\/$/, "") : "/"
@@ -76,6 +76,9 @@ export const Route = createRootRoute({
         { rel: "icon", href: "/favicon.ico" },
         ...(found
           ? [
+              // Each language names itself, so search engines don't merge `/en` into `/` as copies of one page, and
+              // a page's filtered addresses (`?campus=…`) count as the page itself
+              { rel: "canonical", href: absolute(localizePath(path, locale)) },
               ...LOCALES.map((other) => ({
                 rel: "alternate",
                 hrefLang: other,

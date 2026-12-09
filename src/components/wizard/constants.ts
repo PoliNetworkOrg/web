@@ -1,10 +1,4 @@
-import { FiAward, FiBook, FiBox, FiLayers } from "react-icons/fi"
-import architettura from "@/assets/icons/schools/architettura.png?img"
-import civile from "@/assets/icons/schools/civile.png?img"
-import design from "@/assets/icons/schools/design.png?img"
-import ingegneria from "@/assets/icons/schools/ingegneria.png?img"
-import type { GradientIconType } from "@/components/gradient-icon"
-import type { StaticImage } from "@/components/image"
+import { FiAward, FiBook, FiLayers } from "react-icons/fi"
 import type { Level, School } from "@/components/wizard/types"
 
 export const SCHOOLS: School[] = [
@@ -21,15 +15,6 @@ export const SCHOOLS: School[] = [
   },
   { slug: "design", key: "design", name: "Scuola di Design" },
 ]
-
-export const SCHOOL_ICONS: Record<string, GradientIconType | StaticImage> = {
-  "ingegneria-industriale-informazione": ingegneria,
-  auic: architettura,
-  "ingegneria-civile-ambientale-territoriale": civile,
-  design,
-}
-
-export const DEFAULT_SCHOOL_ICON: GradientIconType = FiBox
 
 export const LEVELS: Level[] = [
   // The first degree, the advanced one, and the two in a single programme

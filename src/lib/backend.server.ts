@@ -1,6 +1,6 @@
 import { idpEndpoints, type ServiceTokenSourceOptions, serviceTokenSource } from "@polinetwork/auth-kit"
 import { type AppRouter, TRPC_PATH } from "@polinetwork/backend"
-import { createTRPCClient, httpBatchLink, retryLink } from "@trpc/client"
+import { createTRPCClient, createTRPCUntypedClient, httpBatchLink, httpLink, retryLink, splitLink } from "@trpc/client"
 import SuperJSON from "superjson"
 import { env } from "@/env.server"
 
@@ -49,24 +49,41 @@ function requireTokens() {
   return tokens
 }
 
-export const trpc = createTRPCClient<AppRouter>({
-  links: [
-    // A 401 is decided before the procedure runs, so retrying once with a new token is safe for
-    // mutations too. The backend may have rejected an expired or revoked token we still cached.
-    retryLink({
-      retry: ({ error, attempts }) => {
-        if (attempts > 1 || error.data?.httpStatus !== 401) return false
-        requireTokens().invalidate()
-        return true
-      },
-    }),
-    httpBatchLink({
-      url,
-      transformer: SuperJSON,
-      headers: async () => ({ Authorization: `Bearer ${await requireTokens().getToken()}` }),
-    }),
-  ],
-})
+const transportOptions = {
+  url,
+  transformer: SuperJSON,
+  headers: async () => ({ Authorization: `Bearer ${await requireTokens().getToken()}` }),
+}
+
+const links = () => [
+  // A 401 is decided before the procedure runs, so retrying once with a new token is safe for
+  // mutations too. The backend may have rejected an expired or revoked token we still cached.
+  retryLink({
+    retry: ({ error, attempts }) => {
+      if (attempts > 1 || error.data?.httpStatus !== 401) return false
+      requireTokens().invalidate()
+      return true
+    },
+  }),
+  // A batched response waits for every operation, and its fetch is cancelled only when all operations abort.
+  splitLink({
+    condition: (operation) => !!operation.signal,
+    true: httpLink(transportOptions),
+    false: httpBatchLink(transportOptions),
+  }),
+]
+
+export const trpc = createTRPCClient<AppRouter>({ links: links() })
+
+const untyped = createTRPCUntypedClient({ links: links() })
+
+/**
+ * A query the published `AppRouter` doesn't declare yet (the thanks page's `web.acknowledgements.list`), with the same
+ * service token. The caller parses the answer with its contract's schema.
+ */
+export function callBackend(path: string): Promise<unknown> {
+  return untyped.query(path)
+}
 
 /** Sends through the backend using the website's service identity. */
 export async function sendProblemReport(report: { email: string; subject: string; description: string }) {
