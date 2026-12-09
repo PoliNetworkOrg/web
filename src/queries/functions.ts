@@ -58,14 +58,16 @@ export const fetchProject = createServerFn()
   .handler(({ data }) => getProject(data))
 
 export const fetchFaqs = createServerFn().handler(() => getAllFaqs())
+/** The server's clock, so that "today" and "in progress" read the same on the server and after hydration. */
+function clock() {
+  const now = new Date()
+  return { now: now.toISOString(), today: calendarDayKey(TIME_ZONE)(now) }
+}
 export const fetchAssociationsPage = createServerFn().handler(async () => {
   const [associations, events] = await Promise.all([getAllAssociations(), getUpcomingEvents()])
-  return { associations, events: (events ?? []).slice(0, 6), portalUrl: associationPortalUrl() }
+  return { associations, events: (events ?? []).slice(0, 6), portalUrl: associationPortalUrl(), ...clock() }
 })
-export const fetchEventsPage = createServerFn().handler(async () => ({
-  today: calendarDayKey(TIME_ZONE)(new Date()),
-  events: await getUpcomingEvents(),
-}))
+export const fetchEventsPage = createServerFn().handler(async () => ({ ...clock(), events: await getUpcomingEvents() }))
 export const fetchAcknowledgements = createServerFn().handler(() => getAcknowledgements())
 export const fetchFreshmanContent = createServerFn().handler(() => getFreshmanContent())
 export const fetchDocumentCatalog = createServerFn().handler(() => getDocumentCatalog())

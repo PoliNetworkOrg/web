@@ -13,7 +13,8 @@
     "endsAt": "Termina il {date}",
     "eventLink": "Vai al sito dell’evento",
     "cancelled": "Annullato",
-    "with": "con {names}"
+    "with": "con {names}",
+    "ongoing": "In corso"
   },
   "agenda": {
     "previous": "Mese precedente",

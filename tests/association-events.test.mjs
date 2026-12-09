@@ -10,6 +10,7 @@ const event = {
   title: "Torneo di scacchi",
   descriptionIt: "Aperto a tutti",
   descriptionEn: "Open to all",
+  status: "approved",
   startsAt: "2026-12-03T17:30:00.000Z",
   endsAt: null,
   online: false,
@@ -32,10 +33,18 @@ void test("malformed events are dropped one by one", () => {
   )
 })
 
-void test("events from an older backend read as approved, without co-organizers", () => {
+void test("an event without co-organizers reads as none, and one without a status is dropped", () => {
   const [parsed] = parseUpcomingEvents([event])
   assert.equal(parsed.status, "approved")
   assert.deepEqual(parsed.coOrganizers, [])
+  const { status: _, ...withoutStatus } = event
+  const quiet = console.error
+  console.error = () => {}
+  try {
+    assert.deepEqual(parseUpcomingEvents([withoutStatus]), [])
+  } finally {
+    console.error = quiet
+  }
 })
 
 void test("cancelled events, co-organizers and free-text venues without a campus are kept", () => {

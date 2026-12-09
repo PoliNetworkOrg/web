@@ -13,7 +13,8 @@
     "endsAt": "Ends on {date}",
     "eventLink": "Visit the event website",
     "cancelled": "Cancelled",
-    "with": "with {names}"
+    "with": "with {names}",
+    "ongoing": "Happening now"
   },
   "agenda": {
     "previous": "Previous month",

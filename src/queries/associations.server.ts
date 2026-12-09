@@ -24,11 +24,18 @@ export async function getAllAssociations() {
 
 /** The association portal of the admin dashboard, where representatives register an association or ask for access */
 export function associationPortalUrl() {
-  return new URL("/dashboard/associations", env.ADMIN_URL || "https://admin.polinetwork.org").href
+  return new URL("/dashboard/associations", env.ADMIN_URL).href
 }
 
 /** The published SDK predates `getUpcomingEvents`, so the call goes through an untyped view of the same client. */
 type UpcomingEventsClient = { web: { associations: { getUpcomingEvents: { query(): Promise<unknown> } } } }
+
+/** Whether the backend answered that it has no such procedure: one released before the calendar events. */
+function isMissingProcedure(error: unknown) {
+  const data = (error as { data?: { code?: unknown } } | null)?.data
+  return data?.code === "NOT_FOUND"
+}
+let warnedMissing = false
 
 export async function getUpcomingEvents() {
   try {
@@ -36,7 +43,11 @@ export async function getUpcomingEvents() {
     const events = await client.web.associations.getUpcomingEvents.query()
     return Array.isArray(events) ? parseUpcomingEvents(events) : null
   } catch (error) {
-    console.error("Failed to fetch association events", error)
+    if (isMissingProcedure(error)) {
+      // Expected until the backend with the events is deployed: say so once, not on every page view.
+      if (!warnedMissing) console.warn("The backend has no association events yet (getUpcomingEvents not found)")
+      warnedMissing = true
+    } else console.error("Failed to fetch association events", error)
     return null
   }
 }

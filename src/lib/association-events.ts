@@ -5,8 +5,8 @@ const httpUrl = z.url().refine((url) => /^https?:\/\//i.test(url))
 
 export const upcomingEventSchema = z.object({
   id: z.string().min(1),
-  /** A cancelled event stays listed, marked as such, until it would have ended. Older backends send approved ones only. */
-  status: z.enum(["approved", "cancelled"]).default("approved"),
+  /** A cancelled event stays listed, marked as such, until it would have ended. */
+  status: z.enum(["approved", "cancelled"]),
   associationId: z.number(),
   associationName: z.string().min(1),
   /** Other associations organising it, by the same public ID as the listing. */

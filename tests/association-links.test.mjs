@@ -30,6 +30,15 @@ test("accessible names distinguish links with the same icon", () => {
   )
 })
 
+test("a label that only repeats the platform reads as the platform", () => {
+  assert.deepEqual(
+    [link("website", "website"), link("telegram", "telegram"), link("website", "Web"), link("youtube", " YouTube "), link("website", "Blog")].map(
+      extraLinkName
+    ),
+    ["Web", "Telegram", "Web", "Youtube", "Web: Blog"]
+  )
+})
+
 test("image helper only accepts HTTP(S) URLs", () => {
   assert.equal(isHttpUrl("javascript:alert(1)"), false)
 })

@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react"
 import type { IconType } from "react-icons"
 import { FaTiktok, FaXTwitter } from "react-icons/fa6"
 import { FiFacebook, FiGlobe, FiInstagram, FiLinkedin, FiMail, FiMusic, FiSend, FiYoutube } from "react-icons/fi"
@@ -43,9 +44,16 @@ function initials(name: string) {
 }
 
 function AssociationLogo({ name, logo }: Pick<Association, "name" | "logo">) {
+  const image = useRef<HTMLImageElement>(null)
+  const [broken, setBroken] = useState(false)
+  // An image that failed while the page was rendered on the server fired its error before React listened for it
+  useEffect(() => {
+    const img = image.current
+    if (img?.complete && img.naturalWidth === 0) setBroken(true)
+  }, [])
   // The name sits right next to the logo, so both are decorative for screen readers
-  // Reviewed logos must be http(s); anything else falls back to the initials
-  if (!logo || !isHttpUrl(logo)) {
+  // Reviewed logos must be http(s); anything else, or one that does not load, falls back to the initials
+  if (!logo || !isHttpUrl(logo) || broken) {
     return (
       <span
         aria-hidden
@@ -55,7 +63,17 @@ function AssociationLogo({ name, logo }: Pick<Association, "name" | "logo">) {
       </span>
     )
   }
-  return <Image src={logo} alt="" width={48} height={48} className={`${LOGO_CLASS} object-contain`} />
+  return (
+    <Image
+      ref={image}
+      src={logo}
+      alt=""
+      width={48}
+      height={48}
+      className={`${LOGO_CLASS} object-contain`}
+      onError={() => setBroken(true)}
+    />
+  )
 }
 
 type AssociationLink = {

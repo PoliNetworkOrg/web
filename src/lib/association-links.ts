@@ -45,10 +45,14 @@ export function parseExtraLinks(value: unknown): ExtraLink[] | undefined {
   return result.data
 }
 
-/** The accessible name and tooltip distinguish links that share an icon. */
+/**
+ * The accessible name and tooltip distinguish links that share an icon. A label that only repeats the platform, by its
+ * key or its name (links imported from the old listing are labelled "website", "telegram"…), reads as the platform.
+ */
 export function extraLinkName({ platform, label }: ExtraLink) {
   const name = platformName(platform)
-  return name.toLowerCase() === label.toLowerCase() ? label : `${name}: ${label}`
+  const plain = label.trim().toLowerCase()
+  return plain === name.toLowerCase() || plain === platform.toLowerCase() ? name : `${name}: ${label}`
 }
 
 export function isHttpUrl(value: string) {

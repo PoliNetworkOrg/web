@@ -11,6 +11,7 @@
     "online": "Online",
     "placeTbd": "Venue to be announced",
     "cancelled": "Cancelled",
-    "with": "with {names}"
+    "with": "with {names}",
+    "ongoing": "Happening now"
   }
 }

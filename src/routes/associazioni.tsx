@@ -23,7 +23,7 @@ export const Route = createFileRoute("/associazioni")({
 })
 
 function AssociationsPage() {
-  const { associations, events, portalUrl } = Route.useLoaderData()
+  const { associations, events, portalUrl, now } = Route.useLoaderData()
   const { associazione }: { associazione?: unknown } = Route.useSearch()
   const openId = single(associazione)
   const hasEvents = events.length > 0
@@ -66,7 +66,7 @@ function AssociationsPage() {
             <h2 id="prossimi-eventi" className="typo-headline-small mb-6">
               {t("events.title")}
             </h2>
-            <UpcomingEvents events={events} />
+            <UpcomingEvents events={events} now={now} />
           </div>
         </section>
       )}

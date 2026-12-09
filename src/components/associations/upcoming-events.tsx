@@ -3,16 +3,21 @@ import { useFormatter, useLocale, useTranslations } from "use-intl"
 import { Image } from "@/components/image"
 import { Badge } from "@/components/ui/badge"
 import { Carousel, CarouselContent, CarouselDots, CarouselItem } from "@/components/ui/carousel"
+import { TIME_ZONE } from "@/i18n"
 import { localizePath } from "@/i18n/config"
 import { inLocale, localized } from "@/i18n/localized"
 import type { UpcomingEvent } from "@/lib/association-events"
+import { hasStarted, spansDays } from "@/lib/event-schedule"
 import { cn } from "@/lib/utils"
+
+const WHEN = { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" } as const
 
 /**
  * Approved events of the associations, soonest first; each links to its association's profile below. Times read as
- * in Milan, on the server and in the browser alike (the time zone of the site's `IntlProvider`).
+ * in Milan, on the server and in the browser alike (the time zone of the site's `IntlProvider`). `now` is the server's,
+ * so an event in progress is marked the same before and after hydration.
  */
-export function UpcomingEvents({ events }: { events: UpcomingEvent[] }) {
+export function UpcomingEvents({ events, now }: { events: UpcomingEvent[]; now: string }) {
   const t = useTranslations("associazioni.events")
   const format = useFormatter()
   const locale = useLocale()
@@ -23,8 +28,15 @@ export function UpcomingEvents({ events }: { events: UpcomingEvent[] }) {
         {events.map((event) => {
           const description = localized(event, "description", locale)
           const cancelled = event.status === "cancelled"
+          const ongoing = !cancelled && hasStarted(event, now)
+          const start = new Date(event.startsAt)
+          const when =
+            event.endsAt && spansDays(event, TIME_ZONE)
+              ? format.dateTimeRange(start, new Date(event.endsAt), WHEN)
+              : format.dateTime(start, WHEN)
           const place = [
-            event.online ? t("online") : event.venue,
+            event.online && t("online"),
+            event.venue,
             event.campus && inLocale(event.campus.nameIt, event.campus.nameEn, locale),
           ]
             .filter(Boolean)
@@ -48,17 +60,10 @@ export function UpcomingEvents({ events }: { events: UpcomingEvent[] }) {
                 >
                   <span className="flex items-center gap-2 text-sm text-text-secondary">
                     <FiCalendar aria-hidden className="size-4 shrink-0" />
-                    <time dateTime={event.startsAt}>
-                      {format.dateTime(new Date(event.startsAt), {
-                        weekday: "short",
-                        day: "numeric",
-                        month: "short",
-                        hour: "2-digit",
-                        minute: "2-digit",
-                      })}
-                    </time>
+                    <time dateTime={event.startsAt}>{when}</time>
                   </span>
                   {cancelled && <Badge className="self-start">{t("cancelled")}</Badge>}
+                  {ongoing && <Badge className="self-start">{t("ongoing")}</Badge>}
                   <span className={cn("typo-title-small text-text-primary", cancelled && "line-through")}>
                     {event.link ? (
                       <a

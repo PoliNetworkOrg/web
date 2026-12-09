@@ -11,6 +11,7 @@
     "online": "Online",
     "placeTbd": "Luogo da definire",
     "cancelled": "Annullato",
-    "with": "con {names}"
+    "with": "con {names}",
+    "ongoing": "In corso"
   }
 }

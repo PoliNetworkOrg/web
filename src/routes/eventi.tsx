@@ -19,7 +19,7 @@ export const Route = createFileRoute("/eventi")({
 
 function EventsPage() {
   const t = useTranslations("eventi")
-  const { events, today } = Route.useLoaderData()
+  const { events, today, now } = Route.useLoaderData()
 
   return (
     <main className={CONTENT_MAIN}>
@@ -27,7 +27,7 @@ function EventsPage() {
         <Hero title={t("title")} description={t("description")} />
       </section>
       <section id="programma" className={`${CONTAINER} scroll-mt-36`} aria-label={t("title")}>
-        <EventProgramme key={today} events={events} today={today} />
+        <EventProgramme key={today} events={events} today={today} now={now} />
       </section>
     </main>
   )
