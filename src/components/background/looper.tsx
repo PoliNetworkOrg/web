@@ -1,6 +1,8 @@
 import type { CSSProperties } from "react"
 import staticLooper from "@/assets/shapes/looper.svg?img"
 import looperLine from "@/assets/shapes/looper-line.webp?img"
+// The same line at full opacity, the mask of the dark theme's gradient (see background.css)
+import looperLineMask from "@/assets/shapes/looper-line-mask.webp?img"
 import { cn } from "@/lib/utils"
 
 /**
@@ -47,20 +49,25 @@ export const LOOPER_ASPECT = VIEW.height / VIEW.width
 /** Rotation of the line `i`, `spread` is the extra angle between consecutive lines */
 export const lineAngle = (i: number, spread: number) => (i - LAST) * 6 + (i - MIDDLE) * spread
 
-export { looperLine }
+export { looperLine, looperLineMask }
 
 let lineLoad: Promise<boolean> | undefined
 
-/** Whether the line texture decoded successfully; on failure the scene keeps its static SVG. */
+/**
+ * Whether the line textures decoded successfully; on failure the scene keeps its static SVG. Both themes' textures are
+ * loaded, so switching theme never shows the loopers empty.
+ */
 export function loadLooperLine() {
-  lineLoad ??= (() => {
-    const image = new Image()
-    image.src = looperLine.src
-    return image.decode().then(
-      () => true,
-      () => false
-    )
-  })()
+  lineLoad ??= Promise.all(
+    [looperLine, looperLineMask].map((texture) => {
+      const image = new Image()
+      image.src = texture.src
+      return image.decode()
+    })
+  ).then(
+    () => true,
+    () => false
+  )
   return lineLoad
 }
 
@@ -98,6 +105,7 @@ export function Looper({
             width: percent(LINE.width / VIEW.width),
             height: percent(LINE.height / VIEW.height),
             ["--looper-line" as string]: `url(${looperLine.src})`,
+            ["--looper-line-mask" as string]: `url(${looperLineMask.src})`,
             opacity: (i + 1) / PIVOTS.length,
             transformOrigin: `${percent((x - LINE.x) / LINE.width)} ${percent((y - LINE.y) / LINE.height)}`,
             transform: `rotate(${lineAngle(i, 0)}deg)`,

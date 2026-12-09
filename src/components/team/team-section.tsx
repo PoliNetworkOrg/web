@@ -25,7 +25,7 @@ function RoleList({ team }: { team: Team }) {
           <Glass className="flex h-full min-w-0 items-center gap-3 rounded-3xl border-edge/50 bg-background-blur p-3 sm:gap-4 sm:rounded-rectangles sm:p-5">
             <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-surface/70 sm:size-12 sm:rounded-rectangles">
               {typeof icon !== "function" ? (
-                <Image src={icon} alt="" width={24} height={24} className="size-5 sm:size-6" />
+                <Image src={icon} alt="" width={24} height={24} className="image-icon size-5 sm:size-6" />
               ) : (
                 <GradientIcon icon={icon} className="size-5 sm:size-6" />
               )}

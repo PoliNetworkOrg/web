@@ -50,9 +50,10 @@ export function BoardMemberCard({
           <span className="typo-display-medium font-poppins text-white/90">{initials(member.name)}</span>
         </div>
       )}
+      {/* The dark theme's blue-secondary is a light sky blue that would wash out the white text: it keeps the light sky-700 */}
       <div
         aria-hidden
-        className="absolute inset-0 bg-linear-to-t from-5% from-blue-secondary/70 to-60% to-transparent dark:from-blue-tertiary/80"
+        className="absolute inset-0 bg-linear-to-t from-5% from-blue-secondary/70 to-60% to-transparent dark:from-sky-700/80"
       />
       <CardContent className="absolute inset-x-4 bottom-5 text-white">
         <h3 className="typo-body-large font-poppins">{member.name}</h3>

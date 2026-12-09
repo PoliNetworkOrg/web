@@ -51,7 +51,8 @@
 
 /*
   A line of the animated loopers (see background/looper.tsx). In the dark theme Figma strokes it with a gradient that
-  fades both ends into background-blur-looper: the image becomes the mask of that gradient, its 40% opacity included.
+  fades both ends into background-blur-looper. The mask of that gradient is the same line at full opacity: the light
+  image holds Figma's 40%, which background-blur-looper already includes, like the static loopers' tint.
 */
 .looper-line {
   background-image: var(--looper-line);
@@ -60,6 +61,6 @@
 
 .dark .looper-line {
   background-image: linear-gradient(transparent, var(--color-background-blur-looper) 30% 70%, transparent);
-  mask-image: var(--looper-line);
+  mask-image: var(--looper-line-mask);
   mask-size: 100% 100%;
 }

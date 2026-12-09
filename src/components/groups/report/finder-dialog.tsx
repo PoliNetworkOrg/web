@@ -119,7 +119,7 @@ export function ReportFinderDialog({
               </CardContent>
             </Card>
             {status === "error" && (
-              <p aria-live="polite" className="typo-body-small text-red-600">
+              <p aria-live="polite" className="typo-body-small text-red-600 dark:text-red-300">
                 {t("error")}
               </p>
             )}

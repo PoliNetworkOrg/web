@@ -115,7 +115,7 @@ export function ProblemReportForm({ submitted }: { submitted: ReportState }) {
             placeholder={t("form.description.placeholder")}
             aria-invalid={!!state.errors?.description}
             aria-describedby="report-description-help report-description-error"
-            className="w-full resize-y rounded-rectangles border border-edge/50 bg-background-blur p-4 text-base text-text-primary outline-offset-2 placeholder:text-text-secondary focus-visible:outline-2 focus-visible:outline-blue-secondary"
+            className="w-full resize-y rounded-rectangles border border-edge/50 bg-background-blur p-4 text-base text-text-primary outline-offset-2 placeholder:text-text-secondary focus-visible:outline-2 focus-visible:outline-blue-secondary dark:border-edge"
           />
           <p id="report-description-help" className="typo-body-medium text-text-secondary">
             {t("form.description.help")}

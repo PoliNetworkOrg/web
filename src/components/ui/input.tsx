@@ -19,8 +19,9 @@ function Input({ icon, className, containerClassName, ...inputProps }: InputProp
           // The input itself carries the vertical padding (py-0 drops Glass's p-4): a 44px+ tap target
           icon ? "px-6 py-0" : "px-4 py-0",
           // The input drops its own outline: the field brightens instead, like the site's other glass on hover. A blue
-          // ring showed on every click, since a text field is always :focus-visible
-          "transition-colors duration-200 focus-within:border-edge focus-within:bg-surface/70",
+          // ring showed on every click, since a text field is always :focus-visible. The dark surface is the same slate as
+          // the glass, so there the rim brightens too
+          "transition-colors duration-200 focus-within:border-edge focus-within:bg-surface/70 dark:focus-within:border-white/60",
           "rounded-buttonsM",
           "bg-background-blur",
           containerClassName
