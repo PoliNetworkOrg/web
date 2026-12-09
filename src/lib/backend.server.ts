@@ -1,6 +1,6 @@
 import { idpEndpoints, type ServiceTokenSourceOptions, serviceTokenSource } from "@polinetwork/auth-kit"
 import { type AppRouter, TRPC_PATH } from "@polinetwork/backend"
-import { createTRPCClient, createTRPCUntypedClient, httpBatchLink, retryLink } from "@trpc/client"
+import { createTRPCClient, createTRPCUntypedClient, httpBatchLink, httpLink, retryLink, splitLink } from "@trpc/client"
 import SuperJSON from "superjson"
 import { env } from "@/env.server"
 
@@ -49,6 +49,12 @@ function requireTokens() {
   return tokens
 }
 
+const transportOptions = {
+  url,
+  transformer: SuperJSON,
+  headers: async () => ({ Authorization: `Bearer ${await requireTokens().getToken()}` }),
+}
+
 const links = () => [
   // A 401 is decided before the procedure runs, so retrying once with a new token is safe for
   // mutations too. The backend may have rejected an expired or revoked token we still cached.
@@ -59,10 +65,11 @@ const links = () => [
       return true
     },
   }),
-  httpBatchLink({
-    url,
-    transformer: SuperJSON,
-    headers: async () => ({ Authorization: `Bearer ${await requireTokens().getToken()}` }),
+  // A batched response waits for every operation, and its fetch is cancelled only when all operations abort.
+  splitLink({
+    condition: (operation) => !!operation.signal,
+    true: httpLink(transportOptions),
+    false: httpBatchLink(transportOptions),
   }),
 ]
 

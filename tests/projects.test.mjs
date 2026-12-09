@@ -7,7 +7,9 @@ import test from "node:test"
 const backend = "data:text/javascript," + encodeURIComponent(
   "export const trpc = { web: { projects: {" +
     " getAllProjects: { query: (...args) => globalThis.projectsQuery(...args) }," +
-    " getProject: { query: (input) => globalThis.projectQuery(input) } } } }"
+    " getProject: { query: (input) => globalThis.projectQuery(input) } }," +
+    " documents: { getCatalog: { query: () => globalThis.documentsQuery() } } }," +
+    " groups: { search: { getAll: { query: () => globalThis.groupsQuery() } } } }"
 )
 const site = "data:text/javascript," + encodeURIComponent('export const SITE_URL = new URL("https://polinetwork.org")')
 registerHooks({
@@ -30,6 +32,10 @@ registerHooks({
 const { projectKey, projectPath } = await import("../src/lib/projects.ts")
 const { getProject } = await import("../src/queries/projects.server.ts")
 const { Route: sitemap } = await import("../src/routes/sitemap[.]xml.ts")
+
+// Until a test says otherwise, the backend has no groups and no documents
+globalThis.groupsQuery = async () => []
+globalThis.documentsQuery = async () => []
 
 const projects = [
   { id: 17, slug: "webeepsync", title: "WeBeepSync", category: "deprecated", resources: [] },
@@ -122,4 +128,49 @@ test("a completed projects query clears its deadline", async (t) => {
   await sitemap.options.server.handlers.GET()
   t.mock.timers.tick(15_000)
   assert.equal(signal.aborted, false)
+})
+
+test("the sitemap lists each course with groups and each listed document, in each language", async () => {
+  globalThis.projectsQuery = async () => projects
+  globalThis.groupsQuery = async () => [
+    { labels: ["didattica.ingegneria-industriale-informazione.triennale.ingegneria-informatica", "ita"], link: "x" },
+    { labels: ["didattica.auic.ciclo-unico.architettura"], link: "x" },
+    { labels: ["didattica.design.triennale.caffè"], link: "x" },
+    { labels: ["didattica.design.triennale.invalid-course .26-27"], link: "x" },
+    // Hidden or without a link: not on the site, so not in the sitemap
+    { labels: ["didattica.design.triennale.design-della-moda"], link: "x", hide: true },
+    { labels: ["didattica.design.magistrale.interior-design"], link: null },
+  ]
+  globalThis.documentsQuery = async () => [
+    {
+      slug: "statuto",
+      title: "Statuto",
+      description: "",
+      documents: [{ slug: "statuto", title: "Statuto", description: null, latest: { file: "x", version: "1", date: "2026-01-01" } }],
+    },
+  ]
+  try {
+    const xml = await (await sitemap.options.server.handlers.GET()).text()
+    for (const loc of [
+      "/documenti",
+      "/gruppi/didattica/design",
+      "/gruppi/didattica/auic/ciclo-unico",
+      "/gruppi/didattica/ingegneria-industriale-informazione/triennale/ingegneria-informatica",
+      "/en/gruppi/didattica/ingegneria-industriale-informazione/triennale/ingegneria-informatica",
+      "/gruppi/didattica/auic/ciclo-unico/architettura",
+      "/gruppi/didattica/design/triennale/caff%C3%A8",
+      "/documenti/view/statuto",
+      "/en/documenti/view/statuto",
+    ]) {
+      assert.ok(xml.includes(`<loc>https://polinetwork.org${loc}</loc>`), loc)
+    }
+    assert.ok(!xml.includes("design-della-moda"))
+    assert.ok(!xml.includes("interior-design"))
+    assert.ok(!xml.includes("invalid-course"))
+    // A school without a single-cycle degree has no such page
+    assert.ok(!xml.includes("/gruppi/didattica/design/ciclo-unico"))
+  } finally {
+    globalThis.groupsQuery = async () => []
+    globalThis.documentsQuery = async () => []
+  }
 })
