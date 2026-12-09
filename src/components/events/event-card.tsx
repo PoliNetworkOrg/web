@@ -9,7 +9,7 @@ import { inLocale, localized } from "@/i18n/localized"
 import type { UpcomingEvent } from "@/lib/association-events"
 import { cn } from "@/lib/utils"
 
-export function EventCard({ event, compact = false }: { event: UpcomingEvent; compact?: boolean }) {
+export function EventCard({ event }: { event: UpcomingEvent }) {
   const t = useTranslations("eventi.card")
   const format = useFormatter()
   const locale = useLocale()
@@ -47,30 +47,21 @@ export function EventCard({ event, compact = false }: { event: UpcomingEvent; co
     <Glass
       className={cn(
         "min-w-0 overflow-hidden rounded-rectangles border-white/60 bg-background-blur p-0",
-        event.poster &&
-          (compact
-            ? "grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
-            : "sm:grid sm:grid-cols-[minmax(0,1.35fr)_minmax(0,3fr)]")
+        event.poster && "sm:grid sm:grid-cols-[minmax(0,1.35fr)_minmax(0,3fr)]"
       )}
     >
       {event.poster && (
-        <div className={cn("relative overflow-hidden", !compact && "min-h-32 sm:min-h-full")}>
+        <div className="relative min-h-32 overflow-hidden sm:min-h-full">
           <Image src={event.poster} alt="" fill className="object-cover" referrerPolicy="no-referrer" />
         </div>
       )}
-      <div className={cn("wrap-break-word min-w-0 space-y-2.5", compact ? "p-4" : "p-5 sm:p-6")}>
+      <div className="wrap-break-word min-w-0 space-y-2.5 p-5 sm:p-6">
         {cancelled && <Badge>{t("cancelled")}</Badge>}
-        <h3
-          className={cn(
-            compact ? "typo-title-medium" : "typo-title-large",
-            "text-balance",
-            cancelled && "text-text-secondary line-through"
-          )}
-        >
+        <h3 className={cn("typo-title-large text-balance", cancelled && "text-text-secondary line-through")}>
           {event.title}
         </h3>
         {metadata}
-        {!compact && description && <p className="typo-body-medium line-clamp-2 max-w-[62ch]">{description}</p>}
+        {description && <p className="typo-body-medium line-clamp-2 max-w-[62ch]">{description}</p>}
         <Dialog>
           <DialogTrigger asChild>
             <Button type="button" variant="glass" className="h-11" aria-label={t("detailsFor", { title: event.title })}>

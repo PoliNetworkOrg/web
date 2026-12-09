@@ -10,7 +10,7 @@ The association cards keep the same layout as the public site: logo, name, descr
 
 Cancelled events stay listed with an "Annullato" ("Cancelled") badge and a struck-through title until they would have ended. Co-organizing associations are named next to the owner ("con …"). Venues are free text; `campus` is still read but the backend sends `null`. Fields an older backend lacks default to an approved event without co-organizers.
 
-The dedicated `/eventi` page uses the same public feed without the carousel limit. Its default Cards tab groups the upcoming events by date and scrolls vertically. The Agenda tab shows the month and the selected day's schedule together. The academic calendar remains a separate page.
+The dedicated `/eventi` page uses the same public feed without the carousel limit. The month calendar sits above a chronological list of event cards. Selecting a marked day filters the list. Selecting it again or clearing the date restores the full list. The academic calendar remains a separate page.
 
 `pnpm test` runs the Node tests in `tests/` (including published payload parsing).
 

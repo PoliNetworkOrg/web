@@ -35,17 +35,6 @@ function AssociationsPage() {
         <Hero title={t("meta.title")} description={t("meta.description")} />
       </section>
 
-      {hasEvents && (
-        <section aria-labelledby="prossimi-eventi" className={CONTAINER}>
-          <div className="mx-auto mb-12 w-full max-w-300">
-            <h2 id="prossimi-eventi" className="typo-headline-small mb-6">
-              {t("events.title")}
-            </h2>
-            <UpcomingEvents events={events} />
-          </div>
-        </section>
-      )}
-
       {/* Figma's list column: 1200px at 1728 */}
       <section
         aria-labelledby={hasEvents ? "elenco-associazioni" : undefined}
@@ -70,6 +59,17 @@ function AssociationsPage() {
           </p>
         </div>
       </section>
+
+      {hasEvents && (
+        <section aria-labelledby="prossimi-eventi" className={CONTAINER}>
+          <div className="mx-auto mt-12 w-full max-w-300">
+            <h2 id="prossimi-eventi" className="typo-headline-small mb-6">
+              {t("events.title")}
+            </h2>
+            <UpcomingEvents events={events} />
+          </div>
+        </section>
+      )}
     </main>
   )
 }

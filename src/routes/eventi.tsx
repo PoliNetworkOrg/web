@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router"
 import { useTranslations } from "use-intl"
-import { EventViews } from "@/components/events/event-views"
+import { EventProgramme } from "@/components/events/event-programme"
 import { CONTAINER, CONTENT_MAIN, PAGE_HERO_TOP } from "@/components/layout/page"
 import { Hero } from "@/components/ui/hero"
 import { translate } from "@/i18n"
@@ -27,7 +27,7 @@ function EventsPage() {
         <Hero title={t("title")} description={t("description")} />
       </section>
       <section id="programma" className={`${CONTAINER} scroll-mt-36`} aria-label={t("title")}>
-        <EventViews key={today} events={events} today={today} />
+        <EventProgramme key={today} events={events} today={today} />
       </section>
     </main>
   )
