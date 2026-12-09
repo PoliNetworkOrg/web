@@ -67,7 +67,11 @@ export const fetchAssociationsPage = createServerFn().handler(async () => {
   const [associations, events] = await Promise.all([getAllAssociations(), getUpcomingEvents()])
   return { associations, events: (events ?? []).slice(0, 6), portalUrl: associationPortalUrl(), ...clock() }
 })
-export const fetchEventsPage = createServerFn().handler(async () => ({ ...clock(), events: await getUpcomingEvents() }))
+export const fetchEventsPage = createServerFn().handler(async () => {
+  // The clock is read after the request, like above, so an event that started meanwhile is already in progress
+  const events = await getUpcomingEvents()
+  return { events, ...clock() }
+})
 export const fetchAcknowledgements = createServerFn().handler(() => getAcknowledgements())
 export const fetchFreshmanContent = createServerFn().handler(() => getFreshmanContent())
 export const fetchDocumentCatalog = createServerFn().handler(() => getDocumentCatalog())

@@ -45,12 +45,14 @@ function initials(name: string) {
 
 function AssociationLogo({ name, logo }: Pick<Association, "name" | "logo">) {
   const image = useRef<HTMLImageElement>(null)
-  const [broken, setBroken] = useState(false)
+  // The URL that failed, so a new logo for the same association gets its own chance to load
+  const [brokenLogo, setBrokenLogo] = useState<Association["logo"]>()
+  const broken = brokenLogo === logo
   // An image that failed while the page was rendered on the server fired its error before React listened for it
   useEffect(() => {
     const img = image.current
-    if (img?.complete && img.naturalWidth === 0) setBroken(true)
-  }, [])
+    if (img?.complete && img.naturalWidth === 0) setBrokenLogo(logo)
+  }, [logo])
   // The name sits right next to the logo, so both are decorative for screen readers
   // Reviewed logos must be http(s); anything else, or one that does not load, falls back to the initials
   if (!logo || !isHttpUrl(logo) || broken) {
@@ -71,7 +73,7 @@ function AssociationLogo({ name, logo }: Pick<Association, "name" | "logo">) {
       width={48}
       height={48}
       className={`${LOGO_CLASS} object-contain`}
-      onError={() => setBroken(true)}
+      onError={() => setBrokenLogo(logo)}
     />
   )
 }

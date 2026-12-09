@@ -39,6 +39,14 @@ test("a label that only repeats the platform reads as the platform", () => {
   )
 })
 
+test("a platform named like an Object property is unknown", () => {
+  assert.deepEqual([link("constructor", "Blog"), link("__proto__", "Blog"), link("toString", "toString")].map(extraLinkName), [
+    "Link: Blog",
+    "Link: Blog",
+    "Link",
+  ])
+})
+
 test("image helper only accepts HTTP(S) URLs", () => {
   assert.equal(isHttpUrl("javascript:alert(1)"), false)
 })

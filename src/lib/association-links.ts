@@ -26,8 +26,9 @@ const PLATFORM_NAMES: Record<string, string> = {
   other: "Link",
 }
 
+/** Own keys only: a platform named like an `Object` property ("constructor") is unknown, not that property */
 function platformName(platform: string) {
-  return PLATFORM_NAMES[platform] ?? "Link"
+  return (Object.hasOwn(PLATFORM_NAMES, platform) && PLATFORM_NAMES[platform]) || "Link"
 }
 
 /**
