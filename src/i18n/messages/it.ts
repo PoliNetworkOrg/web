@@ -8,6 +8,7 @@ import common from "./it/common.json" with { type: "json" }
 import contatti from "./it/contatti.json" with { type: "json" }
 import documenti from "./it/documenti.json" with { type: "json" }
 import easterEgg from "./it/easterEgg.json" with { type: "json" }
+import eventi from "./it/eventi.json" with { type: "json" }
 import faq from "./it/faq.json" with { type: "json" }
 import footer from "./it/footer.json" with { type: "json" }
 import gruppi from "./it/gruppi.json" with { type: "json" }
@@ -53,6 +54,7 @@ const messages = {
   associazioni,
   rappresentanti,
   calendario,
+  eventi,
   faq,
   progetti,
   documenti,

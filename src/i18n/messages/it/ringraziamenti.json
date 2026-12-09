@@ -20,11 +20,10 @@
     "project": "Progetto",
     "person": "Persona",
     "empty": "Nessuna persona corrisponde alla ricerca. Prova con altre parole.",
-    "projects": {
-      "website": "Redesign sito web",
-      "projects": "I progetti di PoliNetwork"
-    },
-    "clear": "Cancella ricerca"
+    "clear": "Cancella ricerca",
+    "error": "Non è stato possibile caricare i ringraziamenti. Riprova tra qualche minuto.",
+    "none": "I ringraziamenti per progetto arriveranno presto.",
+    "loading": "Caricamento dei ringraziamenti…"
   },
   "consulting": {
     "title": "Consulenza aziendale",

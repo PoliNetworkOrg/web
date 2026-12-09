@@ -3,6 +3,7 @@ import { z } from "zod"
 import type { Project } from "@/components/projects/resources"
 import { TIME_ZONE } from "@/i18n"
 import { LOCALES } from "@/i18n/config"
+import { calendarDayKey } from "@/lib/event-schedule"
 import type { GroupLinkReportInput } from "@/queries/types"
 import {
   courseCohortFromLabels,
@@ -16,7 +17,7 @@ import {
 } from "@/utils/labels"
 import { mergeGroupsByTitle } from "@/utils/merge-groups"
 import { getAcknowledgements } from "./acknowledgements.server"
-import { getAllAssociations } from "./associations.server"
+import { associationPortalUrl, getAllAssociations, getUpcomingEvents } from "./associations.server"
 import { findDocument, getDocumentCatalog } from "./documents.server"
 import { getAllFaqs } from "./faqs.server"
 import { getFreshmanContent } from "./freshman.server"
@@ -57,7 +58,20 @@ export const fetchProject = createServerFn()
   .handler(({ data }) => getProject(data))
 
 export const fetchFaqs = createServerFn().handler(() => getAllFaqs())
-export const fetchAssociations = createServerFn().handler(() => getAllAssociations())
+/** The server's clock, so that "today" and "in progress" read the same on the server and after hydration. */
+function clock() {
+  const now = new Date()
+  return { now: now.toISOString(), today: calendarDayKey(TIME_ZONE)(now) }
+}
+export const fetchAssociationsPage = createServerFn().handler(async () => {
+  const [associations, events] = await Promise.all([getAllAssociations(), getUpcomingEvents()])
+  return { associations, events: (events ?? []).slice(0, 6), portalUrl: associationPortalUrl(), ...clock() }
+})
+export const fetchEventsPage = createServerFn().handler(async () => {
+  // The clock is read after the request, like above, so an event that started meanwhile is already in progress
+  const events = await getUpcomingEvents()
+  return { events, ...clock() }
+})
 export const fetchAcknowledgements = createServerFn().handler(() => getAcknowledgements())
 export const fetchFreshmanContent = createServerFn().handler(() => getFreshmanContent())
 export const fetchDocumentCatalog = createServerFn().handler(() => getDocumentCatalog())

@@ -14,7 +14,12 @@ export default function AccordionList({
   return (
     <Accordion type="single" collapsible defaultValue={defaultValue} className={className}>
       {items.map((item) => (
-        <AccordionItem key={item.value} value={item.value}>
+        <AccordionItem
+          key={item.value}
+          value={item.value}
+          id={item.id}
+          rootClassName={item.id ? "scroll-mt-28" : undefined}
+        >
           <AccordionTrigger className={triggerClassName}>{item.trigger}</AccordionTrigger>
           <AccordionContent className={contentClassName}>{item.content}</AccordionContent>
         </AccordionItem>
