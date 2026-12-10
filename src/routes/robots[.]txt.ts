@@ -6,7 +6,10 @@ export const Route = createFileRoute("/robots.txt")({
     handlers: {
       GET: () =>
         new Response(`User-Agent: *\nAllow: /\n\nSitemap: ${new URL("/sitemap.xml", SITE_URL).href}\n`, {
-          headers: { "Content-Type": "text/plain", "Cache-Control": "public, max-age=0, must-revalidate" },
+          headers: {
+            "Content-Type": "text/plain; charset=utf-8",
+            "Cache-Control": "public, max-age=0, must-revalidate",
+          },
         }),
     },
   },

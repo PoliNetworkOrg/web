@@ -17,6 +17,7 @@ import { Route as CollaboraRouteImport } from './routes/collabora'
 import { Route as ContattiRouteImport } from './routes/contatti'
 import { Route as DocumentiRouteRouteImport } from './routes/documenti/route'
 import { Route as EggRouteImport } from './routes/egg'
+import { Route as EventiRouteImport } from './routes/eventi'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as GruppiRouteRouteImport } from './routes/gruppi/route'
 import { Route as GuideRouteRouteImport } from './routes/guide/route'
@@ -93,6 +94,11 @@ const DocumentiRouteRoute = DocumentiRouteRouteImport.update({
 const EggRoute = EggRouteImport.update({
   id: '/egg',
   path: '/egg',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EventiRoute = EventiRouteImport.update({
+  id: '/eventi',
+  path: '/eventi',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FaqRoute = FaqRouteImport.update({
@@ -297,6 +303,7 @@ export interface FileRoutesByFullPath {
   '/collabora': typeof CollaboraRoute
   '/contatti': typeof ContattiRoute
   '/egg': typeof EggRoute
+  '/eventi': typeof EventiRoute
   '/faq': typeof FaqRoute
   '/materiali': typeof MaterialiRoute
   '/noi': typeof NoiRoute
@@ -341,6 +348,7 @@ export interface FileRoutesByTo {
   '/collabora': typeof CollaboraRoute
   '/contatti': typeof ContattiRoute
   '/egg': typeof EggRoute
+  '/eventi': typeof EventiRoute
   '/faq': typeof FaqRoute
   '/materiali': typeof MaterialiRoute
   '/noi': typeof NoiRoute
@@ -387,6 +395,7 @@ export interface FileRoutesById {
   '/collabora': typeof CollaboraRoute
   '/contatti': typeof ContattiRoute
   '/egg': typeof EggRoute
+  '/eventi': typeof EventiRoute
   '/faq': typeof FaqRoute
   '/materiali': typeof MaterialiRoute
   '/noi': typeof NoiRoute
@@ -436,6 +445,7 @@ export interface FileRouteTypes {
     | '/collabora'
     | '/contatti'
     | '/egg'
+    | '/eventi'
     | '/faq'
     | '/materiali'
     | '/noi'
@@ -480,6 +490,7 @@ export interface FileRouteTypes {
     | '/collabora'
     | '/contatti'
     | '/egg'
+    | '/eventi'
     | '/faq'
     | '/materiali'
     | '/noi'
@@ -525,6 +536,7 @@ export interface FileRouteTypes {
     | '/collabora'
     | '/contatti'
     | '/egg'
+    | '/eventi'
     | '/faq'
     | '/materiali'
     | '/noi'
@@ -573,6 +585,7 @@ export interface RootRouteChildren {
   CollaboraRoute: typeof CollaboraRoute
   ContattiRoute: typeof ContattiRoute
   EggRoute: typeof EggRoute
+  EventiRoute: typeof EventiRoute
   FaqRoute: typeof FaqRoute
   MaterialiRoute: typeof MaterialiRoute
   NoiRoute: typeof NoiRoute
@@ -649,6 +662,13 @@ declare module '@tanstack/react-router' {
       path: '/egg'
       fullPath: '/egg'
       preLoaderRoute: typeof EggRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/eventi': {
+      id: '/eventi'
+      path: '/eventi'
+      fullPath: '/eventi'
+      preLoaderRoute: typeof EventiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/faq': {
@@ -1007,6 +1027,7 @@ const rootRouteChildren: RootRouteChildren = {
   CollaboraRoute: CollaboraRoute,
   ContattiRoute: ContattiRoute,
   EggRoute: EggRoute,
+  EventiRoute: EventiRoute,
   FaqRoute: FaqRoute,
   MaterialiRoute: MaterialiRoute,
   NoiRoute: NoiRoute,

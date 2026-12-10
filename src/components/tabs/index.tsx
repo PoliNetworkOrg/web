@@ -3,9 +3,9 @@ import { TabsList } from "./tabs-list"
 import { TabsTrigger } from "./tabs-trigger"
 import type { TabsNavigationProps } from "./types"
 
-export default function TabsNavigation({ items, className }: TabsNavigationProps) {
+export default function TabsNavigation({ items, className, "aria-label": label }: TabsNavigationProps) {
   return (
-    <TabsList className={cn(className)}>
+    <TabsList className={cn(className)} aria-label={label}>
       {items.map((item) => {
         const Icon = item.icon
 

@@ -92,10 +92,10 @@ function DesktopSupport() {
           </ol>
         </div>
 
-        <div className="relative flex min-w-0 flex-col justify-center gap-6">
+        <div className="@container relative flex min-w-0 flex-col justify-center gap-6">
           <p
             aria-hidden
-            className="typo-display-extralarge bg-linear-to-b from-blue-secondary to-blue-primary bg-clip-text text-transparent tabular-nums leading-none"
+            className="typo-display-extralarge bg-linear-to-b from-blue-secondary to-blue-primary bg-clip-text text-[min(7.5rem,27cqw)] text-transparent tabular-nums leading-none"
           >
             5x1000
           </p>

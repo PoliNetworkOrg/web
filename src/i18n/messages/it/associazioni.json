@@ -3,6 +3,15 @@
     "title": "Associazioni",
     "description": "Scopri le associazioni studentesche del Politecnico"
   },
-  "listLabel": "Elenco delle associazioni",
-  "empty": "Le associazioni non sono disponibili al momento. Riprova più tardi."
+  "listLabel": "Incontra le associazioni",
+  "empty": "Le associazioni non sono disponibili al momento. Riprova più tardi.",
+  "portal": "Rappresenti un’associazione? <link>Registrala o richiedi accesso alla sua scheda</link>.",
+  "events": {
+    "title": "Prossimi eventi",
+    "online": "Online",
+    "placeTbd": "Luogo da definire",
+    "cancelled": "Annullato",
+    "with": "con {names}",
+    "ongoing": "In corso"
+  }
 }

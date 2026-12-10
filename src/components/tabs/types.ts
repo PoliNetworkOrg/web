@@ -9,4 +9,6 @@ export type TabsNavigationItem = {
 export type TabsNavigationProps = {
   items: TabsNavigationItem[]
   className?: string
+  /** Names the strip for screen readers when no heading does */
+  "aria-label"?: string
 }
