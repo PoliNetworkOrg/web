@@ -26,7 +26,7 @@ export function FirstQuestion() {
   return (
     <Glass
       aria-hidden
-      className="flex w-full max-w-110 flex-col gap-3 rounded-rectangles border-white/50 bg-background-blur p-5 sm:p-6"
+      className="flex w-full max-w-110 flex-col gap-3 rounded-rectangles border-edge/50 bg-background-blur p-5 sm:p-6"
     >
       <ol ref={list} data-shown={shown || undefined} className="chat-reveal flex flex-col gap-3">
         {messages.map((message, i) => (
@@ -36,7 +36,7 @@ export function FirstQuestion() {
             className={cn(
               "typo-body-medium sm:typo-body-large w-fit max-w-[85%] text-pretty rounded-2xl px-4 py-2.5",
               message.from === "them"
-                ? "origin-bottom-left rounded-bl-sm border border-white/60 bg-white/70 text-text-primary"
+                ? "origin-bottom-left rounded-bl-sm border border-edge/60 bg-surface/70 text-text-primary"
                 : "origin-bottom-right self-end rounded-br-sm bg-blue-secondary text-text-accent-darkbg"
             )}
           >
@@ -45,7 +45,7 @@ export function FirstQuestion() {
         ))}
         <li
           style={{ "--i": messages.length } as CSSProperties}
-          className="chat-reveal-badge typo-label-large mt-2 flex items-center gap-2 self-center rounded-full border border-white/60 bg-white/60 py-1.5 pr-4 pl-2 text-blue-secondary"
+          className="chat-reveal-badge typo-label-large mt-2 flex items-center gap-2 self-center rounded-full border border-edge/60 bg-surface/60 py-1.5 pr-4 pl-2 text-blue-secondary"
         >
           <Image src={telegram} alt="" width={20} height={20} className="size-5" />
           {t("born")}

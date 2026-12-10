@@ -28,7 +28,7 @@ function ScrollButton({ side, enabled, onClick }: { side: "left" | "right"; enab
       disabled={!enabled}
       onClick={onClick}
       className={cn(
-        "press-feedback flex size-8 shrink-0 items-center justify-center rounded-full border border-white/70 bg-white/80 text-text-primary shadow-sm transition-opacity duration-200 ease-out hover:bg-white max-sm:hidden",
+        "press-feedback flex size-8 shrink-0 items-center justify-center rounded-full border border-edge/70 bg-surface/80 text-text-primary shadow-sm transition-opacity duration-200 ease-out hover:bg-surface max-sm:hidden",
         "disabled:pointer-events-none disabled:opacity-30"
       )}
     >
@@ -96,7 +96,7 @@ export function TabsList({ className, children, ...props }: React.ComponentProps
     <div className="flex w-full min-w-0 justify-center">
       <Glass
         className={cn(
-          "flex w-full min-w-0 max-w-full items-center gap-1 overflow-hidden rounded-3xl border-white/50 bg-background-blur px-0 py-2.5 text-card-foreground sm:w-fit",
+          "flex w-full min-w-0 max-w-full items-center gap-1 overflow-hidden rounded-3xl border-edge/50 bg-background-blur px-0 py-2.5 text-card-foreground sm:w-fit",
           more.overflow && "sm:px-2",
           className
         )}

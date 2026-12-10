@@ -18,7 +18,7 @@ export function DocumentCategoryCard({ category }: { category: DocumentCategory 
   const headingId = getCategoryHeadingId(category.id)
   return (
     <section id={anchor} aria-labelledby={headingId} className="scroll-mt-36">
-      <Glass className="grid min-w-0 gap-6 hyphens-auto break-words rounded-rectangles border-white/50 bg-background-blur p-5 sm:gap-8 sm:p-8 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:gap-12 lg:p-10">
+      <Glass className="grid min-w-0 gap-6 hyphens-auto break-words rounded-rectangles border-edge/50 bg-background-blur p-5 sm:gap-8 sm:p-8 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:gap-12 lg:p-10">
         <div className="flex min-w-0 flex-col gap-3">
           <h2 id={headingId} className="typo-headline-medium sm:typo-display-small text-text-primary">
             {category.title}
@@ -49,7 +49,7 @@ function DocumentRow({ document }: { document: DocumentCategory["documents"][num
   const t = useTranslations("documenti")
   const titleId = useId()
   return (
-    <div className="group/row relative isolate flex items-center gap-3 overflow-hidden rounded-3xl border border-white bg-white/70 py-3 pr-3 pl-4 transition-[scale] duration-150 ease-out has-[[data-row-link]:active]:scale-[0.99] has-[[data-row-link]:focus-visible]:ring-2 has-[[data-row-link]:focus-visible]:ring-blue-secondary sm:gap-5 sm:py-4 sm:pr-4 sm:pl-5">
+    <div className="group/row relative isolate flex items-center gap-3 overflow-hidden rounded-3xl border border-edge bg-surface/70 py-3 pr-3 pl-4 transition-[scale] duration-150 ease-out has-[[data-row-link]:active]:scale-[0.99] has-[[data-row-link]:focus-visible]:ring-2 has-[[data-row-link]:focus-visible]:ring-blue-secondary sm:gap-5 sm:py-4 sm:pr-4 sm:pl-5">
       {/* The shapes of the site's clickable cards, while the row's own link (the viewer) is hovered or focused: not while
           the download is, which only lights up its own button */}
       <CardHoverBackground className="group-has-[[data-row-link]:focus-visible]/row:opacity-100 group-has-[[data-row-link]:hover]/row:opacity-100" />

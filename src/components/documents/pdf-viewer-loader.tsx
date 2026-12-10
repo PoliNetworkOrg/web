@@ -39,7 +39,7 @@ export function PdfViewerDialog({ document }: { document: DocumentItem }) {
           onEscapeKeyDown={(event) => {
             if (event.target instanceof HTMLInputElement && event.target.type === "search") event.preventDefault()
           }}
-          className="fixed inset-2 z-50 flex animate-popover flex-col overflow-hidden rounded-[calc(var(--pdf-control-radius)+9px)] border border-white/60 bg-background-blur shadow-xl outline-none backdrop-blur-2xl [--pdf-control-radius:20px] sm:inset-4 motion-safe:[--enter-offset:8px] motion-safe:[--exit-offset:4px] sm:[--pdf-control-radius:18px]"
+          className="fixed inset-2 z-50 flex animate-popover flex-col overflow-hidden rounded-[calc(var(--pdf-control-radius)+9px)] border border-edge/60 bg-background-blur shadow-xl outline-none backdrop-blur-2xl [--pdf-control-radius:20px] sm:inset-4 motion-safe:[--enter-offset:8px] motion-safe:[--exit-offset:4px] sm:[--pdf-control-radius:18px]"
         >
           <ClientOnly fallback={loading}>
             <Suspense fallback={loading}>

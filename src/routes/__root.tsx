@@ -11,6 +11,7 @@ import { Footer } from "@/components/footer"
 import { Header } from "@/components/header/header"
 import { LanguageBanner } from "@/components/language/language-banner"
 import { NotFound } from "@/components/not-found"
+import { ShapeTints } from "@/components/shapes"
 import { ThemeProvider } from "@/components/theme-provider"
 import { TIME_ZONE, translate } from "@/i18n"
 import { LOCALES, localizePath, OG_LOCALES, splitLocalePath } from "@/i18n/config"
@@ -111,17 +112,12 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
       </head>
       <body className="overflow-y-scroll">
         <IntlProvider locale={locale} messages={messages} timeZone={TIME_ZONE}>
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="light"
-            enableSystem={false} // TODO: enable when dark mode design is ready
-            // storageKey="polinetwork_darkmode_temp" // TODO: enable when dark mode design is ready
-            disableTransitionOnChange
-          >
+          <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
             <ForgottenManTrigger />
             {/* Outside the page wrapper: inside it, Chromium did not blur the content behind the fixed header's glass */}
             <Header />
             <div className="relative isolate flex min-h-screen w-full flex-col items-center justify-start overflow-clip">
+              <ShapeTints />
               <Background />
               <PageTransition>{children}</PageTransition>
               <ConditionalFooter>

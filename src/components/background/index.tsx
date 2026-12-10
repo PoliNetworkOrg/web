@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils"
 import { hasFooter } from "@/utils/footer-routes"
 import { useRoutePathname } from "@/utils/use-route-pathname"
 import { animateScene } from "./animate"
-import { LOOPER_ASPECT, Looper, loadLooperLine, looperLine } from "./looper"
+import { LOOPER_ASPECT, Looper, loadLooperLine, looperLine, looperLineMask } from "./looper"
 import { MEASURE_SCRIPT, measureScene } from "./measure"
 import { figmaScene, type SceneShape, sceneSegment } from "./scene"
 
@@ -90,8 +90,8 @@ function Scene({ pathname, footer, shared }: { pathname: string; footer: boolean
     let cancelled = false
     const sync = () => {
       if (!media.matches || document.hidden) return setAnimated(false)
-      // The animated loopers are drawn from `looper-line.webp`: the static SVG stays until it is decoded, so the
-      // loopers never show up empty while it downloads
+      // The animated loopers are drawn from `looper-line.webp` and its mask: the static SVG stays until they are
+      // decoded, so the loopers never show up empty while they download
       loadLooperLine().then((loaded) => {
         if (!cancelled && loaded && media.matches && !document.hidden) setAnimated(true)
       })
@@ -119,6 +119,7 @@ function Scene({ pathname, footer, shared }: { pathname: string; footer: boolean
     <>
       {/* Fetched in parallel with the page where the background moves, ignored by phones */}
       <link rel="preload" as="image" href={looperLine.src} media={ANIMATED_MEDIA} fetchPriority="low" />
+      <link rel="preload" as="image" href={looperLineMask.src} media={ANIMATED_MEDIA} fetchPriority="low" />
       <div
         ref={ref}
         aria-hidden

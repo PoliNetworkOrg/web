@@ -126,7 +126,7 @@ export function Calendar() {
   const format = useFormatter()
 
   return (
-    <Glass className="mx-auto w-full max-w-450 overflow-hidden rounded-rectangles border-white/50 bg-background-blur p-3 sm:p-5">
+    <Glass className="mx-auto w-full max-w-450 overflow-hidden rounded-rectangles border-edge/50 bg-background-blur p-3 sm:p-5">
       <div className="grid gap-4 md:grid-cols-2 2xl:grid-cols-[3fr_3fr_3fr_4fr]">
         {GROUPS.map(({ from, to, bands }) => {
           const months = MONTHS.slice(from, to)

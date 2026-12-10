@@ -17,7 +17,7 @@ export function Downloads() {
       className="mx-auto mb-4 flex w-full max-w-450 flex-wrap justify-end gap-2 sm:gap-3"
     >
       {FILES.map(({ key, href }) => (
-        <Button key={key} asChild variant="glass" size="lg" className="typo-label-medium border border-white/50">
+        <Button key={key} asChild variant="glass" size="lg" className="typo-label-medium border border-edge/50">
           <a href={href} download>
             <FiDownload aria-hidden />
             {t(`download.${key}`)}

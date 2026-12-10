@@ -4,6 +4,7 @@ import { useTranslations } from "use-intl"
 import { Glass } from "@/components/glass"
 import { LanguageList } from "@/components/language/language-switch"
 import { Link } from "@/components/link"
+import { ThemeButton } from "@/components/theme-button"
 import { cn } from "@/lib/utils"
 import { useRoutePathname } from "@/utils/use-route-pathname"
 import { headerMenuItems, isActiveHref } from "./constants"
@@ -65,6 +66,7 @@ export const MobileLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
     >
       <div className={cn("flex w-full items-center", logoOnly ? "justify-center" : "justify-between")}>
         <Logo />
+        {!logoOnly && <ThemeButton className="-m-2 ml-auto p-2" />}
         {!logoOnly && (
           <button
             ref={toggleRef}
@@ -74,7 +76,7 @@ export const MobileLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
               setRendered(true)
               setOpenOn(mobileMenuOpen ? null : pathname)
             }}
-            className="press-feedback group -m-2 hover:glass-glow ml-auto grid size-11 place-items-center rounded-full text-text-primary outline-none focus-visible:ring-2 focus-visible:ring-blue-secondary"
+            className="press-feedback group -m-2 hover:glass-glow ml-4 grid size-11 place-items-center rounded-full text-text-primary outline-none focus-visible:ring-2 focus-visible:ring-blue-secondary"
             aria-label={mobileMenuOpen ? t("closeMenu") : t("openMenu")}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-menu"
@@ -131,7 +133,7 @@ export const MobileLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
                   )}
                 </div>
               ))}
-              <LanguageList className="typo-body-large mt-5 border-white/60 border-t pt-4 text-text-primary" />
+              <LanguageList className="typo-body-large mt-5 border-edge/60 border-t pt-4 text-text-primary" />
             </nav>
           )}
         </div>

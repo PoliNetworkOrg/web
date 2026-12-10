@@ -32,7 +32,7 @@ export function MembershipSection() {
           return (
             <li key={step.key} className="flex min-w-0 items-stretch gap-4 md:gap-6">
               <div className="flex shrink-0 flex-col items-center">
-                <Image src={step.icon} alt="" className="size-12 md:size-16" />
+                <Image src={step.icon} alt="" className="image-icon size-12 md:size-16" />
                 {index < membershipSteps.length - 1 && (
                   // Fills down toward the next step as it comes into view
                   <FillLine

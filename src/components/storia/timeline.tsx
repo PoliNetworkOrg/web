@@ -94,7 +94,7 @@ function VisualCard({ children, className }: { children: ReactNode; className?: 
   return (
     <Glass
       className={cn(
-        "flex w-full max-w-130 items-center justify-center rounded-rectangles border-white/50 bg-background-blur p-6 sm:p-8",
+        "flex w-full max-w-130 items-center justify-center rounded-rectangles border-edge/50 bg-background-blur p-6 sm:p-8",
         className
       )}
     >

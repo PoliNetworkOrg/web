@@ -27,9 +27,9 @@ type SectionKey = (typeof SECTIONS)[number]["key"]
 
 const sectionId = (key: SectionKey) => SECTIONS.find((section) => section.key === key)?.id ?? key
 
-const ACCENT = "text-blue-secondary dark:text-sky-300"
+const ACCENT = "text-blue-secondary"
 const LINK =
-  "rounded-sm text-blue-secondary underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-blue-secondary dark:text-sky-300"
+  "rounded-sm text-blue-secondary underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-blue-secondary"
 
 const external = (href: string) => (chunks: ReactNode) => (
   <a href={href} target="_blank" rel="noopener noreferrer" className={LINK}>
@@ -72,11 +72,7 @@ const TAGS = {
 }
 
 function List({ children }: { children: ReactNode }) {
-  return (
-    <ul className="flex list-disc flex-col gap-2 pl-6 marker:text-blue-secondary dark:marker:text-sky-300">
-      {children}
-    </ul>
-  )
+  return <ul className="flex list-disc flex-col gap-2 pl-6 marker:text-blue-secondary">{children}</ul>
 }
 
 export function PrivacyPolicy() {
@@ -217,7 +213,7 @@ export function PrivacyPolicy() {
       <div className={cn(CONTAINER, "grid gap-12 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-16 xl:gap-24")}>
         {/* Beside the text from lg, following it while it scrolls; above it on smaller screens */}
         <nav aria-labelledby="privacy-contents" className="lg:sticky lg:top-32 lg:self-start">
-          <Glass className="rounded-rectangles border-white/50 bg-background-blur p-6">
+          <Glass className="rounded-rectangles border-edge/50 bg-background-blur p-6">
             <h2 id="privacy-contents" className="typo-title-large">
               {t("contents")}
             </h2>

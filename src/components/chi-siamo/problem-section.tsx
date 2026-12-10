@@ -214,7 +214,7 @@ export function ProblemSection() {
                     }}
                     exit={{ scale: 0.9, transition: { duration: 0.25, ease: "easeIn" } }}
                     className={cn(
-                      "relative flex max-w-[85%] items-center gap-3 rounded-rectangles border border-white/50 bg-white/55 px-4 py-3 xl:max-w-none xl:gap-4 xl:px-5 xl:py-4",
+                      "relative flex max-w-[85%] items-center gap-3 rounded-rectangles border border-edge/50 bg-surface/55 px-4 py-3 xl:max-w-none xl:gap-4 xl:px-5 xl:py-4",
                       leansLeft ? "origin-bottom-left rounded-bl-md" : "origin-bottom-right rounded-br-md"
                     )}
                   >

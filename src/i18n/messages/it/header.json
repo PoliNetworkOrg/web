@@ -26,5 +26,6 @@
   },
   "openMenu": "Apri il menu",
   "closeMenu": "Chiudi il menu",
-  "mainMenu": "Menu principale"
+  "mainMenu": "Menu principale",
+  "switchTheme": "Cambia tema"
 }

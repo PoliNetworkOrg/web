@@ -46,7 +46,7 @@ export function ProjectCard({
         (summary || !hideIcons) && (
           <span className="typo-label-large flex items-center gap-3 pt-3">
             {summary && (
-              <span className="flex items-center gap-2 text-slate-600">
+              <span className="flex items-center gap-2 text-text-muted">
                 {Icon && <Icon aria-hidden className="size-4 shrink-0" />}
                 {"platform" in summary
                   ? t(`platforms.${summary.platform}`)

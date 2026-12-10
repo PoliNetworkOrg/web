@@ -143,3 +143,13 @@
     margin-right: 0px !important;
   }
 }
+
+/*
+  Icons drawn as images in Figma's accent blue (#1074B9): the dark theme lifts them to the light blue of its logo
+  (tuned on screen)
+*/
+@utility image-icon {
+  @variant dark {
+    filter: hue-rotate(12deg) saturate(0.6) brightness(1.6);
+  }
+}
