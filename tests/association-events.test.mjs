@@ -55,3 +55,8 @@ void test("cancelled events, co-organizers and free-text venues without a campus
   assert.deepEqual(parsed.coOrganizers, coOrganizers)
   assert.deepEqual(parseUpcomingEvents([{ ...event, status: "draft" }]), [])
 })
+
+void test("PoliNetwork's own events have no association and are kept", () => {
+  const [parsed] = parseUpcomingEvents([{ ...event, associationId: null, associationName: "PoliNetwork" }])
+  assert.deepEqual([parsed.associationId, parsed.associationName], [null, "PoliNetwork"])
+})
