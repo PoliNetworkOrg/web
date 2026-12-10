@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTrigger } from "@/components/ui/dialog"
 import { TIME_ZONE } from "@/i18n"
-import { inLocale, localized } from "@/i18n/localized"
+import { localized } from "@/i18n/localized"
 import type { UpcomingEvent } from "@/lib/association-events"
 import { calendarDayKey, hasStarted, spansDays } from "@/lib/event-schedule"
 import { cn } from "@/lib/utils"
@@ -36,13 +36,7 @@ export function EventCard({ event, today, now }: { event: UpcomingEvent; today: 
       : calendarDayKey(TIME_ZONE)(start) < today
         ? format.dateTime(start, DAY_AND_TIME)
         : format.dateTime(start, { hour: "2-digit", minute: "2-digit" })
-  const place = [
-    event.online && t("online"),
-    event.venue,
-    event.campus && inLocale(event.campus.nameIt, event.campus.nameEn, locale),
-  ]
-    .filter(Boolean)
-    .join(" · ")
+  const place = [event.online && t("online"), event.venue].filter(Boolean).join(" · ")
   const metadata = (
     <>
       <p className="typo-label-medium text-text-secondary">
