@@ -35,6 +35,10 @@ Backend calls are server-only (`src/lib/backend.server.ts`) and carry a service 
 - `OAUTH_BACKEND_RESOURCE_URI`: the backend's resource identifier, the token's audience
 - `OAUTH_WEBSITE_CLIENT_ID` and `OAUTH_WEBSITE_PRIVATE_JWK` (secret): the client and its private signing key as a JWK
 
+The procedures and their types come from the `@polinetwork/backend` package, through the typed `trpc` client. When the
+site needs a procedure or a field the installed version lacks, update the package once the backend releases it,
+instead of copying the backend's shapes into the site.
+
 ## Contributing
 If you are contributing, you may check [GUIDES.md](./GUIDES.md)
 
@@ -47,10 +51,7 @@ Cards resolve their icons from the backend's allowlist; empty destinations remai
 FAQ answers are rendered as text in the existing accordion. If content cannot be loaded, the page keeps its
 intro and displays an unavailable message instead of static fallback data.
 
-This integration requires a running backend with the Freshman router and migration. The pinned
-`@polinetwork/backend@1.4.0` does not yet include the Freshman type contract: once the updated package is
-published, update the dependency and lockfile, then run `pnpm check`, `pnpm typecheck` and `pnpm build`.
-Until then, typecheck reports the missing contract. No temporary declaration patches are included.
+This integration requires a running backend with the Freshman router and migration.
 
 ## Thanks page
 
@@ -64,7 +65,3 @@ on them. When the backend can't be reached the page says so, and the consulting 
 Deploy the website, dashboard and [backend #199](https://github.com/PoliNetworkOrg/backend/pull/199) together. The
 backend applies migration `0061_web_acknowledgement_projects` and replaces the procedures used by the earlier
 website and dashboard.
-
-The pinned `@polinetwork/backend` predates `list`, so `src/queries/acknowledgements.server.ts` calls it without the
-router's types (`callBackend`) and parses the answer with `acknowledgements.contract.ts`, a copy of the backend's
-shapes. Once a release with `list` is published, update the dependency and read the types from it instead.

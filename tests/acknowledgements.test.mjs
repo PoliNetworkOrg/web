@@ -40,7 +40,7 @@ const data = {
           icon: "code",
           credits: [credit(2, "Lorenzo Corallo", "Dev & reviewer", "Dev and reviewer"), credit(3, "Niccolò Rossi")],
         },
-        { id: 3, name: "Vuota", nameEn: "", icon: null, credits: [] },
+        { id: 3, name: "Vuota", nameEn: "", icon: "star", credits: [] },
       ],
     },
     {
@@ -177,10 +177,4 @@ test("credits with the same name are one person, and picking them keeps all thei
     [["mario verdi", 4]]
   )
   assert.deepEqual(creditIds(filterDirectory(cards, "Mario Verdi", personKey("Mario Verdi"))), [21, 22, 23, 24])
-})
-
-test("the contract reads credits without a contributor key", async () => {
-  const { acknowledgementsSchema } = await import("../src/queries/acknowledgements.contract.ts")
-  const input = { projects: [{ ...data.projects[1], credits: [credit(30, "Mario Verdi", "Lead")] }] }
-  assert.deepEqual(acknowledgementsSchema.parse(input).projects[0].credits, [credit(30, "Mario Verdi", "Lead")])
 })
