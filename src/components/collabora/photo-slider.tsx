@@ -99,7 +99,7 @@ export function PhotoSlider() {
           {photos.map((photo) => (
             // One photo on phones, two on tablets, three from desktop
             <CarouselItem key={photo.alt} className="basis-[85%] pl-6 sm:basis-1/2 xl:basis-1/3">
-              <Glass className="relative aspect-[4/3] overflow-hidden rounded-rectangles border-white/50 bg-background-blur p-0">
+              <Glass className="relative aspect-[4/3] overflow-hidden rounded-rectangles p-0">
                 <Image
                   src={photo.image}
                   alt={t(`alt.${photo.alt}`)}

@@ -35,7 +35,7 @@ export function EventAgenda({
   }
 
   return (
-    <Glass className="mx-auto w-full max-w-190 rounded-rectangles border-white/60 bg-background-blur p-3 sm:p-5">
+    <Glass className="mx-auto w-full max-w-190 rounded-rectangles p-3 sm:p-5">
       <div className="mb-3 flex items-center justify-between gap-2">
         <h2 className="typo-title-large capitalize" aria-live="polite">
           {monthLabel}

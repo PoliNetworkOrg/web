@@ -62,7 +62,7 @@ export function EventCard({ event, today, now }: { event: UpcomingEvent; today: 
   return (
     <Glass
       className={cn(
-        "min-w-0 overflow-hidden rounded-rectangles border-white/60 bg-background-blur p-0",
+        "min-w-0 overflow-hidden rounded-rectangles p-0",
         event.poster && "sm:grid sm:grid-cols-[minmax(0,1.35fr)_minmax(0,3fr)]"
       )}
     >
