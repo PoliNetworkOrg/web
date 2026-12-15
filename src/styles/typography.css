@@ -119,6 +119,17 @@
   color: transparent;
 }
 
+/* Figma's horizontal highlight spans the entire text block, including wrapped lines. */
+@utility text-gradient-highlight {
+  background-image: linear-gradient(
+    -89.84deg in srgb,
+    var(--color-text-primary) -9.2892%,
+    var(--color-blue-primary) 111.59%
+  );
+  background-clip: text;
+  color: transparent;
+}
+
 /* The same per-line gradient in blue, for closing statements (`ClosingCta`) */
 @utility text-gradient-blue {
   background-image: linear-gradient(to bottom, var(--color-blue-secondary), var(--color-blue-primary));
