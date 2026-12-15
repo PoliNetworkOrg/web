@@ -1,4 +1,4 @@
-import type { ReactNode } from "react"
+import type { CSSProperties, ReactNode } from "react"
 import { CardHoverBackground } from "@/components/card-icon/hover-background"
 import { Glass } from "@/components/glass"
 import { Image, type StaticImage } from "@/components/image"
@@ -53,7 +53,13 @@ export function InfoCard({
       {/* Positioned so the text stays above the hover background */}
       <div className="relative flex items-center md:flex-col md:items-start">
         <div className="flex shrink-0 md:h-17.25 md:items-start">
-          <Image src={icon} alt="" className={cn("image-icon", iconClassName)} />
+          <Image
+            src={icon}
+            alt=""
+            className={cn("image-icon", iconClassName)}
+            // for the cards whose `iconClassName` has `icon-gradient`
+            style={{ "--icon": `url("${icon.src}")` } as CSSProperties}
+          />
         </div>
         {/* On the narrowest phones an email title may not fit: let it wrap after the "@" */}
         <h3

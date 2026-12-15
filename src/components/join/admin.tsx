@@ -35,7 +35,7 @@ export function AdminSection() {
         <JoinCards cards={cards} carousel />
       </div>
       <div className="flex flex-col gap-7.5">
-        <h3 className="typo-title-large sm:typo-headline-medium text-balance text-text-primary max-lg:text-center">
+        <h3 className="typo-title-large sm:typo-headline-medium text-balance text-text-primary max-lg:text-center dark:text-gradient-grey">
           {t("stepsTitle")}
         </h3>
         <ol className="grid gap-7.5 lg:grid-cols-3 lg:gap-15">
@@ -53,7 +53,7 @@ export function AdminSection() {
                   step={index}
                   steps={steps.length - 1}
                   className="-translate-y-1/2 absolute top-1/2 left-full hidden h-1 w-15 lg:block"
-                  fillClassName="bg-linear-to-r from-blue-secondary to-blue-primary"
+                  fillClassName="bg-linear-to-r from-blue-secondary to-blue-primary dark:to-blue-secondary"
                 />
               )}
             </li>

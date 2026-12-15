@@ -54,7 +54,7 @@ export function Hero({
       <h1 className="typo-display-large sm:typo-display-extralarge w-full self-stretch text-balance py-4 text-center motion-safe:animate-hero-enter sm:pt-2 sm:pb-0">
         {/* Capped so the longest word fits the width, since a word can't wrap (DM Sans is about 0.55em per letter) */}
         <span
-          className="bg-linear-to-b from-text-primary to-83% to-[#6e6e6e] box-decoration-clone bg-clip-text text-[min(3.5625rem,calc((100vw-3rem)/var(--hero-fit)))] text-transparent sm:text-[min(7.5rem,calc((100vw-5rem)/var(--hero-fit)))]"
+          className="bg-linear-to-b from-text-primary to-83% to-[#6e6e6e] box-decoration-clone bg-clip-text text-[min(3.5625rem,calc((100vw-3rem)/var(--hero-fit)))] text-transparent sm:text-[min(7.5rem,calc((100vw-5rem)/var(--hero-fit)))] dark:to-slate-300"
           style={{ "--hero-fit": longestWord(title) * 0.55 } as CSSProperties}
         >
           {title}

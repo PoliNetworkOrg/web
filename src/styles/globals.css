@@ -166,3 +166,15 @@
     filter: hue-rotate(12deg) saturate(0.6) brightness(1.6);
   }
 }
+
+/*
+  Paints an `image-icon` in Figma's blue gradient instead: the image is moved out of its box, whose background shows
+  through the icon's shape. The element sets `--icon` to the image's `url()`.
+*/
+@utility icon-gradient {
+  background-image: linear-gradient(to bottom, var(--color-blue-secondary), var(--color-blue-primary));
+  mask-image: var(--icon);
+  mask-size: 100% 100%;
+  object-position: -100vw 0;
+  filter: none;
+}

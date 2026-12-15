@@ -73,7 +73,7 @@
   --figma-red: var(--color-rose-800);
   --figma-green: var(--color-emerald-600);
   --figma-blue-primary-blur: color-mix(in oklab, var(--color-blue-600) 35%, transparent);
-  --figma-blue-secondary: var(--color-sky-400);
+  --figma-blue-secondary: var(--color-sky-300);
   --figma-blue-tertiary-blur: color-mix(in oklab, var(--color-blue-600) 20%, transparent);
 }
 
