@@ -258,6 +258,9 @@ function CarouselItem({ className, ...props }: React.ComponentProps<"fieldset">)
     <fieldset
       aria-roledescription="slide"
       data-slot="carousel-item"
+      // The 3D glass over the slides (the header) follows them as they move, instead of showing where they were when the
+      // page was captured
+      glass-layer=""
       className={cn("min-w-0 shrink-0 grow-0 basis-full", orientation === "horizontal" ? "pl-4" : "pt-4", className)}
       {...props}
     />

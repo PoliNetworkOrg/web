@@ -35,12 +35,12 @@ import {
 } from "./directory"
 
 const accent = "text-blue-secondary dark:text-sky-300"
-const panel = "rounded-rectangles border-white/40 bg-background-blur dark:border-white/15"
 /**
- * A card inside the directory's glass panel: the same surface without a blur of its own, since a backdrop blur
- * nested in another one costs a layer per card on phones and adds nothing over the panel's
+ * A card inside the directory's glass panel: a plain translucent surface without a blur of its own, since a backdrop
+ * blur nested in another one costs a layer per card on phones and adds nothing over the panel's
  */
-const card = cn("flex min-w-0 flex-col gap-5 border p-4 lg:gap-6 lg:p-6", panel)
+const card =
+  "flex min-w-0 flex-col gap-5 rounded-rectangles border border-white/40 bg-background-blur p-4 lg:gap-6 lg:p-6 dark:border-white/15"
 const chip =
   "typo-title-medium wrap-anywhere rounded-rectangles border border-white/40 bg-background-blur px-3.5 py-1.5 dark:border-white/15"
 
@@ -202,7 +202,7 @@ export function AcknowledgementsDirectory({ data }: { data: Acknowledgements }) 
   )
 
   return (
-    <Glass className={cn(panel, "p-3 sm:p-5 lg:p-6")}>
+    <Glass className="rounded-rectangles p-3 sm:p-5 lg:p-6">
       <Tabs value={tab} onValueChange={setTab} className="gap-5 lg:gap-9">
         <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
           <div className="min-w-0 flex-1 sm:max-w-103">

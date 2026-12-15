@@ -24,10 +24,7 @@ export function FirstQuestion() {
   const shown = useInView(list, { amount: 0.6, once: true })
 
   return (
-    <Glass
-      aria-hidden
-      className="flex w-full max-w-110 flex-col gap-3 rounded-rectangles border-white/50 bg-background-blur p-5 sm:p-6"
-    >
+    <Glass aria-hidden className="flex w-full max-w-110 flex-col gap-3 rounded-rectangles p-5 sm:p-6">
       <ol ref={list} data-shown={shown || undefined} className="chat-reveal flex flex-col gap-3">
         {messages.map((message, i) => (
           <li

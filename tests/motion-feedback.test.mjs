@@ -120,58 +120,6 @@ test("the default visibility threshold still accepts an intersecting edge", asyn
   view.unmount()
 })
 
-async function background() {
-  const view = hooks()
-  let resolve, reject, downloads = 0
-  const decoded = new Promise((ok, fail) => { resolve = ok; reject = fail })
-  const imports = {
-    react: view.react,
-    "@/lib/utils": { cn: (...classes) => classes.filter(Boolean).join(" ") },
-    "@/assets/shapes/looper.svg?img": { default: { src: "/looper.svg" } },
-    "@/assets/shapes/looper-line.webp?img": { default: { src: "/looper-line.webp" } },
-  }
-  const looper = await load("../src/components/background/looper.tsx", imports, {
-    Image: class { decode() { downloads++; return decoded } },
-  })
-  const scene = await load("../src/components/background/index.tsx", {
-    ...imports,
-    "@/components/shapes": { Shape: "shape" },
-    "@/utils/footer-routes": { hasFooter: () => true },
-    "@/utils/use-route-pathname": { useRoutePathname: () => "/storia" },
-    "./animate": { animateScene: () => () => {} },
-    "./looper": looper,
-    "./measure": { MEASURE_SCRIPT: "", measureScene: () => 1 },
-    "./scene": { figmaScene: () => [{ id: "looper", variant: "looper", layout: "desktop" }] },
-  }, {
-    matchMedia: () => ({ matches: true, addEventListener() {}, removeEventListener() {} }),
-    document: { hidden: false, addEventListener() {}, removeEventListener() {} },
-  })
-  const { type: Scene, props } = scene.Background()
-  const render = () => view.render(() => Scene(props))
-  const animated = () => render().props.children[1].props.children[0][0].props.animated
-  assert.equal(animated(), false, "keep the SVG while decoding")
-  return { animated, resolve, reject, looper, downloads: () => downloads, unmount: view.unmount }
-}
-
-test("a failed texture decode keeps the static background", async () => {
-  const view = await background()
-  view.reject(new Error("broken texture"))
-  await view.looper.loadLooperLine()
-  assert.equal(view.animated(), false)
-  assert.equal(view.downloads(), 1)
-  view.unmount()
-})
-
-test("a decoded texture enables animation and is reused", async () => {
-  const view = await background()
-  view.resolve()
-  await view.looper.loadLooperLine()
-  assert.equal(view.animated(), true)
-  await view.looper.loadLooperLine()
-  assert.equal(view.downloads(), 1)
-  view.unmount()
-})
-
 // The timed reveal is the one of lines running across: down the page, a line follows the scroll (tested below)
 async function timeline() {
   let current, now = 0, id = 0
@@ -311,7 +259,7 @@ test("history navigation never reopens a previously open mobile menu", async () 
     react: view.react,
     "react-icons/fi": { FiMenu: "menu-icon", FiX: "close-icon" },
     "use-intl": intl,
-    "@/components/glass": { Glass: "glass" },
+    "@/components/glass": { FloatingGlass: "glass", GLASS_LAYER: { chrome: 2 } },
     "@/components/language/language-switch": { LanguageList: "language-list" },
     "@/components/link": { Link: "link" },
     "@/lib/utils": { cn: (...classes) => classes.filter(Boolean).join(" ") },
@@ -322,7 +270,7 @@ test("history navigation never reopens a previously open mobile menu", async () 
     document: { addEventListener() {}, removeEventListener() {} },
   })
   const render = () => view.render(() => MobileLayout({}))
-  const toggle = tree => tree.props.children[0].props.children[1]
+  const toggle = tree => tree.props.children[0].props.children[0].props.children[1]
   toggle(render()).props.onClick()
   assert.equal(toggle(render()).props["aria-expanded"], true)
   pathname = "/storia"

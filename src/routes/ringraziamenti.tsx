@@ -106,12 +106,7 @@ function AcknowledgementsPage() {
             {t("consulting.lead")}
           </p>
         </div>
-        <Glass
-          className={cn(
-            "rounded-rectangles border-white/50 bg-background-blur p-6 min-[400px]:p-10",
-            "mx-auto w-fit lg:mx-0 lg:justify-self-end"
-          )}
-        >
+        <Glass className={cn("rounded-rectangles p-6 min-[400px]:p-10", "mx-auto w-fit lg:mx-0 lg:justify-self-end")}>
           <a href={CONSULTING_URL} className={cn("typo-title-large flex items-center gap-4", accent)}>
             <GoLaw className="size-8 shrink-0" aria-hidden />
             <span className="underline underline-offset-4">{t("consulting.studio")}</span>

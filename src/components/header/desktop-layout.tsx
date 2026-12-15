@@ -1,6 +1,6 @@
 import { FiChevronDown, FiGlobe } from "react-icons/fi"
 import { useLocale, useTranslations } from "use-intl"
-import { Glass } from "@/components/glass"
+import { FloatingGlass, GLASS_LAYER } from "@/components/glass"
 import { LanguageLink } from "@/components/language/language-switch"
 import { Link } from "@/components/link"
 import {
@@ -29,10 +29,9 @@ export const DesktopLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
   const activeClass = "underline decoration-1 decoration-blue-secondary underline-offset-4"
   const menuContentClass =
     "-translate-x-1/2 overflow-visible! group/menu left-1/2 mt-8.5! rounded-none! border-none bg-transparent p-0 shadow-none! data-[state=closed]:animate-menu-out! data-[state=open]:animate-menu-in! data-[state=closed]:bg-transparent data-[state=open]:bg-transparent"
-  // Stronger blur than the header pill: the panel opens over the page titles. Same rounding as the site's other glass
-  // panels (tabs, accordions), not Glass's default
+  // Same rounding as the site's other glass panels (tabs, accordions), not Glass's default
   const menuPanelClass =
-    "w-fit text-nowrap rounded-3xl border-white/50 p-3 backdrop-blur-xl group-data-[state=closed]/menu:animate-fade-out group-data-[state=open]/menu:animate-fade-in"
+    "w-fit text-nowrap rounded-3xl p-3 group-data-[state=closed]/menu:animate-fade-out group-data-[state=open]/menu:animate-fade-in"
   const menuLinkClass = cn(
     "flex shrink-0 flex-row flex-nowrap items-center justify-between gap-6 px-3 py-2",
     removeDefaultHoverEffectClass,
@@ -40,8 +39,10 @@ export const DesktopLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
   )
 
   return (
-    <div className="fixed inset-x-6 top-10 z-20 mx-auto box-border max-w-261.25 rounded-full">
-      <Glass className="pointer-events-none absolute inset-0 rounded-full" />
+    // Out of the capture of the page, which the glass bends: the links are next to the glass, not in it, so they
+    // aren't left out with it, and the glass showed them again, bent up at its top edge
+    <div glass-ignore="" className="fixed inset-x-6 top-10 z-20 mx-auto box-border max-w-261.25 rounded-full">
+      <FloatingGlass layer={GLASS_LAYER.chrome} className="pointer-events-none absolute inset-0 rounded-full" />
 
       <NavigationMenu
         viewport={false}
@@ -83,7 +84,7 @@ export const DesktopLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
                     </NavigationMenuTrigger>
 
                     <NavigationMenuContent className={menuContentClass}>
-                      <Glass className={menuPanelClass}>
+                      <FloatingGlass layer={GLASS_LAYER.chrome} className={menuPanelClass}>
                         <ul className="flex flex-col gap-1">
                           {item.menu.map((subItem) => {
                             const Icon = subItem.icon
@@ -106,7 +107,7 @@ export const DesktopLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
                             )
                           })}
                         </ul>
-                      </Glass>
+                      </FloatingGlass>
                     </NavigationMenuContent>
                   </>
                 ) : (
@@ -146,7 +147,7 @@ export const DesktopLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
               </NavigationMenuTrigger>
 
               <NavigationMenuContent className={menuContentClass}>
-                <Glass className={menuPanelClass}>
+                <FloatingGlass layer={GLASS_LAYER.chrome} className={menuPanelClass}>
                   <ul className="flex flex-col gap-1">
                     {LOCALES.map((option) => {
                       const current = option === locale
@@ -170,7 +171,7 @@ export const DesktopLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
                       )
                     })}
                   </ul>
-                </Glass>
+                </FloatingGlass>
               </NavigationMenuContent>
             </NavigationMenuItem>
           )}

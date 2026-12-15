@@ -14,19 +14,16 @@ import { type Chapter, chapters, milestones } from "./constants"
  * about half the tile, in blue */
 function IconTile({ icon: Icon, className }: { icon: GradientIconType | string; className?: string }) {
   return (
-    <span
+    <Glass
       aria-hidden
-      className={cn(
-        "flex shrink-0 items-center justify-center rounded-[23.5%] bg-background-blur text-blue-secondary",
-        className
-      )}
+      className={cn("flex shrink-0 items-center justify-center rounded-[23.5%] p-0 text-blue-secondary", className)}
     >
       {typeof Icon === "string" ? (
         <Image src={Icon} alt="" width={32} height={32} className="size-1/2" />
       ) : (
         <Icon className="size-1/2" />
       )}
-    </span>
+    </Glass>
   )
 }
 
@@ -92,12 +89,7 @@ export function Timeline() {
 /** The card beside each chapter: the same glass as the site's other cards. */
 function VisualCard({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <Glass
-      className={cn(
-        "flex w-full max-w-130 items-center justify-center rounded-rectangles border-white/50 bg-background-blur p-6 sm:p-8",
-        className
-      )}
-    >
+    <Glass className={cn("flex w-full max-w-130 items-center justify-center rounded-rectangles p-6 sm:p-8", className)}>
       {children}
     </Glass>
   )
@@ -124,9 +116,9 @@ function Steps({ items }: { items: { label: string; icon?: GradientIconType | st
           {item.icon ? (
             <IconTile icon={item.icon} className="size-12 sm:size-14" />
           ) : (
-            <span className="typo-title-large flex size-12 shrink-0 items-center justify-center rounded-[23.5%] bg-background-blur px-2 text-blue-secondary sm:h-14 sm:w-auto sm:min-w-14">
+            <Glass className="typo-title-large flex size-12 shrink-0 items-center justify-center rounded-[23.5%] px-2 py-0 text-blue-secondary sm:h-14 sm:w-auto sm:min-w-14">
               {item.value}
-            </span>
+            </Glass>
           )}
           {/* max-w-full keeps a long word ("rappresentanti") inside its column, where it can hyphenate */}
           <span className="typo-body-medium min-w-0 max-w-full hyphens-auto text-pretty break-words sm:px-1 sm:text-center">

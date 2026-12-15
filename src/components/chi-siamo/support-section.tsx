@@ -36,7 +36,7 @@ function PhoneSupport() {
 
       <div className="flex w-full max-w-160 flex-col gap-4">
         {/* The shapes are inside the card, at two of its corners: the colour is the card's own, not a halo around it */}
-        <Glass className="relative isolate flex flex-col items-center gap-4 overflow-hidden rounded-rectangles border-white/60 bg-background-blur px-5 py-8 text-center sm:px-10">
+        <Glass className="relative isolate flex flex-col items-center gap-4 overflow-hidden rounded-rectangles px-5 py-8 text-center sm:px-10">
           <Shape variant="big-blue" className="-top-28 -right-24 size-80" />
           <Shape variant="big-teal" className="-bottom-36 -left-28 size-96" />
           <p
@@ -76,7 +76,7 @@ function DesktopSupport() {
         <Shape variant="big-teal" className="-top-16 right-[8%] size-110" />
         <Shape variant="small-blue" className="bottom-0 left-[6%] size-80" />
       </div>
-      <Glass className="relative grid grid-cols-2 gap-16 rounded-rectangles border-white/60 bg-background-blur p-14 backdrop-blur-xl">
+      <Glass className="relative grid gap-10 rounded-rectangles p-6 sm:p-10 lg:grid-cols-2 lg:gap-16 lg:p-14">
         <div className="relative flex min-w-0 flex-col gap-6">
           <h2 className={SECTION_TITLE}>{t("title")}</h2>
           <p className="typo-body-large max-w-140 text-pretty">{t("intro")}</p>

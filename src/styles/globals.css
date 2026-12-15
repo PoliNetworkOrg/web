@@ -143,3 +143,23 @@
     margin-right: 0px !important;
   }
 }
+
+/*
+  The layers of @polinetwork/glass take their size and corners from what the browser measures, so the server renders them
+  0px wide with square corners, and the glass had no fill until the page hydrated. They always cover the element they
+  belong to: its own CSS gives the same values from the first paint. The 3D glass draws on a canvas, which is not a div.
+*/
+._polinetwork_glass-content,
+._polinetwork_glass-content > div,
+._polinetwork_glass-drop,
+._polinetwork_glass-ring {
+  /* biome-ignore lint/complexity/noImportantStyles: the package's values are inline */
+  border-radius: inherit !important;
+}
+
+._polinetwork_glass-content > div:first-child {
+  /* biome-ignore lint/complexity/noImportantStyles: the package's values are inline */
+  width: 100% !important;
+  /* biome-ignore lint/complexity/noImportantStyles: the package's values are inline */
+  height: 100% !important;
+}

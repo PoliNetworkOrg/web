@@ -96,7 +96,7 @@ export function TabsList({ className, children, ...props }: React.ComponentProps
     <div className="flex w-full min-w-0 justify-center">
       <Glass
         className={cn(
-          "flex w-full min-w-0 max-w-full items-center gap-1 overflow-hidden rounded-3xl border-white/50 bg-background-blur px-0 py-2.5 text-card-foreground sm:w-fit",
+          "flex w-full min-w-0 max-w-full items-center gap-1 overflow-hidden rounded-3xl px-0 py-2.5 text-card-foreground sm:w-fit",
           more.overflow && "sm:px-2",
           className
         )}

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { useLocale } from "use-intl"
-import { Glass } from "@/components/glass"
+import { FloatingGlass, GLASS_LAYER } from "@/components/glass"
 import { Button } from "@/components/ui/button"
 import type { Locale } from "@/i18n/config"
 import { browserLocale, savedLocale, savePreferredLocale } from "@/i18n/preference"
@@ -43,7 +43,10 @@ function Suggestion({ locale, onStay }: { locale: Locale; onStay: () => void }) 
       aria-label={copy.banner}
       className="fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-30 mx-auto w-fit max-w-[calc(100%-2rem)] animate-fade-in"
     >
-      <Glass className="flex flex-col items-center gap-3 rounded-3xl border-white/60 bg-background-blur px-5 py-4 shadow-lg backdrop-blur-xl sm:flex-row sm:gap-5">
+      <FloatingGlass
+        layer={GLASS_LAYER.chrome}
+        className="flex flex-col items-center gap-3 rounded-3xl px-5 py-4 sm:flex-row sm:gap-5"
+      >
         <p className="typo-body-medium text-center text-text-primary sm:text-left">{copy.banner}</p>
         <div className="flex shrink-0 items-center gap-2">
           <Button asChild variant="primary" size="sm">
@@ -55,7 +58,7 @@ function Suggestion({ locale, onStay }: { locale: Locale; onStay: () => void }) 
             {copy.stay}
           </Button>
         </div>
-      </Glass>
+      </FloatingGlass>
     </aside>
   )
 }
