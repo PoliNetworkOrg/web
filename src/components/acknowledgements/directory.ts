@@ -1,8 +1,8 @@
 import type { Locale } from "@/i18n/config"
 import { inLocale } from "@/i18n/localized"
-import type { AcknowledgementIcon, Acknowledgements } from "@/queries/acknowledgements.contract"
+import type { AcknowledgementCredit, AcknowledgementIcon, Acknowledgements } from "@/queries/types"
 
-export type { Acknowledgements } from "@/queries/acknowledgements.contract"
+export type { Acknowledgements } from "@/queries/types"
 
 /** A chip: a person's name with the small label under it (their tag), or one of their contributions */
 export type Credit = { id: string | number; name: string; detail?: string; href?: string }
@@ -36,7 +36,7 @@ export const hasCredits = (data: Acknowledgements) =>
  * projects. A project links to the address set in the dashboard.
  */
 export function createDirectory(data: Acknowledgements, locale: Locale): CreditProject[] {
-  const credit = ({ id, name, tag, tagEn }: Acknowledgements["projects"][number]["credits"][number]): PersonCredit => ({
+  const credit = ({ id, name, tag, tagEn }: AcknowledgementCredit): PersonCredit => ({
     id,
     name,
     person: personKey(name),
@@ -50,7 +50,7 @@ export function createDirectory(data: Acknowledgements, locale: Locale): CreditP
         .map((section) => ({
           id: `section-${section.id}`,
           title: inLocale(section.name, section.nameEn, locale),
-          icon: section.icon ?? undefined,
+          icon: section.icon,
           entries: section.credits.map(credit),
         }))
       const direct = project.credits.length

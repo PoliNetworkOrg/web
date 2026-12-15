@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge"
 import { Carousel, CarouselContent, CarouselDots, CarouselItem } from "@/components/ui/carousel"
 import { TIME_ZONE } from "@/i18n"
 import { localizePath } from "@/i18n/config"
-import { inLocale, localized } from "@/i18n/localized"
+import { localized } from "@/i18n/localized"
 import type { UpcomingEvent } from "@/lib/association-events"
 import { hasStarted, spansDays } from "@/lib/event-schedule"
 import { cn } from "@/lib/utils"
@@ -34,13 +34,7 @@ export function UpcomingEvents({ events, now }: { events: UpcomingEvent[]; now: 
             event.endsAt && spansDays(event, TIME_ZONE)
               ? format.dateTimeRange(start, new Date(event.endsAt), WHEN)
               : format.dateTime(start, WHEN)
-          const place = [
-            event.online && t("online"),
-            event.venue,
-            event.campus && inLocale(event.campus.nameIt, event.campus.nameEn, locale),
-          ]
-            .filter(Boolean)
-            .join(" · ")
+          const place = [event.online && t("online"), event.venue].filter(Boolean).join(" · ")
           return (
             <CarouselItem
               key={event.id}

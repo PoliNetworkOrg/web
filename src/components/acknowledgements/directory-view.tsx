@@ -24,7 +24,7 @@ import { TabsContent } from "@/components/tabs/tabs-content"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
-import type { AcknowledgementIcon } from "@/queries/acknowledgements.contract"
+import type { AcknowledgementIcon } from "@/queries/types"
 import {
   type Acknowledgements,
   type Credit,

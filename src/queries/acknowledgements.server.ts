@@ -1,10 +1,9 @@
-import { callBackend } from "@/lib/backend.server"
-import { acknowledgementsSchema } from "./acknowledgements.contract"
+import { trpc } from "@/lib/backend.server"
 
 /** The thanks page's projects, or `null` when the backend could not be reached: the page then says so. */
 export async function getAcknowledgements() {
   try {
-    return acknowledgementsSchema.parse(await callBackend("web.acknowledgements.list"))
+    return await trpc.web.acknowledgements.list.query()
   } catch (error) {
     console.error("Failed to fetch acknowledgements", error)
     return null
