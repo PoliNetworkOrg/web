@@ -155,7 +155,6 @@
     color-mix(in oklab, var(--color-blue-primary) 20%, transparent),
     color-mix(in oklab, var(--color-blue-primary) 8%, transparent)
   );
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-blue-tertiary) 24%, transparent);
   color: var(--color-blue-tertiary);
 }
 
