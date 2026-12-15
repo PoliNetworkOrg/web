@@ -66,7 +66,7 @@ export const MobileLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
     >
       <div className={cn("flex w-full items-center", logoOnly ? "justify-center" : "justify-between")}>
         <Logo />
-        {!logoOnly && <ThemeButton className="-m-2 ml-auto p-2" />}
+        {!logoOnly && <ThemeButton className="-m-2 ml-auto grid size-11 place-items-center" />}
         {!logoOnly && (
           <button
             ref={toggleRef}
