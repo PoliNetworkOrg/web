@@ -54,7 +54,7 @@ function PhoneSupport() {
           {steps.map((step, index) => (
             <li key={step} className="flex items-center gap-4 rounded-3xl border border-edge bg-surface/55 p-4">
               {/* The number in the tile of the timelines' icons */}
-              <span className="typo-title-large flex size-12 shrink-0 items-center justify-center rounded-[23.5%] bg-background-blur text-blue-secondary tabular-nums">
+              <span className="typo-title-large dark:icon-tile flex size-12 shrink-0 items-center justify-center rounded-[23.5%] bg-background-blur text-blue-secondary tabular-nums">
                 {index + 1}
               </span>
               <p className="typo-body-medium sm:typo-body-large text-pretty">{t(`steps.${step}`)}</p>

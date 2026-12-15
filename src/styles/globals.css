@@ -145,8 +145,22 @@
 }
 
 /*
-  Icons drawn as images in Figma's accent blue (#1074B9): the dark theme lifts them to the light blue of its logo
-  (tuned on screen)
+  A tinted surface for decorative icon tiles in dark mode. Its opaque base keeps the icon legible over the
+  animated background, even where a bright shape passes behind it.
+*/
+@utility icon-tile {
+  background-color: var(--color-background);
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--color-blue-primary) 20%, transparent),
+    color-mix(in oklab, var(--color-blue-primary) 8%, transparent)
+  );
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-blue-tertiary) 24%, transparent);
+  color: var(--color-blue-tertiary);
+}
+
+/*
+  Transparent, monochrome SVGs exported in Figma's accent blue (#1074B9) are lifted in dark mode.
 */
 @utility image-icon {
   @variant dark {

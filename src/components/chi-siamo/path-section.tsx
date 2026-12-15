@@ -36,7 +36,7 @@ export function PathSection() {
           <li key={step.key} className="relative flex min-w-0 items-stretch gap-4 md:gap-6 lg:flex-col lg:items-center">
             <div className="flex shrink-0 flex-col items-center">
               {/* The tile of the membership steps' icons: the symbol at about half its size, in blue */}
-              <span className="flex size-12 items-center justify-center rounded-[23.5%] bg-background-blur text-blue-secondary md:size-16">
+              <span className="dark:icon-tile flex size-12 items-center justify-center rounded-[23.5%] bg-background-blur text-blue-secondary md:size-16">
                 <step.icon aria-hidden className="size-6 md:size-7.5" />
               </span>
               {index < LAST && (
