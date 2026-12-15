@@ -25,7 +25,7 @@ export const Route = createFileRoute("/ringraziamenti")({
   component: AcknowledgementsPage,
 })
 
-const accent = "text-blue-secondary dark:text-sky-300"
+const accent = "text-blue-secondary"
 const CONSULTING_URL = "https://www.studiocappapometto.it/"
 
 const photoShapes: PhotoShapesLayout = {
@@ -108,7 +108,7 @@ function AcknowledgementsPage() {
         </div>
         <Glass
           className={cn(
-            "rounded-rectangles border-white/50 bg-background-blur p-6 min-[400px]:p-10",
+            "rounded-rectangles border-edge/50 bg-background-blur p-6 min-[400px]:p-10",
             "mx-auto w-fit lg:mx-0 lg:justify-self-end"
           )}
         >

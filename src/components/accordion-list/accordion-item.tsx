@@ -19,7 +19,7 @@ export function AccordionItem({
           opening, hovering and scrolling stutter. A denser fill keeps the glass look over the (already blurred) shapes */}
       <Glass
         className={cn(
-          "group/accordion relative overflow-hidden rounded-3xl border-white/50 bg-white/55 p-0 text-card-foreground backdrop-blur-none",
+          "group/accordion relative overflow-hidden rounded-3xl border-edge/50 bg-surface/55 p-0 text-card-foreground backdrop-blur-none",
           className
         )}
       >

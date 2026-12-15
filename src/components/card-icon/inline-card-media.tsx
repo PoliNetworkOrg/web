@@ -19,7 +19,7 @@ export function InlineCardMedia({
     return <GradientIcon icon={icon} className="size-7 shrink-0" />
 
   const wrapperClassName = cn(
-    "flex shrink-0 items-center justify-center rounded-lg bg-blue-tertiary",
+    "dark:icon-tile flex shrink-0 items-center justify-center rounded-lg bg-blue-tertiary text-text-primary",
     getInlineContainerClasses(size)
   )
 
@@ -30,7 +30,7 @@ export function InlineCardMedia({
           src={icon}
           width={24}
           height={24}
-          className={cn(getIconSizeClasses("inline"), "object-contain")}
+          className={cn(getIconSizeClasses("inline"), "image-icon object-contain")}
         />
       </div>
     )
@@ -39,7 +39,7 @@ export function InlineCardMedia({
   const Icon = icon
   return (
     <div className={wrapperClassName}>
-      <Icon className={cn(getIconSizeClasses("inline"), "text-text-primary")} />
+      <Icon className={getIconSizeClasses("inline")} />
     </div>
   )
 }

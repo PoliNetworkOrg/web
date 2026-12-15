@@ -53,7 +53,7 @@ export function WizardShell({
           variant="glass"
           icon={FiArrowLeft}
           iconClassName="size-5"
-          className="md:rounded-full md:bg-white/60 md:backdrop-blur-none"
+          className="md:rounded-full md:bg-surface/60 md:backdrop-blur-none"
           aria-label={t("back")}
           onClick={() => (backHref ? router.navigate({ href: backHref, replace: true }) : router.history.back())}
         />
@@ -68,7 +68,7 @@ export function WizardShell({
                 // Below 340px the four labels are wider than the bar at 12px: 11px without tracking still fits
                 "max-[339px]:typo-label-small max-[339px]:tracking-normal",
                 index === 1 ? "min-w-0 flex-1" : "shrink-0 whitespace-nowrap md:whitespace-normal",
-                index <= activeStep ? "border-blue-primary text-blue-primary" : "border-white/40 text-text-secondary"
+                index <= activeStep ? "border-blue-primary text-blue-primary" : "border-edge/40 text-text-secondary"
               )}
             >
               {short ? (
@@ -87,7 +87,7 @@ export function WizardShell({
           variant="glass"
           icon={FiX}
           iconClassName="size-5"
-          className="md:rounded-full md:bg-white/60 md:backdrop-blur-none"
+          className="md:rounded-full md:bg-surface/60 md:backdrop-blur-none"
           aria-label={t("close")}
           onClick={() => router.navigate({ href: closeHref })}
         />

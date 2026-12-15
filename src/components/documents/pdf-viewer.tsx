@@ -186,9 +186,10 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
   const iconClass = "size-5 sm:size-4.5"
   const groupClass = "flex items-center overflow-hidden rounded-full bg-background-blur"
   const groupedControlClass = "rounded-none bg-transparent backdrop-blur-none hover:glass-glow focus-visible:ring-inset"
-  // A toggle's "on" tint gives way to the hover glow: over it, the glow's colour was hidden and only its gradient showed
-  const pressedClass = "aria-pressed:[&:not(:hover)]:bg-white/50"
-  const expandedClass = "aria-expanded:[&:not(:hover)]:bg-white/50"
+  // A toggle's "on" tint gives way to the hover glow: over it, the glow's colour was hidden and only its gradient showed.
+  // In the dark theme the surface is the same slate as the glass under it, so the tint is the light edge instead
+  const pressedClass = "aria-pressed:[&:not(:hover)]:bg-surface/50 dark:aria-pressed:[&:not(:hover)]:bg-edge"
+  const expandedClass = "aria-expanded:[&:not(:hover)]:bg-surface/50 dark:aria-expanded:[&:not(:hover)]:bg-edge"
 
   const saveReadingPosition = useCallback(() => {
     const root = viewport.current

@@ -34,7 +34,7 @@ import {
   groupByPerson,
 } from "./directory"
 
-const accent = "text-blue-secondary dark:text-sky-300"
+const accent = "text-blue-secondary"
 const panel = "rounded-rectangles border-white/40 bg-background-blur dark:border-white/15"
 /**
  * A card inside the directory's glass panel: the same surface without a blur of its own, since a backdrop blur

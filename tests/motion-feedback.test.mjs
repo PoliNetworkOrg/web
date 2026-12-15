@@ -129,6 +129,7 @@ async function background() {
     "@/lib/utils": { cn: (...classes) => classes.filter(Boolean).join(" ") },
     "@/assets/shapes/looper.svg?img": { default: { src: "/looper.svg" } },
     "@/assets/shapes/looper-line.webp?img": { default: { src: "/looper-line.webp" } },
+    "@/assets/shapes/looper-line-mask.webp?img": { default: { src: "/looper-line-mask.webp" } },
   }
   const looper = await load("../src/components/background/looper.tsx", imports, {
     Image: class { decode() { downloads++; return decoded } },
@@ -148,7 +149,7 @@ async function background() {
   })
   const { type: Scene, props } = scene.Background()
   const render = () => view.render(() => Scene(props))
-  const animated = () => render().props.children[1].props.children[0][0].props.animated
+  const animated = () => render().props.children[2].props.children[0][0].props.animated
   assert.equal(animated(), false, "keep the SVG while decoding")
   return { animated, resolve, reject, looper, downloads: () => downloads, unmount: view.unmount }
 }
@@ -158,7 +159,8 @@ test("a failed texture decode keeps the static background", async () => {
   view.reject(new Error("broken texture"))
   await view.looper.loadLooperLine()
   assert.equal(view.animated(), false)
-  assert.equal(view.downloads(), 1)
+  // the light texture and the dark theme's mask
+  assert.equal(view.downloads(), 2)
   view.unmount()
 })
 
@@ -168,7 +170,7 @@ test("a decoded texture enables animation and is reused", async () => {
   await view.looper.loadLooperLine()
   assert.equal(view.animated(), true)
   await view.looper.loadLooperLine()
-  assert.equal(view.downloads(), 1)
+  assert.equal(view.downloads(), 2)
   view.unmount()
 })
 
@@ -318,11 +320,13 @@ test("history navigation never reopens a previously open mobile menu", async () 
     "@/utils/use-route-pathname": { useRoutePathname: () => pathname },
     "./constants": { headerMenuItems: [], isActiveHref: () => false },
     "./logo": { Logo: "logo" },
+    "@/components/theme-button": { ThemeButton: "theme-button" },
   }, {
     document: { addEventListener() {}, removeEventListener() {} },
   })
   const render = () => view.render(() => MobileLayout({}))
-  const toggle = tree => tree.props.children[0].props.children[1]
+  // after the logo and the theme button
+  const toggle = tree => tree.props.children[0].props.children[2]
   toggle(render()).props.onClick()
   assert.equal(toggle(render()).props["aria-expanded"], true)
   pathname = "/storia"

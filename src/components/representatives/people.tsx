@@ -27,7 +27,7 @@ export function EmailLink({
       aria-label={label ?? t("personEmailLabel", { name: name ?? email, email })}
       title={email}
       className={cn(
-        "typo-label-medium block max-w-full truncate rounded-sm text-blue-secondary decoration-1 underline-offset-4 outline-none transition-colors duration-200 hover:text-blue-primary hover:underline focus-visible:underline focus-visible:ring-2 focus-visible:ring-blue-secondary dark:text-sky-300",
+        "typo-label-medium block max-w-full truncate rounded-sm text-blue-secondary decoration-1 underline-offset-4 outline-none transition-colors duration-200 hover:text-blue-primary hover:underline focus-visible:underline focus-visible:ring-2 focus-visible:ring-blue-secondary",
         className
       )}
     >
@@ -64,7 +64,7 @@ export function AdminLegend({ className }: { className?: string }) {
   return (
     <p
       className={cn(
-        "typo-label-large flex w-fit items-center gap-2.5 rounded-full border border-blue-primary/30 bg-white/60 px-4 py-2 text-blue-secondary backdrop-blur-sm dark:border-sky-300/30 dark:bg-white/5 dark:text-sky-300",
+        "typo-label-large flex w-fit items-center gap-2.5 rounded-full border border-blue-primary/30 bg-white/60 px-4 py-2 text-blue-secondary backdrop-blur-sm dark:border-sky-300/30 dark:bg-white/5",
         className
       )}
     >

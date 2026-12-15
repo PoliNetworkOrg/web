@@ -36,3 +36,31 @@
     animation: fade-in 300ms ease-out;
   }
 }
+
+/*
+  The dark theme recolors the shapes with Figma's dark variables. The images hold the light colors at Figma's 40%
+  opacity, so the blobs and the static loopers go through an SVG filter that repaints them in a theme color (see
+  `ShapeTints` in components/shapes.tsx), applied to each image and so painted once into the layer the animation moves.
+  All unset in the light theme, which draws the images as they are.
+*/
+.dark {
+  --shape-tint-blue: url(#shape-tint-blue);
+  --shape-tint-teal: url(#shape-tint-teal);
+  --shape-tint-looper: url(#shape-tint-looper);
+}
+
+/*
+  A line of the animated loopers (see background/looper.tsx). In the dark theme Figma strokes it with a gradient that
+  fades both ends into background-blur-looper. The mask of that gradient is the same line at full opacity: the light
+  image holds Figma's 40%, which background-blur-looper already includes, like the static loopers' tint.
+*/
+.looper-line {
+  background-image: var(--looper-line);
+  background-size: 100% 100%;
+}
+
+.dark .looper-line {
+  background-image: linear-gradient(transparent, var(--color-background-blur-looper) 30% 70%, transparent);
+  mask-image: var(--looper-line-mask);
+  mask-size: 100% 100%;
+}

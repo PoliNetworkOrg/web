@@ -17,7 +17,7 @@ function IconTile({ icon: Icon, className }: { icon: GradientIconType | string; 
     <span
       aria-hidden
       className={cn(
-        "flex shrink-0 items-center justify-center rounded-[23.5%] bg-background-blur text-blue-secondary",
+        "dark:icon-tile flex shrink-0 items-center justify-center rounded-[23.5%] bg-background-blur text-blue-secondary",
         className
       )}
     >
@@ -94,7 +94,7 @@ function VisualCard({ children, className }: { children: ReactNode; className?: 
   return (
     <Glass
       className={cn(
-        "flex w-full max-w-130 items-center justify-center rounded-rectangles border-white/50 bg-background-blur p-6 sm:p-8",
+        "flex w-full max-w-130 items-center justify-center rounded-rectangles border-edge/50 bg-background-blur p-6 sm:p-8",
         className
       )}
     >
@@ -124,7 +124,7 @@ function Steps({ items }: { items: { label: string; icon?: GradientIconType | st
           {item.icon ? (
             <IconTile icon={item.icon} className="size-12 sm:size-14" />
           ) : (
-            <span className="typo-title-large flex size-12 shrink-0 items-center justify-center rounded-[23.5%] bg-background-blur px-2 text-blue-secondary sm:h-14 sm:w-auto sm:min-w-14">
+            <span className="typo-title-large dark:icon-tile flex size-12 shrink-0 items-center justify-center rounded-[23.5%] bg-background-blur px-2 text-blue-secondary sm:h-14 sm:w-auto sm:min-w-14">
               {item.value}
             </span>
           )}
@@ -269,7 +269,7 @@ export function Chapters() {
             {/* The chapter's number in the timelines' tile */}
             <span
               aria-hidden
-              className="typo-title-large flex size-12 items-center justify-center rounded-[23.5%] bg-background-blur text-blue-secondary tabular-nums md:size-16"
+              className="typo-title-large dark:icon-tile flex size-12 items-center justify-center rounded-[23.5%] bg-background-blur text-blue-secondary tabular-nums md:size-16"
             >
               {String(index + 1).padStart(2, "0")}
             </span>

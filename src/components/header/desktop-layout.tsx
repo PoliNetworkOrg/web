@@ -3,6 +3,7 @@ import { useLocale, useTranslations } from "use-intl"
 import { Glass } from "@/components/glass"
 import { LanguageLink } from "@/components/language/language-switch"
 import { Link } from "@/components/link"
+import { ThemeButton } from "@/components/theme-button"
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -32,7 +33,7 @@ export const DesktopLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
   // Stronger blur than the header pill: the panel opens over the page titles. Same rounding as the site's other glass
   // panels (tabs, accordions), not Glass's default
   const menuPanelClass =
-    "w-fit text-nowrap rounded-3xl border-white/50 p-3 backdrop-blur-xl group-data-[state=closed]/menu:animate-fade-out group-data-[state=open]/menu:animate-fade-in"
+    "w-fit text-nowrap rounded-3xl border-edge/50 p-3 backdrop-blur-xl group-data-[state=closed]/menu:animate-fade-out group-data-[state=open]/menu:animate-fade-in"
   const menuLinkClass = cn(
     "flex shrink-0 flex-row flex-nowrap items-center justify-between gap-6 px-3 py-2",
     removeDefaultHoverEffectClass,
@@ -172,6 +173,11 @@ export const DesktopLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
                   </ul>
                 </Glass>
               </NavigationMenuContent>
+            </NavigationMenuItem>
+          )}
+          {!logoOnly && (
+            <NavigationMenuItem className="flex items-center">
+              <ThemeButton size={20} />
             </NavigationMenuItem>
           )}
         </NavigationMenuList>

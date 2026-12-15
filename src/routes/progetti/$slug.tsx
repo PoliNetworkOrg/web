@@ -58,7 +58,7 @@ function ProjectPage() {
         >
           <FiArrowLeft aria-hidden className="size-4 shrink-0" /> {t("project.allProjects")}
         </Link>
-        <Glass className="rounded-rectangles border-white/50 bg-background-blur p-6 text-center sm:p-12 md:text-start">
+        <Glass className="rounded-rectangles border-edge/50 bg-background-blur p-6 text-center sm:p-12 md:text-start">
           <div className="flex min-w-0 flex-col gap-4">
             {CATEGORIES.includes(project.category) && (
               <p className="typo-label-large text-blue-secondary">{t(`project.categories.${project.category}`)}</p>
@@ -94,7 +94,7 @@ function ProjectPage() {
                   <li key={resource.key} className="min-w-0">
                     <Card
                       className={cn(
-                        "h-full w-full gap-6 border-white/50 p-6 md:p-8",
+                        "h-full w-full gap-6 border-edge/50 p-6 md:p-8",
                         resources.length === 1 && "md:flex-row md:items-center md:justify-between md:gap-8"
                       )}
                     >
