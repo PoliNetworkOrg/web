@@ -182,6 +182,7 @@ export function AcknowledgementsDirectory({ data }: { data: Acknowledgements }) 
   const [query, setQuery] = useState("")
   const [selectedPerson, setSelectedPerson] = useState<string>()
   const focusPerson = useRef<string | null>(null)
+  const search = useRef<HTMLInputElement>(null)
   const projects = filterDirectory(createDirectory(data, locale), query, selectedPerson)
   const people = groupByPerson(projects)
 
@@ -195,11 +196,7 @@ export function AcknowledgementsDirectory({ data }: { data: Acknowledgements }) 
 
   /** A chip of the project view: picks the person, and picking them again lets go of them */
   function openPerson(id: string, name: string) {
-    if (id === selectedPerson) {
-      setSelectedPerson(undefined)
-      setQuery("")
-      return
-    }
+    if (id === selectedPerson) return clearSearch()
     focusPerson.current = id
     setSelectedPerson(id)
     setQuery(name)
@@ -211,11 +208,20 @@ export function AcknowledgementsDirectory({ data }: { data: Acknowledgements }) 
     setQuery(value)
   }
 
+  /**
+   * Lets go of the search and of the person picked. The button that asked for it goes away with them (and a card may
+   * leave the list), so the keyboard focus moves to the search field first, where the next query is typed.
+   */
+  function clearSearch() {
+    search.current?.focus()
+    changeQuery("")
+  }
+
   const empty = (
     <EmptyState
       icon={FiSearch}
       action={
-        <Button variant="tertiary" onClick={() => changeQuery("")}>
+        <Button variant="tertiary" onClick={clearSearch}>
           {t("directory.clear")}
         </Button>
       }
@@ -230,6 +236,7 @@ export function AcknowledgementsDirectory({ data }: { data: Acknowledgements }) 
         <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
           <div className="min-w-0 flex-1 sm:max-w-103">
             <Input
+              ref={search}
               type="search"
               icon={<FiSearch className="size-5" />}
               aria-label={t("directory.search")}
@@ -244,7 +251,7 @@ export function AcknowledgementsDirectory({ data }: { data: Acknowledgements }) 
                     type="button"
                     aria-label={t("directory.clear")}
                     title={t("directory.clear")}
-                    onClick={() => changeQuery("")}
+                    onClick={clearSearch}
                     className="-me-2 flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-text-secondary outline-none transition-colors hover:bg-white/70 hover:text-text-primary focus-visible:ring-2 focus-visible:ring-blue-secondary"
                   >
                     <FiX aria-hidden className="size-5" />
