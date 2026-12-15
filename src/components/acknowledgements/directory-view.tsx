@@ -42,7 +42,7 @@ const panel = "rounded-rectangles border-white/40 bg-background-blur dark:border
  */
 const card = cn("flex min-w-0 flex-col gap-5 border p-4 lg:gap-6 lg:p-6", panel)
 const chip =
-  "typo-title-medium wrap-anywhere rounded-rectangles border border-white/80 bg-white/60 px-3.5 py-1.5 shadow-xs dark:border-white/15 dark:bg-white/10"
+  "typo-title-medium wrap-anywhere rounded-rectangles border border-white/70 bg-white/50 px-3.5 py-1.5 dark:border-white/15 dark:bg-white/10"
 
 const groupIcons = {
   settings: FiSettings,
@@ -81,7 +81,7 @@ function CreditChips({
   return (
     <ul
       className={cn(
-        "grid grid-cols-[repeat(auto-fill,minmax(min(100%,11rem),1fr))] items-stretch gap-2.5",
+        "grid grid-cols-1 items-stretch gap-2.5 sm:grid-cols-[repeat(auto-fill,minmax(min(100%,14rem),14rem))]",
         !compact && "lg:gap-5"
       )}
     >
