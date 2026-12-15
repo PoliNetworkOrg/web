@@ -17,12 +17,12 @@ import {
 import { LuMegaphone } from "react-icons/lu"
 import { useLocale, useTranslations } from "use-intl"
 import { Glass } from "@/components/glass"
-import { EMPTY_STATE } from "@/components/layout/page"
 import { Link } from "@/components/link"
 import TabsNavigation from "@/components/tabs"
 import { Tabs } from "@/components/tabs/tabs"
 import { TabsContent } from "@/components/tabs/tabs-content"
 import { Button } from "@/components/ui/button"
+import { EmptyState } from "@/components/ui/empty-state"
 import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
 import type { AcknowledgementIcon } from "@/queries/acknowledgements.contract"
@@ -212,12 +212,16 @@ export function AcknowledgementsDirectory({ data }: { data: Acknowledgements }) 
   }
 
   const empty = (
-    <div className={EMPTY_STATE}>
-      <p>{t("directory.empty")}</p>
-      <Button variant="glass" className="mt-4" onClick={() => changeQuery("")}>
-        {t("directory.clear")}
-      </Button>
-    </div>
+    <EmptyState
+      icon={FiSearch}
+      action={
+        <Button variant="tertiary" onClick={() => changeQuery("")}>
+          {t("directory.clear")}
+        </Button>
+      }
+    >
+      {t("directory.empty")}
+    </EmptyState>
   )
 
   return (

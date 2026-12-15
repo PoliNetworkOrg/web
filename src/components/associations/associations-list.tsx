@@ -1,11 +1,21 @@
 import { useEffect, useRef, useState } from "react"
 import type { IconType } from "react-icons"
 import { FaTiktok, FaXTwitter } from "react-icons/fa6"
-import { FiFacebook, FiGlobe, FiInstagram, FiLinkedin, FiMail, FiMusic, FiSend, FiYoutube } from "react-icons/fi"
+import {
+  FiFacebook,
+  FiGlobe,
+  FiInstagram,
+  FiLinkedin,
+  FiMail,
+  FiMusic,
+  FiSend,
+  FiUsers,
+  FiYoutube,
+} from "react-icons/fi"
 import { useLocale, useTranslations } from "use-intl"
 import AccordionList from "@/components/accordion-list"
 import { Image } from "@/components/image"
-import { EMPTY_STATE } from "@/components/layout/page"
+import { EmptyState } from "@/components/ui/empty-state"
 import { localized } from "@/i18n/localized"
 import { extraLinkName, isHttpUrl } from "@/lib/association-links"
 import type { fetchAssociationsPage } from "@/queries/functions"
@@ -116,7 +126,7 @@ export function AssociationsList({ associations, openId }: { associations: Assoc
   const locale = useLocale()
   if (associations.length === 0) {
     // The query returns an empty list on backend errors too, so the message covers both cases
-    return <p className={EMPTY_STATE}>{t("empty")}</p>
+    return <EmptyState icon={FiUsers}>{t("empty")}</EmptyState>
   }
 
   const items = associations.map((association) => {

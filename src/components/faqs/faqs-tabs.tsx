@@ -5,11 +5,11 @@ import { useLocale, useTranslations } from "use-intl"
 import AccordionList from "@/components/accordion-list"
 import CalloutItem from "@/components/callout-item"
 import { FaqAnswer } from "@/components/faqs/faq-answer"
-import { EMPTY_STATE } from "@/components/layout/page"
 import TabsNavigation from "@/components/tabs"
 import { Tabs } from "@/components/tabs/tabs"
 import { TabsContent } from "@/components/tabs/tabs-content"
 import { Button } from "@/components/ui/button"
+import { EmptyState } from "@/components/ui/empty-state"
 import { Input } from "@/components/ui/input"
 import { localized } from "@/i18n/localized"
 import type { ApiOutput } from "@/types"
@@ -66,14 +66,18 @@ export function FaqsTabs({ categories }: { categories: FaqCategory[] }) {
           </output>
         </div>
         {tabs.length === 0 ? (
-          <div className={EMPTY_STATE}>
-            <p>{searching ? t("search.none") : t("empty")}</p>
-            {searching && (
-              <Button variant="glass" className="mt-4" onClick={() => setQuery("")}>
-                {t("search.clear")}
-              </Button>
-            )}
-          </div>
+          <EmptyState
+            icon={searching ? FiSearch : FiHelpCircle}
+            action={
+              searching && (
+                <Button variant="tertiary" onClick={() => setQuery("")}>
+                  {t("search.clear")}
+                </Button>
+              )
+            }
+          >
+            {searching ? t("search.none") : t("empty")}
+          </EmptyState>
         ) : (
           <Tabs
             value={activeTab}
@@ -96,7 +100,7 @@ export function FaqsTabs({ categories }: { categories: FaqCategory[] }) {
                     defaultValue={tab.accordionItems[0]?.value}
                   />
                 ) : (
-                  <p className={EMPTY_STATE}>{t("emptyCategory")}</p>
+                  <EmptyState icon={FiHelpCircle}>{t("emptyCategory")}</EmptyState>
                 )}
               </TabsContent>
             ))}
