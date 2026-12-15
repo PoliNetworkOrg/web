@@ -23,11 +23,7 @@ function JoinPage() {
   return (
     <main className={PAGE_MAIN}>
       <section className={`${CONTAINER} ${PAGE_HERO}`}>
-        <Hero
-          title={t("hero.title")}
-          description={t("hero.description")}
-          descriptionClassName="dark:text-gradient-highlight"
-        />
+        <Hero title={t("hero.title")} description={t("hero.description")} />
       </section>
       <Introduction />
       <AdminSection />

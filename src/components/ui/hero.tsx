@@ -61,9 +61,10 @@ export function Hero({
         </span>
       </h1>
       <p
-        // One style on every page: Figma's gradient, balanced so a two-line description doesn't leave a lone word
+        // One style on every page: Figma's gradient, balanced so a two-line description doesn't leave a lone word.
+        // In the dark theme Figma swaps it for the horizontal text-to-blue highlight
         className={cn(
-          "typo-title-large sm:typo-headline-small bg-(image:--hero-gradient-mobile) sm:bg-(image:--hero-gradient-desktop) max-w-195 text-balance bg-clip-text text-center text-transparent",
+          "typo-title-large sm:typo-headline-small bg-(image:--hero-gradient-mobile) sm:bg-(image:--hero-gradient-desktop) max-w-195 text-balance bg-clip-text text-center text-transparent dark:text-gradient-highlight",
           "[animation-delay:45ms] motion-safe:animate-hero-enter",
           descriptionClassName
         )}

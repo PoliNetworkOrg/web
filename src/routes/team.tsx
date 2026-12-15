@@ -24,11 +24,7 @@ function TeamPage() {
   return (
     <main className={PAGE_MAIN}>
       <section className={`${CONTAINER} ${PAGE_HERO}`}>
-        <Hero
-          title={t("hero.title")}
-          description={t("hero.description")}
-          descriptionClassName="dark:text-gradient-highlight"
-        />
+        <Hero title={t("hero.title")} description={t("hero.description")} />
       </section>
       {teams.map((team, index) => (
         <TeamSection key={team.id} team={team} reverse={index % 2 === 1} />

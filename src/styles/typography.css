@@ -125,7 +125,10 @@
   }
 }
 
-/* Figma's horizontal highlight spans the entire text block, including wrapped lines. */
+/*
+  Figma's dark-theme "Text to Blue" highlight, spanning the entire text block, wrapped lines included: the home
+  statement, the hero descriptions and the closing leads (`ClosingCta`).
+*/
 @utility text-gradient-highlight {
   background-image: linear-gradient(
     -89.84deg in srgb,
