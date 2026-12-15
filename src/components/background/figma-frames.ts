@@ -220,10 +220,8 @@ export const DESKTOP_FRAMES = {
     height: 9511,
     footer: 8124,
     shapes: [
-      // Opening: a single soft teal on the right side, as light as the other pages' (in the tertiary blue like every large blur here). The
+      // Opening: no blur above the first team, only its looper at the edge, so the title stays light like the other pages'. The
       // loopers stay at the page's edges, apart from each other: none crosses the middle or another looper
-      ["big-teal", 1010, 600, 974, 974, 0],
-      ["small-blue", 330, 540, 354, 354, -16],
       ["looper", 1860, 330, 1300, 1260, -151],
       ["big-teal", 1587, 3194, 662, 662, 0],
       ["small-blue", 1443, 2760, 354, 354, -27],
@@ -231,7 +229,6 @@ export const DESKTOP_FRAMES = {
       ["big-teal", 11, 2235, 1164, 1164, 0],
       ["big-teal", 1661, 1575, 974, 974, 0],
       ["small-blue", -13, 1929, 423, 423, 40],
-      ["small-blue", 1641, 1318, 354, 354, 40],
       ["looper", -150, 2300, 1300, 1260, 30],
       ["big-teal", 0, 4821, 974, 974, 0],
       ["small-blue", 310, 5131, 354, 354, 0],
