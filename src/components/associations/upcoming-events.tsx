@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils"
 const WHEN = { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" } as const
 
 /**
- * Approved events of the associations, soonest first; each links to its association's profile below. Times read as
+ * Approved events of the associations and of PoliNetwork, soonest first; an association's links to its profile below. Times read as
  * in Milan, on the server and in the browser alike (the time zone of the site's `IntlProvider`). `now` is the server's,
  * so an event in progress is marked the same before and after hydration.
  */
@@ -85,12 +85,17 @@ export function UpcomingEvents({ events, now }: { events: UpcomingEvent[]; now: 
                       {place || t("placeTbd")}
                     </span>
                     {/* A full load, so the server opens the association: the site's `Link` takes no search parameters */}
-                    <a
-                      className="underline underline-offset-4"
-                      href={`${localizePath("/associazioni", locale)}?associazione=${event.associationId}#associazione-${event.associationId}`}
-                    >
-                      {event.associationName}
-                    </a>
+                    {event.associationId === null ? (
+                      // PoliNetwork's own event: there is no association profile to open.
+                      <span>{event.associationName}</span>
+                    ) : (
+                      <a
+                        className="underline underline-offset-4"
+                        href={`${localizePath("/associazioni", locale)}?associazione=${event.associationId}#associazione-${event.associationId}`}
+                      >
+                        {event.associationName}
+                      </a>
+                    )}
                     {event.coOrganizers.length > 0 && (
                       <span>{t("with", { names: event.coOrganizers.map((co) => co.name).join(", ") })}</span>
                     )}

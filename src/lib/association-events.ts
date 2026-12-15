@@ -7,7 +7,8 @@ export const upcomingEventSchema = z.object({
   id: z.string().min(1),
   /** A cancelled event stays listed, marked as such, until it would have ended. */
   status: z.enum(["approved", "cancelled"]),
-  associationId: z.number(),
+  /** The association's public ID; null for one of PoliNetwork's own events, which `associationName` names. */
+  associationId: z.number().nullable(),
   associationName: z.string().min(1),
   /** Other associations organising it, by the same public ID as the listing. */
   coOrganizers: z.array(z.object({ id: z.number(), name: z.string().min(1) })).default([]),
