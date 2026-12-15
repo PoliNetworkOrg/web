@@ -72,21 +72,25 @@ export function filterDirectory(projects: CreditProject[], query: string, select
   const words = searchable(query).split(" ").filter(Boolean)
   if (!selectedPerson && words.length === 0) return projects
 
-  return projects
-    .map((project) => ({
-      ...project,
-      groups: project.groups
-        .map((group) => ({
-          ...group,
-          entries: group.entries.filter(({ name, person }) => {
-            if (selectedPerson) return person === selectedPerson
-            const text = searchable(name)
-            return words.every((word) => text.includes(word))
-          }),
-        }))
-        .filter(({ entries }) => entries.length > 0),
-    }))
-    .filter(({ groups }) => groups.length > 0)
+  return (
+    projects
+      .map((project) => ({
+        ...project,
+        groups: project.groups
+          .map((group) => ({
+            ...group,
+            entries: group.entries.filter(({ name, person }) => {
+              if (selectedPerson) return person === selectedPerson
+              const text = searchable(name)
+              return words.every((word) => text.includes(word))
+            }),
+          }))
+          .filter(({ entries }) => entries.length > 0),
+      }))
+      .filter(({ groups }) => groups.length > 0)
+      // A wide card left with a single section is no wider than the others: it shows a few people, like them
+      .map((project) => ({ ...project, wide: project.wide && project.groups.filter(({ title }) => title).length > 1 }))
+  )
 }
 
 /**

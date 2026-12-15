@@ -4,10 +4,12 @@ import { Glass } from "../glass"
 
 type InputProps = React.ComponentProps<"input"> & {
   icon?: React.ReactNode
+  /** Shown after the text, inside the field: a button that acts on it, such as one that clears it */
+  end?: React.ReactNode
   containerClassName?: string
 }
 
-function Input({ icon, className, containerClassName, ...inputProps }: InputProps) {
+function Input({ icon, end, className, containerClassName, ...inputProps }: InputProps) {
   return (
     // A label around the whole field: clicks on the icon and the padding focus the input too. `contents` keeps it out
     // of the layout, so the field sizes against its parent as before
@@ -44,6 +46,7 @@ function Input({ icon, className, containerClassName, ...inputProps }: InputProp
             className
           )}
         />
+        {end}
       </Glass>
     </label>
   )

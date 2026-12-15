@@ -12,6 +12,7 @@ import {
   FiSmile,
   FiStar,
   FiUsers,
+  FiX,
 } from "react-icons/fi"
 import { LuMegaphone } from "react-icons/lu"
 import { useLocale, useTranslations } from "use-intl"
@@ -42,7 +43,7 @@ const panel = "rounded-rectangles border-white/40 bg-background-blur dark:border
  */
 const card = cn("flex min-w-0 flex-col gap-5 border p-4 lg:gap-6 lg:p-6", panel)
 const chip =
-  "typo-title-medium wrap-anywhere rounded-rectangles border border-white/40 bg-background-blur px-3.5 py-1.5 dark:border-white/15"
+  "typo-title-medium wrap-anywhere rounded-rectangles border border-white/70 bg-white/45 px-3.5 py-1.5 dark:border-white/15 dark:bg-white/10"
 
 const groupIcons = {
   settings: FiSettings,
@@ -231,6 +232,21 @@ export function AcknowledgementsDirectory({ data }: { data: Acknowledgements }) 
               placeholder={t("directory.search")}
               value={query}
               onChange={(event) => changeQuery(event.target.value)}
+              // The browser's own clear button only empties the text: this one also lets go of the person picked
+              className="[&::-webkit-search-cancel-button]:appearance-none"
+              end={
+                (query || selectedPerson) && (
+                  <button
+                    type="button"
+                    aria-label={t("directory.clear")}
+                    title={t("directory.clear")}
+                    onClick={() => changeQuery("")}
+                    className="-me-2 flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-text-secondary outline-none transition-colors hover:bg-white/70 hover:text-text-primary focus-visible:ring-2 focus-visible:ring-blue-secondary"
+                  >
+                    <FiX aria-hidden className="size-5" />
+                  </button>
+                )
+              }
             />
           </div>
           <div className="shrink-0">
