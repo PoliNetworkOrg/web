@@ -1,7 +1,7 @@
-import { FiChevronDown } from "react-icons/fi"
-import { useTranslations } from "use-intl"
+import { FiCheck, FiChevronDown, FiGlobe } from "react-icons/fi"
+import { useLocale, useTranslations } from "use-intl"
 import { Glass } from "@/components/glass"
-import { LanguageToggle } from "@/components/language/language-switch"
+import { LanguageLink } from "@/components/language/language-switch"
 import { Link } from "@/components/link"
 import {
   NavigationMenu,
@@ -11,6 +11,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu"
+import { LOCALE_NAMES, LOCALES } from "@/i18n/config"
 import { cn } from "@/lib/utils"
 import { useRoutePathname } from "@/utils/use-route-pathname"
 import { headerMenuItems, isActiveHref } from "./constants"
@@ -18,12 +19,25 @@ import { Logo } from "./logo"
 
 export const DesktopLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
   const t = useTranslations("header.menu")
+  const tLanguage = useTranslations("language")
+  const locale = useLocale()
   const pathname = useRoutePathname()
   const removeDefaultHoverEffectClass = "hover:bg-transparent focus:bg-transparent bg-transparent!"
   const customHoverEffectClass =
     "hover:underline decoration-1 decoration-blue-secondary focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-blue-secondary"
   // The current page, and the section that contains it, keep the hover underline
   const activeClass = "underline decoration-1 decoration-blue-secondary underline-offset-4"
+  const menuContentClass =
+    "-translate-x-1/2 overflow-visible! group/menu left-1/2 mt-8.5! rounded-none! border-none bg-transparent p-0 shadow-none! data-[state=closed]:animate-menu-out! data-[state=open]:animate-menu-in! data-[state=closed]:bg-transparent data-[state=open]:bg-transparent"
+  // Stronger blur than the header pill: the panel opens over the page titles. Same rounding as the site's other glass
+  // panels (tabs, accordions), not Glass's default
+  const menuPanelClass =
+    "w-fit text-nowrap rounded-3xl border-white/50 p-3 backdrop-blur-xl group-data-[state=closed]/menu:animate-fade-out group-data-[state=open]/menu:animate-fade-in"
+  const menuLinkClass = cn(
+    "flex shrink-0 flex-row flex-nowrap items-center justify-between gap-6 px-3 py-2",
+    removeDefaultHoverEffectClass,
+    customHoverEffectClass
+  )
 
   return (
     <div className="fixed inset-x-6 top-10 z-20 mx-auto box-border max-w-261.25 rounded-full">
@@ -68,10 +82,8 @@ export const DesktopLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
                       />
                     </NavigationMenuTrigger>
 
-                    <NavigationMenuContent className="-translate-x-1/2 overflow-visible! group/menu left-1/2 mt-8.5! rounded-none! border-none bg-transparent p-0 shadow-none! data-[state=closed]:animate-menu-out! data-[state=open]:animate-menu-in! data-[state=closed]:bg-transparent data-[state=open]:bg-transparent">
-                      {/* Stronger blur than the header pill: the panel opens over the page titles */}
-                      {/* Same rounding as the site's other glass panels (tabs, accordions), not Glass's default */}
-                      <Glass className="w-fit text-nowrap rounded-3xl border-white/50 p-3 backdrop-blur-xl group-data-[state=closed]/menu:animate-fade-out group-data-[state=open]/menu:animate-fade-in">
+                    <NavigationMenuContent className={menuContentClass}>
+                      <Glass className={menuPanelClass}>
                         <ul className="flex flex-col gap-1">
                           {item.menu.map((subItem) => {
                             const Icon = subItem.icon
@@ -81,12 +93,7 @@ export const DesktopLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
                                 <NavigationMenuLink
                                   asChild
                                   active={active}
-                                  className={cn(
-                                    "flex shrink-0 flex-row flex-nowrap items-center justify-between gap-6 px-3 py-2",
-                                    removeDefaultHoverEffectClass,
-                                    customHoverEffectClass,
-                                    active && activeClass
-                                  )}
+                                  className={cn(menuLinkClass, active && activeClass)}
                                 >
                                   <Link href={subItem.href}>
                                     <span className="typo-body-medium font-red-hat text-text-primary">
@@ -122,7 +129,54 @@ export const DesktopLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
 
           {!logoOnly && (
             <NavigationMenuItem>
-              <LanguageToggle className="py-0.75" />
+              {/* Only the globe in the bar; the languages open in a glass panel like the other menus */}
+              <NavigationMenuTrigger
+                className={cn(
+                  "h-fit rounded-full p-0.75 text-text-primary",
+                  removeDefaultHoverEffectClass,
+                  "hover:text-blue-secondary focus-visible:outline-2 focus-visible:outline-blue-secondary focus-visible:outline-solid data-[state=open]:text-blue-secondary motion-safe:transition-colors"
+                )}
+                hideChevron
+                aria-label={tLanguage("label")}
+                onPointerEnter={(e) => e.preventDefault()}
+                onPointerLeave={(e) => e.preventDefault()}
+                onPointerMove={(e) => e.preventDefault()}
+              >
+                <FiGlobe size={20} aria-hidden />
+              </NavigationMenuTrigger>
+
+              <NavigationMenuContent className={menuContentClass}>
+                <Glass className={menuPanelClass}>
+                  <ul className="flex flex-col gap-1">
+                    {LOCALES.map((option) => {
+                      const current = option === locale
+                      return (
+                        <li key={option}>
+                          <NavigationMenuLink
+                            asChild
+                            active={current}
+                            aria-current={current ? "true" : undefined}
+                            // The page is already in this language: just close the menu
+                            onClick={(event) => current && event.preventDefault()}
+                            className={cn(menuLinkClass, current && activeClass)}
+                          >
+                            <LanguageLink locale={option}>
+                              <span className="typo-body-medium font-red-hat text-text-primary">
+                                {LOCALE_NAMES[option]}
+                              </span>
+                              <FiCheck
+                                size={20}
+                                className={cn("text-text-primary", !current && "invisible")}
+                                aria-hidden
+                              />
+                            </LanguageLink>
+                          </NavigationMenuLink>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </Glass>
+              </NavigationMenuContent>
             </NavigationMenuItem>
           )}
         </NavigationMenuList>
