@@ -1,4 +1,4 @@
-import { FiCheck, FiChevronDown, FiGlobe } from "react-icons/fi"
+import { FiChevronDown, FiGlobe } from "react-icons/fi"
 import { useLocale, useTranslations } from "use-intl"
 import { Glass } from "@/components/glass"
 import { LanguageLink } from "@/components/language/language-switch"
@@ -164,11 +164,6 @@ export const DesktopLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
                               <span className="typo-body-medium font-red-hat text-text-primary">
                                 {LOCALE_NAMES[option]}
                               </span>
-                              <FiCheck
-                                size={20}
-                                className={cn("text-text-primary", !current && "invisible")}
-                                aria-hidden
-                              />
                             </LanguageLink>
                           </NavigationMenuLink>
                         </li>
