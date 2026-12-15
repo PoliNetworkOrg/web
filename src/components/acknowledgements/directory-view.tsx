@@ -147,17 +147,15 @@ function ProjectCard({
           project.title
         )}
       </h3>
-      <div className={cn("grid gap-x-6 gap-y-5 lg:gap-y-6", project.wide && "md:grid-cols-2")}>
+      {/* Dense: a longer section after a full-row one moves up next to the previous longer one, so no row stays half empty */}
+      <div className={cn("grid gap-x-6 gap-y-5 lg:gap-y-6", project.wide && "md:grid-flow-row-dense md:grid-cols-2")}>
         {project.groups.map(({ id, title, icon, entries }) => {
           // In a wide card a short section (one or two people, like a project manager) takes a whole row instead of
           // half of it; the longer ones sit side by side. It depends on the content, not on where the section is
           const full = project.wide && (!title || entries.length <= SHORT_SECTION)
           const Icon = icon && groupIcons[icon]
           return (
-            <div
-              key={id}
-              className={cn("flex min-w-0 flex-col gap-3 lg:gap-4", full && "md:col-span-2")}
-            >
+            <div key={id} className={cn("flex min-w-0 flex-col gap-3 lg:gap-4", full && "md:col-span-2")}>
               {title && (
                 <h4 className="typo-title-large flex items-center gap-2">
                   {Icon && <Icon aria-hidden className="size-5 shrink-0" />}
