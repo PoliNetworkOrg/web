@@ -59,6 +59,9 @@ const groupIcons = {
   star: FiStar,
 } satisfies Record<AcknowledgementIcon, unknown>
 
+/** Sections with at most this many people take the full width of a wide card */
+const SHORT_SECTION = 2
+
 /** Wide cards take a row each; narrower ones share rows, three to a row on large screens */
 const stack = "flex flex-col gap-3 lg:gap-8"
 const grid = "grid items-start gap-3 sm:grid-cols-2 lg:gap-8 xl:grid-cols-3"
@@ -76,7 +79,12 @@ function CreditChips({
   compact?: boolean
 }) {
   return (
-    <ul className={cn("flex flex-wrap items-start gap-2.5", !compact && "lg:gap-5")}>
+    <ul
+      className={cn(
+        "grid grid-cols-[repeat(auto-fill,minmax(min(100%,11rem),1fr))] items-stretch gap-2.5",
+        !compact && "lg:gap-5"
+      )}
+    >
       {entries.map(({ id, name, detail, href, person }) => {
         const label = (
           <>
@@ -85,21 +93,21 @@ function CreditChips({
           </>
         )
         return (
-          <li key={id} className="max-w-full">
+          <li key={id} className="min-w-0">
             {onPerson && person ? (
               <button
                 type="button"
                 onClick={() => onPerson(person, name)}
-                className={cn("block text-start", interaction, chip)}
+                className={cn("block size-full text-start", interaction, chip)}
               >
                 {label}
               </button>
             ) : href ? (
-              <Link href={href} className={cn("block", interaction, chip)}>
+              <Link href={href} className={cn("block size-full", interaction, chip)}>
                 {label}
               </Link>
             ) : (
-              <span className={cn("block", chip)}>{label}</span>
+              <span className={cn("block size-full", chip)}>{label}</span>
             )}
           </li>
         )
@@ -141,11 +149,14 @@ function ProjectCard({
       </h3>
       <div className={cn("grid gap-x-6 gap-y-5 lg:gap-y-6", project.wide && "md:grid-cols-2")}>
         {project.groups.map(({ id, title, icon, entries }) => {
+          // In a wide card a short section (one or two people, like a project manager) takes a whole row instead of
+          // half of it; the longer ones sit side by side. It depends on the content, not on where the section is
+          const full = project.wide && (!title || entries.length <= SHORT_SECTION)
           const Icon = icon && groupIcons[icon]
           return (
             <div
               key={id}
-              className={cn("flex min-w-0 flex-col gap-3 lg:gap-4", !title && project.wide && "md:col-span-2")}
+              className={cn("flex min-w-0 flex-col gap-3 lg:gap-4", full && "md:col-span-2")}
             >
               {title && (
                 <h4 className="typo-title-large flex items-center gap-2">

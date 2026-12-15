@@ -220,12 +220,10 @@ export const DESKTOP_FRAMES = {
     height: 9511,
     footer: 8124,
     shapes: [
-      // Opening: the soft teal above the title and on the right side, in the tertiary blue like every large blur here. The
+      // Opening: a single soft teal on the right side, as light as the other pages' (in the tertiary blue like every large blur here). The
       // loopers stay at the page's edges, apart from each other: none crosses the middle or another looper
-      ["big-teal", 883, -41, 1062, 1062, -11],
       ["big-teal", 1010, 600, 974, 974, 0],
       ["small-blue", 330, 540, 354, 354, -16],
-      ["big-teal", 1585, 420, 620, 620, -11],
       ["looper", 1860, 330, 1300, 1260, -151],
       ["big-teal", 1587, 3194, 662, 662, 0],
       ["small-blue", 1443, 2760, 354, 354, -27],
@@ -720,7 +718,6 @@ export const MOBILE_FRAMES = {
       // Phones: a blue blob half off one edge per screen, a looper at that edge, a small blue under it and the soft
       // teal lower on the other edge; sides alternate down the page (see the note on MOBILE_FRAMES). Team: the large
       // blurs in the tertiary blue, smaller loopers centred off the edges, so they neither overlap nor cross the middle
-      ["big-teal", -35, 72, 459, 459, 9],
       ["looper", -200, 190, 520, 505, -143],
       ["small-blue", -41, 409, 228, 228, 0],
       ["big-teal", 464, 506, 363, 363, 0],
