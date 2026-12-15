@@ -1,6 +1,7 @@
 import { useTranslations } from "use-intl"
 import { CardIcon } from "@/components/card-icon"
-import { DEFAULT_SCHOOL_ICON, SCHOOL_ICONS, SCHOOLS } from "@/components/wizard/constants"
+import { SCHOOLS } from "@/components/wizard/constants"
+import { DEFAULT_SCHOOL_ICON, SCHOOL_ICONS } from "@/components/wizard/school-icons"
 import { WizardShell } from "@/components/wizard/wizard-shell"
 import type { StepHrefBuilder } from "@/utils/step-href"
 

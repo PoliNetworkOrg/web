@@ -4,9 +4,17 @@ import { AccordionHoverBackground } from "@/components/accordion-list/hover-back
 import { Glass } from "@/components/glass"
 import { cn } from "@/lib/utils"
 
-export function AccordionItem({ className, children, ...props }: React.ComponentProps<typeof AccordionPrimitive.Item>) {
+export function AccordionItem({
+  className,
+  rootClassName,
+  children,
+  ...props
+}: React.ComponentProps<typeof AccordionPrimitive.Item> & {
+  /** Classes for the item itself; `className` styles the card inside it */
+  rootClassName?: string
+}) {
   return (
-    <AccordionPrimitive.Item data-slot="accordion-item" className="overflow-hidden" {...props}>
+    <AccordionPrimitive.Item data-slot="accordion-item" className={cn("overflow-hidden", rootClassName)} {...props}>
       {/* No backdrop blur: a list of blurred cards over the moving background was re-blurred on every frame, which made
           opening, hovering and scrolling stutter. A denser fill keeps the glass look over the (already blurred) shapes */}
       <Glass

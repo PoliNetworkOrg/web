@@ -7,9 +7,9 @@ export async function searchGroups(query: string, limit: number = 6) {
   return res
 }
 
-export async function getVisibleGroups(): Promise<VisibleGroup[]> {
+export async function getVisibleGroups(signal?: AbortSignal): Promise<VisibleGroup[]> {
   try {
-    const groups = await trpc.groups.search.getAll.query()
+    const groups = await trpc.groups.search.getAll.query(undefined, { signal })
     return groups.filter((g): g is VisibleGroup => !g.hide && !!g.link)
   } catch (error) {
     console.error(error)
