@@ -42,7 +42,7 @@ const panel = "rounded-rectangles border-white/40 bg-background-blur dark:border
  */
 const card = cn("flex min-w-0 flex-col gap-5 border p-4 lg:gap-6 lg:p-6", panel)
 const chip =
-  "typo-title-medium wrap-anywhere rounded-rectangles border border-white/70 bg-white/50 px-3.5 py-1.5 dark:border-white/15 dark:bg-white/10"
+  "typo-title-medium wrap-anywhere rounded-rectangles border border-white/40 bg-background-blur px-3.5 py-1.5 dark:border-white/15"
 
 const groupIcons = {
   settings: FiSettings,
@@ -68,6 +68,9 @@ const grid = "grid items-start gap-3 sm:grid-cols-2 lg:gap-8 xl:grid-cols-3"
 const interaction =
   "cursor-pointer rounded-sm underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-blue-secondary"
 
+/** A clickable chip: only the name is underlined on hover, not the tag under it */
+const chipInteraction = "group/chip cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-blue-secondary"
+
 function CreditChips({
   entries,
   onPerson,
@@ -88,7 +91,7 @@ function CreditChips({
       {entries.map(({ id, name, detail, href, person }) => {
         const label = (
           <>
-            {name}
+            <span className="underline-offset-4 group-hover/chip:underline">{name}</span>
             {detail && <span className={cn("typo-label-small block uppercase", accent)}>{detail}</span>}
           </>
         )
@@ -98,12 +101,12 @@ function CreditChips({
               <button
                 type="button"
                 onClick={() => onPerson(person, name)}
-                className={cn("block size-full text-start", interaction, chip)}
+                className={cn("block size-full text-start", chipInteraction, chip)}
               >
                 {label}
               </button>
             ) : href ? (
-              <Link href={href} className={cn("block size-full", interaction, chip)}>
+              <Link href={href} className={cn("block size-full", chipInteraction, chip)}>
                 {label}
               </Link>
             ) : (
@@ -189,7 +192,13 @@ export function AcknowledgementsDirectory({ data }: { data: Acknowledgements }) 
     if (!unpick) setTab("person")
   }
 
+  /** A chip of the project view: picks the person, and picking them again lets go of them */
   function openPerson(id: string, name: string) {
+    if (id === selectedPerson) {
+      setSelectedPerson(undefined)
+      setQuery("")
+      return
+    }
     focusPerson.current = id
     setSelectedPerson(id)
     setQuery(name)
