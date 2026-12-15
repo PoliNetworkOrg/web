@@ -10,24 +10,26 @@ type InputProps = React.ComponentProps<"input"> & {
 }
 
 function Input({ icon, end, className, containerClassName, ...inputProps }: InputProps) {
+  const padding = icon ? "px-6" : "px-4"
   return (
-    // A label around the whole field: clicks on the icon and the padding focus the input too. `contents` keeps it out
-    // of the layout, so the field sizes against its parent as before
-    <label className="contents">
-      <Glass
-        className={cn(
-          "inline-flex w-full items-center gap-2.5",
-          "border border-white/50",
-          // The input itself carries the vertical padding (py-0 drops Glass's p-4): a 44px+ tap target
-          icon ? "px-6 py-0" : "px-4 py-0",
-          // The input drops its own outline: the field brightens instead, like the site's other glass on hover. A blue
-          // ring showed on every click, since a text field is always :focus-visible
-          "transition-colors duration-200 focus-within:border-white focus-within:bg-white/70",
-          "rounded-buttonsM",
-          "bg-background-blur",
-          containerClassName
-        )}
-      >
+    <Glass
+      className={cn(
+        "inline-flex w-full items-stretch",
+        "border border-white/50",
+        // The label carries the horizontal padding and the input the vertical one (p-0 drops Glass's p-4): a 44px+
+        // tap target where every click focuses the input
+        "p-0",
+        // The input drops its own outline: the field brightens instead, like the site's other glass on hover. A blue
+        // ring showed on every click, since a text field is always :focus-visible
+        "transition-colors duration-200 focus-within:border-white focus-within:bg-white/70",
+        "rounded-buttonsM",
+        "bg-background-blur",
+        containerClassName
+      )}
+    >
+      {/* A label around the icon and the input: clicks on the icon and the padding focus the input too. `end` stays
+          outside it, so a button there is not read as part of the field's name */}
+      <label className={cn("flex min-w-0 flex-1 items-center gap-2.5", padding, end ? "pe-2.5" : undefined)}>
         {icon && (
           <span aria-hidden className="flex h-6 w-6 shrink-0 items-center justify-center text-text-primary">
             {icon}
@@ -46,9 +48,9 @@ function Input({ icon, end, className, containerClassName, ...inputProps }: Inpu
             className
           )}
         />
-        {end}
-      </Glass>
-    </label>
+      </label>
+      {end && <span className={cn("flex shrink-0 items-center", icon ? "pe-6" : "pe-4")}>{end}</span>}
+    </Glass>
   )
 }
 

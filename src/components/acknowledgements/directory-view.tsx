@@ -75,17 +75,20 @@ const chipInteraction = "group/chip cursor-pointer outline-none focus-visible:ri
 function CreditChips({
   entries,
   onPerson,
+  selectedPerson,
   compact = false,
 }: {
   entries: (Credit & { person?: string })[]
   onPerson?: (person: string, name: string) => void
+  /** The person picked: their chips toggle the pick off */
+  selectedPerson?: string
   /** Closer chips, for the narrower cards */
   compact?: boolean
 }) {
   return (
     <ul
       className={cn(
-        "grid grid-cols-1 items-stretch gap-2.5 sm:grid-cols-[repeat(auto-fill,minmax(min(100%,14rem),14rem))]",
+        "grid grid-cols-1 items-stretch gap-2.5 sm:grid-cols-[repeat(auto-fill,minmax(min(100%,14rem),1fr))]",
         !compact && "lg:gap-5"
       )}
     >
@@ -101,6 +104,7 @@ function CreditChips({
             {onPerson && person ? (
               <button
                 type="button"
+                aria-pressed={person === selectedPerson}
                 onClick={() => onPerson(person, name)}
                 className={cn("block size-full text-start", chipInteraction, chip)}
               >
@@ -132,13 +136,47 @@ function rows(projects: CreditProject[]) {
   return result
 }
 
+type CreditGroup = CreditProject["groups"][number]
+
+/**
+ * The sections in the order they show: in a wide card a full-row section after an unpaired half-row one waits until
+ * the next half-row one fills the row, so no row stays half empty. Reordering here, rather than with a dense grid,
+ * keeps the order of the page, of the keyboard and of screen readers the same as the one on screen
+ */
+function readingOrder(groups: CreditGroup[], isFull: (group: CreditGroup) => boolean) {
+  const result: CreditGroup[] = []
+  let held: CreditGroup[] = []
+  // How many half-row sections so far: when odd, the last row has room for one more
+  let halves = 0
+  for (const group of groups) {
+    const open = halves % 2 === 1
+    if (isFull(group)) {
+      if (open) held.push(group)
+      else result.push(group)
+      continue
+    }
+    halves++
+    result.push(group)
+    if (open) {
+      result.push(...held)
+      held = []
+    }
+  }
+  return [...result, ...held]
+}
+
 function ProjectCard({
   project,
   onPerson,
+  selectedPerson,
 }: {
   project: CreditProject
   onPerson: (person: string, name: string) => void
+  selectedPerson?: string
 }) {
+  // In a wide card a short section (one or two people, like a project manager) takes a whole row instead of half of
+  // it; the longer ones sit side by side. It depends on the content, not on where the section is
+  const isFull = ({ title, entries }: CreditGroup) => project.wide && (!title || entries.length <= SHORT_SECTION)
   return (
     <div className={card}>
       <h3 className={cn("typo-title-large wrap-anywhere lg:typo-headline-medium", accent)}>
@@ -151,12 +189,10 @@ function ProjectCard({
           project.title
         )}
       </h3>
-      {/* Dense: a longer section after a full-row one moves up next to the previous longer one, so no row stays half empty */}
-      <div className={cn("grid gap-x-6 gap-y-5 lg:gap-y-6", project.wide && "md:grid-flow-row-dense md:grid-cols-2")}>
-        {project.groups.map(({ id, title, icon, entries }) => {
-          // In a wide card a short section (one or two people, like a project manager) takes a whole row instead of
-          // half of it; the longer ones sit side by side. It depends on the content, not on where the section is
-          const full = project.wide && (!title || entries.length <= SHORT_SECTION)
+      <div className={cn("grid gap-x-6 gap-y-5 lg:gap-y-6", project.wide && "md:grid-cols-2")}>
+        {readingOrder(project.groups, isFull).map((group) => {
+          const { id, title, icon, entries } = group
+          const full = isFull(group)
           const Icon = icon && groupIcons[icon]
           return (
             <div key={id} className={cn("flex min-w-0 flex-col gap-3 lg:gap-4", full && "md:col-span-2")}>
@@ -166,7 +202,12 @@ function ProjectCard({
                   {title}
                 </h4>
               )}
-              <CreditChips entries={entries} onPerson={onPerson} compact={!project.wide} />
+              <CreditChips
+                entries={entries}
+                onPerson={onPerson}
+                selectedPerson={selectedPerson}
+                compact={!project.wide}
+              />
             </div>
           )
         })}
@@ -280,11 +321,16 @@ export function AcknowledgementsDirectory({ data }: { data: Acknowledgements }) 
                 Array.isArray(row) ? (
                   <div key={row.map(({ id }) => id).join("-")} className={grid}>
                     {row.map((project) => (
-                      <ProjectCard key={project.id} project={project} onPerson={openPerson} />
+                      <ProjectCard
+                        key={project.id}
+                        project={project}
+                        onPerson={openPerson}
+                        selectedPerson={selectedPerson}
+                      />
                     ))}
                   </div>
                 ) : (
-                  <ProjectCard key={row.id} project={row} onPerson={openPerson} />
+                  <ProjectCard key={row.id} project={row} onPerson={openPerson} selectedPerson={selectedPerson} />
                 )
               )}
             </div>

@@ -714,7 +714,8 @@ export const MOBILE_FRAMES = {
     shapes: [
       // Phones: a blue blob half off one edge per screen, a looper at that edge, a small blue under it and the soft
       // teal lower on the other edge; sides alternate down the page (see the note on MOBILE_FRAMES). Team: the large
-      // blurs in the tertiary blue, smaller loopers centred off the edges, so they neither overlap nor cross the middle
+      // blurs in the tertiary blue, smaller loopers centred off the edges, so they neither overlap nor cross the middle.
+      // The first screen has no blur above the title, which stays clear
       ["looper", -200, 190, 520, 505, -143],
       ["small-blue", -41, 409, 228, 228, 0],
       ["big-teal", 464, 506, 363, 363, 0],

@@ -10,7 +10,7 @@ export type Credit = { id: string | number; name: string; detail?: string; href?
 type PersonCredit = Credit & { person: string }
 
 /**
- * A project card. `wide` projects (the ones with sections) take the full width with their sections side by side; the
+ * A project card. `wide` projects (the ones with more than one section) take the full width with their sections side by side; the
  * others are narrower cards in a grid. The first group, without a title, holds the people listed directly under it.
  */
 export type CreditProject = {
@@ -20,6 +20,9 @@ export type CreditProject = {
   wide: boolean
   groups: { id: string; title?: string; icon?: AcknowledgementIcon; entries: PersonCredit[] }[]
 }
+
+/** A card with a single section shows a few people, like the narrow ones: only more sections make it wide */
+const isWide = (groups: CreditProject["groups"]) => groups.filter(({ title }) => title).length > 1
 
 /** A person is their name: credits with the same name, whatever the spacing or case, are one person */
 export const personKey = (name: string) => name.normalize("NFC").trim().replace(/\s+/g, " ").toLowerCase()
@@ -56,12 +59,13 @@ export function createDirectory(data: Acknowledgements, locale: Locale): CreditP
       const direct = project.credits.length
         ? [{ id: `project-${project.id}`, entries: project.credits.map(credit) }]
         : []
+      const groups = [...direct, ...sections]
       return {
         id: project.id,
         title: inLocale(project.name, project.nameEn, locale),
         href: project.url || undefined,
-        wide: sections.length > 0,
-        groups: [...direct, ...sections],
+        wide: isWide(groups),
+        groups,
       }
     })
     .filter((project) => project.groups.length > 0)
@@ -88,8 +92,8 @@ export function filterDirectory(projects: CreditProject[], query: string, select
           .filter(({ entries }) => entries.length > 0),
       }))
       .filter(({ groups }) => groups.length > 0)
-      // A wide card left with a single section is no wider than the others: it shows a few people, like them
-      .map((project) => ({ ...project, wide: project.wide && project.groups.filter(({ title }) => title).length > 1 }))
+      // The same rule as without a search: a wide card left with a single section is no wider than the others
+      .map((project) => ({ ...project, wide: isWide(project.groups) }))
   )
 }
 
