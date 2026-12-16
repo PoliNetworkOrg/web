@@ -1,9 +1,9 @@
 import { useRef, useState } from "react"
-import { FiX } from "react-icons/fi"
+import { FiCalendar, FiCloudOff, FiX } from "react-icons/fi"
 import { useFormatter, useTranslations } from "use-intl"
 import { parseDate } from "@/components/calendar/data"
-import { EMPTY_STATE } from "@/components/layout/page"
 import { Button } from "@/components/ui/button"
+import { EmptyState } from "@/components/ui/empty-state"
 import { TIME_ZONE } from "@/i18n"
 import type { UpcomingEvent } from "@/lib/association-events"
 import { eventsOnDays, groupEventsByDay } from "@/lib/event-schedule"
@@ -26,7 +26,11 @@ export function EventProgramme({ events, today, now }: { events: UpcomingEvent[]
   const filterDate = selectedDay ? format.dateTime(parseDate(selectedDay), { dateStyle: "long" }) : null
 
   if (!byDay.size) {
-    return <p className={EMPTY_STATE}>{t(events === null ? "unavailable" : "empty")}</p>
+    return (
+      <EmptyState icon={events === null ? FiCloudOff : FiCalendar}>
+        {t(events === null ? "unavailable" : "empty")}
+      </EmptyState>
+    )
   }
 
   return (

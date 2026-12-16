@@ -130,12 +130,13 @@ test("the search ignores accents and case, and a picked person keeps only their 
   assert.deepEqual(filterDirectory(directory(), "nobody"), [])
   const picked = filterDirectory(directory(), "Lorenzo Corallo", personKey("lorenzo  corallo"))
   assert.deepEqual(names(picked), ["Lorenzo Corallo", "Lorenzo Corallo"])
-  // Empty sections are dropped once filtered, and the card keeps its width
+  // Empty sections are dropped once filtered; left with a single section, the card is no wider than the others
   assert.deepEqual(
     picked[0].groups.map(({ title }) => title),
     ["Sviluppo"]
   )
-  assert.equal(picked[0].wide, true)
+  assert.equal(directory()[0].wide, true)
+  assert.equal(picked[0].wide, false)
 })
 
 test("by person, each person lists the projects they worked on with their section and tag", () => {

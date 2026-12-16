@@ -1,7 +1,7 @@
 import { type ReactNode, useId, useState } from "react"
-import { FiArrowDown, FiArrowUp } from "react-icons/fi"
+import { FiArrowDown, FiArrowUp, FiFolder } from "react-icons/fi"
 import { useTranslations } from "use-intl"
-import { EMPTY_STATE } from "@/components/layout/page"
+import { EmptyState } from "@/components/ui/empty-state"
 import { PeekCarousel } from "../peek-carousel"
 import { Button } from "../ui/button"
 import { ProjectCard } from "./project-card"
@@ -67,5 +67,5 @@ export function ProjectList({
 
 /** Shown in place of an empty list: says so plainly and points to the one thing the reader can do about it. */
 export function ProjectsEmpty({ children }: { children: ReactNode }) {
-  return <div className={EMPTY_STATE}>{children}</div>
+  return <EmptyState icon={FiFolder}>{children}</EmptyState>
 }

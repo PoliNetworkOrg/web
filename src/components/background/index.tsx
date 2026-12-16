@@ -122,6 +122,8 @@ function Scene({ pathname, footer, shared }: { pathname: string; footer: boolean
       <div
         ref={ref}
         aria-hidden
+        // The inline measuring script (`SceneMeasure`) writes the measured heights on this element before hydration
+        suppressHydrationWarning
         data-scene={pathname}
         data-footer={footer ? undefined : "none"}
         // Hand-composed scenes keep the content height they were first laid out on (until the width changes): opening an
