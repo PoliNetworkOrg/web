@@ -16,6 +16,7 @@ import {
   useState,
   useSyncExternalStore,
 } from "react"
+import { GlassTuningContext, GlassTuningProvider } from "@/components/glass-tuner"
 import { cn } from "@/lib/utils"
 import { useRoutePathname } from "@/utils/use-route-pathname"
 
@@ -81,10 +82,11 @@ function useGlassTheme() {
  */
 export function Glass({ className, style, children, ...props }: DivProps) {
   const { color, tint } = useGlassTheme()
+  const tuned = useContext(GlassTuningContext)
   return (
     <LiquidGlass
       disable3D
-      options={withPreset("regular", { tint })}
+      options={tuned ?? withPreset("regular", { tint })}
       color={color}
       className={cn(BASE, "rounded-lg p-4", className)}
       style={{ ...UNSET_POSITION, ...style }}
@@ -110,10 +112,11 @@ type FloatingGlassProps = DivProps &
  */
 export function FloatingGlass({ className, style, children, layer, options, ...props }: FloatingGlassProps) {
   const { color, tint } = useGlassTheme()
+  const tuned = useContext(GlassTuningContext)
   return (
     <LiquidGlass
       layer={layer}
-      options={options ?? withPreset("regular", { tint })}
+      options={options ?? tuned ?? withPreset("regular", { tint })}
       color={color}
       className={cn(BASE, className)}
       style={{ ...UNSET_POSITION, ...style }}
@@ -139,10 +142,13 @@ export const useGlassRecapture = () => useContext(RecaptureContext)
 export function GlassRoot({ children }: { children: ReactNode }) {
   const pathname = useRoutePathname()
   const { resolvedTheme } = useTheme()
+  const { tint } = useGlassTheme()
   const [settled, setSettled] = useState(0)
   return (
     <RecaptureContext value={() => setSettled((count) => count + 1)}>
-      <GlassProvider deps={[pathname, settled, resolvedTheme]}>{children}</GlassProvider>
+      <GlassProvider deps={[pathname, settled, resolvedTheme]}>
+        {import.meta.env.DEV ? <GlassTuningProvider tint={tint}>{children}</GlassTuningProvider> : children}
+      </GlassProvider>
     </RecaptureContext>
   )
 }
