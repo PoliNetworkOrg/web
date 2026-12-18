@@ -29,7 +29,7 @@
       "hr": "HR",
       "it": "IT",
       "designMarketing": "Design & Marketing",
-      "eventsPartnership": "Eventi & Partnership"
+      "eventsPartnership": "Events & Partnership"
     },
     "members": {
       "title": "Soci",
@@ -47,15 +47,15 @@
   "bodies": {
     "assembly": {
       "title": "Assemblea dei Soci",
-      "description": "È <blue>l’organo sovrano</blue> di PoliNetwork. Si riunisce almeno una volta l’anno per approvare il bilancio consuntivo e, ogni due anni, per <blue>eleggere il Consiglio Direttivo e il Collegio dei Probiviri</blue>. Approva eventuali modifiche allo Statuto. Ogni socio ha diritto di voto e può candidarsi direttamente a entrambi gli organi."
+      "description": "È <blue>l’organo sovrano</blue> di PoliNetwork. Si riunisce almeno due volte l’anno. Approva il bilancio consuntivo e le eventuali modifiche allo Statuto. <blue>Elegge i membri del Consiglio Direttivo e del Collegio dei Probiviri</blue>. Ogni socio ha diritto di voto e può candidarsi direttamente a entrambi gli organi."
     },
     "board": {
       "title": "Consiglio Direttivo",
-      "description": "È <blue>l’organo esecutivo e di garanzia</blue> dell’associazione. Vigila sulle attività di PoliNetwork per preservare i valori dello Statuto, gestisce le finanze e i rapporti istituzionali con partner esterni, emana i regolamenti interni. Approva o respinge le linee d’azione proposte dai team, senza gestire direttamente le loro attività quotidiane."
+      "description": "È <blue>l’organo esecutivo e di garanzia</blue> dell’associazione. Vigila sulle attività di PoliNetwork per preservare i valori dello Statuto, gestisce le finanze e i rapporti istituzionali con partner esterni, emana i regolamenti interni. Il mandato del Direttivo dura due anni. Approva o respinge le linee d’azione proposte dai team, senza gestire direttamente le loro attività quotidiane."
     },
     "arbiters": {
       "title": "Collegio dei Probiviri",
-      "description": "È <blue>l’organo di garanzia interna</blue>, indipendente dal Consiglio Direttivo. Interviene in caso di controversie tra membri o organi dell’associazione e di contestazioni sulle elezioni, e vigila sul rispetto dello Statuto e dei regolamenti quando è in gioco l’imparzialità del Direttivo stesso. Viene eletto dall’Assemblea dei Soci con lo stesso mandato biennale del Direttivo."
+      "description": "È <blue>l’organo di garanzia interna</blue>, indipendente dal Consiglio Direttivo. Interviene in caso di controversie tra membri o organi dell’associazione e di contestazioni sulle elezioni, e vigila sul rispetto dello Statuto e dei regolamenti quando è in gioco l’imparzialità del Direttivo stesso. I Probiviri sono eletti dall’Assemblea dei Soci e restano in carica per tre anni."
     },
     "teams": {
       "title": "I team",

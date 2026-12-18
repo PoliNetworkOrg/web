@@ -31,7 +31,7 @@ const LINK_CONFIG: { key: keyof AssociationLinks; label: string; icon: IconType;
   { key: "tiktok", label: "TikTok", icon: FaTiktok },
   // FiX is a close (×) icon, not the X logo
   { key: "x", label: "X", icon: FaXTwitter },
-  { key: "youtube", label: "Youtube", icon: FiYoutube },
+  { key: "youtube", label: "YouTube", icon: FiYoutube },
   { key: "telegram", label: "Telegram", icon: FiSend },
   { key: "linkedin", label: "LinkedIn", icon: FiLinkedin },
   { key: "spotify", label: "Spotify", icon: FiMusic },
