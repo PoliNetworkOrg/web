@@ -78,6 +78,13 @@ const HOLIDAYS = new Set([
   "2027-06-02",
 ])
 
+export const KEY_DATES = {
+  exams: EXAM_SESSIONS,
+  midterms: MIDTERMS,
+  vacations: VACATIONS,
+  holidays: Array.from(HOLIDAYS, (date): [string, string] => [date, date]),
+}
+
 /** Jewish holidays, marked in red on the day */
 const JEWISH_HOLIDAYS = new Set([
   "2026-09-21",

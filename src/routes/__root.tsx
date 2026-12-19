@@ -47,7 +47,34 @@ export const Route = createRootRoute({
     const leaf = matches.at(-1)
     const found = !missing && leaf && !matches.some((m) => m._notFound)
     const path = leaf && leaf.pathname.length > 1 ? leaf.pathname.replace(/\/$/, "") : "/"
+    const organization =
+      found && origin && (path === "/" || path === "/noi")
+        ? {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "@id": absolute("/#organization"),
+            name: "PoliNetwork APS",
+            alternateName: "PoliNetwork",
+            url: absolute("/"),
+            logo,
+            description: translate(match.context, "common")("organization"),
+            foundingDate: "2022-07-14",
+            sameAs: [
+              "https://instagram.com/polinetwork_",
+              "https://www.linkedin.com/company/polinetwork",
+              "https://github.com/PoliNetworkOrg",
+              "https://www.reddit.com/r/polinetwork/",
+            ],
+            department: ["IT", "Design & Marketing", "HR", "Events & Partnership"].map((name) => ({
+              "@type": "Organization",
+              name,
+            })),
+          }
+        : undefined
     return {
+      scripts: organization
+        ? [{ type: "application/ld+json", children: JSON.stringify(organization).replaceAll("<", "\\u003c") }]
+        : [],
       meta: [
         { charSet: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
