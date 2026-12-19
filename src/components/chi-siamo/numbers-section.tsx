@@ -6,13 +6,14 @@ import { GradientIcon } from "@/components/gradient-icon"
 import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
 import { PeekCarousel } from "@/components/peek-carousel"
 import { Card } from "@/components/ui/card"
+import { ACTIVE_ADMIN_ESTIMATE } from "@/lib/network-stats"
 import { useReducedMotion } from "@/utils/motion"
 
 const stats = [
   { key: "groups", value: "500+", icon: FiSend },
   { key: "programmes", value: "30+", icon: FiBook },
   { key: "students", value: "45k+", icon: FiUser },
-  { key: "admins", value: "100+", icon: FiUsers },
+  { key: "admins", value: `≈${ACTIVE_ADMIN_ESTIMATE}`, icon: FiUsers },
   { key: "teams", value: "4", icon: FiHeadphones },
   { key: "openSource", value: "100%", icon: FiBookOpen },
 ] as const
@@ -22,10 +23,11 @@ const stats = [
  * without JavaScript; screen readers always get the final value, not the running count.
  */
 function CountUp({ value }: { value: string }) {
+  const t = useTranslations("chiSiamo.numbers")
   const ref = useRef<HTMLSpanElement>(null)
   const inView = useInView(ref, { amount: 0.6 })
   const reduceMotion = useReducedMotion()
-  const [, number = "0", suffix = ""] = value.match(/^(\d+)(.*)$/) ?? []
+  const [, prefix = "", number = "0", suffix = ""] = value.match(/^(≈?)(\d+)(.*)$/) ?? []
   const target = Number(number)
   const [count, setCount] = useState(target)
   // Whether the figure has been in view yet
@@ -58,10 +60,11 @@ function CountUp({ value }: { value: string }) {
   return (
     <span ref={ref}>
       <span aria-hidden>
+        {prefix}
         {count}
         {suffix}
       </span>
-      <span className="sr-only">{value}</span>
+      <span className="sr-only">{prefix === "≈" ? t("approximate", { count: target }) : value}</span>
     </span>
   )
 }

@@ -1,4 +1,18 @@
 {
+  "search": {
+    "webeepsync": {
+      "title": "WeBeep Sync – Download and sync WeBeep course files",
+      "description": "Download WeBeep Sync, the desktop app that keeps your Politecnico di Milano WeBeep course files synced on your computer."
+    },
+    "the-tol-project": {
+      "title": "The TOL Project – Free PoliMi TOL practice test",
+      "description": "Practise for the Politecnico di Milano Engineering admission test with The TOL Project, a free TOL simulator."
+    },
+    "graduatorie-polimi": {
+      "title": "Politecnico di Milano admission rankings archive",
+      "description": "Browse PoliNetwork’s archive of Politecnico di Milano admission rankings, including ranking lists published in previous years."
+    }
+  },
   "meta": {
     "title": "Projects",
     "description": "Explore and contribute to student projects"
@@ -87,7 +101,7 @@
     },
     "more": {
       "title": "Explore more projects",
-      "lead": "Tools and apps made by Politecnico students, for Politecnico students."
+      "lead": "Tools and apps built by the PoliNetwork community to make university life easier."
     }
   },
   "platforms": {

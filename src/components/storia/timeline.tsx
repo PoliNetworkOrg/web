@@ -7,6 +7,7 @@ import { Glass } from "@/components/glass"
 import type { GradientIconType } from "@/components/gradient-icon"
 import { Image } from "@/components/image"
 import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
+import { ACTIVE_ADMIN_ESTIMATE } from "@/lib/network-stats"
 import { cn } from "@/lib/utils"
 import { type Chapter, chapters, milestones } from "./constants"
 
@@ -78,7 +79,7 @@ export function Timeline() {
                   {milestone.year ?? t("today")}
                 </h3>
                 <p className="typo-body-medium sm:typo-body-large max-w-80 text-pretty lg:max-w-60">
-                  {t(`timeline.milestones.${milestone.key}`)}
+                  {t(`timeline.milestones.${milestone.key}`, { count: ACTIVE_ADMIN_ESTIMATE })}
                 </p>
               </div>
             </li>

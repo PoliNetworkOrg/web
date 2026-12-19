@@ -32,7 +32,7 @@ function AssociationsPage() {
   return (
     <main className={CONTENT_MAIN}>
       <section className={`${CONTAINER} ${CONTENT_HERO}`}>
-        <Hero title={t("meta.title")} description={t("meta.description")} />
+        <Hero title={t("meta.title")} description={t("heroDescription")} />
       </section>
 
       {/* Figma's list column: 1200px at 1728 */}

@@ -22,6 +22,16 @@ const RENAMED: Record<string, string> = {
   graduatorie: "progetti/graduatorie-polimi",
 }
 
+const LEGACY_PAGES: Record<string, string> = {
+  "/progetti/thetolproject": "/progetti/the-tol-project",
+  "/extra/house": "/gruppi/extra",
+}
+
+const DEGREE_PROGRAMMES = {
+  it: "https://www.polimi.it/formazione/corsi-di-laurea-magistrale",
+  en: "https://www.polimi.it/en/education/laurea-magistrale-programmes",
+}
+
 /**
  * One URL per page. `/team/` and `//team` are `/team`, and a page's old English name is its Italian one, with whatever
  * follows it (`/projects/poliauth?x=1` is `/progetti/poliauth?x=1`, `/en/projects` is `/en/progetti`): each answers with a permanent
@@ -36,7 +46,11 @@ const canonicalPath = createMiddleware().server(({ request, next }) => {
   const segments = pathname.split("/").filter(Boolean)
   const renamed = RENAMED[segments[0]?.toLowerCase() ?? ""]
   if (renamed) segments[0] = renamed
-  const path = localizePath(`/${segments.join("/")}`, locale)
+  const normalized = `/${segments.join("/")}`
+  const path =
+    normalized.toLowerCase() === "/guide/info/corsilm.html"
+      ? DEGREE_PROGRAMMES[locale]
+      : localizePath(LEGACY_PAGES[normalized] ?? normalized, locale)
   if (path === url.pathname) return next()
   const location = `${path}${url.search}`
   // `Refresh` and the body are for clients that don't follow a 308

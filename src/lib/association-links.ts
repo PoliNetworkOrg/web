@@ -18,7 +18,7 @@ const PLATFORM_NAMES: Record<string, string> = {
   instagram: "Instagram",
   tiktok: "TikTok",
   x: "X",
-  youtube: "Youtube",
+  youtube: "YouTube",
   telegram: "Telegram",
   linkedin: "LinkedIn",
   spotify: "Spotify",

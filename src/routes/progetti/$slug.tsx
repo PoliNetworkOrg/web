@@ -25,6 +25,7 @@ import { cn } from "@/lib/utils"
 import { fetchProject } from "@/queries/functions"
 
 const CATEGORIES = ["news", "general", "deprecated"] as const
+const SEARCH_PROJECTS = ["webeepsync", "the-tol-project", "graduatorie-polimi"] as const
 
 export const Route = createFileRoute("/progetti/$slug")({
   loader: async ({ params, context }) => {
@@ -35,11 +36,17 @@ export const Route = createFileRoute("/progetti/$slug")({
     if ("id" in key) throw redirect({ to: "/progetti/$slug", params: { slug: project.slug }, statusCode: 301 })
     return project
   },
-  head: ({ loaderData: project, match }) => ({
-    meta: project
-      ? pageMeta({ title: project.title, description: localized(project, "description", match.context.locale) })
-      : [],
-  }),
+  head: ({ loaderData: project, match }) => {
+    if (!project) return { meta: [] }
+    const slug = SEARCH_PROJECTS.find((slug) => slug === project.slug)
+    if (!slug) {
+      return {
+        meta: pageMeta({ title: project.title, description: localized(project, "description", match.context.locale) }),
+      }
+    }
+    const t = translate(match.context, "progetti")
+    return { meta: pageMeta({ title: t(`search.${slug}.title`), description: t(`search.${slug}.description`) }) }
+  },
   component: ProjectPage,
 })
 
