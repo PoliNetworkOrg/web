@@ -1,17 +1,17 @@
 {
   "meta": {
     "title": "La nostra storia",
-    "description": "Da un gruppo Telegram a una rete costruita dagli studenti, per gli studenti. Scopri la storia di PoliNetwork, dal 2016 a oggi."
+    "description": "Scopri come PoliNetwork è cresciuta dal primo gruppo del 2016 a una rete di gruppi, risorse ed eventi per chi studia al PoliMi."
   },
   "hero": {
     "title": "La nostra storia",
-    "description": "Da un gruppo Telegram a una rete costruita dagli studenti, per gli studenti."
+    "description": "Dal primo gruppo del 2016 alla community di oggi."
   },
   "today": "Oggi",
   "origin": {
     "title": "Una domanda semplice, una grande idea",
     "start": "Tutto è cominciato nel 2016, quando un futuro studente cercava uno spazio per entrare in contatto con i propri compagni e trovare risposte alle prime domande sulla vita universitaria.",
-    "growth": "Da questa esigenza è nato un progetto collettivo, che nel tempo si è trasformato in una <accent>rete capillare costruita dagli studenti, per gli studenti</accent>."
+    "growth": "Da questa esigenza è nato un progetto collettivo, che nel tempo si è trasformato in una <accent>rete di gruppi per corsi, scaglioni e sedi</accent>."
   },
   "firstQuestion": {
     "messages": {
@@ -23,12 +23,12 @@
   },
   "timeline": {
     "title": "Il nostro percorso",
-    "lead": "Da un semplice gruppo a una rete costruita dagli studenti, per gli studenti.",
+    "lead": "Le tappe della crescita di PoliNetwork.",
     "milestones": {
       "firstGroup": "Nasce il primo gruppo per rispondere a una necessità semplice: trovare informazioni e parlare con i compagni di corso.",
       "groupsMultiply": "I gruppi si moltiplicano su Telegram e WhatsApp e iniziamo a coprire tutti i corsi di laurea.",
       "association": "PoliNetwork diventa un’APS-ETS, con un direttivo eletto e una struttura ancora più democratica.",
-      "today": "Oltre 200 admin volontari e una community che accompagna ogni giorno migliaia di studenti del Politecnico di Milano."
+      "today": "Circa {count, number} admin attivi moderano i gruppi che supportano ogni giorno migliaia di studenti del Politecnico di Milano."
     }
   },
   "chapters": {
@@ -36,10 +36,10 @@
     "network": {
       "title": "Costruire la rete",
       "subtitle": "Dal primo gruppo a una rete per tutti i corsi.",
-      "description": "Il primo gruppo diventa la base per crearne altri. Arrivano i primi admin e volontari e il modello viene testato su Informatica, con gruppi divisi per scaglione. Il test funziona e, dal dicembre successivo, la struttura viene estesa a tutti i corsi, su Telegram e WhatsApp, mesi prima dell’inizio delle lezioni.",
+      "description": "Il primo gruppo diventa la base per crearne altri. Arrivano i primi admin e collaboratori e il modello viene testato su Informatica, con gruppi divisi per scaglione. Il test funziona e, dal dicembre successivo, la struttura viene estesa a tutti i corsi, su Telegram e WhatsApp, mesi prima dell’inizio delle lezioni.",
       "steps": {
         "firstGroup": "Il primo gruppo",
-        "firstAdmins": "I primi admin e volontari",
+        "firstAdmins": "I primi admin e collaboratori",
         "trial": "Test su Informatica",
         "allCourses": "Tutti i corsi"
       }
@@ -67,7 +67,7 @@
     "teams": {
       "title": "Dai dipartimenti ai team",
       "subtitle": "Da persone che fanno tutto a persone che lavorano insieme.",
-      "description": "Con la crescita nascono i primi dipartimenti: IT, HR, eventi, gestione interna, social media e marketing. Arrivano processi più strutturati, il recruiting e nuovi eventi. La rete supera i 200 admin attivi e i dipartimenti diventano la base dei team di oggi.",
+      "description": "Con la crescita nascono i primi dipartimenti: IT, HR, eventi, gestione interna, social media e marketing. Arrivano processi più strutturati, il recruiting e nuovi eventi. I dipartimenti diventano la base dei team di oggi.",
       "before": {
         "title": "I primi dipartimenti",
         "items": {

@@ -10,8 +10,8 @@
   },
   "materials": {
     "title": "Materials",
-    "description": "The largest study materials archive built by and for students at Politecnico di Milano. Search thousands of notes, handouts, past exam papers and more, organised by degree programme. Soon you'll also be able to upload your own files to help the community grow.",
-    "descriptionShort": "The largest study materials archive built by PoliMi students. Find notes, handouts and past exam papers; soon you'll also be able to upload your own files.",
+    "description": "The archive brings together study materials shared by Politecnico di Milano students. Search thousands of notes, handouts, past exam papers and more, organised by degree programme. Soon you'll also be able to upload your own files to help the community grow.",
+    "descriptionShort": "Find notes, handouts and past exam papers shared by PoliMi students. Soon you’ll also be able to upload your own files.",
     "cta": "Learn more",
     "cards": {
       "upload": {

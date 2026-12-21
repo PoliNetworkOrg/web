@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Su di noi",
-    "description": "Rendiamo le informazioni sul PoliMi più semplici."
+    "description": "Scopri come PoliNetwork APS semplifica la vita al Politecnico di Milano con gruppi per corso, strumenti gratuiti, supporto alle matricole ed eventi."
   },
   "hero": {
     "title": "Su di noi",
@@ -37,7 +37,7 @@
     "cards": {
       "community": {
         "title": "Community",
-        "description": "Gruppi Telegram e WhatsApp per corsi, scaglioni, sedi e interessi. Una rete moderata ogni giorno da admin volontari."
+        "description": "Gruppi Telegram e WhatsApp per corsi, scaglioni, sedi e interessi. Una rete moderata ogni giorno da admin."
       },
       "tools": {
         "title": "Strumenti",
@@ -81,12 +81,13 @@
   },
   "numbers": {
     "title": "I numeri",
-    "lead": "Dal <accent>2016</accent> un network in continua crescita, costruito dagli studenti, per gli studenti.",
+    "approximate": "Circa {count, number}",
+    "lead": "Dal <accent>2016</accent> la community di PoliNetwork continua a crescere.",
     "stats": {
       "groups": "gruppi Telegram e WhatsApp attivi",
       "programmes": "corsi di laurea coperti",
       "students": "studenti raggiunti ogni anno",
-      "admins": "admin volontari su tutte le sedi",
+      "admins": "admin attivi",
       "teams": "team operativi",
       "openSource": "progetti tecnici rilasciati open source"
     }
@@ -94,7 +95,7 @@
   "history": {
     "story": {
       "title": "Da dove veniamo",
-      "description": "Dal primo gruppo Telegram, nel 2016, a una rete costruita dagli studenti, per gli studenti.",
+      "description": "Dal primo gruppo del 2016 alla community di oggi.",
       "cta": "La nostra storia"
     },
     "structure": {

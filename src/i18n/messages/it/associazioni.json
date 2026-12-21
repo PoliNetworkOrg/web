@@ -1,8 +1,9 @@
 {
   "meta": {
     "title": "Associazioni",
-    "description": "Scopri le associazioni studentesche del Politecnico"
+    "description": "Esplora le associazioni studentesche del Politecnico di Milano. Scopri di cosa si occupano, trova i loro contatti e consulta i prossimi eventi."
   },
+  "heroDescription": "Scopri le associazioni studentesche del Politecnico",
   "listLabel": "Incontra le associazioni",
   "empty": "Le associazioni non sono disponibili al momento. Riprova più tardi.",
   "portal": "Rappresenti un’associazione? <link>Registrala o richiedi accesso alla sua scheda</link>.",

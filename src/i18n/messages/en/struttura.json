@@ -47,15 +47,15 @@
   "bodies": {
     "assembly": {
       "title": "General Assembly",
-      "description": "It is PoliNetwork’s <blue>highest decision-making body</blue>. It meets at least once a year to approve the annual accounts and <blue>elects the Board and Arbitration Panel</blue> every two years. It also approves any amendments to the Statute. Every member can vote and stand for election to either body."
+      "description": "It is PoliNetwork’s <blue>highest decision-making body</blue>. It meets at least twice a year. It approves the annual accounts and any amendments to the Statute and <blue>elects the members of the Board and Arbitration Panel</blue>. Every member can vote and stand for election to either body."
     },
     "board": {
       "title": "Board",
-      "description": "It is the association’s <blue>executive and oversight body</blue>. It oversees PoliNetwork’s activities to uphold the values in its Statute, manages finances and institutional relations with external partners, and sets internal regulations. It approves or rejects the teams’ proposed plans without managing their day-to-day work."
+      "description": "It is the association’s <blue>executive and oversight body</blue>. It oversees PoliNetwork’s activities to uphold the values in its Statute, manages finances and institutional relations with external partners, and sets internal regulations. The Board serves a two-year term. It approves or rejects the teams’ proposed plans without managing their day-to-day work."
     },
     "arbiters": {
       "title": "Arbitration Panel",
-      "description": "It is the association’s <blue>internal oversight body</blue>, independent of the Board. It handles disputes between members or governing bodies and intervenes when elections are challenged. When the Board’s impartiality is at stake, the Panel checks that the Statute and regulations are followed. The General Assembly elects it for the same two-year term as the Board."
+      "description": "It is the association’s <blue>internal oversight body</blue>, independent of the Board. It handles disputes between members or governing bodies and intervenes when elections are challenged. When the Board’s impartiality is at stake, the Panel checks that the Statute and regulations are followed. The General Assembly elects panel members for three-year terms."
     },
     "teams": {
       "title": "The teams",
