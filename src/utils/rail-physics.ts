@@ -2,15 +2,21 @@
 const STIFFNESS = 13
 
 /** A critically damped spring `time` seconds after leaving `from` towards `to` at `velocity` px/s */
-export function springAt(from: number, to: number, velocity: number, time: number) {
+export function springAt(from: number, to: number, velocity: number, time: number, stiffness = STIFFNESS) {
   const distance = from - to
-  const push = velocity + STIFFNESS * distance
-  const decay = Math.exp(-STIFFNESS * time)
+  const push = velocity + stiffness * distance
+  const decay = Math.exp(-stiffness * time)
   return {
     position: to + (distance + push * time) * decay,
-    velocity: (velocity - STIFFNESS * push * time) * decay,
+    velocity: (velocity - stiffness * push * time) * decay,
   }
 }
+
+/**
+ * The stiffness that carries a thrown row for about `glide` seconds. Any stiffer, and the row would speed up after the
+ * finger has let go before it slows down.
+ */
+export const thrownStiffness = (glide: number) => Math.min(STIFFNESS, 2 / glide)
 
 /**
  * The item a released drag settles on: the one nearest to where its speed would have carried it in `glide` seconds. A

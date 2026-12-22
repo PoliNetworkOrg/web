@@ -3,6 +3,38 @@
   and up to the edges of the screen.
 */
 @layer components {
+  /* A row of either carousel */
+  :is(.card-deck-scroller, .photo-wall-scroller, .photo-viewer-scroller) {
+    position: relative;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    &[data-dragging] {
+      cursor: grabbing;
+      user-select: none;
+
+      & * {
+        pointer-events: none;
+      }
+    }
+  }
+
+  /* Where a row stops, for the ones whose items are not at their place in it */
+  :is(.card-deck-stop, .photo-wall-stop) {
+    position: absolute;
+    top: 0;
+    width: 1px;
+    height: 1px;
+    scroll-snap-align: start;
+    pointer-events: none;
+  }
+
   .card-deck {
     --deck-show: 1;
     --deck-gap: 0.75rem;
@@ -21,27 +53,9 @@
   }
 
   .card-deck-scroller {
-    position: relative;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
     /* Room for the focus rings and the tip of a card put away, which the scroll container would cut */
     padding-block: 1rem;
     margin-block: -1rem;
-
-    &::-webkit-scrollbar {
-      display: none;
-    }
-
-    &[data-dragging] {
-      cursor: grabbing;
-      user-select: none;
-
-      & * {
-        pointer-events: none;
-      }
-    }
   }
 
   .card-deck-list {
@@ -62,13 +76,7 @@
   }
 
   .card-deck-stop {
-    position: absolute;
-    top: 0;
     left: calc(var(--deck-index) * (var(--deck-width) + var(--deck-gap)));
-    width: 1px;
-    height: 1px;
-    scroll-snap-align: start;
-    pointer-events: none;
 
     /* With one card in front, however hard the swipe, it uncovers the next one and not the one after */
     @media (width < 40rem) {
@@ -102,5 +110,271 @@
         opacity: var(--deck-text, 1);
       }
     }
+  }
+
+  /*
+    The photo wall is the inside of a cylinder. Its measures are numbers, in hundredths of the width it fills:
+    `--wall-width` of a photo and `--wall-radius` of the curve; `--wall-side` is how many whole photos stand at each
+    side of the one in the middle.
+  */
+  .photo-wall {
+    --wall-side: 0;
+    --wall-width: 78;
+    --wall-gap: 3;
+    --wall-radius: 125;
+    --wall-step: calc(var(--wall-width) + var(--wall-gap));
+    /* How far it has turned when a photo comes in from the edge of the screen, in radians */
+    --wall-turn: calc((100 + var(--wall-width)) / 2 / var(--wall-radius));
+    container-type: inline-size;
+    min-width: 0;
+    align-self: stretch;
+
+    @media (width >= 40rem) {
+      --wall-width: 56;
+      --wall-gap: 2;
+      --wall-radius: 105;
+    }
+
+    @media (width >= 64rem) {
+      --wall-side: 1;
+      --wall-width: 27;
+      --wall-gap: 1.4;
+      --wall-radius: 82;
+    }
+
+    @media (width >= 120rem) {
+      --wall-side: 2;
+      --wall-width: 17;
+      --wall-gap: 1;
+    }
+  }
+
+  .photo-wall-scroller {
+    overflow-y: hidden;
+    perspective: 100cqi;
+    /* The photos at the sides are nearer, so taller */
+    padding-block: 3.5cqi;
+  }
+
+  .photo-wall-list {
+    display: flex;
+    gap: calc(var(--wall-gap) * 1cqi);
+    width: max-content;
+    /* The first photo and the last can reach the middle only when nothing would be missing at their side */
+    padding-inline: calc((50 - var(--wall-width) / 2 - var(--wall-side) * var(--wall-step)) * 1cqi);
+
+    & > li {
+      flex: none;
+      width: calc(var(--wall-width) * 1cqi);
+    }
+  }
+
+  .photo-wall-stop {
+    left: calc(var(--wall-index) * var(--wall-step) * 1cqi);
+  }
+
+  .photo-wall-controls {
+    width: min(100% - 3rem, 34rem);
+    margin: 0.5rem auto 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .photo-wall-list {
+        transform-style: preserve-3d;
+        transform: translateZ(calc(var(--wall-back) * -9cqi));
+        transition: transform var(--motion-scene) var(--ease-ui-out);
+
+        & > li {
+          transform-style: preserve-3d;
+          view-timeline: --photo inline;
+        }
+      }
+
+      .photo-wall-photo {
+        animation: photo-wall linear both;
+        animation-timeline: --photo;
+      }
+    }
+  }
+
+  /* A photo as large as the screen, on the page seen through frosted glass */
+  .photo-viewer {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    overflow: hidden;
+    background: none;
+    color: var(--color-text-primary);
+    outline: none;
+
+    &::backdrop {
+      background: none;
+    }
+  }
+
+  .photo-viewer-veil {
+    position: absolute;
+    inset: 0;
+    background: rgb(255 255 255 / 0.72);
+    backdrop-filter: blur(24px);
+    opacity: var(--viewer-veil, 1);
+  }
+
+  .photo-viewer-scroller {
+    container-type: inline-size;
+    height: 100%;
+    /* Sideways the browser scrolls, downwards the photo is put back */
+    touch-action: pan-x pinch-zoom;
+    cursor: grab;
+  }
+
+  .photo-viewer-list {
+    display: flex;
+    width: max-content;
+    height: 100%;
+
+    & > li {
+      display: grid;
+      place-items: center;
+      width: 100cqi;
+      padding: 4.5rem 1rem 5.5rem;
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
+      container-type: size;
+    }
+
+    & figure {
+      display: grid;
+      justify-items: center;
+      gap: 0.75rem;
+    }
+
+    & img {
+      /* The largest that fits with its caption, up to the size of the files */
+      width: min(100cqi, (100cqb - 3.5rem) * var(--photo-ratio), 1200px);
+      max-width: none;
+      aspect-ratio: var(--photo-ratio);
+      height: auto;
+      border-radius: 1.25rem;
+      background-position: center;
+      background-size: cover;
+      transform-origin: 0 0;
+    }
+
+    & figcaption {
+      max-width: 34rem;
+      text-align: center;
+      text-wrap: balance;
+    }
+  }
+
+  .photo-viewer-controls {
+    position: absolute;
+    bottom: max(1.25rem, env(safe-area-inset-bottom));
+    inset-inline: 0;
+    width: min(100% - 3rem, 34rem);
+    margin-inline: auto;
+  }
+
+  .photo-viewer-close {
+    position: absolute;
+    top: max(1rem, env(safe-area-inset-top));
+    right: 1rem;
+  }
+
+  /* What is around the photo comes and goes with it */
+  @media (prefers-reduced-motion: no-preference) {
+    .photo-viewer :is(.photo-viewer-veil, .photo-viewer-controls, .photo-viewer-close, figcaption) {
+      animation: ui-enter var(--motion-quick) var(--ease-ui-out);
+    }
+
+    .photo-viewer[data-closing] :is(.photo-viewer-veil, .photo-viewer-controls, .photo-viewer-close, figcaption) {
+      animation: ui-exit var(--motion-quick) var(--ease-ui-out) both;
+    }
+  }
+}
+
+/* Set at every frame: not inherited, so the photos inside have nothing to work out again */
+@property --wall-back {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+/*
+  Along the cylinder instead of along the screen: from the right edge (turned by `--wall-turn`) to the middle to the
+  left edge. A photo `a` radians from the middle belongs at sin(a) radii from it, and 1 - cos(a) radii nearer.
+*/
+@keyframes photo-wall {
+  0% {
+    transform: translate3d(
+        calc((sin(1 * var(--wall-turn)) - 1 * var(--wall-turn)) * var(--wall-radius) * 1cqi),
+        0,
+        calc((1 - cos(1 * var(--wall-turn))) * var(--wall-radius) * 1cqi)
+      )
+      rotateY(calc(-1rad * var(--wall-turn)));
+  }
+  12.5% {
+    transform: translate3d(
+        calc((sin(0.75 * var(--wall-turn)) - 0.75 * var(--wall-turn)) * var(--wall-radius) * 1cqi),
+        0,
+        calc((1 - cos(0.75 * var(--wall-turn))) * var(--wall-radius) * 1cqi)
+      )
+      rotateY(calc(-0.75rad * var(--wall-turn)));
+  }
+  25% {
+    transform: translate3d(
+        calc((sin(0.5 * var(--wall-turn)) - 0.5 * var(--wall-turn)) * var(--wall-radius) * 1cqi),
+        0,
+        calc((1 - cos(0.5 * var(--wall-turn))) * var(--wall-radius) * 1cqi)
+      )
+      rotateY(calc(-0.5rad * var(--wall-turn)));
+  }
+  37.5% {
+    transform: translate3d(
+        calc((sin(0.25 * var(--wall-turn)) - 0.25 * var(--wall-turn)) * var(--wall-radius) * 1cqi),
+        0,
+        calc((1 - cos(0.25 * var(--wall-turn))) * var(--wall-radius) * 1cqi)
+      )
+      rotateY(calc(-0.25rad * var(--wall-turn)));
+  }
+  50% {
+    transform: translate3d(0, 0, 0) rotateY(0rad);
+  }
+  62.5% {
+    transform: translate3d(
+        calc((sin(-0.25 * var(--wall-turn)) - -0.25 * var(--wall-turn)) * var(--wall-radius) * 1cqi),
+        0,
+        calc((1 - cos(-0.25 * var(--wall-turn))) * var(--wall-radius) * 1cqi)
+      )
+      rotateY(calc(0.25rad * var(--wall-turn)));
+  }
+  75% {
+    transform: translate3d(
+        calc((sin(-0.5 * var(--wall-turn)) - -0.5 * var(--wall-turn)) * var(--wall-radius) * 1cqi),
+        0,
+        calc((1 - cos(-0.5 * var(--wall-turn))) * var(--wall-radius) * 1cqi)
+      )
+      rotateY(calc(0.5rad * var(--wall-turn)));
+  }
+  87.5% {
+    transform: translate3d(
+        calc((sin(-0.75 * var(--wall-turn)) - -0.75 * var(--wall-turn)) * var(--wall-radius) * 1cqi),
+        0,
+        calc((1 - cos(-0.75 * var(--wall-turn))) * var(--wall-radius) * 1cqi)
+      )
+      rotateY(calc(0.75rad * var(--wall-turn)));
+  }
+  100% {
+    transform: translate3d(
+        calc((sin(-1 * var(--wall-turn)) - -1 * var(--wall-turn)) * var(--wall-radius) * 1cqi),
+        0,
+        calc((1 - cos(-1 * var(--wall-turn))) * var(--wall-radius) * 1cqi)
+      )
+      rotateY(calc(1rad * var(--wall-turn)));
   }
 }
