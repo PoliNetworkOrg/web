@@ -13,7 +13,7 @@ export function AboutUs() {
       <Button variant="primary" size="lg" asChild>
         <Link href="/struttura">
           {t("cta")}
-          <FiArrowUpRight />
+          <FiArrowUpRight className="nudge-out" />
         </Link>
       </Button>
     </section>

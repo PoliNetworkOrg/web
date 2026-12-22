@@ -57,7 +57,7 @@ export function Continuation() {
         </p>
         <Button asChild size="lg">
           <Link href="/unisciti">
-            {t("continuation.cta")} <FiArrowUpRight aria-hidden />
+            {t("continuation.cta")} <FiArrowUpRight aria-hidden className="nudge-out" />
           </Link>
         </Button>
       </div>

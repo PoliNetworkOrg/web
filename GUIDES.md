@@ -91,5 +91,8 @@ stays still. What is used many times in a row (typing in a search, a filter, the
 - What follows the scroll moves with it, forwards and back, and is readable at every point: `animation-timeline: view()`
   inside `@supports` (`styles/devices.css`), so that no script runs and a browser without it shows the final state.
 - The steps of a timeline are a `FillLine` between `TimelineTile`s: the tiles light up by themselves.
+- An arrow on a link or a button gets `nudge-right`, `nudge-out`...: it leans the way it leads on hover. What is done is
+  a `DoneMark` or a `FiCheck` with `animate-tick`, what is being sent a `SendIcon`, and a dialog with several steps a
+  `DialogSteps`.
 - A row of cards to read that doesn't fit is a `CardDeck` (`src/components/card-deck.tsx`). Where a grid helps comparing,
   keep the grid and show the deck only on phones.

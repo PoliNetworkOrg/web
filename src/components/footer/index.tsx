@@ -47,7 +47,7 @@ function FooterLink({ href, children, className }: { href: string; children: Rea
     // Inline arrow: when the label wraps, it follows the last word
     <a href={href} target="_blank" rel="noopener noreferrer" className={cn(LINK, className)}>
       {children}
-      <FiArrowUpRight className="ml-1 inline size-4 align-[-0.125em]" aria-hidden />
+      <FiArrowUpRight className="nudge-out ml-1 inline size-4 align-[-0.125em]" aria-hidden />
     </a>
   ) : (
     <Link href={href} className={cn(LINK, className)}>

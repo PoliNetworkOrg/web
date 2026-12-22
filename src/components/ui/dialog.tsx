@@ -95,7 +95,7 @@ function DialogHeader({
       <div className="flex items-center gap-2">
         {onBack ? (
           <DialogHeaderIconSlot aria-label={t("back")} onClick={onBack}>
-            <FiArrowLeft className="size-4" />
+            <FiArrowLeft className="nudge-left size-4" />
           </DialogHeaderIconSlot>
         ) : (
           <span className="size-6 shrink-0" aria-hidden="true" />

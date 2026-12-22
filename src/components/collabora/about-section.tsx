@@ -50,7 +50,7 @@ export function AboutSection() {
             <Button asChild variant="primary" size="lg" className="px-6.5 has-[>svg]:px-6.5">
               <Link href="/storia">
                 {t("story")}
-                <FiArrowUpRight className="size-5" />
+                <FiArrowUpRight className="nudge-out size-5" />
               </Link>
             </Button>
           </div>

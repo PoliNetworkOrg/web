@@ -39,7 +39,7 @@ export function CollaboraSection() {
         <Button variant="primary" size="lg" className="mt-2" asChild>
           <Link href="/collabora">
             {t("cta")}
-            <FiArrowUpRight />
+            <FiArrowUpRight className="nudge-out" />
           </Link>
         </Button>
       </div>
