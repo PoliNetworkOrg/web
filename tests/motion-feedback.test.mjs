@@ -204,7 +204,7 @@ async function timeline() {
       let progress = 0
       const render = () => { current = view; return view.render(() => FillLine({ direction: "across" })) }
       const node = render()
-      node.props.ref.current = { closest: () => list }
+      node.props.ref.current = { closest: selector => selector === "ol" ? list : null }
       node.props.children[0].props.ref.current = { style: { setProperty: (_name, value) => { progress = Number(value) } } }
       return {
         value: () => progress,
@@ -248,16 +248,31 @@ test("a line running down fills as the page scrolls through it, and empties on t
   })
   const render = () => view.render(() => FillLine({ direction: "down" }))
   const node = render()
-  node.props.ref.current = { getBoundingClientRect: () => ({ top: 500 - scrollY, height: 200 }) }
+  const item = () => {
+    const attributes = new Set()
+    return { attributes, toggleAttribute: (name, on) => { on ? attributes.add(name) : attributes.delete(name) } }
+  }
+  const left = item(), reached = item()
+  left.nextElementSibling = reached
+  node.props.ref.current = {
+    getBoundingClientRect: () => ({ top: 500 - scrollY, height: 200 }),
+    closest: selector => selector === "li" ? left : null,
+  }
+  // The items the line joins, for their tiles to light up
+  const lit = () => [...left.attributes, ...reached.attributes].join(" ")
   node.props.children[0].props.ref.current = { style: { setProperty: (_name, value) => { progress = Number(value) } } }
   render()
   assert.equal(progress, 0.5)
+  assert.equal(lit(), "data-line-leaves")
   scrollY = 200; listeners.scroll()
   assert.equal(progress, 1)
+  assert.equal(lit(), "data-line-leaves data-line-reached")
   scrollY = -50; listeners.scroll()
   assert.equal(progress, 0.25)
+  assert.equal(lit(), "data-line-leaves")
   scrollY = -400; listeners.scroll()
   assert.equal(progress, 0)
+  assert.equal(lit(), "")
   view.unmount()
 })
 
