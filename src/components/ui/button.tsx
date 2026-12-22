@@ -14,6 +14,10 @@ const buttonSizes = {
   "icon-lg": "size-10",
 }
 
+// Figma's Focused state: a 2px ring, 2px away from the button. Disabled has its own colors, so it isn't faded as well
+const filled =
+  "typo-label-large rounded-buttonsM disabled:opacity-100 focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2"
+
 export type ButtonSizes = keyof typeof buttonSizes
 
 //TODO: Varianti
@@ -22,11 +26,14 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        // Hover turns the button into the site's dark blue with light text: a clear change, not a muddy shade of the fill
-        primary:
-          "bg-button-primary hover:bg-blue-secondary hover:text-text-accent-darkbg text-text-accent-lightbg typo-label-large rounded-buttonsM",
-        tertiary:
-          "bg-button-tertiary hover:bg-button-primary text-text-accent-lightbg typo-label-large rounded-buttonsM",
+        primary: [
+          filled,
+          "bg-button-primary text-button-primary-label hover:bg-button-primary-hover active:bg-button-primary-pressed focus-visible:outline-button-primary-focused-border disabled:bg-button-primary-disabled disabled:text-button-primary-disabled-label",
+        ],
+        secondary: [
+          filled,
+          "bg-button-secondary text-button-secondary-label hover:bg-button-secondary-hover active:bg-button-secondary-pressed focus-visible:outline-button-secondary-focused-border disabled:bg-button-secondary-disabled disabled:text-button-secondary-disabled-label",
+        ],
         tertiaryBlur:
           "bg-blue-tertiary-blur hover:bg-blue-tertiary text-text-accent-lightbg typo-headline-small rounded-buttonsM",
         glass: "bg-background-blur hover:glass-glow backdrop-blur-md rounded-buttonsL",

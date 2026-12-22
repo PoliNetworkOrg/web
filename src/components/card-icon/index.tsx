@@ -118,7 +118,7 @@ export function CardIcon(props: CardIconProps) {
 
             {cta && (
               <div className="mt-auto flex w-full justify-end pt-4">
-                <span className={cn(buttonVariants({ variant: "tertiary", size: "lg" }))}>{cta}</span>
+                <span className={cn(buttonVariants({ variant: "secondary", size: "lg" }))}>{cta}</span>
               </div>
             )}
           </div>

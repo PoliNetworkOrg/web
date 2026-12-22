@@ -6,7 +6,7 @@ interface LayoutButton {
   text: string
   icon?: ReactNode
   onClick?: MouseEventHandler<HTMLButtonElement>
-  variant?: "primary" | "tertiary" | "tertiaryBlur" | "glass" | "outline" | "link"
+  variant?: "primary" | "secondary" | "tertiaryBlur" | "glass" | "outline" | "link"
   size?: "sm" | "lg" | "default" | "lg-wide" | "icon" | "icon-sm" | "icon-lg"
 }
 

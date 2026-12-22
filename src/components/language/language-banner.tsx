@@ -51,7 +51,7 @@ function Suggestion({ locale, onStay }: { locale: Locale; onStay: () => void }) 
               {copy.switch}
             </a>
           </Button>
-          <Button variant="tertiary" size="sm" onClick={onStay}>
+          <Button variant="secondary" size="sm" onClick={onStay}>
             {copy.stay}
           </Button>
         </div>

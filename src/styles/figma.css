@@ -34,12 +34,22 @@
   --figma-blue-secondary: var(--color-sky-700);
   --figma-blue-tertiary: var(--color-sky-300);
   --figma-blue-tertiary-blur: color-mix(in oklab, var(--color-sky-300) 40%, transparent);
-  /* buttons */
-  --figma-button-primary: var(--figma-blue-primary);
-  --figma-button-secondary: var(--figma-blue-secondary);
-  --figma-button-tertiary: var(--figma-blue-tertiary);
+  /* buttons: `buttons/primary/default` in Figma is `button-primary` here, the other states keep their name */
+  --figma-button-primary: var(--color-blue-400);
+  --figma-button-primary-hover: var(--color-blue-500);
+  --figma-button-primary-pressed: var(--color-blue-600);
+  --figma-button-primary-label: var(--color-slate-900);
+  --figma-button-primary-focused-border: var(--color-blue-400);
+  --figma-button-primary-disabled: var(--color-slate-300);
+  --figma-button-primary-disabled-label: var(--color-slate-500);
+  --figma-button-secondary: var(--color-sky-300);
+  --figma-button-secondary-hover: var(--color-sky-400);
+  --figma-button-secondary-pressed: var(--color-sky-500);
+  --figma-button-secondary-label: var(--color-slate-900);
+  --figma-button-secondary-focused-border: var(--color-sky-300);
+  --figma-button-secondary-disabled: var(--color-slate-300);
+  --figma-button-secondary-disabled-label: var(--color-slate-500);
   --figma-button-error: var(--figma-red);
-  --figma-button-disabled: var(--figma-grey);
   /* radius */
   --figma-corner-images: 10px;
   --figma-corner-rectangles: 20px;
@@ -50,7 +60,7 @@
 .dark {
   /*
     The "Dark Theme" mode of Figma's "Color usage" collection. Only what differs from the light theme is here: the
-    accent fills (blue-primary, blue-tertiary), the text on them, the buttons and the radii are the same in both.
+    accent fills (blue-primary, blue-tertiary), the text on them, the resting buttons and the radii are the same in both.
   */
   color-scheme: dark;
   /* neutrals */
@@ -75,6 +85,15 @@
   --figma-blue-primary-blur: color-mix(in oklab, var(--color-blue-600) 35%, transparent);
   --figma-blue-secondary: var(--color-sky-300);
   --figma-blue-tertiary-blur: color-mix(in oklab, var(--color-blue-600) 20%, transparent);
+  /* buttons: light gets darker when hovered and pressed, dark gets lighter */
+  --figma-button-primary-hover: var(--color-blue-300);
+  --figma-button-primary-pressed: var(--color-blue-200);
+  --figma-button-primary-disabled: var(--color-slate-700);
+  --figma-button-primary-disabled-label: var(--color-slate-400);
+  --figma-button-secondary-hover: var(--color-sky-200);
+  --figma-button-secondary-pressed: var(--color-sky-100);
+  --figma-button-secondary-disabled: var(--color-slate-700);
+  --figma-button-secondary-disabled-label: var(--color-slate-400);
 }
 
 /* 
@@ -106,10 +125,20 @@
   --color-blue-tertiary-blur: var(--figma-blue-tertiary-blur);
   /* buttons */
   --color-button-primary: var(--figma-button-primary);
+  --color-button-primary-hover: var(--figma-button-primary-hover);
+  --color-button-primary-pressed: var(--figma-button-primary-pressed);
+  --color-button-primary-label: var(--figma-button-primary-label);
+  --color-button-primary-focused-border: var(--figma-button-primary-focused-border);
+  --color-button-primary-disabled: var(--figma-button-primary-disabled);
+  --color-button-primary-disabled-label: var(--figma-button-primary-disabled-label);
   --color-button-secondary: var(--figma-button-secondary);
-  --color-button-tertiary: var(--figma-button-tertiary);
+  --color-button-secondary-hover: var(--figma-button-secondary-hover);
+  --color-button-secondary-pressed: var(--figma-button-secondary-pressed);
+  --color-button-secondary-label: var(--figma-button-secondary-label);
+  --color-button-secondary-focused-border: var(--figma-button-secondary-focused-border);
+  --color-button-secondary-disabled: var(--figma-button-secondary-disabled);
+  --color-button-secondary-disabled-label: var(--figma-button-secondary-disabled-label);
   --color-button-error: var(--figma-button-error);
-  --color-button-disabled: var(--figma-button-disabled);
   /* radius */
   --radius-images: var(--figma-corner-images);
   --radius-rectangles: var(--figma-corner-rectangles);

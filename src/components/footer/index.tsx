@@ -141,7 +141,7 @@ export function Footer() {
             </div>
             <div className="flex flex-col items-center gap-4 md:items-start">
               <h3 className={HEADING}>{t("report.title")}</h3>
-              <Button variant="tertiary" size="lg" className="mt-auto" asChild>
+              <Button variant="secondary" size="lg" className="mt-auto" asChild>
                 <Link href="/segnala-problema">
                   <FiMessageSquare aria-hidden="true" />
                   {t("report.cta")}

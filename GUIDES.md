@@ -14,7 +14,8 @@ Use `bg-` and append the color variable
 NB: do NOT include the variable class (e.g. `neutrals`) in the classname  
 
 e.g. `neutrals/background` => `bg-text-primary`  
-e.g. `buttons/button-primary` => `bg-button-primary`  
+e.g. `buttons/primary/default` => `bg-button-primary`  
+e.g. `buttons/primary/hover` => `bg-button-primary-hover`  
 
 ### Text color
 Use `text-` and append the color variable  
