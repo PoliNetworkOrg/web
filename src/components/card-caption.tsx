@@ -4,6 +4,7 @@ import { Image } from "@/components/image"
 import { Link } from "@/components/link"
 import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
+import { titleOf } from "@/utils/page-transition"
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "./ui/card"
 
 export function CardCaption({
@@ -15,6 +16,7 @@ export function CardCaption({
   image,
   badge,
   href,
+  opensPage = false,
   onClick,
   footer,
   className,
@@ -32,6 +34,8 @@ export function CardCaption({
   /** A short status beside the title, e.g. that the feature isn't live yet. */
   badge?: string
   href?: string
+  /** The title is also the one of the page the card opens: it travels to the top of it */
+  opensPage?: boolean
   onClick?: () => void
   /** Pinned to the bottom of the card, e.g. where a link leads to. */
   footer?: ReactNode
@@ -61,7 +65,11 @@ export function CardCaption({
         className={`typo-headline-medium relative flex ${iconPosition === "right" ? "justify-between" : "flex-col-reverse"}`}
       >
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <CardTitle gradient={false} className={cn("typo-headline-medium", titleClassName)}>
+          <CardTitle
+            gradient={false}
+            className={cn("typo-headline-medium", titleClassName)}
+            {...(opensPage && href ? titleOf(href) : undefined)}
+          >
             {/* Gradient per line (box-decoration-clone): a two-line title doesn't fade into a paler second line */}
             <span className="bg-linear-to-b from-blue-secondary to-blue-primary box-decoration-clone bg-clip-text text-transparent">
               {title}

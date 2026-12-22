@@ -1,5 +1,5 @@
-import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router"
-import { type ReactNode, useEffect } from "react"
+import { createRootRoute, HeadContent, Scripts, useRouterState } from "@tanstack/react-router"
+import type { ReactNode } from "react"
 import { IntlProvider } from "use-intl"
 import dmSans from "@/assets/fonts/dm-sans-latin.woff2?url"
 import poppins from "@/assets/fonts/poppins-400-latin.woff2?url"
@@ -18,7 +18,6 @@ import { loadMessages } from "@/i18n/messages"
 import { DYNAMIC_PAGE_HEADERS, missingPageMeta, pageMeta } from "@/lib/seo"
 import { fetchSiteOrigin } from "@/queries/functions"
 import appCss from "@/styles/globals.css?url"
-import { useRoutePathname } from "@/utils/use-route-pathname"
 
 /** The Latin files of the three typefaces: every page needs them to draw its text */
 const FONTS = [poppins, dmSans, redHatText]
@@ -148,9 +147,10 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
             <ForgottenManTrigger />
             {/* Outside the page wrapper: inside it, Chromium did not blur the content behind the fixed header's glass */}
             <Header />
+            <PagePending />
             <div className="relative isolate flex min-h-screen w-full flex-col items-center justify-start overflow-clip">
               <Background />
-              <PageTransition>{children}</PageTransition>
+              <div className="flex w-full flex-col items-center">{children}</div>
               <ConditionalFooter>
                 <Footer />
               </ConditionalFooter>
@@ -165,41 +165,13 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
   )
 }
 
-/**
- * False until the first page has hydrated: that page is shown as it is (the server already rendered it, and hiding it
- * until the script loads would delay it), every page reached by navigating afterwards animates in.
- */
-const session: { navigated: boolean } = { navigated: false }
-
-/**
- * The page fades in whenever the first segment of the path changes (/noi → /team), not while moving inside a
- * section (the groups wizard keeps its card), so changing page reads as a change rather than as the old page scrolling.
- * Header, background and footer stay outside it.
- */
-function PageTransition({ children }: { children: ReactNode }) {
-  const section = useRoutePathname().split("/")[1] ?? ""
-  return <FadeIn key={section}>{children}</FadeIn>
-}
-
-/**
- * Only the opacity is animated: a transform on the wrapper would make it the containing block of the `position: fixed`
- * elements inside it (the groups report button), and would shift the page while the router scrolls to a `#hash` target.
- */
-function FadeIn({ children }: { children: ReactNode }) {
-  const animate = session.navigated
-  useEffect(() => {
-    session.navigated = true
-  }, [])
-
+/** A line at the top of the screen while the next page is on its way, if it takes longer than a moment */
+function PagePending() {
+  const pending = useRouterState({ select: (state) => state.isLoading })
+  if (!pending) return null
   return (
-    <div
-      className={
-        animate
-          ? "flex w-full flex-col items-center [--fade-duration:0.5s] motion-safe:animate-fade-in"
-          : "flex w-full flex-col items-center"
-      }
-    >
-      {children}
+    <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-40 h-0.75 overflow-hidden">
+      <div className="h-full w-2/5 animate-page-pending rounded-full bg-linear-to-r from-transparent to-blue-primary" />
     </div>
   )
 }
