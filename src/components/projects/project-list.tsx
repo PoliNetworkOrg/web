@@ -2,6 +2,7 @@ import { type ReactNode, useId, useState } from "react"
 import { FiArrowDown, FiArrowUp, FiFolder } from "react-icons/fi"
 import { useTranslations } from "use-intl"
 import { EmptyState } from "@/components/ui/empty-state"
+import { cn } from "@/lib/utils"
 import { CardDeck } from "../card-deck"
 import { Button } from "../ui/button"
 import { ProjectCard } from "./project-card"
@@ -34,8 +35,14 @@ export function ProjectList({
     <>
       <div className="hidden flex-col items-center gap-12 md:flex">
         <ul id={gridId} className="grid w-full grid-cols-[repeat(auto-fill,minmax(min(100%,16rem),1fr))] gap-6">
-          {visible.map((project) => (
-            <li key={project.id} className="min-w-0">
+          {visible.map((project, index) => (
+            <li
+              key={project.id}
+              // The cards that "show all" adds rise in one after the other. It is the card itself that fades in: a faded
+              // parent would cut its glass off from the page
+              className={cn("min-w-0", expanded && index >= (initialCount ?? 0) && "*:animate-join")}
+              style={{ "--join": index - (initialCount ?? 0) } as React.CSSProperties}
+            >
               <ProjectCard project={project} hideIcons />
             </li>
           ))}
@@ -50,7 +57,11 @@ export function ProjectList({
             onClick={() => setExpanded((previous) => !previous)}
           >
             {expanded ? t("showLess") : t("showAll", { count: projects.length })}
-            {expanded ? <FiArrowUp aria-hidden="true" /> : <FiArrowDown aria-hidden="true" />}
+            {expanded ? (
+              <FiArrowUp aria-hidden="true" className="nudge-up" />
+            ) : (
+              <FiArrowDown aria-hidden="true" className="nudge-down" />
+            )}
           </Button>
         )}
       </div>

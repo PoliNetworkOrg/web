@@ -22,7 +22,7 @@ export function EmptyState({ icon = FiInbox, children, action, role, className }
     <div
       role={role}
       className={cn(
-        "flex flex-col items-center gap-4 rounded-rectangles border border-white/60 bg-white/35 px-6 py-10 text-center sm:py-12 dark:border-white/15 dark:bg-white/5",
+        "flex animate-content-enter flex-col items-center gap-4 rounded-rectangles border border-white/60 bg-white/35 px-6 py-10 text-center sm:py-12 dark:border-white/15 dark:bg-white/5",
         className
       )}
     >
