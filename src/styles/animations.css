@@ -395,6 +395,23 @@
   }
 }
 
+/* The students' questions on /noi: each bubble pops out of its tail, and fades out where it is */
+@utility bubble-pop {
+  @media (prefers-reduced-motion: no-preference) {
+    --enter-scale: 0.6;
+    --enter-offset: var(--motion-rise);
+    animation: ui-enter 500ms var(--ease-ui-spring) backwards;
+  }
+
+  &[data-leaving] {
+    opacity: 0;
+    scale: 0.9;
+    transition:
+      opacity 250ms var(--ease-ui-in),
+      scale 250ms var(--ease-ui-in);
+  }
+}
+
 /*
   The sentence that closes the home: its blue comes in from the right as it is scrolled to the middle of the screen, and
   goes back. At rest, or where the browser can't tie it to the scroll, it is the plain gradient, dark to blue.
