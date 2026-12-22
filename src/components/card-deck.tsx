@@ -150,6 +150,7 @@ function Deck<T>({ items, getKey, render, label, className, controlsClassName }:
         ))}
       </div>
       <RailControls
+        of="cards"
         fill={fill}
         start={1 / count}
         index={index}

@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils"
  * buttons, for whoever doesn't drag. The carousel moves `fill` itself, frame by frame.
  */
 export function RailControls({
+  of,
   fill,
   start,
   index,
@@ -15,6 +16,8 @@ export function RailControls({
   onMove,
   className,
 }: {
+  /** What the row is made of, which the buttons name */
+  of: "cards" | "photos"
   fill: RefObject<HTMLSpanElement | null>
   /** The share of the line that is full before the carousel is measured */
   start: number
@@ -25,7 +28,7 @@ export function RailControls({
   onMove: (items: number) => void
   className?: string
 }) {
-  const t = useTranslations("common.carousel")
+  const t = useTranslations(`common.carousel.${of}`)
   return (
     <div className={cn("flex items-center gap-3", className)}>
       <span aria-hidden className="mr-2 h-1 flex-1 overflow-hidden rounded-full bg-blue-primary/20">
@@ -45,14 +48,14 @@ export function RailControls({
   )
 }
 
-function RailButton({
+export function RailButton({
   label,
-  disabled,
+  disabled = false,
   onClick,
   children,
 }: {
   label: string
-  disabled: boolean
+  disabled?: boolean
   onClick: () => void
   children: ReactNode
 }) {

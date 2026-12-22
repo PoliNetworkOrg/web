@@ -14,9 +14,14 @@
     "comingSoon": "Presto disponibile"
   },
   "carousel": {
-    "previous": "Scheda precedente",
-    "next": "Scheda successiva",
-    "goTo": "Vai alla slide {number}"
+    "cards": {
+      "previous": "Scheda precedente",
+      "next": "Scheda successiva"
+    },
+    "photos": {
+      "previous": "Foto precedente",
+      "next": "Foto successiva"
+    }
   },
   "contactCard": {
     "label": "{title}: scrivi a {email}"

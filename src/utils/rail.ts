@@ -1,6 +1,6 @@
 import { type RefObject, useCallback, useEffect, useRef, useState } from "react"
 import { useReducedMotion } from "@/utils/motion"
-import { settleIndex, springAt } from "@/utils/rail-physics"
+import { settleIndex, springAt, thrownStiffness } from "@/utils/rail-physics"
 
 /**
  * What the two carousels share (`CardDeck` for cards, `PhotoWall` for photos): a row the browser scrolls. Touch,
@@ -35,20 +35,24 @@ export function useRail({
   scroller,
   list,
   glide,
+  first = 0,
   onFrame,
 }: {
   scroller: RefObject<HTMLElement | null>
   list: RefObject<HTMLElement | null>
   /** Seconds a released drag keeps going for: more for a row to run through, less for cards to read */
   glide: number
+  /** The item the row opens on */
+  first?: number
   onFrame: (frame: RailFrame) => void
 }) {
   const reduceMotion = useReducedMotion()
   /** The item at the start of the row, and the last one that can be */
-  const [index, setIndex] = useState(0)
+  const [index, setIndex] = useState(first)
   const [last, setLast] = useState<number | null>(null)
   const spring = useRef<(to: number, velocity?: number) => void>(() => {})
   const step = useRef(0)
+  const opening = useRef(first)
   /** Where the spring is heading, in px; `null` at rest */
   const heading = useRef<number | null>(null)
   const draw = useRef(onFrame)
@@ -94,6 +98,8 @@ export function useRail({
       if (!(item instanceof HTMLElement) || !item.offsetWidth) return
       step.current = item.offsetWidth + (Number.parseFloat(getComputedStyle(row).columnGap) || 0)
       setLast(Math.max(0, Math.round(limit() / step.current)))
+      if (opening.current) el.scrollLeft = opening.current * step.current
+      opening.current = 0
       schedule()
     }
 
@@ -117,9 +123,18 @@ export function useRail({
       heading.current = target
       el.style.scrollSnapType = "none"
       const from = el.scrollLeft
-      const start = performance.now()
+      let start = 0
+      const stiffness = velocity ? thrownStiffness(glide) : undefined
       const tick = (now: number) => {
-        const { position, velocity: speed } = springAt(from, target, velocity, Math.max(0, now - start) / 1000)
+        // The first frame already moves
+        start ||= now - 16
+        const { position, velocity: speed } = springAt(
+          from,
+          target,
+          velocity,
+          Math.max(0, now - start) / 1000,
+          stiffness
+        )
         if (Math.abs(position - target) < REST && Math.abs(speed) < REST_SPEED) {
           el.scrollLeft = target
           return rest()
