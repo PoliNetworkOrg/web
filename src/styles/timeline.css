@@ -1,0 +1,57 @@
+/*
+  A timeline's tiles light up as its line reaches them: the blue that runs down the line pours into the tile from the
+  side it arrives from, and the symbol turns white over it. `FillLine` marks the items: the one the line leaves as soon
+  as it starts, the one it reaches when it's full. Nothing is hidden before that: an unlit tile is the tile as it is
+  without scripts.
+*/
+@utility timeline-tile {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color var(--motion-move) var(--ease-ui-out);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    background: linear-gradient(
+      to bottom,
+      var(--color-blue-secondary),
+      color-mix(in oklab, var(--color-blue-secondary), var(--color-blue-primary) 60%)
+    );
+    translate: var(--pour-from, 0 -101%);
+    transition: translate var(--motion-move) var(--ease-ui-move);
+  }
+
+  & > img {
+    transition: filter var(--motion-move) var(--ease-ui-out);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    &::before,
+    & > img {
+      transition: none;
+    }
+  }
+}
+
+/* The line arrives from the left */
+@utility timeline-tile-across {
+  --pour-from: -101% 0;
+}
+
+/* The tile is the item's own, or the one in its first column: not those of a timeline inside the item */
+:is([data-line-leaves], [data-line-reached]) > .timeline-tile,
+:is([data-line-leaves], [data-line-reached]) > div > .timeline-tile {
+  color: var(--color-white);
+
+  &::before {
+    translate: 0 0;
+  }
+
+  & > img {
+    filter: brightness(0) invert(1);
+  }
+}
