@@ -110,7 +110,7 @@ function AssociationLinksList({ links }: { links: AssociationLink[] }) {
             rel="noopener noreferrer"
             aria-label={label}
             title={label}
-            className="flex size-10 items-center justify-center rounded-sm text-text-secondary outline-none transition-colors duration-200 hover:text-blue-secondary focus-visible:ring-2 focus-visible:ring-blue-secondary"
+            className="flex size-10 items-center justify-center rounded-sm text-text-secondary outline-none transition-colors hover:text-blue-secondary focus-visible:ring-2 focus-visible:ring-blue-secondary"
           >
             <Icon aria-hidden className="size-6" />
           </a>

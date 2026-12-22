@@ -49,7 +49,7 @@ function DocumentRow({ document }: { document: DocumentCategory["documents"][num
   const t = useTranslations("documenti")
   const titleId = useId()
   return (
-    <div className="group/row relative isolate flex items-center gap-3 overflow-hidden rounded-3xl border border-white bg-white/70 py-3 pr-3 pl-4 transition-[scale] duration-150 ease-out has-[[data-row-link]:active]:scale-[0.99] has-[[data-row-link]:focus-visible]:ring-2 has-[[data-row-link]:focus-visible]:ring-blue-secondary sm:gap-5 sm:py-4 sm:pr-4 sm:pl-5">
+    <div className="group/row relative isolate flex items-center gap-3 overflow-hidden rounded-3xl border border-white bg-white/70 py-3 pr-3 pl-4 transition-[scale] has-[[data-row-link]:active]:scale-[0.99] has-[[data-row-link]:focus-visible]:ring-2 has-[[data-row-link]:focus-visible]:ring-blue-secondary sm:gap-5 sm:py-4 sm:pr-4 sm:pl-5">
       {/* The shapes of the site's clickable cards, while the row's own link (the viewer) is hovered or focused: not while
           the download is, which only lights up its own button */}
       <CardHoverBackground className="group-has-[[data-row-link]:focus-visible]/row:opacity-100 group-has-[[data-row-link]:hover]/row:opacity-100" />

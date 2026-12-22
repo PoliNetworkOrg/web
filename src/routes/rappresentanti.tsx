@@ -38,7 +38,7 @@ function RepresentativesPage() {
       <section className={cn(CONTAINER, CONTENT_HERO)}>
         <Hero title={t("meta.title")} description={t("meta.description")} />
         {/* Under the hero, before any name: what the logo marking our admins means, for the whole page */}
-        <AdminLegend className="mx-auto mt-8 [animation-delay:90ms] motion-safe:animate-hero-enter" />
+        <AdminLegend className="mx-auto mt-8 [animation-delay:calc(2*var(--motion-step))] motion-safe:animate-hero-enter" />
       </section>
 
       <div className={CONTENT_SECTIONS}>
@@ -67,7 +67,7 @@ function RepresentativesPage() {
                   href={DECREE_URL}
                   target="_blank"
                   rel="noreferrer"
-                  className="rounded-sm text-blue-secondary underline decoration-1 underline-offset-4 outline-none transition-colors duration-200 hover:text-blue-primary focus-visible:ring-2 focus-visible:ring-blue-secondary"
+                  className="rounded-sm text-blue-secondary underline decoration-1 underline-offset-4 outline-none transition-colors hover:text-blue-primary focus-visible:ring-2 focus-visible:ring-blue-secondary"
                 >
                   {chunks}
                 </a>

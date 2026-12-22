@@ -57,7 +57,7 @@ export function MembershipSection() {
                       target={external ? "_blank" : undefined}
                       rel={external ? "noopener noreferrer" : undefined}
                       // No underline: the link brightens on hover like the site's other blue text
-                      className="rounded-sm outline-none transition-colors duration-200 hover:text-blue-primary focus-visible:ring-2 focus-visible:ring-blue-secondary"
+                      className="rounded-sm outline-none transition-colors hover:text-blue-primary focus-visible:ring-2 focus-visible:ring-blue-secondary"
                     >
                       {title}
                     </Link>

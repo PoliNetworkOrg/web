@@ -17,7 +17,12 @@ export function Hero() {
         <div className="flex w-full flex-col items-center gap-6">
           <GroupSearch />
 
-          <Button variant="primary" size="lg" className="[animation-delay:45ms] motion-safe:animate-hero-enter" asChild>
+          <Button
+            variant="primary"
+            size="lg"
+            className="[animation-delay:var(--motion-step)] motion-safe:animate-hero-enter"
+            asChild
+          >
             <Link href="/gruppi">
               {t("moreGroups")}
               <FiNavigation />

@@ -33,7 +33,7 @@ export function WizardFrame({ depth, children }: { depth: number; children: Reac
       <Glass className="mx-auto w-full max-w-7xl border-0 bg-transparent p-0 backdrop-blur-none md:rounded-rectangles md:border md:border-white/50 md:bg-background-blur md:backdrop-blur-md">
         {/* The animated box clips the new step while it grows to its height */}
         <div
-          className="overflow-hidden transition-[height] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+          className="overflow-hidden transition-[height] duration-(--motion-move) ease-(--ease-ui-move) motion-reduce:transition-none"
           style={{ height }}
         >
           <div
