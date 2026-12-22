@@ -1,6 +1,7 @@
 import { createRouter } from "@tanstack/react-router"
 import { NotFound } from "@/components/not-found"
 import { DEFAULT_LOCALE, localizePath, splitLocalePath } from "@/i18n/config"
+import { markDirection, pageTransition, pressThroughTransitions } from "@/utils/page-transition"
 import { isWellFormedPathname, NOT_FOUND_PATH } from "@/utils/request-path"
 import { routeTree } from "./routeTree.gen"
 
@@ -10,6 +11,11 @@ export function getRouter() {
     // Start loading a page when the pointer reaches its link, so it is usually ready by the click
     defaultPreload: "intent",
     scrollRestoration: true,
+    // Only where the change can be told what kind it is: the others would also play it when just a filter changes
+    defaultViewTransition:
+      typeof window !== "undefined" && CSS.supports("selector(:active-view-transition-type(a))")
+        ? pageTransition
+        : false,
     // A missing page is always the same full-page 404, wherever in the tree it was found missing
     notFoundMode: "root",
     defaultNotFoundComponent: NotFound,
@@ -44,6 +50,10 @@ export function getRouter() {
       },
     },
   })
+  if (typeof document !== "undefined") {
+    router.subscribe("onBeforeLoad", markDirection)
+    pressThroughTransitions()
+  }
   return router
 }
 
