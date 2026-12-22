@@ -90,12 +90,13 @@ async function mountRail({ reduced = false, items = 5, first, glide = 0.12 } = {
     }
     return count
   }
-  const drag = (distance, { steps = 6, every = 16, ...event } = {}) => {
+  const drag = (distance, { steps = 6, every = 16, hold = 0, ...event } = {}) => {
     send("pointerdown", { clientX: 200, ...event })
     for (let i = 1; i <= steps; i++) {
       now += every
       send("pointermove", { clientX: 200 + (distance * i) / steps, ...event })
     }
+    now += hold
     send("pointerup", { clientX: 200 + distance, ...event })
   }
   return { rail, scroller, send, settle, drag, wait: (ms) => (now += ms), unmount: () => cleanups.map((run) => run?.()) }
@@ -119,6 +120,14 @@ test("a mouse drag moves the row, lands on an item and doesn't open the link und
   assert.equal(scroller.scrollLeft, 312)
   assert.equal(scroller.style.scrollSnapType, "", "at rest the browser snaps again")
   assert.equal(send("click").default, false, "the next click is a click")
+})
+
+test("a drag held still before letting go has no speed left: it lands on the nearest item", async () => {
+  const { scroller, settle, drag } = await mountRail()
+  settle()
+  drag(-150, { hold: 100 })
+  settle()
+  assert.equal(scroller.scrollLeft, 0)
 })
 
 test("a press that barely moves is still a click", async () => {
