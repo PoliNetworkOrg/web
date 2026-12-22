@@ -5,7 +5,7 @@ import { useInView } from "@/utils/motion"
 import { type RailFrame, useRail } from "@/utils/rail"
 
 /** Photos ready past the ones on screen, on each side */
-const READY = 3
+const READY = 2
 /** The speed, in photos per second, at which the wall has backed off as far as it goes */
 const FULL_SPEED = 9
 
