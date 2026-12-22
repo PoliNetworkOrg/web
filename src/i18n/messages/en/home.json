@@ -5,6 +5,11 @@
   },
   "search": {
     "placeholder": "Programme, school, interests…",
+    "examples": {
+      "programme": "Computer Science",
+      "school": "Architecture",
+      "interest": "Sport"
+    },
     "noResults": "No groups found",
     "unavailable": "Search isn't available right now. Try again shortly."
   },

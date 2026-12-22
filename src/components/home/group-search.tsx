@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { FaWhatsapp } from "react-icons/fa"
 import { FiSearch } from "react-icons/fi"
 import { LiaTelegramPlane } from "react-icons/lia"
@@ -7,6 +7,8 @@ import { Link } from "@/components/link"
 import { Input } from "@/components/ui/input"
 import { searchGroupsFn } from "@/queries/functions"
 import type { ApiOutput } from "@/types"
+import { useReducedMotion } from "@/utils/motion"
+import { typeExamples } from "@/utils/type-examples"
 import { Glass } from "../glass"
 import { Spinner } from "../spinner"
 
@@ -18,8 +20,20 @@ const resultClass =
 
 export type SearchGroup = ApiOutput["groups"]["search"]["search"]["groups"][number] & { link: string }
 
-export function GroupSearch({ onSelect }: { onSelect?: (group: SearchGroup) => void }) {
+/** The light that crosses the home's title reaches its end: the examples start */
+const EXAMPLES_DELAY = 1100
+
+export function GroupSearch({
+  onSelect,
+  showExamples = false,
+}: {
+  onSelect?: (group: SearchGroup) => void
+  /** Types a few searches in the empty field, once per visit */
+  showExamples?: boolean
+}) {
   const t = useTranslations("home.search")
+  const input = useRef<HTMLInputElement>(null)
+  const reduceMotion = useReducedMotion()
   const [query, setQuery] = useState("")
   const term = query.trim()
   const [result, setResult] = useState<{ term: string; groups: SearchGroup[] | null } | null>(null)
@@ -43,14 +57,22 @@ export function GroupSearch({ onSelect }: { onSelect?: (group: SearchGroup) => v
     }
   }, [term])
 
+  useEffect(() => {
+    if (!showExamples || reduceMotion || !input.current) return
+    const examples = [t("examples.programme"), t("examples.school"), t("examples.interest")]
+    return typeExamples(input.current, examples, EXAMPLES_DELAY)
+  }, [showExamples, reduceMotion, t])
+
   return (
     <div className="relative w-full max-w-lg">
       <Input
+        ref={input}
         icon={<FiSearch className="h-5 w-5" />}
         type="text"
         placeholder={t("placeholder")}
         aria-label={t("placeholder")}
-        containerClassName="w-full"
+        // While the examples type, the field is as bright as when it is in use
+        containerClassName="w-full has-data-examples:border-white has-data-examples:bg-white/70"
         className="typo-body-medium"
         value={query}
         onChange={(e) => {

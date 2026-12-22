@@ -94,6 +94,39 @@
   animation: ui-enter var(--motion-scene) var(--ease-ui-out) backwards;
 }
 
+/*
+  The home's title (`text-gradient-grey`): a blue light crosses it once, from the first word towards the search field
+  under it, which then shows what can be searched. The text is there from the first frame; the light is a layer of its
+  own over the usual gradient, off to the right at rest.
+*/
+@utility animate-hero-light {
+  --enter-opacity: 0.65;
+  --enter-offset: var(--motion-rise);
+  background-image:
+    linear-gradient(
+      100deg,
+      transparent 40%,
+      var(--color-blue-primary) 48%,
+      var(--color-blue-secondary) 52%,
+      transparent 60%
+    ), linear-gradient(to bottom, var(--color-text-primary), var(--color-text-secondary));
+  background-size:
+    300% 100%,
+    100% 1lh;
+  background-repeat: no-repeat, repeat-y;
+  animation:
+    ui-enter var(--motion-scene) var(--ease-ui-out) backwards,
+    hero-light 1300ms cubic-bezier(0.45, 0, 0.35, 1) 250ms backwards;
+}
+
+@keyframes hero-light {
+  from {
+    background-position:
+      100% 0,
+      0 0;
+  }
+}
+
 /* A tab's panel rising in when picked; with reduced motion it only fades */
 @utility animate-tab-enter {
   animation: ui-enter var(--motion-move) var(--ease-ui-move);
@@ -359,5 +392,36 @@
   .chat-reveal[data-shown] > li,
   .chat-reveal[data-shown] > .chat-reveal-badge {
     animation-name: fade-in;
+  }
+}
+
+/*
+  The sentence that closes the home: its blue comes in from the right as it is scrolled to the middle of the screen, and
+  goes back. At rest, or where the browser can't tie it to the scroll, it is the plain gradient, dark to blue.
+*/
+@utility text-gradient-arriving {
+  background-image: linear-gradient(
+    to right in oklab,
+    var(--color-text-primary) 50%,
+    var(--color-blue-secondary) 75%,
+    var(--color-blue-primary)
+  );
+  background-position: 100% 0;
+  background-size: 200% 100%;
+  background-clip: text;
+  color: transparent;
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: gradient-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 50% cover 45%;
+    }
+  }
+}
+
+@keyframes gradient-arrive {
+  from {
+    background-position: 0 0;
   }
 }
