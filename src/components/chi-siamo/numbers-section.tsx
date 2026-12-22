@@ -2,9 +2,9 @@ import { animate, useInView } from "motion/react"
 import { useEffect, useRef, useState } from "react"
 import { FiBook, FiBookOpen, FiHeadphones, FiSend, FiUser, FiUsers } from "react-icons/fi"
 import { useTranslations } from "use-intl"
+import { CardDeck } from "@/components/card-deck"
 import { GradientIcon } from "@/components/gradient-icon"
 import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
-import { PeekCarousel } from "@/components/peek-carousel"
 import { Card } from "@/components/ui/card"
 import { ACTIVE_ADMIN_ESTIMATE } from "@/lib/network-stats"
 import { useReducedMotion } from "@/utils/motion"
@@ -102,7 +102,7 @@ export function NumbersSection() {
           </li>
         ))}
       </ul>
-      <PeekCarousel
+      <CardDeck
         items={stats}
         getKey={(stat) => stat.key}
         render={(stat) => <StatCard stat={stat} />}

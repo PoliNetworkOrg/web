@@ -1,9 +1,9 @@
 import { FiArrowRight, FiArrowUpRight } from "react-icons/fi"
 import { useTranslations } from "use-intl"
 import { CardCaption } from "@/components/card-caption"
+import { CardDeck } from "@/components/card-deck"
 import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
 import { Link } from "@/components/link"
-import { PeekCarousel } from "@/components/peek-carousel"
 import { ProjectCard } from "@/components/projects/project-card"
 import type { Project } from "@/components/projects/resources"
 import { Button } from "@/components/ui/button"
@@ -76,12 +76,7 @@ export function HistoryProjects({ projects }: { projects: (Project | null)[] }) 
           </li>
         ))}
       </ul>
-      <PeekCarousel
-        items={featured}
-        getKey={key}
-        render={(item) => <FeaturedCard item={item} />}
-        className="md:hidden"
-      />
+      <CardDeck items={featured} getKey={key} render={(item) => <FeaturedCard item={item} />} className="md:hidden" />
     </section>
   )
 }

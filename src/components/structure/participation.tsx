@@ -1,7 +1,7 @@
 import { useTranslations } from "use-intl"
 import { CardCaption } from "@/components/card-caption"
+import { CardDeck } from "@/components/card-deck"
 import { highlight } from "@/components/collabora/section"
-import { PeekCarousel } from "@/components/peek-carousel"
 import { participationPaths } from "./constants"
 
 type ParticipationPath = (typeof participationPaths)[number]
@@ -15,7 +15,7 @@ export function Participation() {
         ))}
       </div>
       {/* Phones: a carousel instead of three stacked cards */}
-      <PeekCarousel
+      <CardDeck
         items={participationPaths}
         getKey={(path) => path.key}
         render={(path) => <ParticipationCard path={path} />}

@@ -2,7 +2,7 @@ import { type ReactNode, useId, useState } from "react"
 import { FiArrowDown, FiArrowUp, FiFolder } from "react-icons/fi"
 import { useTranslations } from "use-intl"
 import { EmptyState } from "@/components/ui/empty-state"
-import { PeekCarousel } from "../peek-carousel"
+import { CardDeck } from "../card-deck"
 import { Button } from "../ui/button"
 import { ProjectCard } from "./project-card"
 import type { Project } from "./resources"
@@ -55,7 +55,7 @@ export function ProjectList({
         )}
       </div>
 
-      <PeekCarousel
+      <CardDeck
         items={projects}
         getKey={(project) => project.id}
         render={(project) => <ProjectCard project={project} hideIcons />}

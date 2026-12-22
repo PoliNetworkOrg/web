@@ -4,9 +4,9 @@ import chatIcon from "@/assets/icons/collabora/chat.svg?img"
 import groupIcon from "@/assets/icons/collabora/group.svg?img"
 import handshakeIcon from "@/assets/icons/collabora/handshake.svg?img"
 import schoolIcon from "@/assets/icons/collabora/school.svg?img"
+import { CardDeck } from "@/components/card-deck"
 import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
 import { Link } from "@/components/link"
-import { PeekCarousel } from "@/components/peek-carousel"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { InfoCard, type InfoCardData } from "./info-card"
@@ -62,7 +62,7 @@ export function AboutSection() {
           ))}
         </div>
 
-        <PeekCarousel
+        <CardDeck
           items={cards}
           getKey={(card) => card.title}
           render={(card) => <InfoCard card={card} className="h-full min-h-26.25" />}
