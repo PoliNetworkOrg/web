@@ -10,6 +10,8 @@ import { settleIndex, springAt } from "@/utils/rail-physics"
 
 /** A press that moves less than this, in px, is a click */
 const DRAG_THRESHOLD = 5
+/** The speed of a drag is the one of its last moments, in ms */
+const TRAIL_MS = 80
 /** Nearer than this to the target, in px, and slower than this, in px/s, the spring is at rest */
 const REST = 0.4
 const REST_SPEED = 12
@@ -151,13 +153,15 @@ export function useRail({
       }
       el.scrollLeft = drag.scroll - distance
       drag.trail = [
-        ...drag.trail.filter(({ time }) => event.timeStamp - time < 80),
+        ...drag.trail.filter(({ time }) => event.timeStamp - time < TRAIL_MS),
         { x: event.clientX, time: event.timeStamp },
       ]
     }
     const up = (event: PointerEvent) => {
       if (!drag || event.pointerId !== drag.id) return
-      const { moved, scroll, trail } = drag
+      const { moved, scroll } = drag
+      // Held still before letting go, the drag has no speed left
+      const trail = drag.trail.filter(({ time }) => event.timeStamp - time < TRAIL_MS)
       drag = null
       delete el.dataset.dragging
       if (!step.current) return rest()
@@ -166,7 +170,6 @@ export function useRail({
       swallowClick = moved
       const first = trail[0]
       const elapsed = first ? event.timeStamp - first.time : 0
-      // Held still before letting go, the drag has no speed left
       const velocity = first && elapsed > 0 && trail.length > 1 ? (-(event.clientX - first.x) / elapsed) * 1000 : 0
       const target = settleIndex({
         position: el.scrollLeft,
