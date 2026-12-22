@@ -1,8 +1,8 @@
-import { FiCheckCircle } from "react-icons/fi"
 import { useTranslations } from "use-intl"
-import { ButtonIcon } from "@/components/button-icon"
 import { Glass } from "@/components/glass"
+import { Button } from "@/components/ui/button"
 import { DialogDescription, DialogFooter, DialogHeader } from "@/components/ui/dialog"
+import { SendIcon } from "@/components/ui/send-icon"
 import type { ReportMissingLinkCategory } from "./types"
 
 export function DetailsStep({
@@ -42,17 +42,15 @@ export function DetailsStep({
         </Glass>
       </label>
       {status === "error" && (
-        <p aria-live="polite" className="typo-body-small text-red-600">
+        <p aria-live="polite" className="typo-body-small animate-content-enter text-red-600">
           {t("error")}
         </p>
       )}
       <DialogFooter>
-        <ButtonIcon
-          icon={FiCheckCircle}
-          text={status === "submitting" ? t("sending") : t("send")}
-          disabled={!details.trim() || status === "submitting"}
-          onClick={onSubmit}
-        />
+        <Button size="lg" className="px-4" disabled={!details.trim() || status === "submitting"} onClick={onSubmit}>
+          <SendIcon sending={status === "submitting"} />
+          {status === "submitting" ? t("sending") : t("send")}
+        </Button>
       </DialogFooter>
     </>
   )
