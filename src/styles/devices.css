@@ -313,3 +313,63 @@
 .device img.device-screen {
   object-position: top;
 }
+
+/*
+  The pair on /storia opens as it is scrolled into view: the laptop's lid swings up from its hinge while the screen
+  lights up, and the phone comes up from beside it. Only transforms and the screen's opacity, tied to the scroll by the
+  browser itself; where that isn't supported, or with reduced motion, the two are simply open.
+*/
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .device-macbook-pro {
+      perspective: 16em;
+      perspective-origin: 50% 80%;
+    }
+
+    /* The header is the camera's notch, apart from the frame: both turn on the hinge, 4.1em down */
+    .device-macbook-pro :is(.device-frame, .device-header) {
+      animation: device-open linear both;
+      animation-timeline: --devices;
+      animation-range: entry 40% cover 50%;
+      transform-origin: 50% 4.1em;
+    }
+
+    .device-macbook-pro .device-header {
+      transform-origin: 50% 3.99em;
+    }
+
+    .device-macbook-pro .device-screen {
+      animation: device-wake linear both;
+      animation-timeline: --devices;
+      animation-range: cover 25% cover 50%;
+    }
+
+    .device-scene {
+      view-timeline: --devices;
+    }
+
+    .device-scene-phone {
+      animation: device-arrive linear both;
+      animation-timeline: --devices;
+      animation-range: cover 20% cover 52%;
+    }
+  }
+}
+
+@keyframes device-open {
+  from {
+    transform: rotateX(-68deg);
+  }
+}
+
+@keyframes device-wake {
+  from {
+    opacity: 0.2;
+  }
+}
+
+@keyframes device-arrive {
+  from {
+    transform: translate(-55%, 12%) rotate(-10deg);
+  }
+}
