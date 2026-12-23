@@ -1,7 +1,14 @@
 import { definePlugin } from "nitro"
 import { localizePath, splitLocalePath } from "@/i18n/config"
-import { MAX_REQUEST_BODY, payloadTooLarge, readBodyWithin } from "@/server/limit-body"
+import { badRequest, MAX_REQUEST_BODY, payloadTooLarge, readBodyWithin } from "@/server/limit-body"
 import { isWellFormedPathname, NOT_FOUND_PATH } from "@/utils/request-path"
+
+/** What the server attaches to a request (srvx's `ServerRequest`); a request made from it does not have it. */
+type ServerContext = { runtime?: unknown; waitUntil?: unknown; ip?: string }
+
+function keepServerContext(from: Request & ServerContext, to: Request) {
+  Object.assign(to, { runtime: from.runtime, waitUntil: from.waitUntil, ip: from.ip })
+}
 
 /**
  * Runs before the site's code, on every request.
@@ -15,9 +22,11 @@ import { isWellFormedPathname, NOT_FOUND_PATH } from "@/utils/request-path"
  */
 export default definePlugin((nitroApp) => {
   const handle = nitroApp.fetch
-  nitroApp.fetch = async (request) => {
+  nitroApp.fetch = async (received) => {
+    let request = received
     if (request.method === "POST") {
-      const read = await readBodyWithin(request, MAX_REQUEST_BODY)
+      const read = await readBodyWithin(request, MAX_REQUEST_BODY).catch(() => null)
+      if (!read) return badRequest()
       if (read.tooLarge) return payloadTooLarge()
       request = new Request(request.url, {
         method: request.method,
@@ -33,6 +42,7 @@ export default definePlugin((nitroApp) => {
       url.search = ""
       request = new Request(url, request)
     }
+    if (request !== received) keepServerContext(received, request)
     const accept = request.headers.get("accept")
     if (
       request.method === "GET" &&

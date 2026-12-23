@@ -154,3 +154,38 @@ test("a POST to a malformed path still reaches the 404 page with its body", asyn
   await app.fetch(new Request("http://localhost/no%69", { method: "POST", body: "description=x" }))
   assert.deepEqual(seen, { path: "/_not-found", body: "description=x" })
 })
+
+test("a POST whose body breaks off gets a 400 and never reaches the page", async () => {
+  let reached = false
+  const app = {
+    fetch: async () => {
+      reached = true
+      return new Response()
+    },
+  }
+  requestGuard(app)
+  const body = new ReadableStream({
+    start: (controller) => controller.enqueue(new Uint8Array(3)),
+    pull: (controller) => controller.error(new Error("aborted")),
+  })
+  const response = await app.fetch(formPost(body))
+  assert.equal(response.status, 400)
+  assert.equal(response.headers.get("cache-control"), "no-store")
+  assert.equal(reached, false)
+})
+
+test("the request passed on keeps what the server attached to it", async () => {
+  const attached = { runtime: { name: "node" }, waitUntil: () => {}, ip: "192.0.2.1" }
+  for (const path of ["/segnala-problema", "/no%69"]) {
+    let seen
+    const app = {
+      fetch: async (request) => {
+        seen = request
+        return new Response()
+      },
+    }
+    requestGuard(app)
+    await app.fetch(Object.assign(new Request(`http://localhost${path}`, { method: "POST", body: "x" }), attached))
+    assert.deepEqual({ runtime: seen.runtime, waitUntil: seen.waitUntil, ip: seen.ip }, attached)
+  }
+})

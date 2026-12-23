@@ -38,9 +38,14 @@ export async function readBodyWithin(request: Request, limit: number): Promise<L
   return { tooLarge: false, body }
 }
 
-export function payloadTooLarge() {
-  return new Response("Payload Too Large", {
-    status: 413,
+export const payloadTooLarge = () => refusal(413, "Payload Too Large")
+
+/** The answer to a body that broke off, usually because the client hung up. */
+export const badRequest = () => refusal(400, "Bad Request")
+
+function refusal(status: number, text: string) {
+  return new Response(text, {
+    status,
     headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" },
   })
 }
