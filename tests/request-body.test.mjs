@@ -106,7 +106,7 @@ test("the server answers 413 to a POST over the limit, before the page reads it"
   const app = guarded()
   const big = `description=${"a".repeat(1024 * 1024)}`
 
-  const declared = await app.fetch(formPost(big))
+  const declared = await app.fetch(formPost(big, { "content-length": String(Buffer.byteLength(big)) }))
   assert.equal(declared.status, 413)
   assert.equal(declared.headers.get("cache-control"), "no-store")
   assert.match(declared.headers.get("content-type"), /^text\/plain/)
