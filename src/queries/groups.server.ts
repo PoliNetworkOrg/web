@@ -1,4 +1,5 @@
 import { trpc } from "@/lib/backend.server"
+import { allowLinkReport } from "@/lib/report-limit.server"
 import type { GroupLinkReportInput, GroupLinkReportResult, VisibleGroup } from "@/queries/types"
 import { courseFacetsForLevel } from "@/utils/labels"
 
@@ -22,6 +23,7 @@ export async function getCoursesForLevel(school: string, level: string) {
 }
 
 export async function reportGroupLink(input: GroupLinkReportInput): Promise<GroupLinkReportResult> {
+  if (!allowLinkReport()) return { ok: false, error: "RATE_LIMITED" }
   try {
     await trpc.web.reports.create.mutate(input)
     return { ok: true }

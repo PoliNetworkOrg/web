@@ -8,6 +8,7 @@ import { translate } from "@/i18n"
 import type { Locale } from "@/i18n/config"
 import { loadMessages } from "@/i18n/messages"
 import { sendProblemReport } from "@/lib/backend.server"
+import { allowProblemReport } from "@/lib/report-limit.server"
 
 const IT_EMAIL = "it@polinetwork.org"
 
@@ -34,13 +35,17 @@ export async function submitProblemReport(formData: FormData, locale: Locale): P
       values,
     }
   }
+  // Counted only now, so a submission sent back for its fields costs nothing
+  if (!allowProblemReport())
+    return { status: "error", message: t("errors.tooManyReports", { address: IT_EMAIL }), values }
   try {
     const status = await sendProblemReport(parsed.data)
     if (status === 204) return { status: "success" }
+    // The backend caps reports for the whole site: nobody can send one right now
     if (status === 429)
       return {
         status: "error",
-        message: t("errors.tooManyReports"),
+        message: t("errors.tooManyReports", { address: IT_EMAIL }),
         values,
       }
   } catch {

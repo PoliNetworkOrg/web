@@ -17,7 +17,7 @@ export function DetailsStep({
   path: string
   category: ReportMissingLinkCategory | null
   details: string
-  status: "idle" | "submitting" | "error"
+  status: "idle" | "submitting" | "error" | "rateLimited"
   onBack: () => void
   onChangeDetails: (value: string) => void
   onSubmit: () => void
@@ -41,9 +41,9 @@ export function DetailsStep({
           />
         </Glass>
       </label>
-      {status === "error" && (
+      {(status === "error" || status === "rateLimited") && (
         <p aria-live="polite" className="typo-body-small text-red-600">
-          {t("error")}
+          {t(status === "rateLimited" ? "rateLimited" : "error")}
         </p>
       )}
       <DialogFooter>

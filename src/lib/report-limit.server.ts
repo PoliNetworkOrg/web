@@ -1,0 +1,102 @@
+import { isIP } from "node:net"
+import { getRequestHeader } from "@tanstack/react-start/server"
+
+const HOUR = 60 * 60 * 1000
+
+/**
+ * Problem reports one client may send in an hour. The backend also caps them at 30 an hour for the whole site, so
+ * this stays well below that: no single client can use up everyone's allowance.
+ */
+export const PROBLEM_REPORTS_PER_HOUR = 5
+/** Link reports one client may send in an hour. Generous, because many students share an address on the campus network. */
+export const LINK_REPORTS_PER_HOUR = 20
+/** The most clients counted at once. Past it the oldest count is dropped, so memory stays bounded. */
+export const MAX_CLIENTS = 10_000
+
+export type RateLimiter = {
+  /** Counts one request from `client`: false when the client has used up its allowance for the current window */
+  take(client: string): boolean
+  /** How many clients are counted right now */
+  readonly size: number
+}
+
+/**
+ * A fixed-window counter per client, kept in memory: the site runs as a single server, and a restart forgetting the
+ * counts is acceptable. A client's window starts with its first request. Expired counts are deleted on every call,
+ * as the privacy policy says counts are kept for an hour.
+ */
+export function createRateLimiter({
+  limit,
+  windowMs,
+  maxClients = MAX_CLIENTS,
+  now = Date.now,
+}: {
+  limit: number
+  windowMs: number
+  maxClients?: number
+  now?: () => number
+}): RateLimiter {
+  // In the order the windows started, oldest first: a client is inserted again when its window restarts
+  const windows = new Map<string, { start: number; count: number }>()
+  return {
+    take(client) {
+      const time = now()
+      for (const [key, window] of windows) {
+        if (time - window.start < windowMs) break
+        windows.delete(key)
+      }
+      const window = windows.get(client)
+      if (window) {
+        if (window.count >= limit) return false
+        window.count++
+        return true
+      }
+      if (windows.size >= maxClients) windows.delete(windows.keys().next().value as string)
+      windows.set(client, { start: time, count: 1 })
+      return true
+    },
+    get size() {
+      return windows.size
+    },
+  }
+}
+
+/**
+ * Who is asking, from the address Cloudflare puts in `CF-Connecting-IP`. Cloudflare overwrites that header on every
+ * request; `X-Forwarded-For` and the socket address are not the visitor's here, so they are never used. An IPv6 address
+ * counts by its /64, which one subscriber usually holds whole. Without a usable address, every such request shares one
+ * count.
+ */
+export function clientKey(address: string | null | undefined): string {
+  const ip = address?.trim() ?? ""
+  const version = isIP(ip)
+  if (version === 4) return ip
+  if (version === 6) return ipv6Prefix(ip)
+  return "unknown"
+}
+
+function ipv6Prefix(ip: string) {
+  const [head = "", tail] = ip.toLowerCase().split("::")
+  const left = head ? head.split(":") : []
+  const right = tail ? tail.split(":") : []
+  // A trailing IPv4 part (`::ffff:192.0.2.1`) takes the room of two groups
+  const width = (groups: string[]) => groups.reduce((sum, group) => sum + (group.includes(".") ? 2 : 1), 0)
+  const groups = (
+    tail === undefined ? left : [...left, ...Array(8 - width(left) - width(right)).fill("0"), ...right]
+  ).map((group) => (group.includes(".") ? group : Number.parseInt(group, 16).toString(16)))
+  // An IPv4 address written as IPv6 is that IPv4 address
+  const mapped = /^0:0:0:0:0:ffff:(\d+\.\d+\.\d+\.\d+)$/.exec(groups.join(":"))
+  if (mapped?.[1]) return mapped[1]
+  return `${groups.slice(0, 4).join(":")}::/64`
+}
+
+const problemReports = createRateLimiter({ limit: PROBLEM_REPORTS_PER_HOUR, windowMs: HOUR })
+const linkReports = createRateLimiter({ limit: LINK_REPORTS_PER_HOUR, windowMs: HOUR })
+
+const currentClient = () => clientKey(getRequestHeader("cf-connecting-ip"))
+
+/** Counts a problem report from the client of the current request: false when it has sent too many this hour */
+export const allowProblemReport = () => problemReports.take(currentClient())
+
+/** Counts a link report from the client of the current request: false when it has sent too many this hour */
+export const allowLinkReport = () => linkReports.take(currentClient())
