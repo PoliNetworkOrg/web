@@ -45,18 +45,18 @@ const HOUR = 60 * 60 * 1000
 test("a client is refused past its allowance, and allowed again when its window is over", () => {
   let time = 0
   const limiter = createRateLimiter({ limit: 3, windowMs: HOUR, now: () => time })
-  assert.deepEqual([1, 2, 3, 4].map(() => limiter.take("a")), [true, true, true, false])
+  assert.deepEqual([1, 2, 3, 4].map(() => !!limiter.take("a")), [true, true, true, false])
   time = HOUR - 1
-  assert.equal(limiter.take("a"), false)
+  assert.equal(limiter.take("a"), null)
   time = HOUR
-  assert.equal(limiter.take("a"), true)
+  assert.ok(limiter.take("a"))
 })
 
 test("clients are counted apart", () => {
   const limiter = createRateLimiter({ limit: 1, windowMs: HOUR, now: () => 0 })
-  assert.equal(limiter.take("a"), true)
-  assert.equal(limiter.take("a"), false)
-  assert.equal(limiter.take("b"), true)
+  assert.ok(limiter.take("a"))
+  assert.equal(limiter.take("a"), null)
+  assert.ok(limiter.take("b"))
 })
 
 test("expired counts are deleted on the next call, whoever makes it", () => {
@@ -80,7 +80,63 @@ test("the number of clients counted at once is bounded", () => {
   for (let index = 0; index < 1000; index++) limiter.take(`client ${index}`)
   assert.equal(limiter.size, 100)
   // The newest are kept
-  assert.equal(limiter.take("client 999"), false)
+  assert.equal(limiter.take("client 999"), null)
+})
+
+test("a slot given back can be taken again, once", () => {
+  const limiter = createRateLimiter({ limit: 2, windowMs: HOUR, now: () => 0 })
+  const giveBack = limiter.take("a")
+  limiter.take("a")
+  assert.equal(limiter.take("a"), null)
+  giveBack()
+  giveBack()
+  assert.ok(limiter.take("a"))
+  assert.equal(limiter.take("a"), null)
+})
+
+test("a slot given back after its window restarted is not taken from the new window", () => {
+  let time = 0
+  const limiter = createRateLimiter({ limit: 1, windowMs: HOUR, now: () => time })
+  const giveBack = limiter.take("a")
+  time = HOUR
+  assert.ok(limiter.take("a"))
+  giveBack()
+  assert.equal(limiter.take("a"), null)
+})
+
+test("a slot given back after its window expired or was dropped changes nothing", () => {
+  let time = 0
+  const limiter = createRateLimiter({ limit: 1, windowMs: HOUR, maxClients: 2, now: () => time })
+  const expired = limiter.take("a")
+  time = HOUR
+  limiter.take("b")
+  expired()
+  assert.equal(limiter.size, 1)
+  assert.ok(limiter.take("a"))
+  assert.equal(limiter.take("a"), null)
+
+  // "b" is the oldest now: "c" takes its place, then "b" starts again
+  const limited = createRateLimiter({ limit: 1, windowMs: HOUR, maxClients: 2, now: () => time++ })
+  const dropped = limited.take("b")
+  limited.take("a")
+  limited.take("c")
+  assert.ok(limited.take("b"))
+  dropped()
+  assert.equal(limited.take("b"), null)
+  assert.equal(limited.size, 2)
+})
+
+test("giving back keeps the oldest window first", () => {
+  let time = 0
+  const limiter = createRateLimiter({ limit: 1, windowMs: HOUR, maxClients: 2, now: () => time++ })
+  const giveBack = limiter.take("a")
+  limiter.take("b")
+  giveBack()
+  assert.ok(limiter.take("a"))
+  // Full: "a" is still the oldest, so it is the one dropped
+  limiter.take("c")
+  assert.equal(limiter.take("b"), null)
+  assert.equal(limiter.size, 2)
 })
 
 test("the client is its Cloudflare address, an IPv6 address by its /64", () => {
@@ -99,7 +155,7 @@ test("the client is its Cloudflare address, an IPv6 address by its /64", () => {
 })
 
 test("one client cannot use up the backend's 30 problem reports an hour for the whole site", () => {
-  assert.ok(PROBLEM_REPORTS_PER_HOUR * 5 <= 30)
+  assert.ok(PROBLEM_REPORTS_PER_HOUR * 3 <= 30)
   assert.ok(LINK_REPORTS_PER_HOUR >= 10)
 })
 
@@ -185,4 +241,94 @@ test("when the backend's cap for the whole site is reached, the visitor is not t
   const { message } = await submitProblemReport(form(validReport), "it")
   assert.doesNotMatch(message, /Hai inviato/)
   assert.match(message, /it@polinetwork\.org/)
+})
+
+test("a link report that fails is not counted", async () => {
+  globalThis.requestHeaders = { "cf-connecting-ip": "203.0.113.70" }
+  globalThis.linkReportMutate = async () => {
+    throw new Error("backend down")
+  }
+  const { error } = console
+  console.error = () => {}
+  try {
+    for (let index = 0; index < LINK_REPORTS_PER_HOUR + 5; index++) {
+      assert.deepEqual(await reportGroupLink(linkReport), { ok: false, error: "UNKNOWN" })
+    }
+  } finally {
+    console.error = error
+  }
+
+  globalThis.linkReportMutate = async () => {}
+  for (let index = 0; index < LINK_REPORTS_PER_HOUR; index++) assert.deepEqual(await reportGroupLink(linkReport), { ok: true })
+  assert.deepEqual(await reportGroupLink(linkReport), { ok: false, error: "RATE_LIMITED" })
+})
+
+test("a problem report that fails is not counted, whatever the failure", async () => {
+  globalThis.requestHeaders = { "cf-connecting-ip": "203.0.113.80" }
+  let sent = 0
+  const failures = [
+    async () => 502,
+    async () => 429,
+    async () => {
+      throw new Error("timed out")
+    },
+  ]
+  for (const fail of failures) {
+    globalThis.problemReportSend = (report) => {
+      sent++
+      return fail(report)
+    }
+    for (let index = 0; index < PROBLEM_REPORTS_PER_HOUR; index++) {
+      assert.equal((await submitProblemReport(form(validReport), "it")).status, "error")
+    }
+  }
+  assert.equal(sent, failures.length * PROBLEM_REPORTS_PER_HOUR)
+
+  globalThis.problemReportSend = async () => 204
+  for (let index = 0; index < PROBLEM_REPORTS_PER_HOUR; index++) {
+    assert.equal((await submitProblemReport(form(validReport), "it")).status, "success")
+  }
+  assert.equal((await submitProblemReport(form(validReport), "it")).status, "error")
+})
+
+test("reports sent together cannot exceed the limit, and those that fail free their slot", async () => {
+  /** A backend that keeps every send waiting until the test answers it */
+  const backendHolding = () => {
+    const waiting = []
+    return { hold: () => new Promise((resolve, reject) => waiting.push({ resolve, reject })), waiting }
+  }
+  const settled = () => new Promise((resolve) => setImmediate(resolve))
+  const { error } = console
+  console.error = () => {}
+  try {
+    globalThis.requestHeaders = { "cf-connecting-ip": "203.0.113.90" }
+    const links = backendHolding()
+    globalThis.linkReportMutate = links.hold
+    const linkResults = Array.from({ length: LINK_REPORTS_PER_HOUR + 5 }, () => reportGroupLink(linkReport))
+    await settled()
+    assert.equal(links.waiting.length, LINK_REPORTS_PER_HOUR)
+    links.waiting.forEach(({ resolve, reject }, index) => (index < 2 ? reject(new Error("down")) : resolve()))
+    const linkErrors = (await Promise.all(linkResults)).map((result) => (result.ok ? "ok" : result.error))
+    assert.equal(linkErrors.filter((value) => value === "RATE_LIMITED").length, 5)
+    assert.equal(linkErrors.filter((value) => value === "UNKNOWN").length, 2)
+    globalThis.linkReportMutate = async () => {}
+    const linkRetries = await Promise.all([1, 2, 3].map(() => reportGroupLink(linkReport)))
+    assert.deepEqual(linkRetries.map(({ ok }) => ok), [true, true, false])
+
+    const problems = backendHolding()
+    globalThis.problemReportSend = problems.hold
+    const problemResults = Array.from({ length: PROBLEM_REPORTS_PER_HOUR + 5 }, () =>
+      submitProblemReport(form(validReport), "it")
+    )
+    await settled()
+    assert.equal(problems.waiting.length, PROBLEM_REPORTS_PER_HOUR)
+    problems.waiting.forEach(({ resolve }, index) => resolve(index < 2 ? 502 : 204))
+    const statuses = (await Promise.all(problemResults)).map(({ status }) => status)
+    assert.equal(statuses.filter((status) => status === "success").length, PROBLEM_REPORTS_PER_HOUR - 2)
+    globalThis.problemReportSend = async () => 204
+    const problemRetries = await Promise.all([1, 2, 3].map(() => submitProblemReport(form(validReport), "it")))
+    assert.deepEqual(problemRetries.map(({ status }) => status), ["success", "success", "error"])
+  } finally {
+    console.error = error
+  }
 })

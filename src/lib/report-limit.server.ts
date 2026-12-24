@@ -4,18 +4,25 @@ import { getRequestHeader } from "@tanstack/react-start/server"
 const HOUR = 60 * 60 * 1000
 
 /**
- * Problem reports one client may send in an hour. The backend also caps them at 30 an hour for the whole site, so
- * this stays well below that: no single client can use up everyone's allowance.
+ * Problem reports one client may send in an hour. Many students share an address on the campus network, so this leaves
+ * room for several of them. The backend also caps reports at 30 an hour for the whole site: the accepted reports of one
+ * client take at most a third of that.
  */
-export const PROBLEM_REPORTS_PER_HOUR = 5
-/** Link reports one client may send in an hour. Generous, because many students share an address on the campus network. */
+export const PROBLEM_REPORTS_PER_HOUR = 10
+/** Link reports one client may send in an hour. Generous, for the same shared addresses. */
 export const LINK_REPORTS_PER_HOUR = 20
 /** The most clients counted at once. Past it the oldest count is dropped, so memory stays bounded. */
 export const MAX_CLIENTS = 10_000
 
+/** Gives a slot back, for a report that was not accepted. Calling it again does nothing. */
+export type GiveBack = () => void
+
 export type RateLimiter = {
-  /** Counts one request from `client`: false when the client has used up its allowance for the current window */
-  take(client: string): boolean
+  /**
+   * Takes a slot for one request from `client`, before it is sent, so that requests sent together cannot exceed the
+   * limit. Returns how to give the slot back, or null when the client has used up its allowance for the current window.
+   */
+  take(client: string): GiveBack | null
   /** How many clients are counted right now */
   readonly size: number
 }
@@ -45,15 +52,20 @@ export function createRateLimiter({
         if (time - window.start < windowMs) break
         windows.delete(key)
       }
-      const window = windows.get(client)
-      if (window) {
-        if (window.count >= limit) return false
-        window.count++
-        return true
+      let window = windows.get(client)
+      if (!window) {
+        if (windows.size >= maxClients) windows.delete(windows.keys().next().value as string)
+        window = { start: time, count: 0 }
+        windows.set(client, window)
       }
-      if (windows.size >= maxClients) windows.delete(windows.keys().next().value as string)
-      windows.set(client, { start: time, count: 1 })
-      return true
+      if (window.count >= limit) return null
+      window.count++
+      // The slot belongs to this window: if it has expired or been dropped by then, the client's next one is left alone
+      let taken: typeof window | null = window
+      return () => {
+        if (taken) taken.count--
+        taken = null
+      }
     },
     get size() {
       return windows.size
@@ -95,8 +107,8 @@ const linkReports = createRateLimiter({ limit: LINK_REPORTS_PER_HOUR, windowMs: 
 
 const currentClient = () => clientKey(getRequestHeader("cf-connecting-ip"))
 
-/** Counts a problem report from the client of the current request: false when it has sent too many this hour */
-export const allowProblemReport = () => problemReports.take(currentClient())
+/** A slot for a problem report from the client of the current request: null when it has sent too many this hour */
+export const takeProblemReport = () => problemReports.take(currentClient())
 
-/** Counts a link report from the client of the current request: false when it has sent too many this hour */
-export const allowLinkReport = () => linkReports.take(currentClient())
+/** A slot for a link report from the client of the current request: null when it has sent too many this hour */
+export const takeLinkReport = () => linkReports.take(currentClient())
