@@ -141,6 +141,7 @@
       "summary": "Il link {platform} di “{group}” non funziona."
     },
     "error": "Non è stato possibile inviare la segnalazione. Riprova tra qualche minuto.",
+    "rateLimited": "Al momento non possiamo accettare altre segnalazioni. Riprova più tardi.",
     "send": "Invia segnalazione",
     "sending": "Invio…",
     "broken": {

@@ -41,7 +41,7 @@ export function ReportFinderDialog({
   const [view, setView] = useState<View>("problem")
   const [report, setReport] = useState<BrokenGroupLinkReportInput | null>(null)
   const [groupName, setGroupName] = useState("")
-  const [status, setStatus] = useState<"idle" | "submitting" | "error">("idle")
+  const [status, setStatus] = useState<"idle" | "submitting" | "error" | "rateLimited">("idle")
   const inFlightRef = useRef(false)
   const requestIdRef = useRef(0)
 
@@ -87,7 +87,7 @@ export function ReportFinderDialog({
       return
     }
 
-    setStatus("error")
+    setStatus(result.error === "RATE_LIMITED" ? "rateLimited" : "error")
   }
 
   return (
@@ -125,9 +125,9 @@ export function ReportFinderDialog({
                   {t("confirm.summary", { platform: report.type === "tg" ? "Telegram" : "WhatsApp", group: groupName })}
                 </CardContent>
               </Card>
-              {status === "error" && (
+              {(status === "error" || status === "rateLimited") && (
                 <p aria-live="polite" className="typo-body-small animate-content-enter text-red-600">
-                  {t("error")}
+                  {t(status === "rateLimited" ? "rateLimited" : "error")}
                 </p>
               )}
               <DialogFooter>

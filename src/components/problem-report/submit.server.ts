@@ -8,6 +8,7 @@ import { translate } from "@/i18n"
 import type { Locale } from "@/i18n/config"
 import { loadMessages } from "@/i18n/messages"
 import { sendProblemReport } from "@/lib/backend.server"
+import { takeProblemReport } from "@/lib/report-limit.server"
 
 const IT_EMAIL = "it@polinetwork.org"
 
@@ -34,18 +35,21 @@ export async function submitProblemReport(formData: FormData, locale: Locale): P
       values,
     }
   }
-  try {
-    const status = await sendProblemReport(parsed.data)
-    if (status === 204) return { status: "success" }
-    if (status === 429)
-      return {
-        status: "error",
-        message: t("errors.tooManyReports"),
-        values,
-      }
-  } catch {
-    // Delivery may have failed or timed out. Keep the form so the person can retry.
-  }
+  // Counted only now, so a submission sent back for its fields costs nothing
+  const giveBack = takeProblemReport()
+  if (!giveBack) return { status: "error", message: t("errors.tooManyReports", { address: IT_EMAIL }), values }
+  // Delivery may fail or time out: then there is no status, and the form is kept so the person can retry
+  const status = await sendProblemReport(parsed.data).catch(() => null)
+  if (status === 204) return { status: "success" }
+  // Only accepted reports count, so retrying during an outage doesn't lock anyone out
+  giveBack()
+  // The backend caps reports for the whole site: nobody can send one right now
+  if (status === 429)
+    return {
+      status: "error",
+      message: t("errors.tooManyReports", { address: IT_EMAIL }),
+      values,
+    }
   return {
     status: "error",
     message: t("errors.sendFailed", { address: IT_EMAIL }),

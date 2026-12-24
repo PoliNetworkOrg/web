@@ -27,7 +27,7 @@ export function ReportMissingLinkFlow({
 }: {
   onBack: () => void
   onSubmit: (report: MissingGroupLinkReportInput) => void
-  status: "idle" | "submitting" | "error"
+  status: "idle" | "submitting" | "error" | "rateLimited"
   target?: MissingLinkTarget
 }) {
   const t = useTranslations("gruppi")
