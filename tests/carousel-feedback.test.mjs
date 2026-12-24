@@ -76,7 +76,7 @@ async function mount(file, name, props = {}) {
       if (id === "embla-carousel-react") return { __esModule: true, default: () => [() => {}, api] }
       if (id === "react-icons/fi") return { FiCheck: "check", FiCopy: "copy" }
       if (id === "@/components/card-icon") return { CardIcon: "card" }
-      if (id === "@/components/peek-carousel") return { PeekCarousel: "peek" }
+      if (id === "@/components/card-deck") return { CardDeck: "deck" }
       if (id === "@/components/layout/page") return { CONTAINER: "", SECTION_TITLE: "" }
       if (id === "../card-group") return { CardGroup: "group" }
       if (id === "./cards") return { FEATURED_CARD: {}, freshmanCardProps: (card) => ({ title: card.title }) }
@@ -187,12 +187,12 @@ test("clipboard rejection announces recovery and never claims success", async ()
 })
 
 
-test("the mobile guides carousel keeps the first featured resource after merging main", async () => {
+test("the mobile guides deck keeps the first featured resource after merging main", async () => {
   const guides = [1, 2, 3, 4].map((id) => ({ id, group: "guides", title: `Guide ${id}` }))
   const view = await mount("../src/components/matricole/guides.tsx", "MatricoleGuides", {
     content: { resources: guides, telegram: [] },
   })
-  assert.deepEqual(view.node("peek").props.items.map((guide) => guide.id), [1, 2, 3, 4])
+  assert.deepEqual(view.node("deck").props.items.map((guide) => guide.id), [1, 2, 3, 4])
   view.unmount()
 })
 

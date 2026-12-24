@@ -75,3 +75,18 @@ Italian is the source: the English files must have exactly the same keys (`pnpm 
 - Dates and numbers: `useFormatter()` in components, never `Intl.*("it-IT")` with a hard-coded language.
 - Links inside the site use `Link` with the Italian path (`/team`): on English pages it adds the `/en` by itself.
 - Names (PoliNetwork, Politecnico di Milano, PoliMi, names of people and associations) stay as they are.
+
+## How to add motion to the site
+Something moves to say what happened: what opened, where it came from, that a press was felt. If it says nothing, it
+stays still. What is used many times in a row (typing in a search, a filter, the keyboard) is instant or nearly so.
+
+- Durations and curves are the tokens at the top of `src/styles/animations.css`, one per role: `duration-(--motion-move)
+  ease-(--ease-ui-move)`. A plain `transition-colors` already is `--motion-fast`. No numbers written in a component; for
+  the few animations a script runs, the same values are in `src/utils/motion.ts`.
+- Move `transform` and `opacity`. An opacity, a filter or a mask on something that *contains* glass cuts the glass off
+  from the page behind it: put them on the glass itself or on what is inside.
+- The server's HTML is complete and visible: an entrance can move what is there, not hide it until a script arrives.
+- `prefers-reduced-motion` gets the same result without the travel. In CSS write the movement inside
+  `@media (prefers-reduced-motion: no-preference)`; in a script use `useReducedMotion` from `src/utils/motion.ts`.
+- A row of cards to read that doesn't fit is a `CardDeck` (`src/components/card-deck.tsx`). Where a grid helps comparing,
+  keep the grid and show the deck only on phones.

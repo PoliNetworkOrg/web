@@ -21,7 +21,7 @@ function Input({ icon, end, className, containerClassName, ...inputProps }: Inpu
         "p-0",
         // The input drops its own outline: the field brightens instead, like the site's other glass on hover. A blue
         // ring showed on every click, since a text field is always :focus-visible
-        "transition-colors duration-200 focus-within:border-white focus-within:bg-white/70",
+        "transition-colors focus-within:border-white focus-within:bg-white/70",
         "rounded-buttonsM",
         "bg-background-blur",
         containerClassName

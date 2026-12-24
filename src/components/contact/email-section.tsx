@@ -1,9 +1,9 @@
 import { useTranslations } from "use-intl"
 import type { Messages } from "@/i18n/messages"
+import { CardDeck } from "../card-deck"
 import { Highlight } from "../collabora/section"
 import { ContactCard } from "../contact-card"
 import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "../layout/page"
-import { PeekCarousel } from "../peek-carousel"
 
 /** Where to write for anything the cards don't cover */
 const GENERAL_EMAIL = "direttivo@polinetwork.org"
@@ -31,7 +31,7 @@ export function EmailSection() {
           email: (chunks) => (
             <a
               href={`mailto:${GENERAL_EMAIL}`}
-              className="rounded-sm text-blue-secondary decoration-1 underline-offset-4 outline-none transition-colors duration-200 hover:text-blue-primary hover:underline focus-visible:underline focus-visible:ring-2 focus-visible:ring-blue-secondary"
+              className="rounded-sm text-blue-secondary decoration-1 underline-offset-4 outline-none transition-colors hover:text-blue-primary hover:underline focus-visible:underline focus-visible:ring-2 focus-visible:ring-blue-secondary"
             >
               {chunks}
             </a>
@@ -46,7 +46,7 @@ export function EmailSection() {
         ))}
       </div>
       {/* Phones: a carousel instead of four stacked cards */}
-      <PeekCarousel
+      <CardDeck
         items={cards}
         getKey={(card) => card.email}
         render={(card) => <ContactCard {...card} />}

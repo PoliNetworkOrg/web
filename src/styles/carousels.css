@@ -1,0 +1,106 @@
+/*
+  The two carousels (`CardDeck`, `PhotoWall`). Both are rows the browser scrolls, over the gutters of their CONTAINER
+  and up to the edges of the screen.
+*/
+@layer components {
+  .card-deck {
+    --deck-show: 1;
+    --deck-gap: 0.75rem;
+    --deck-peek: 1.75rem;
+    /* How wide a card is: `--deck-show` of them side by side, leaving room for the edges of the pile */
+    --deck-width: calc(
+      (100cqi - 2 * var(--deck-gutter) - var(--deck-peek) - (var(--deck-show) - 1) * var(--deck-gap)) /
+      var(--deck-show)
+    );
+    container-type: inline-size;
+    margin-inline: calc(-1 * var(--deck-gutter));
+    /* As a flex or grid item, never as wide as its cards side by side, nor as narrow as nothing (`items-center`) */
+    min-width: 0;
+    align-self: stretch;
+    text-align: start;
+  }
+
+  .card-deck-scroller {
+    position: relative;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    /* Room for the focus rings and the tip of a card put away, which the scroll container would cut */
+    padding-block: 1rem;
+    margin-block: -1rem;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    &[data-dragging] {
+      cursor: grabbing;
+      user-select: none;
+
+      & * {
+        pointer-events: none;
+      }
+    }
+  }
+
+  .card-deck-list {
+    display: flex;
+    gap: var(--deck-gap);
+    width: max-content;
+    padding-inline: var(--deck-gutter) calc(var(--deck-gutter) + var(--deck-peek));
+
+    & > li {
+      position: relative;
+      width: var(--deck-width);
+      flex: none;
+    }
+  }
+
+  .card-deck-card {
+    height: 100%;
+  }
+
+  .card-deck-stop {
+    position: absolute;
+    top: 0;
+    left: calc(var(--deck-index) * (var(--deck-width) + var(--deck-gap)));
+    width: 1px;
+    height: 1px;
+    scroll-snap-align: start;
+    pointer-events: none;
+
+    /* With one card in front, however hard the swipe, it uncovers the next one and not the one after */
+    @media (width < 40rem) {
+      scroll-snap-stop: always;
+    }
+  }
+
+  .card-deck-controls {
+    padding-inline: var(--deck-gutter);
+    margin-top: 1.25rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .card-deck[data-deck] {
+      & .card-deck-list > li {
+        position: sticky;
+        right: var(--deck-gutter);
+      }
+
+      & .card-deck-card {
+        transform: var(--deck-transform, none);
+        transform-origin: 100% 50%;
+        opacity: var(--deck-card, 1);
+      }
+
+      /*
+        What is written on the card, not the card: an opacity around its glass would cut the glass off from the page
+        behind it. The hover shapes keep the opacity they have.
+      */
+      & .card-deck-card > * > :not(.card-hover-background) {
+        opacity: var(--deck-text, 1);
+      }
+    }
+  }
+}
