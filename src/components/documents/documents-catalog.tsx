@@ -1,5 +1,7 @@
+import { FiCloudOff, FiFileText } from "react-icons/fi"
 import { useLocale, useTranslations } from "use-intl"
-import { CONTAINER, CONTENT_HERO, CONTENT_MAIN, EMPTY_STATE } from "@/components/layout/page"
+import { CONTAINER, CONTENT_HERO, CONTENT_MAIN } from "@/components/layout/page"
+import { EmptyState } from "@/components/ui/empty-state"
 import { Hero } from "@/components/ui/hero"
 import { DocumentCategoryCard } from "./document-category-card"
 import type { DocumentCategory } from "./types"
@@ -30,7 +32,9 @@ export function DocumentsCatalog({
           categories.map((category) => <DocumentCategoryCard key={category.id} category={category} />)
         ) : (
           // Only what admin published is listed: say why the list is empty instead of showing stand-ins
-          <p className={EMPTY_STATE}>{backendUnavailable ? t("empty.unavailable") : t("empty.none")}</p>
+          <EmptyState icon={backendUnavailable ? FiCloudOff : FiFileText}>
+            {backendUnavailable ? t("empty.unavailable") : t("empty.none")}
+          </EmptyState>
         )}
       </div>
     </main>

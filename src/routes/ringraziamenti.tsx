@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router"
+import { FiCloudOff, FiHeart } from "react-icons/fi"
 import { GoLaw } from "react-icons/go"
 import { useTranslations } from "use-intl"
 import groupPhoto from "@/assets/images/ringraziamenti.webp?img"
@@ -6,8 +7,9 @@ import { hasCredits } from "@/components/acknowledgements/directory"
 import { AcknowledgementsDirectory } from "@/components/acknowledgements/directory-view"
 import { Glass } from "@/components/glass"
 import { Image } from "@/components/image"
-import { CONTAINER, EMPTY_STATE, PAGE_HERO, PAGE_MAIN, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
+import { CONTAINER, PAGE_HERO, PAGE_MAIN, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
 import { PhotoShapes, type PhotoShapesLayout } from "@/components/shapes"
+import { EmptyState } from "@/components/ui/empty-state"
 import { Hero } from "@/components/ui/hero"
 import { translate } from "@/i18n"
 import { pageMeta } from "@/lib/seo"
@@ -83,13 +85,13 @@ function AcknowledgementsPage() {
           {t("directory.title")}
         </h2>
         {acknowledgements === null ? (
-          <p role="alert" className={EMPTY_STATE}>
+          <EmptyState role="alert" icon={FiCloudOff}>
             {t("directory.error")}
-          </p>
+          </EmptyState>
         ) : hasCredits(acknowledgements) ? (
           <AcknowledgementsDirectory data={acknowledgements} />
         ) : (
-          <p className={EMPTY_STATE}>{t("directory.none")}</p>
+          <EmptyState icon={FiHeart}>{t("directory.none")}</EmptyState>
         )}
       </section>
 

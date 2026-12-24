@@ -2,12 +2,12 @@ import { useState } from "react"
 import { FiSearch } from "react-icons/fi"
 import { useTranslations } from "use-intl"
 import AccordionList from "@/components/accordion-list"
-import { EMPTY_STATE } from "@/components/layout/page"
 import TabsNavigation from "@/components/tabs"
 import { Tabs } from "@/components/tabs/tabs"
 import { TabsContent } from "@/components/tabs/tabs-content"
 import { useEasedHeight } from "@/components/tabs/use-eased-height"
 import { Button } from "@/components/ui/button"
+import { EmptyState } from "@/components/ui/empty-state"
 import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
 import { type Council, councils, SCHOOLS } from "./constants"
@@ -122,12 +122,16 @@ export function Councils() {
         <div ref={box}>
           <div ref={content}>
             {schools.length === 0 ? (
-              <div className={EMPTY_STATE}>
-                <p>{t("councils.search.none")}</p>
-                <Button variant="glass" className="mt-4" onClick={() => setQuery("")}>
-                  {t("councils.search.clear")}
-                </Button>
-              </div>
+              <EmptyState
+                icon={FiSearch}
+                action={
+                  <Button variant="tertiary" onClick={() => setQuery("")}>
+                    {t("councils.search.clear")}
+                  </Button>
+                }
+              >
+                {t("councils.search.none")}
+              </EmptyState>
             ) : (
               schools.map((entry) => (
                 <TabsContent key={entry.school} value={entry.school} className="focus-visible:ring-inset">
