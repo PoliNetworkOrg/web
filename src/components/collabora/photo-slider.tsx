@@ -1,3 +1,4 @@
+import { useCallback, useMemo, useRef, useState } from "react"
 import { useTranslations } from "use-intl"
 import apematricoleBrindisi from "@/assets/images/collabora/apematricole-brindisi.jpg?img"
 import apematricoleChiacchiere from "@/assets/images/collabora/apematricole-chiacchiere.jpg?img"
@@ -36,10 +37,9 @@ import swissAiWeeksTeam from "@/assets/images/collabora/swiss-ai-weeks-team.jpg?
 import teamParco from "@/assets/images/collabora/team-parco.jpg?img"
 import welcomeCornice from "@/assets/images/collabora/welcome-cornice.jpg?img"
 import welcomeFest from "@/assets/images/collabora/welcome-fest.jpg?img"
-import { Glass } from "@/components/glass"
 import { Image, type StaticImage } from "@/components/image"
-import { CONTAINER } from "@/components/layout/page"
-import { Carousel, CarouselContent, CarouselDots, CarouselItem } from "@/components/ui/carousel"
+import { PhotoViewer } from "@/components/photo-viewer"
+import { PhotoWall, type PhotoWallHandle } from "@/components/photo-wall"
 import type { Messages } from "@/i18n/messages"
 
 /**
@@ -89,33 +89,53 @@ const photos: Photo[] = [
   { image: apematricoleChiacchiere, alt: "apematricoleChiacchiere" },
 ]
 
-/** Photos of past events and collaborations, between the two invitations and the contacts. */
+/** Photos of past events and collaborations, between the two invitations and the contacts: any of them opens large. */
 export function PhotoSlider() {
   const t = useTranslations("collabora.photos")
+  const wall = useRef<PhotoWallHandle>(null)
+  const [open, setOpen] = useState<number | null>(null)
+  const described = useMemo(() => photos.map((photo) => ({ ...photo, alt: t(`alt.${photo.alt}`) })), [t])
+  const thumbnail = useCallback((photo: number) => wall.current?.element(photo) ?? null, [])
+  // The wall behind goes along, so that closing the viewer finds the photo in its place
+  const follow = useCallback((photo: number) => wall.current?.show(photo), [])
+  const close = useCallback(() => setOpen(null), [])
+
   return (
-    <section aria-label={t("label")} className={CONTAINER}>
-      <Carousel opts={{ align: "start", loop: true }} autoplay={2500}>
-        <CarouselContent className="-ml-6">
-          {photos.map((photo) => (
-            // One photo on phones, two on tablets, three from desktop
-            <CarouselItem key={photo.alt} className="basis-[85%] pl-6 sm:basis-1/2 xl:basis-1/3">
-              <Glass className="relative aspect-[4/3] overflow-hidden rounded-rectangles border-white/50 bg-background-blur p-0">
-                <Image
-                  src={photo.image}
-                  alt={t(`alt.${photo.alt}`)}
-                  fill
-                  sizes="(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 85vw"
-                  className="object-cover"
-                  style={photo.position ? { objectPosition: photo.position } : undefined}
-                />
-              </Glass>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        <div className="mt-6 h-4">
-          <CarouselDots />
-        </div>
-      </Carousel>
+    <section aria-label={t("label")}>
+      <PhotoWall
+        ref={wall}
+        items={described}
+        getKey={(photo) => photo.alt}
+        render={({ image, alt, position }, { index, near, current }) => (
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            tabIndex={current ? 0 : -1}
+            onClick={() => setOpen(index)}
+            className="group/photo relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-rectangles bg-blue-tertiary/30 outline-none focus-visible:ring-3 focus-visible:ring-blue-secondary lg:aspect-[3/2]"
+          >
+            <Image
+              src={image}
+              alt={alt}
+              fill
+              loading={near ? "eager" : "lazy"}
+              sizes="(min-width: 1920px) 20vw, (min-width: 1024px) 29vw, (min-width: 640px) 60vw, 80vw"
+              className="object-cover transition-transform duration-(--motion-scene) ease-(--ease-ui-move) motion-safe:group-hover/photo:scale-104"
+              style={position ? { objectPosition: position } : undefined}
+            />
+          </button>
+        )}
+      />
+      {open !== null && (
+        <PhotoViewer
+          label={t("label")}
+          photos={described}
+          start={open}
+          thumbnail={thumbnail}
+          onMove={follow}
+          onClose={close}
+        />
+      )}
     </section>
   )
 }
