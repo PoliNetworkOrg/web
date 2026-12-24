@@ -19,10 +19,11 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardTitle } from "@/components/ui/card"
 import { translate } from "@/i18n"
 import { localized } from "@/i18n/localized"
-import { projectKey } from "@/lib/projects"
+import { projectKey, projectPath } from "@/lib/projects"
 import { missingPage, pageMeta } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 import { fetchProject } from "@/queries/functions"
+import { titleOf } from "@/utils/page-transition"
 
 const CATEGORIES = ["news", "general", "deprecated"] as const
 const SEARCH_PROJECTS = ["webeepsync", "the-tol-project", "graduatorie-polimi"] as const
@@ -70,7 +71,12 @@ function ProjectPage() {
             {CATEGORIES.includes(project.category) && (
               <p className="typo-label-large text-blue-secondary">{t(`project.categories.${project.category}`)}</p>
             )}
-            <h1 className={cn(SECTION_TITLE, "wrap-anywhere")}>{project.title}</h1>
+            <h1
+              {...titleOf(projectPath(project))}
+              className={cn(SECTION_TITLE, "wrap-anywhere w-fit self-center md:self-start")}
+            >
+              {project.title}
+            </h1>
             <p className={cn(SECTION_LEAD, "wrap-anywhere max-w-200")}>{localized(project, "description", locale)}</p>
           </div>
         </Glass>

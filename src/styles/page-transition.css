@@ -1,0 +1,64 @@
+/* A change of page (`utils/page-transition.ts`) */
+
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: var(--motion-quick);
+  animation-timing-function: var(--ease-ui-out);
+}
+
+/* The title that was pressed, on its way to the top of its page or back into its card */
+::view-transition-group(shared-title) {
+  animation-duration: var(--motion-move);
+  animation-timing-function: var(--ease-ui-move);
+}
+
+::view-transition-old(shared-title),
+::view-transition-new(shared-title) {
+  height: 100%;
+}
+
+/* On the way back the page is as it was left: its title has already come in once */
+[data-navigation="return"] .animate-hero-enter,
+[data-navigation="return"] .motion-safe\:animate-hero-enter {
+  animation-duration: 0s;
+}
+
+/*
+  A step of the wizard comes from the side it is at: the next one from the right, the one before from the left. It is
+  not hidden, so an answer can be read and pressed at once.
+*/
+@utility animate-step-enter {
+  --step-from: 40px;
+  animation: step-enter var(--motion-move) var(--ease-ui-move);
+
+  [data-navigation="return"] & {
+    --step-from: -40px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes step-enter {
+  from {
+    opacity: 0.3;
+    transform: translateX(var(--step-from));
+  }
+}
+
+/* A page that takes longer than a moment to arrive says so under the header */
+@utility animate-page-pending {
+  animation:
+    fade-in var(--motion-quick) var(--ease-ui-out) 250ms backwards,
+    page-pending 1.4s var(--ease-ui-move) 250ms infinite;
+}
+
+@keyframes page-pending {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
