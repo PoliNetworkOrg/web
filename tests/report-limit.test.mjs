@@ -34,9 +34,8 @@ registerHooks({
   },
 })
 
-const { clientKey, createRateLimiter, LINK_REPORTS_PER_HOUR, PROBLEM_REPORTS_PER_HOUR } = await import(
-  "../src/lib/report-limit.server.ts"
-)
+const { clientKey, createRateLimiter, LINK_REPORT_SENDS_PER_HOUR, LINK_REPORTS_PER_HOUR, PROBLEM_REPORTS_PER_HOUR } =
+  await import("../src/lib/report-limit.server.ts")
 const { reportGroupLink } = await import("../src/queries/groups.server.ts")
 const { submitProblemReport } = await import("../src/components/problem-report/submit.server.ts")
 
@@ -261,6 +260,24 @@ test("a link report that fails is not counted", async () => {
   globalThis.linkReportMutate = async () => {}
   for (let index = 0; index < LINK_REPORTS_PER_HOUR; index++) assert.deepEqual(await reportGroupLink(linkReport), { ok: true })
   assert.deepEqual(await reportGroupLink(linkReport), { ok: false, error: "RATE_LIMITED" })
+})
+
+test("link reports that always fail stop reaching the backend, which records every one", async () => {
+  globalThis.requestHeaders = { "cf-connecting-ip": "203.0.113.71" }
+  let sent = 0
+  globalThis.linkReportMutate = async () => {
+    sent++
+    throw new Error("Group not found")
+  }
+  const { error } = console
+  console.error = () => {}
+  try {
+    for (let index = 0; index < LINK_REPORT_SENDS_PER_HOUR; index++) await reportGroupLink(linkReport)
+    assert.deepEqual(await reportGroupLink(linkReport), { ok: false, error: "RATE_LIMITED" })
+  } finally {
+    console.error = error
+  }
+  assert.equal(sent, LINK_REPORT_SENDS_PER_HOUR)
 })
 
 test("a problem report that fails is not counted, whatever the failure", async () => {

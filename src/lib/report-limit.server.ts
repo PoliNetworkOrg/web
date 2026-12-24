@@ -9,8 +9,13 @@ const HOUR = 60 * 60 * 1000
  * client take at most a third of that.
  */
 export const PROBLEM_REPORTS_PER_HOUR = 10
-/** Link reports one client may send in an hour. Generous, for the same shared addresses. */
+/** Accepted link reports from one client in an hour. Generous, for the same shared addresses. */
 export const LINK_REPORTS_PER_HOUR = 20
+/**
+ * Link reports one client may send in an hour, those that fail included. The backend has no cap of its own for these and
+ * keeps a record of every call, even of the reports it rejects. High enough that retrying during an outage is no problem.
+ */
+export const LINK_REPORT_SENDS_PER_HOUR = 100
 /** The most clients counted at once. Past it the oldest count is dropped, so memory stays bounded. */
 export const MAX_CLIENTS = 10_000
 
@@ -21,6 +26,7 @@ export type RateLimiter = {
   /**
    * Takes a slot for one request from `client`, before it is sent, so that requests sent together cannot exceed the
    * limit. Returns how to give the slot back, or null when the client has used up its allowance for the current window.
+   * Slots given back still count towards `maxTaken`.
    */
   take(client: string): GiveBack | null
   /** How many clients are counted right now */
@@ -34,17 +40,19 @@ export type RateLimiter = {
  */
 export function createRateLimiter({
   limit,
+  maxTaken = Number.POSITIVE_INFINITY,
   windowMs,
   maxClients = MAX_CLIENTS,
   now = Date.now,
 }: {
   limit: number
+  maxTaken?: number
   windowMs: number
   maxClients?: number
   now?: () => number
 }): RateLimiter {
   // In the order the windows started, oldest first: a client is inserted again when its window restarts
-  const windows = new Map<string, { start: number; count: number }>()
+  const windows = new Map<string, { start: number; count: number; taken: number }>()
   return {
     take(client) {
       const time = now()
@@ -55,16 +63,17 @@ export function createRateLimiter({
       let window = windows.get(client)
       if (!window) {
         if (windows.size >= maxClients) windows.delete(windows.keys().next().value as string)
-        window = { start: time, count: 0 }
+        window = { start: time, count: 0, taken: 0 }
         windows.set(client, window)
       }
-      if (window.count >= limit) return null
+      if (window.count >= limit || window.taken >= maxTaken) return null
       window.count++
+      window.taken++
       // The slot belongs to this window: if it has expired or been dropped by then, the client's next one is left alone
-      let taken: typeof window | null = window
+      let source: typeof window | null = window
       return () => {
-        if (taken) taken.count--
-        taken = null
+        if (source) source.count--
+        source = null
       }
     },
     get size() {
@@ -103,7 +112,11 @@ function ipv6Prefix(ip: string) {
 }
 
 const problemReports = createRateLimiter({ limit: PROBLEM_REPORTS_PER_HOUR, windowMs: HOUR })
-const linkReports = createRateLimiter({ limit: LINK_REPORTS_PER_HOUR, windowMs: HOUR })
+const linkReports = createRateLimiter({
+  limit: LINK_REPORTS_PER_HOUR,
+  maxTaken: LINK_REPORT_SENDS_PER_HOUR,
+  windowMs: HOUR,
+})
 
 const currentClient = () => clientKey(getRequestHeader("cf-connecting-ip"))
 
