@@ -39,17 +39,32 @@ function useRunsDown(direction: Direction) {
 }
 
 /**
+ * Marks the two items of the list that the line joins, for their tiles to light up (`TimelineTile`): the one it leaves
+ * as soon as it starts, the one it reaches when it's full.
+ */
+function markItems(track: HTMLElement | null, joins: "next" | "previous", progress: number) {
+  const item = track?.closest("li")
+  const [leaves, reaches] = joins === "next" ? [item, item?.nextElementSibling] : [item?.previousElementSibling, item]
+  leaves?.toggleAttribute("data-line-leaves", progress > 0)
+  reaches?.toggleAttribute("data-line-reached", progress === 1)
+}
+
+/**
  * The common timeline behavior. A line running down the page follows the scroll: it fills as the reading line moves
  * through it, and empties again on the way back up. A line running across can't follow a vertical scroll: it reveals
  * once when visible, then stays full; each visible segment waits for the previous visible segment of its list, and
  * offscreen segments pause and keep their progress until they return. With reduced motion every line is full.
+ *
+ * In a list the line belongs to the item it leaves, or with `joins="previous"` to the one it reaches.
  */
 export function FillLine({
   direction,
+  joins = "next",
   className,
   fillClassName,
 }: {
   direction: Direction
+  joins?: "next" | "previous"
   step?: number
   steps?: number
   className?: string
@@ -75,6 +90,7 @@ export function FillLine({
       if (!box.height) return
       progress.current = Math.min(1, Math.max(0, (window.innerHeight * READING_LINE - box.top) / box.height))
       el.style.setProperty("--fill", String(progress.current))
+      markItems(line, joins, progress.current)
     }
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update)
@@ -87,18 +103,23 @@ export function FillLine({
       window.removeEventListener("scroll", schedule)
       window.removeEventListener("resize", schedule)
     }
-  }, [runsDown, reduceMotion])
+  }, [runsDown, reduceMotion, joins])
 
   // Across: reveal once in reading order (see above)
   useEffect(() => {
     const el = fill.current
-    if (!el || runsDown !== false) {
-      if (el && reduceMotion) el.style.setProperty("--fill", "1")
+    if (!el) return
+    const fillUp = () => {
+      el.style.setProperty("--fill", "1")
+      markItems(track.current, joins, 1)
+    }
+    if (runsDown !== false) {
+      if (reduceMotion) fillUp()
       return
     }
     if (reduceMotion || progress.current === 1) {
       progress.current = 1
-      el.style.setProperty("--fill", "1")
+      fillUp()
       return
     }
     if (!inView) return
@@ -116,6 +137,7 @@ export function FillLine({
           const elapsed = Math.min(1, (now - start) / 600)
           progress.current = from + (1 - from) * (1 - (1 - elapsed) ** 3)
           el.style.setProperty("--fill", String(progress.current))
+          markItems(track.current, joins, progress.current)
           if (elapsed < 1) frame = requestAnimationFrame(update)
           else resolve()
         }
@@ -128,7 +150,7 @@ export function FillLine({
       cancelAnimationFrame(frame)
       finish?.()
     }
-  }, [inView, reduceMotion, runsDown])
+  }, [inView, reduceMotion, runsDown, joins])
 
   return (
     <span

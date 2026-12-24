@@ -88,5 +88,8 @@ stays still. What is used many times in a row (typing in a search, a filter, the
 - The server's HTML is complete and visible: an entrance can move what is there, not hide it until a script arrives.
 - `prefers-reduced-motion` gets the same result without the travel. In CSS write the movement inside
   `@media (prefers-reduced-motion: no-preference)`; in a script use `useReducedMotion` from `src/utils/motion.ts`.
+- What follows the scroll moves with it, forwards and back, and is readable at every point: `animation-timeline: view()`
+  inside `@supports` (`styles/devices.css`), so that no script runs and a browser without it shows the final state.
+- The steps of a timeline are a `FillLine` between `TimelineTile`s: the tiles light up by themselves.
 - A row of cards to read that doesn't fit is a `CardDeck` (`src/components/card-deck.tsx`). Where a grid helps comparing,
   keep the grid and show the deck only on phones.

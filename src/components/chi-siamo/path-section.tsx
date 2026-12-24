@@ -2,6 +2,7 @@ import { FiBook, FiClipboard, FiFileText, FiGift, FiUser, FiUserCheck } from "re
 import { useTranslations } from "use-intl"
 import { FillLine } from "@/components/fill-line"
 import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
+import { TimelineTile } from "@/components/timeline-tile"
 import { cn } from "@/lib/utils"
 
 const steps = [
@@ -35,10 +36,9 @@ export function PathSection() {
         {steps.map((step, index) => (
           <li key={step.key} className="relative flex min-w-0 items-stretch gap-4 md:gap-6 lg:flex-col lg:items-center">
             <div className="flex shrink-0 flex-col items-center">
-              {/* The tile of the membership steps' icons: the symbol at about half its size, in blue */}
-              <span className="flex size-12 items-center justify-center rounded-[23.5%] bg-background-blur text-blue-secondary md:size-16">
-                <step.icon aria-hidden className="size-6 md:size-7.5" />
-              </span>
+              <TimelineTile aria-hidden className="lg:timeline-tile-across size-12 md:size-16">
+                <step.icon className="size-6 md:size-7.5" />
+              </TimelineTile>
               {index < LAST && (
                 // Down to the next step, beside the text (below lg)
                 <FillLine

@@ -1,4 +1,3 @@
-import { AnimatePresence, MotionConfig, motion } from "motion/react"
 import { useEffect, useRef, useState, useSyncExternalStore } from "react"
 import {
   FiBook,
@@ -79,7 +78,11 @@ const subscribeWide = (onChange: () => void) => {
   return () => media.removeEventListener("change", onChange)
 }
 
-type Bubble = { id: number; layout: Layout; spot: number; question: number; x: number; top: number }
+/** `leaving`: it is fading out, and its spot is about to be free */
+type Bubble = { id: number; layout: Layout; spot: number; question: number; x: number; top: number; leaving?: true }
+
+/** How long a bubble takes to fade out (`bubble-pop` in `styles/animations.css`) */
+const LEAVE_MS = 250
 
 const random = (min: number, max: number) => min + Math.random() * (max - min)
 const shuffled = <T,>(items: T[]) => [...items].sort(() => Math.random() - 0.5)
@@ -120,8 +123,10 @@ export function ProblemSection() {
       show(spots.map((_, i) => bubbleAt(i, i, true)))
       return
     }
-    // A layout change moves every spot: start again from an empty field
-    if (latest.current.some((bubble) => bubble.layout !== layout)) show([])
+    // A layout change moves every spot: start again from an empty field. A bubble that was leaving when the section went
+    // off screen is gone
+    const staying = latest.current.filter((bubble) => bubble.layout === layout && !bubble.leaving)
+    if (staying.length < latest.current.length) show(staying)
     // Paused off screen
     if (!inView) return
 
@@ -157,7 +162,9 @@ export function ProblemSection() {
       const settled = latest.current.filter((bubble) => !refilling.has(bubble.spot))
       const gone = shuffled(settled).slice(0, Math.random() < 0.4 ? 2 : 1)
       if (gone.length) {
-        show(latest.current.filter((bubble) => !gone.includes(bubble)))
+        show(latest.current.map((bubble) => (gone.includes(bubble) ? { ...bubble, leaving: true } : bubble)))
+        const ids = gone.map((bubble) => bubble.id)
+        later(() => show(latest.current.filter((bubble) => !ids.includes(bubble.id))), LEAVE_MS)
         for (const bubble of gone) {
           refilling.add(bubble.spot)
           later(() => fill(bubble.spot), random(350, 1100))
@@ -186,49 +193,37 @@ export function ProblemSection() {
           <li key={question.key}>{t(`questions.${question.key}`)}</li>
         ))}
       </ul>
-      <MotionConfig reducedMotion="user">
-        <div ref={ref} aria-hidden className="relative h-104 w-full max-w-xl xl:h-120 xl:max-w-6xl">
-          <AnimatePresence>
-            {bubbles.map((bubble) => {
-              const question = questions[bubble.question] ?? questions[0]
-              const spot = SPOTS[bubble.layout][bubble.spot]
-              if (!spot) return null
-              // A speech bubble: the corner on the side it leans to is the tail, and it grows out of it
-              const leansLeft = spot.x < 50
-              return (
-                // The row, across the whole field: the bubble is centred on its spot within it
-                <motion.div
-                  key={bubble.id}
-                  style={{ top: `${spot.top + bubble.top}%` }}
-                  exit={{ opacity: 0, transition: { duration: 0.25, ease: "easeIn" } }}
-                  className="absolute inset-x-0 flex justify-center"
-                >
-                  <motion.div
-                    style={{ left: `${spot.x - 50 + bubble.x}%` }}
-                    initial={{ opacity: 0, scale: 0.6, y: 12 }}
-                    animate={{
-                      opacity: 1,
-                      scale: 1,
-                      y: 0,
-                      transition: { type: "spring", bounce: 0.35, duration: 0.5 },
-                    }}
-                    exit={{ scale: 0.9, transition: { duration: 0.25, ease: "easeIn" } }}
-                    className={cn(
-                      "relative flex max-w-[85%] items-center gap-3 rounded-rectangles border border-white/50 bg-white/55 px-4 py-3 xl:max-w-none xl:gap-4 xl:px-5 xl:py-4",
-                      leansLeft ? "origin-bottom-left rounded-bl-md" : "origin-bottom-right rounded-br-md"
-                    )}
-                  >
-                    <GradientIcon icon={question.icon} className="size-5 shrink-0 xl:size-6" />
-                    <span className="typo-body-medium xl:typo-body-large xl:whitespace-nowrap">
-                      {t(`questions.${question.key}`)}
-                    </span>
-                  </motion.div>
-                </motion.div>
-              )
-            })}
-          </AnimatePresence>
-        </div>
-      </MotionConfig>
+      <div ref={ref} aria-hidden className="relative h-104 w-full max-w-xl xl:h-120 xl:max-w-6xl">
+        {bubbles.map((bubble) => {
+          const question = questions[bubble.question] ?? questions[0]
+          const spot = SPOTS[bubble.layout][bubble.spot]
+          if (!spot) return null
+          // A speech bubble: the corner on the side it leans to is the tail, and it grows out of it
+          const leansLeft = spot.x < 50
+          return (
+            // The row, across the whole field: the bubble is centred on its spot within it
+            <div
+              key={bubble.id}
+              style={{ top: `${spot.top + bubble.top}%` }}
+              className="absolute inset-x-0 flex justify-center"
+            >
+              <div
+                style={{ left: `${spot.x - 50 + bubble.x}%` }}
+                data-leaving={bubble.leaving}
+                className={cn(
+                  "bubble-pop relative flex max-w-[85%] items-center gap-3 rounded-rectangles border border-white/50 bg-white/55 px-4 py-3 xl:max-w-none xl:gap-4 xl:px-5 xl:py-4",
+                  leansLeft ? "origin-bottom-left rounded-bl-md" : "origin-bottom-right rounded-br-md"
+                )}
+              >
+                <GradientIcon icon={question.icon} className="size-5 shrink-0 xl:size-6" />
+                <span className="typo-body-medium xl:typo-body-large xl:whitespace-nowrap">
+                  {t(`questions.${question.key}`)}
+                </span>
+              </div>
+            </div>
+          )
+        })}
+      </div>
     </section>
   )
 }

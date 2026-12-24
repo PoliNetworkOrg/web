@@ -5,6 +5,11 @@
   },
   "search": {
     "placeholder": "Corso, Scuola, Interessi...",
+    "examples": {
+      "programme": "Ingegneria Informatica",
+      "school": "Design",
+      "interest": "Sport"
+    },
     "noResults": "Nessun gruppo trovato",
     "unavailable": "Ricerca non disponibile. Riprova tra poco."
   },

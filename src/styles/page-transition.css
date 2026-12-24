@@ -19,7 +19,8 @@
 
 /* On the way back the page is as it was left: its title has already come in once */
 [data-navigation="return"] .animate-hero-enter,
-[data-navigation="return"] .motion-safe\:animate-hero-enter {
+[data-navigation="return"] .motion-safe\:animate-hero-enter,
+[data-navigation="return"] .motion-safe\:animate-hero-light {
   animation-duration: 0s;
 }
 
