@@ -163,6 +163,116 @@
   }
 }
 
+/*
+  An arrow leans the way it leads while its link, its button or its card is pointed at. One class per direction, on the
+  icon: `nudge-out` is the arrow that goes up and to the right.
+*/
+@utility nudge-right {
+  --nudge: 3px 0;
+}
+
+@utility nudge-left {
+  --nudge: -3px 0;
+}
+
+@utility nudge-up {
+  --nudge: 0 -3px;
+}
+
+@utility nudge-down {
+  --nudge: 0 3px;
+}
+
+@utility nudge-out {
+  --nudge: 2px -2px;
+}
+
+@layer components {
+  :is(.nudge-right, .nudge-left, .nudge-up, .nudge-down, .nudge-out) {
+    transition: translate var(--motion-fast) var(--ease-ui-out);
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    :is(a, button:not(:disabled), .group\/card):hover
+      :is(.nudge-right, .nudge-left, .nudge-up, .nudge-down, .nudge-out) {
+      translate: var(--nudge);
+    }
+  }
+}
+
+/* A tick draws itself, from its short stroke: the only way the site says that something is done */
+@utility animate-tick {
+  & polyline {
+    stroke-dasharray: 23;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    & polyline {
+      animation: tick var(--motion-move) var(--ease-ui-out) backwards;
+    }
+  }
+}
+
+@keyframes tick {
+  from {
+    stroke-dashoffset: -23;
+  }
+}
+
+/* Cards added to a list that was already there: `--join` is their order among the new ones */
+@utility animate-join {
+  @media (prefers-reduced-motion: no-preference) {
+    --enter-offset: calc(2 * var(--motion-rise));
+    animation: ui-enter var(--motion-move) var(--ease-ui-move) calc(min(var(--join), 5) * var(--motion-step)) backwards;
+  }
+}
+
+/* What lands in its place to be noticed, once */
+@utility animate-land {
+  @media (prefers-reduced-motion: no-preference) {
+    --enter-scale: 0.8;
+    animation: ui-enter var(--motion-scene) var(--ease-ui-spring);
+  }
+}
+
+/* The plane of a button that is sending (`SendIcon`): out of the corner it points at, and back in from the opposite one */
+@utility animate-sending {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: sending 1200ms var(--ease-ui-in) infinite;
+  }
+}
+
+@keyframes sending {
+  40% {
+    translate: 110% -110%;
+    animation-timing-function: step-end;
+  }
+  41% {
+    translate: -110% 110%;
+    animation-timing-function: var(--ease-ui-move);
+  }
+  85% {
+    translate: none;
+  }
+}
+
+/*
+  A panel that was one row high opens to its content, once, when the content arrives. The child sets the row's height
+  as its minimum; from then on the panel follows its content at once.
+*/
+@utility unfold {
+  display: grid;
+  grid-template-rows: 1fr;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: grid-template-rows var(--motion-move) var(--ease-ui-move);
+
+    @starting-style {
+      grid-template-rows: 0fr;
+    }
+  }
+}
+
 @utility press-feedback {
   transition:
     background-color var(--motion-fast) var(--ease-ui-out),

@@ -31,7 +31,7 @@ function FallbackCard({ featured }: { featured: (typeof FEATURED)[number] }) {
       captionClassName="line-clamp-4 text-pretty"
       footer={
         <span className="typo-label-large flex items-center gap-3 pt-3">
-          <FiArrowRight aria-hidden className="ml-auto size-4 shrink-0 text-blue-secondary" />
+          <FiArrowRight aria-hidden className="nudge-right ml-auto size-4 shrink-0 text-blue-secondary" />
         </span>
       }
     />
@@ -61,7 +61,7 @@ export function HistoryProjects({ projects }: { projects: (Project | null)[] }) 
           </p>
           <Button asChild size="lg" className="mt-2">
             <Link href="/progetti">
-              {t("cta")} <FiArrowUpRight aria-hidden />
+              {t("cta")} <FiArrowUpRight aria-hidden className="nudge-out" />
             </Link>
           </Button>
         </div>

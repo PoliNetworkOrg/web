@@ -183,7 +183,7 @@ function ProjectCard({
         {project.href ? (
           <Link href={project.href} className={cn("inline-flex items-baseline gap-1", interaction)}>
             {project.title}
-            <FiArrowUpRight aria-hidden className="size-4 shrink-0 self-center" />
+            <FiArrowUpRight aria-hidden className="nudge-out size-4 shrink-0 self-center" />
           </Link>
         ) : (
           project.title

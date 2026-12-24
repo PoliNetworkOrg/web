@@ -44,11 +44,14 @@ export function CopyTaxCode({ value, className }: { value: string; className?: s
         </span>
         <span className="typo-label-large flex shrink-0 items-center gap-1.5 text-slate-600 group-hover:text-text-primary">
           {copied ? (
-            <FiCheck aria-hidden className="size-5 text-blue-secondary" />
+            <FiCheck aria-hidden className="size-5 animate-tick text-blue-secondary" />
           ) : (
             <FiCopy aria-hidden className="size-5" />
           )}
-          <span aria-live="polite">{copied ? t("copied") : t("copy")}</span>
+          {/* Room for the longer of the two words, so that the icon stays where it was pressed */}
+          <span aria-live="polite" className="min-w-14">
+            {copied ? t("copied") : t("copy")}
+          </span>
         </span>
       </button>
       <output className={cn("typo-body-small block text-slate-600", failed && "mt-2")}>

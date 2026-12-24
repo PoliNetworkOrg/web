@@ -39,10 +39,10 @@ export function RailControls({
         />
       </span>
       <RailButton label={t("previous")} disabled={index <= 0} onClick={() => onMove(-1)}>
-        <FiArrowLeft aria-hidden className="size-5" />
+        <FiArrowLeft aria-hidden className="nudge-left size-5" />
       </RailButton>
       <RailButton label={t("next")} disabled={last !== null && index >= last} onClick={() => onMove(1)}>
-        <FiArrowRight aria-hidden className="size-5" />
+        <FiArrowRight aria-hidden className="nudge-right size-5" />
       </RailButton>
     </div>
   )

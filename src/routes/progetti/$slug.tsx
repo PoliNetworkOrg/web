@@ -64,7 +64,7 @@ function ProjectPage() {
           href="/progetti"
           className="typo-body-medium flex w-fit items-center gap-2 rounded-sm text-blue-secondary underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-blue-secondary"
         >
-          <FiArrowLeft aria-hidden className="size-4 shrink-0" /> {t("project.allProjects")}
+          <FiArrowLeft aria-hidden className="nudge-left size-4 shrink-0" /> {t("project.allProjects")}
         </Link>
         <Glass className="rounded-rectangles border-white/50 bg-background-blur p-6 text-center sm:p-12 md:text-start">
           <div className="flex min-w-0 flex-col gap-4">
@@ -135,7 +135,7 @@ function ProjectPage() {
                           {resource.label
                             ? `${t(`resources.${resource.kind}.cta`)} (${resource.label})`
                             : t(`resources.${resource.kind}.cta`)}
-                          <FiArrowUpRight aria-hidden />
+                          <FiArrowUpRight aria-hidden className="nudge-out" />
                         </a>
                       </Button>
                     </Card>
@@ -152,7 +152,7 @@ function ProjectPage() {
           action={
             <Button asChild size="lg" className="w-full sm:w-fit">
               <Link href="/progetti">
-                {t("project.allProjects")} <FiArrowUpRight aria-hidden />
+                {t("project.allProjects")} <FiArrowUpRight aria-hidden className="nudge-out" />
               </Link>
             </Button>
           }

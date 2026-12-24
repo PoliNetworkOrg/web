@@ -1,10 +1,11 @@
-import { startTransition, useActionState } from "react"
-import { FiCheck, FiSend } from "react-icons/fi"
+import { startTransition, useActionState, useLayoutEffect, useRef } from "react"
 import { useLocale, useTranslations } from "use-intl"
 import { Glass } from "@/components/glass"
 import { Link } from "@/components/link"
 import { Button } from "@/components/ui/button"
+import { DoneMark } from "@/components/ui/done-mark"
 import { Input } from "@/components/ui/input"
+import { SendIcon } from "@/components/ui/send-icon"
 import type { ReportState } from "./schema"
 import { submitProblemReportFn } from "./submit"
 
@@ -21,20 +22,7 @@ export function ProblemReportForm({ submitted }: { submitted: ReportState }) {
     (_previous: ReportState, formData: FormData) => submitProblemReportFn({ data: formData }),
     submitted
   )
-  if (state.status === "success")
-    return (
-      <Glass
-        className="mx-auto flex w-full max-w-2xl flex-col items-start gap-5 rounded-rectangles p-6 sm:p-10"
-        role="status"
-      >
-        <FiCheck aria-hidden="true" className="size-8 text-blue-secondary" />
-        <h2 className="typo-headline-small">{t("success.title")}</h2>
-        <p className="typo-body-large">{t("success.message")}</p>
-        <Button asChild variant="primary" size="lg">
-          <Link href="/">{t("success.home")}</Link>
-        </Button>
-      </Glass>
-    )
+  if (state.status === "success") return <Sent />
 
   return (
     <Glass className="mx-auto w-full max-w-2xl rounded-rectangles p-6 sm:p-10">
@@ -144,15 +132,36 @@ export function ProblemReportForm({ submitted }: { submitted: ReportState }) {
           })}
         </p>
         {state.status === "error" && (
-          <p role="alert" className="typo-body-large text-red-700 dark:text-red-300">
+          <p role="alert" className="typo-body-large animate-content-enter text-red-700 dark:text-red-300">
             {state.message ?? t("form.checkFields")}
           </p>
         )}
-        <Button type="submit" variant="primary" size="lg" disabled={pending} className="min-h-12 self-start">
-          <FiSend aria-hidden="true" />
+        <Button type="submit" variant="primary" size="lg" disabled={pending} className="min-h-12 self-start px-4">
+          <SendIcon sending={pending} />
           {pending ? t("form.sending") : t("form.submit")}
         </Button>
       </form>
+    </Glass>
+  )
+}
+
+/** It takes the place of a form that was much taller: the page is brought to it, or only the footer would be left */
+function Sent() {
+  const t = useTranslations("segnalaProblema")
+  const ref = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => ref.current?.scrollIntoView({ block: "center", behavior: "instant" }), [])
+  return (
+    <Glass
+      ref={ref}
+      className="mx-auto flex w-full max-w-2xl animate-content-enter flex-col items-start gap-5 rounded-rectangles p-6 sm:p-10"
+      role="status"
+    >
+      <DoneMark />
+      <h2 className="typo-headline-small">{t("success.title")}</h2>
+      <p className="typo-body-large">{t("success.message")}</p>
+      <Button asChild variant="primary" size="lg">
+        <Link href="/">{t("success.home")}</Link>
+      </Button>
     </Glass>
   )
 }

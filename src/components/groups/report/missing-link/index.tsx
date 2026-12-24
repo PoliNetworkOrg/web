@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import { useTranslations } from "use-intl"
+import { DialogSteps } from "@/components/ui/dialog-steps"
 import { getLevel, getSchool } from "@/components/wizard/constants"
 import { fetchCourseSlugs } from "@/queries/functions"
 import type { MissingGroupLinkReportInput } from "@/queries/types"
@@ -15,6 +16,8 @@ import type {
   ReportMissingLinkSelection,
   ReportMissingLinkStep,
 } from "./types"
+
+const ORDER: ReportMissingLinkStep[] = ["category", "school", "level", "course", "details"]
 
 export function ReportMissingLinkFlow({
   onBack,
@@ -152,47 +155,51 @@ export function ReportMissingLinkFlow({
     })
   }
 
-  if (step === "category") {
-    return <CategoryStep onBack={goBack} onSelect={selectCategory} />
-  }
+  function renderStep() {
+    if (step === "category") {
+      return <CategoryStep onBack={goBack} onSelect={selectCategory} />
+    }
 
-  if (step === "school") {
-    return <SchoolStep onBack={goBack} onSelect={selectSchool} />
-  }
+    if (step === "school") {
+      return <SchoolStep onBack={goBack} onSelect={selectSchool} />
+    }
 
-  if (step === "level" && selection.school) {
+    if (step === "level" && selection.school) {
+      return (
+        <LevelStep
+          schoolName={schoolName}
+          schoolSlug={selection.school}
+          onBack={goBack}
+          onSelectLevel={selectLevel}
+          onSpecifyMissing={() => specifyMissing("level")}
+        />
+      )
+    }
+
+    if (step === "course" && selection.school && selection.level) {
+      return (
+        <CourseStep
+          path={path}
+          courses={courses}
+          onBack={goBack}
+          onSelectCourse={selectCourse}
+          onSpecifyMissing={() => specifyMissing("course")}
+        />
+      )
+    }
+
     return (
-      <LevelStep
-        schoolName={schoolName}
-        schoolSlug={selection.school}
-        onBack={goBack}
-        onSelectLevel={selectLevel}
-        onSpecifyMissing={() => specifyMissing("level")}
-      />
-    )
-  }
-
-  if (step === "course" && selection.school && selection.level) {
-    return (
-      <CourseStep
+      <DetailsStep
         path={path}
-        courses={courses}
+        category={category}
+        details={details}
+        status={status}
         onBack={goBack}
-        onSelectCourse={selectCourse}
-        onSpecifyMissing={() => specifyMissing("course")}
+        onChangeDetails={setDetails}
+        onSubmit={submit}
       />
     )
   }
 
-  return (
-    <DetailsStep
-      path={path}
-      category={category}
-      details={details}
-      status={status}
-      onBack={goBack}
-      onChangeDetails={setDetails}
-      onSubmit={submit}
-    />
-  )
+  return <DialogSteps step={ORDER.indexOf(step)}>{renderStep()}</DialogSteps>
 }
