@@ -115,27 +115,25 @@ function SceneItem({ shape }: { shape: SceneShape }) {
       )}
       style={shape.box}
     >
-      <div className="size-full">
-        {shape.variant === "looper" ? (
-          // drawn in its own aspect ratio, then stretched like the Figma instance and rotated
-          <Looper
-            className="absolute top-1/2 left-0 w-full"
-            style={{
-              aspectRatio: 1 / LOOPER_ASPECT,
-              translate: "0 -50%",
-              rotate: `${shape.rotate}deg`,
-              scale: shape.stretch ? `1 ${shape.stretch}` : undefined,
-            }}
-          />
-        ) : (
-          <Shape
-            variant={shape.variant}
-            src={shape.image}
-            className="size-full"
-            style={{ rotate: `${shape.rotate}deg` }}
-          />
-        )}
-      </div>
+      {shape.variant === "looper" ? (
+        // drawn in its own aspect ratio, then stretched like the Figma instance and rotated
+        <Looper
+          className="absolute top-1/2 left-0 w-full"
+          style={{
+            aspectRatio: 1 / LOOPER_ASPECT,
+            translate: "0 -50%",
+            rotate: `${shape.rotate}deg`,
+            scale: shape.stretch ? `1 ${shape.stretch}` : undefined,
+          }}
+        />
+      ) : (
+        <Shape
+          variant={shape.variant}
+          src={shape.image}
+          className="size-full"
+          style={{ rotate: `${shape.rotate}deg` }}
+        />
+      )}
     </div>
   )
 }
