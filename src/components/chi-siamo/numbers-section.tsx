@@ -1,67 +1,71 @@
-import { animate, useInView } from "motion/react"
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef } from "react"
 import { FiBook, FiBookOpen, FiHeadphones, FiSend, FiUser, FiUsers } from "react-icons/fi"
 import { useTranslations } from "use-intl"
+import { CardDeck } from "@/components/card-deck"
 import { GradientIcon } from "@/components/gradient-icon"
 import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
-import { PeekCarousel } from "@/components/peek-carousel"
 import { Card } from "@/components/ui/card"
-import { useReducedMotion } from "@/utils/motion"
+import { ACTIVE_ADMIN_ESTIMATE } from "@/lib/network-stats"
+import { useInView, useReducedMotion } from "@/utils/motion"
 
 const stats = [
   { key: "groups", value: "500+", icon: FiSend },
   { key: "programmes", value: "30+", icon: FiBook },
   { key: "students", value: "45k+", icon: FiUser },
-  { key: "admins", value: "100+", icon: FiUsers },
+  { key: "admins", value: `≈${ACTIVE_ADMIN_ESTIMATE}`, icon: FiUsers },
   { key: "teams", value: "4", icon: FiHeadphones },
   { key: "openSource", value: "100%", icon: FiBookOpen },
 ] as const
 
+const COUNT_MS = 900
+
 /**
- * The figure counts up from 0 every time it scrolls into view. The server renders the final value, so it is right
- * without JavaScript; screen readers always get the final value, not the running count.
+ * The figure counts up from 0 the first time it scrolls into view, written straight to the page so that nothing renders
+ * while it runs. The server renders the final value, so it is right without JavaScript, and a figure already on screen
+ * when the page loads stays as it is; screen readers always get the final value, not the running count.
  */
 function CountUp({ value }: { value: string }) {
+  const t = useTranslations("chiSiamo.numbers")
   const ref = useRef<HTMLSpanElement>(null)
-  const inView = useInView(ref, { amount: 0.6 })
+  const figure = useRef<HTMLSpanElement>(null)
+  const inView = useInView(ref, { amount: 0.6, once: true })
   const reduceMotion = useReducedMotion()
-  const [, number = "0", suffix = ""] = value.match(/^(\d+)(.*)$/) ?? []
+  const [, prefix = "", number = "0", suffix = ""] = value.match(/^(≈?)(\d+)(.*)$/) ?? []
   const target = Number(number)
-  const [count, setCount] = useState(target)
-  // Whether the figure has been in view yet
-  const seen = useRef(false)
+
+  // Off screen the figure waits at 0
+  useEffect(() => {
+    const el = figure.current
+    if (!el || reduceMotion) return
+    const box = el.getBoundingClientRect()
+    const onScreen = box.bottom > 0 && box.top < innerHeight && box.right > 0 && box.left < innerWidth
+    if (onScreen) return
+    el.textContent = "0"
+    return () => {
+      el.textContent = String(target)
+    }
+  }, [reduceMotion, target])
 
   useEffect(() => {
-    // Reduced motion: the final value, always (the preference is only known after hydration)
-    if (reduceMotion) {
-      setCount(target)
-      return
-    }
-    if (!inView) {
-      // Ready to count again the next time it comes into view. `inView` also starts false right after hydration:
-      // until it has been seen once, a figure already on screen keeps the final value instead of flashing to 0
-      const rect = ref.current?.getBoundingClientRect()
-      const onScreen =
-        rect && rect.bottom > 0 && rect.top < window.innerHeight && rect.right > 0 && rect.left < window.innerWidth
-      if (seen.current || !onScreen) setCount(0)
-      return
-    }
-    seen.current = true
-    const controls = animate(0, target, {
-      duration: 1.6,
-      ease: [0.22, 1, 0.36, 1],
-      onUpdate: (latest) => setCount(Math.round(latest)),
+    const el = figure.current
+    if (!el || reduceMotion || !inView || el.textContent === String(target)) return
+    const start = performance.now()
+    let frame = requestAnimationFrame(function count(now) {
+      const elapsed = Math.min(1, Math.max(0, now - start) / COUNT_MS)
+      el.textContent = String(Math.round(target * (1 - (1 - elapsed) ** 4)))
+      if (elapsed < 1) frame = requestAnimationFrame(count)
     })
-    return () => controls.stop()
+    return () => cancelAnimationFrame(frame)
   }, [inView, reduceMotion, target])
 
   return (
     <span ref={ref}>
       <span aria-hidden>
-        {count}
+        {prefix}
+        <span ref={figure}>{number}</span>
         {suffix}
       </span>
-      <span className="sr-only">{value}</span>
+      <span className="sr-only">{prefix === "≈" ? t("approximate", { count: target }) : value}</span>
     </span>
   )
 }
@@ -99,7 +103,7 @@ export function NumbersSection() {
           </li>
         ))}
       </ul>
-      <PeekCarousel
+      <CardDeck
         items={stats}
         getKey={(stat) => stat.key}
         render={(stat) => <StatCard stat={stat} />}

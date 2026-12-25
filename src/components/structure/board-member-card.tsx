@@ -30,7 +30,7 @@ export function BoardMemberCard({
         "relative aspect-[223.429/263] h-auto w-full max-w-56 rounded-rectangles border-white/50 p-0 shadow-sm",
         // Linked portraits react like the site's other clickable cards: they lift their photo and shrink when pressed
         member.linkedin &&
-          "transition-transform duration-150 ease-out has-[a:active]:scale-[0.98] has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-blue-secondary [&:has(a:hover)_img]:scale-105",
+          "transition-transform has-[a:active]:scale-[0.98] has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-blue-secondary [&:has(a:hover)_img]:scale-105",
         className
       )}
     >
@@ -39,7 +39,10 @@ export function BoardMemberCard({
           src={member.image}
           alt={member.name}
           sizes={sizes}
-          className={cn("absolute max-w-none transition-transform duration-500 ease-out", member.crop)}
+          className={cn(
+            "absolute max-w-none transition-transform duration-(--motion-scene) ease-(--ease-ui-move)",
+            member.crop
+          )}
         />
       ) : (
         // Until the portrait arrives: the initials, large, on the site's blue gradient, where the face would be

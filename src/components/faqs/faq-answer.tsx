@@ -1,7 +1,7 @@
 import type React from "react"
 
 const LINK_CLASS =
-  "wrap-anywhere rounded-sm text-blue-secondary decoration-1 underline-offset-4 outline-none transition-colors duration-200 hover:text-blue-primary hover:underline focus-visible:underline focus-visible:ring-2 focus-visible:ring-blue-secondary"
+  "wrap-anywhere rounded-sm text-blue-secondary decoration-1 underline-offset-4 outline-none transition-colors hover:text-blue-primary hover:underline focus-visible:underline focus-visible:ring-2 focus-visible:ring-blue-secondary"
 
 const URL_PATTERN = /https?:\/\/[^\s<>"«»]+/g
 const TITLED_LINK_LINE = /^(.+?): (https?:\/\/\S+)$/

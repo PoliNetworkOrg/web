@@ -16,7 +16,7 @@ test("a label that only repeats the platform reads as the platform", () => {
     [link("website", "website"), link("telegram", "telegram"), link("website", "Web"), link("youtube", " YouTube "), link("website", "Blog")].map(
       extraLinkName
     ),
-    ["Web", "Telegram", "Web", "Youtube", "Web: Blog"]
+    ["Web", "Telegram", "Web", "YouTube", "Web: Blog"]
   )
 })
 

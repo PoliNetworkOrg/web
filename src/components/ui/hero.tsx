@@ -48,7 +48,7 @@ export function Hero({
         // One style on every page: Figma's gradient, balanced so a two-line description doesn't leave a lone word
         className={cn(
           "typo-title-large sm:typo-headline-small bg-(image:--hero-gradient-mobile) sm:bg-(image:--hero-gradient-desktop) max-w-195 text-balance bg-clip-text text-center text-transparent",
-          "[animation-delay:45ms] motion-safe:animate-hero-enter",
+          "[animation-delay:var(--motion-step)] motion-safe:animate-hero-enter",
           descriptionClassName
         )}
         style={descriptionGradientStyle}

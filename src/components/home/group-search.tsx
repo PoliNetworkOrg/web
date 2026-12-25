@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { FaWhatsapp } from "react-icons/fa"
 import { FiSearch } from "react-icons/fi"
 import { LiaTelegramPlane } from "react-icons/lia"
@@ -7,6 +7,8 @@ import { Link } from "@/components/link"
 import { Input } from "@/components/ui/input"
 import { searchGroupsFn } from "@/queries/functions"
 import type { ApiOutput } from "@/types"
+import { useReducedMotion } from "@/utils/motion"
+import { typeExamples } from "@/utils/type-examples"
 import { Glass } from "../glass"
 import { Spinner } from "../spinner"
 
@@ -18,12 +20,26 @@ const resultClass =
 
 export type SearchGroup = ApiOutput["groups"]["search"]["search"]["groups"][number] & { link: string }
 
-export function GroupSearch({ onSelect }: { onSelect?: (group: SearchGroup) => void }) {
+/** The light that crosses the home's title reaches its end: the examples start */
+const EXAMPLES_DELAY = 1100
+
+export function GroupSearch({
+  onSelect,
+  showExamples = false,
+}: {
+  onSelect?: (group: SearchGroup) => void
+  /** Types a few searches in the empty field, once per visit */
+  showExamples?: boolean
+}) {
   const t = useTranslations("home.search")
+  const input = useRef<HTMLInputElement>(null)
+  const reduceMotion = useReducedMotion()
   const [query, setQuery] = useState("")
   const term = query.trim()
   const [result, setResult] = useState<{ term: string; groups: SearchGroup[] | null } | null>(null)
-  const current = result?.term === term ? result : null
+  const pending = result?.term !== term
+  // While the next answer is on its way the last groups stay, dimmed: closing the list at every letter made it flicker
+  const groups = result?.groups?.length ? result.groups : null
 
   useEffect(() => {
     if (!term) return
@@ -43,68 +59,81 @@ export function GroupSearch({ onSelect }: { onSelect?: (group: SearchGroup) => v
     }
   }, [term])
 
+  useEffect(() => {
+    if (!showExamples || reduceMotion || !input.current) return
+    const examples = [t("examples.programme"), t("examples.school"), t("examples.interest")]
+    return typeExamples(input.current, examples, EXAMPLES_DELAY)
+  }, [showExamples, reduceMotion, t])
+
   return (
     <div className="relative w-full max-w-lg">
       <Input
+        ref={input}
         icon={<FiSearch className="h-5 w-5" />}
         type="text"
         placeholder={t("placeholder")}
         aria-label={t("placeholder")}
-        containerClassName="w-full"
+        // While the examples type, the field is as bright as when it is in use
+        containerClassName="w-full has-data-examples:border-white has-data-examples:bg-white/70"
         className="typo-body-medium"
         value={query}
         onChange={(e) => {
-          if (e.target.value.trim() !== term) setResult(null)
+          if (!e.target.value.trim()) setResult(null)
           setQuery(e.target.value)
         }}
       />
 
       {term && (
         <Glass className="absolute top-15 z-20 grid w-full animate-content-enter overflow-hidden rounded-xl p-0">
-          <div className="max-h-70 overflow-y-auto">
-            {current?.groups?.length ? (
-              current.groups.map((g) => {
-                const Icon = PLATFORM_ICON[g.type]
-                const content = (
-                  <div className="flex items-center justify-start gap-3 px-4 py-3 text-start">
-                    <div
-                      role="img"
-                      aria-label={PLATFORM_LABEL[g.type]}
-                      className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#74D4FF]"
-                    >
-                      <Icon className="size-4.5" />
+          {groups ? (
+            <div className="unfold">
+              <div
+                aria-busy={pending}
+                className="max-h-70 min-h-12 overflow-y-auto transition-opacity aria-busy:opacity-50 aria-busy:delay-(--motion-quick)"
+              >
+                {groups.map((g) => {
+                  const Icon = PLATFORM_ICON[g.type]
+                  const content = (
+                    <div className="flex items-center justify-start gap-3 px-4 py-3 text-start">
+                      <div
+                        role="img"
+                        aria-label={PLATFORM_LABEL[g.type]}
+                        className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#74D4FF]"
+                      >
+                        <Icon className="size-4.5" />
+                      </div>
+                      {g.title}
                     </div>
-                    {g.title}
-                  </div>
-                )
+                  )
 
-                return onSelect ? (
-                  <button
-                    key={`${g.type}:${g.telegramId}`}
-                    type="button"
-                    className={resultClass}
-                    onClick={() => onSelect(g)}
-                  >
-                    {content}
-                  </button>
-                ) : (
-                  <Link key={`${g.type}:${g.telegramId}`} href={g.link} target="_blank" className={resultClass}>
-                    {content}
-                  </Link>
-                )
-              })
-            ) : (
-              <div className="flex h-12 items-center justify-center px-4">
-                {!current ? (
-                  <Spinner className="fill-blue-primary text-blue-primary/20" />
-                ) : current.groups === null ? (
-                  t("unavailable")
-                ) : (
-                  t("noResults")
-                )}
+                  return onSelect ? (
+                    <button
+                      key={`${g.type}:${g.telegramId}`}
+                      type="button"
+                      className={resultClass}
+                      onClick={() => onSelect(g)}
+                    >
+                      {content}
+                    </button>
+                  ) : (
+                    <Link key={`${g.type}:${g.telegramId}`} href={g.link} target="_blank" className={resultClass}>
+                      {content}
+                    </Link>
+                  )
+                })}
               </div>
-            )}
-          </div>
+            </div>
+          ) : (
+            <div className="flex h-12 items-center justify-center px-4">
+              {pending ? (
+                <Spinner className="fill-blue-primary text-blue-primary/20" />
+              ) : result?.groups === null ? (
+                t("unavailable")
+              ) : (
+                t("noResults")
+              )}
+            </div>
+          )}
         </Glass>
       )}
     </div>

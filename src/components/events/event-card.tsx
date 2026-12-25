@@ -76,7 +76,7 @@ export function EventCard({ event, today, now }: { event: UpcomingEvent; today: 
         <Dialog>
           <DialogTrigger asChild>
             <Button type="button" variant="glass" className="h-11" aria-label={t("detailsFor", { title: event.title })}>
-              {t("details")} <FiArrowUpRight aria-hidden />
+              {t("details")} <FiArrowUpRight aria-hidden className="nudge-out" />
             </Button>
           </DialogTrigger>
           <DialogContent className="max-w-xl">
@@ -100,7 +100,7 @@ export function EventCard({ event, today, now }: { event: UpcomingEvent; today: 
             {event.link && (
               <Button asChild variant="glass" className="min-h-11 self-start">
                 <a href={event.link} target="_blank" rel="noopener noreferrer">
-                  {t("eventLink")} <FiArrowUpRight aria-hidden />
+                  {t("eventLink")} <FiArrowUpRight aria-hidden className="nudge-out" />
                 </a>
               </Button>
             )}

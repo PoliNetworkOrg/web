@@ -7,26 +7,21 @@ import { Glass } from "@/components/glass"
 import type { GradientIconType } from "@/components/gradient-icon"
 import { Image } from "@/components/image"
 import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
+import { TimelineTile } from "@/components/timeline-tile"
+import { ACTIVE_ADMIN_ESTIMATE } from "@/lib/network-stats"
 import { cn } from "@/lib/utils"
 import { type Chapter, chapters, milestones } from "./constants"
 
-/** The icon tile of the site's timelines (Unisciti's membership steps, "Il tuo percorso" on /noi): the symbol at
- * about half the tile, in blue */
+/** A timeline's tile with a symbol at about half its size */
 function IconTile({ icon: Icon, className }: { icon: GradientIconType | string; className?: string }) {
   return (
-    <span
-      aria-hidden
-      className={cn(
-        "flex shrink-0 items-center justify-center rounded-[23.5%] bg-background-blur text-blue-secondary",
-        className
-      )}
-    >
+    <TimelineTile aria-hidden className={className}>
       {typeof Icon === "string" ? (
         <Image src={Icon} alt="" width={32} height={32} className="size-1/2" />
       ) : (
         <Icon className="size-1/2" />
       )}
-    </span>
+    </TimelineTile>
   )
 }
 
@@ -52,7 +47,7 @@ export function Timeline() {
               className="relative flex min-w-0 items-stretch gap-4 md:gap-6 lg:flex-col lg:items-center"
             >
               <div className="flex shrink-0 flex-col items-center">
-                <IconTile icon={milestone.icon} className="size-12 md:size-16" />
+                <IconTile icon={milestone.icon} className="lg:timeline-tile-across size-12 md:size-16" />
                 {!last && (
                   <FillLine
                     direction="down"
@@ -78,7 +73,7 @@ export function Timeline() {
                   {milestone.year ?? t("today")}
                 </h3>
                 <p className="typo-body-medium sm:typo-body-large max-w-80 text-pretty lg:max-w-60">
-                  {t(`timeline.milestones.${milestone.key}`)}
+                  {t(`timeline.milestones.${milestone.key}`, { count: ACTIVE_ADMIN_ESTIMATE })}
                 </p>
               </div>
             </li>
@@ -116,17 +111,18 @@ function Steps({ items }: { items: { label: string; icon?: GradientIconType | st
             // tiles' middle on phones, across their middle from sm
             <FillLine
               direction="down-then-across-sm"
+              joins="previous"
               step={index - 1}
               steps={items.length - 1}
               className="absolute bottom-[calc(100%+0.5rem)] left-[calc(1.5rem-2px)] h-2 w-1 sm:top-[1.625rem] sm:right-[calc(50%+2.25rem)] sm:bottom-auto sm:left-[calc(-50%+2.25rem)] sm:h-1 sm:w-auto"
             />
           )}
           {item.icon ? (
-            <IconTile icon={item.icon} className="size-12 sm:size-14" />
+            <IconTile icon={item.icon} className="sm:timeline-tile-across size-12 sm:size-14" />
           ) : (
-            <span className="typo-title-large flex size-12 shrink-0 items-center justify-center rounded-[23.5%] bg-background-blur px-2 text-blue-secondary sm:h-14 sm:w-auto sm:min-w-14">
+            <TimelineTile className="typo-title-large sm:timeline-tile-across size-12 px-2 sm:h-14 sm:w-auto sm:min-w-14">
               {item.value}
-            </span>
+            </TimelineTile>
           )}
           {/* max-w-full keeps a long word ("rappresentanti") inside its column, where it can hyphenate */}
           <span className="typo-body-medium min-w-0 max-w-full hyphens-auto text-pretty break-words sm:px-1 sm:text-center">
@@ -267,12 +263,9 @@ export function Chapters() {
               />
             )}
             {/* The chapter's number in the timelines' tile */}
-            <span
-              aria-hidden
-              className="typo-title-large flex size-12 items-center justify-center rounded-[23.5%] bg-background-blur text-blue-secondary tabular-nums md:size-16"
-            >
+            <TimelineTile aria-hidden className="typo-title-large size-12 tabular-nums md:size-16">
               {String(index + 1).padStart(2, "0")}
-            </span>
+            </TimelineTile>
             <div className="flex min-w-0 flex-col gap-3 pt-2 md:pt-3">
               <h2 className="typo-headline-medium lg:typo-display-small text-balance">{t(`${chapter}.title`)}</h2>
               <p className={cn(SECTION_LEAD, "text-blue-secondary")}>{t(`${chapter}.subtitle`)}</p>

@@ -7,28 +7,26 @@ import { followLanguageLink, useLanguageHref } from "./use-language-href"
 
 /**
  * A plain link, not a router one: the other language is another page, loaded in full with its own messages. Its label
- * is in the language it leads to, marked with `lang` so screen readers pronounce it right.
+ * is in the language it leads to, marked with `lang` so screen readers pronounce it right. Other props pass through, so
+ * a menu (Radix's `asChild`) can drive it.
  */
-function LanguageLink({
+export function LanguageLink({
   locale,
-  className,
-  children,
-}: {
-  locale: Locale
-  className?: string
-  children: React.ReactNode
-}) {
+  onClick,
+  ...props
+}: Omit<React.ComponentProps<"a">, "href" | "hrefLang" | "lang"> & { locale: Locale }) {
   const href = useLanguageHref(locale)
   return (
     <a
+      {...props}
       href={href}
       hrefLang={locale}
       lang={locale}
-      className={className}
-      onClick={(event) => followLanguageLink(event, locale)}
-    >
-      {children}
-    </a>
+      onClick={(event) => {
+        onClick?.(event)
+        if (!event.defaultPrevented) followLanguageLink(event, locale)
+      }}
+    />
   )
 }
 

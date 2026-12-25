@@ -1,8 +1,9 @@
 import { notFound } from "@tanstack/react-router"
+import { FiBookOpen } from "react-icons/fi"
 import { useTranslations } from "use-intl"
 import AccordionList from "@/components/accordion-list"
 import { COURSE_GUIDES } from "@/components/guides/constants"
-import { EMPTY_STATE } from "@/components/layout/page"
+import { EmptyState } from "@/components/ui/empty-state"
 import { getLevel, getSchool } from "@/components/wizard/constants"
 import { WizardShell } from "@/components/wizard/wizard-shell"
 import { humanizeSlug } from "@/utils/labels"
@@ -31,7 +32,11 @@ export function GuidesResult({ school: schoolSlug, level, course }: { school: st
       backHref={stepHref({ school: schoolSlug, level })}
       closeHref="/guide"
     >
-      {guides.length > 0 ? <AccordionList items={guides} /> : <p className={EMPTY_STATE}>{t("guide.course.empty")}</p>}
+      {guides.length > 0 ? (
+        <AccordionList items={guides} />
+      ) : (
+        <EmptyState icon={FiBookOpen}>{t("guide.course.empty")}</EmptyState>
+      )}
     </WizardShell>
   )
 }

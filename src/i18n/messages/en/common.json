@@ -1,6 +1,7 @@
 {
+  "organization": "PoliNetwork began as a student community in 2016 and became a social promotion association in 2022.",
   "meta": {
-    "description": "The online community of Politecnico di Milano, run by students for students",
+    "description": "PoliNetwork is the community for Politecnico di Milano students. Find Telegram and WhatsApp groups, first-year guides, study notes, past exams and events.",
     "logoAlt": "PoliNetwork logo"
   },
   "actions": {
@@ -13,7 +14,14 @@
     "comingSoon": "Coming soon"
   },
   "carousel": {
-    "goTo": "Go to slide {number}"
+    "cards": {
+      "previous": "Previous card",
+      "next": "Next card"
+    },
+    "photos": {
+      "previous": "Previous photo",
+      "next": "Next photo"
+    }
   },
   "contactCard": {
     "label": "{title}: email {email}"

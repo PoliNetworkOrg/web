@@ -1,8 +1,8 @@
 import { FiArrowUpRight } from "react-icons/fi"
 import { useTranslations } from "use-intl"
+import { CardDeck } from "@/components/card-deck"
 import { CONTAINER } from "@/components/layout/page"
 import { Link } from "@/components/link"
-import { PeekCarousel } from "@/components/peek-carousel"
 import { ProjectCard } from "@/components/projects/project-card"
 import type { Project } from "@/components/projects/resources"
 import { Button } from "@/components/ui/button"
@@ -28,7 +28,7 @@ export function Projects({ featured }: { featured: Project[] }) {
         <Button variant="primary" size="lg" className="w-fit" asChild>
           <Link href="/progetti">
             {t("cta")}
-            <FiArrowUpRight />
+            <FiArrowUpRight className="nudge-out" />
           </Link>
         </Button>
       </div>
@@ -44,7 +44,7 @@ export function Projects({ featured }: { featured: Project[] }) {
             ))}
           </ul>
 
-          <PeekCarousel
+          <CardDeck
             items={featured}
             getKey={(project) => project.id}
             render={(project) => <ProjectCard project={project} hideLogo />}

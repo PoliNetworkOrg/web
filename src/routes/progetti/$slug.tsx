@@ -19,12 +19,14 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardTitle } from "@/components/ui/card"
 import { translate } from "@/i18n"
 import { localized } from "@/i18n/localized"
-import { projectKey } from "@/lib/projects"
+import { projectKey, projectPath } from "@/lib/projects"
 import { missingPage, pageMeta } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 import { fetchProject } from "@/queries/functions"
+import { titleOf } from "@/utils/page-transition"
 
 const CATEGORIES = ["news", "general", "deprecated"] as const
+const SEARCH_PROJECTS = ["webeepsync", "the-tol-project", "graduatorie-polimi"] as const
 
 export const Route = createFileRoute("/progetti/$slug")({
   loader: async ({ params, context }) => {
@@ -35,11 +37,17 @@ export const Route = createFileRoute("/progetti/$slug")({
     if ("id" in key) throw redirect({ to: "/progetti/$slug", params: { slug: project.slug }, statusCode: 301 })
     return project
   },
-  head: ({ loaderData: project, match }) => ({
-    meta: project
-      ? pageMeta({ title: project.title, description: localized(project, "description", match.context.locale) })
-      : [],
-  }),
+  head: ({ loaderData: project, match }) => {
+    if (!project) return { meta: [] }
+    const slug = SEARCH_PROJECTS.find((slug) => slug === project.slug)
+    if (!slug) {
+      return {
+        meta: pageMeta({ title: project.title, description: localized(project, "description", match.context.locale) }),
+      }
+    }
+    const t = translate(match.context, "progetti")
+    return { meta: pageMeta({ title: t(`search.${slug}.title`), description: t(`search.${slug}.description`) }) }
+  },
   component: ProjectPage,
 })
 
@@ -56,14 +64,19 @@ function ProjectPage() {
           href="/progetti"
           className="typo-body-medium flex w-fit items-center gap-2 rounded-sm text-blue-secondary underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-blue-secondary"
         >
-          <FiArrowLeft aria-hidden className="size-4 shrink-0" /> {t("project.allProjects")}
+          <FiArrowLeft aria-hidden className="nudge-left size-4 shrink-0" /> {t("project.allProjects")}
         </Link>
         <Glass className="rounded-rectangles border-white/50 bg-background-blur p-6 text-center sm:p-12 md:text-start">
           <div className="flex min-w-0 flex-col gap-4">
             {CATEGORIES.includes(project.category) && (
               <p className="typo-label-large text-blue-secondary">{t(`project.categories.${project.category}`)}</p>
             )}
-            <h1 className={cn(SECTION_TITLE, "wrap-anywhere")}>{project.title}</h1>
+            <h1
+              {...titleOf(projectPath(project))}
+              className={cn(SECTION_TITLE, "wrap-anywhere w-fit self-center md:self-start")}
+            >
+              {project.title}
+            </h1>
             <p className={cn(SECTION_LEAD, "wrap-anywhere max-w-200")}>{localized(project, "description", locale)}</p>
           </div>
         </Glass>
@@ -122,7 +135,7 @@ function ProjectPage() {
                           {resource.label
                             ? `${t(`resources.${resource.kind}.cta`)} (${resource.label})`
                             : t(`resources.${resource.kind}.cta`)}
-                          <FiArrowUpRight aria-hidden />
+                          <FiArrowUpRight aria-hidden className="nudge-out" />
                         </a>
                       </Button>
                     </Card>
@@ -139,7 +152,7 @@ function ProjectPage() {
           action={
             <Button asChild size="lg" className="w-full sm:w-fit">
               <Link href="/progetti">
-                {t("project.allProjects")} <FiArrowUpRight aria-hidden />
+                {t("project.allProjects")} <FiArrowUpRight aria-hidden className="nudge-out" />
               </Link>
             </Button>
           }

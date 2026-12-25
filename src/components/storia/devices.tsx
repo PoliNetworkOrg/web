@@ -16,7 +16,7 @@ export function Devices({ className }: { className?: string }) {
   const t = useTranslations("storia.projects")
   return (
     <div role="img" aria-label={t("devices")} className={cn("@container mx-auto w-full max-w-2xl", className)}>
-      <div className="relative h-[4.8em] w-[8.6em] text-[calc(100cqw*100/860)]">
+      <div className="device-scene relative h-[4.8em] w-[8.6em] text-[calc(100cqw*100/860)]">
         <div className="device device-macbook-pro absolute top-[0.3em] left-0">
           <div className="device-frame">
             <Image src={siteDesktop} alt="" sizes="(min-width: 1280px) 520px, 75vw" className="device-screen" />
@@ -27,7 +27,7 @@ export function Devices({ className }: { className?: string }) {
         </div>
 
         {/* 36% of its real size, next to the laptop */}
-        <div className="absolute right-0 bottom-0 text-[0.36em] drop-shadow-xl">
+        <div className="device-scene-phone absolute right-0 bottom-0 text-[0.36em] drop-shadow-xl">
           <div className="device device-iphone-14-pro device-black">
             <div className="device-frame">
               <Image src={siteMobile} alt="" sizes="(min-width: 1280px) 120px, 20vw" className="device-screen" />
