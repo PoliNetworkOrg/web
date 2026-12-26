@@ -89,6 +89,7 @@
       "sessions": "<b>sessioni di accesso:</b> scadono dopo 7 giorni senza utilizzo e vengono cancellate entro 30 giorni dalla scadenza;",
       "messages": "<b>messaggi nei gruppi Telegram:</b> 7 giorni;",
       "spam": "<b>dati per riconoscere lo spam su Telegram:</b> 30 giorni;",
+      "profiles": "<b>profili Telegram di chi partecipa ai gruppi:</b> 365 giorni dall’ultima attività registrata dai bot (ad es. un messaggio), o finché servono per un provvedimento di moderazione o un’autorizzazione temporanea;",
       "moderation": "<b>provvedimenti di moderazione:</b> 24 mesi dopo la scadenza se temporanei, fino alla revoca se permanenti;",
       "audit": "<b>registro delle operazioni amministrative:</b> 5 anni;",
       "commands": "<b>uso dei comandi dei bot Telegram:</b> 90 giorni;",

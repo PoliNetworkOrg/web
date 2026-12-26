@@ -89,6 +89,7 @@
       "sessions": "<b>sign-in sessions:</b> they expire after 7 days without use and are deleted within 30 days of expiring;",
       "messages": "<b>messages in the Telegram groups:</b> 7 days;",
       "spam": "<b>data used to recognise spam on Telegram:</b> 30 days;",
+      "profiles": "<b>Telegram profiles of people in the groups:</b> 365 days after the last activity the bots record (e.g. a message), or as long as a moderation measure or a temporary permission needs them;",
       "moderation": "<b>moderation measures:</b> 24 months after they expire if temporary, until revoked if permanent;",
       "audit": "<b>log of administrative operations:</b> 5 years;",
       "commands": "<b>use of the Telegram bots’ commands:</b> 90 days;",
