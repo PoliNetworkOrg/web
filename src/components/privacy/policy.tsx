@@ -186,6 +186,7 @@ export function PrivacyPolicy() {
       <>
         <p>{rich("cookies.technical")}</p>
         <p>{rich("cookies.clicks")}</p>
+        <p>{rich("cookies.security")}</p>
         <p>{rich("cookies.preferences")}</p>
       </>
     ),
