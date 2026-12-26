@@ -25,7 +25,7 @@ import { Button } from "@/components/ui/button"
 import { EmptyState } from "@/components/ui/empty-state"
 import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
-import type { AcknowledgementIcon } from "@/queries/acknowledgements.contract"
+import type { AcknowledgementIcon } from "@/queries/types"
 import {
   type Acknowledgements,
   type Credit,

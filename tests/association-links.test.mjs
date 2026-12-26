@@ -1,27 +1,8 @@
 import assert from "node:assert/strict"
 import test from "node:test"
-import { extraLinkName, isHttpUrl, parseExtraLinks } from "../src/lib/association-links.ts"
+import { extraLinkName, isHttpUrl } from "../src/lib/association-links.ts"
 
 const link = (platform, label, url = "https://example.com/x") => ({ platform, label, url })
-
-test("missing extraLinks (older backend) yields undefined", () => {
-  assert.equal(parseExtraLinks(undefined), undefined)
-})
-
-test("a malformed entry falls back instead of throwing", () => {
-  const quiet = console.error
-  console.error = () => {}
-  try {
-    assert.equal(parseExtraLinks([link("website", "Web"), link("x", "", "https://x.com")]), undefined)
-    assert.equal(parseExtraLinks([link("website", "Web", "javascript:alert(1)")]), undefined)
-  } finally {
-    console.error = quiet
-  }
-})
-
-test("valid links pass through", () => {
-  assert.equal(parseExtraLinks([link("twitch", "Live")])?.length, 1)
-})
 
 test("accessible names distinguish links with the same icon", () => {
   assert.deepEqual(
