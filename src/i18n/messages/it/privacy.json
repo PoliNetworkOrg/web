@@ -115,8 +115,9 @@
   },
   "cookies": {
     "title": "Cookie",
-    "technical": "I servizi usano solo cookie tecnici, necessari per accedere all’account e mantenere attiva la sessione. Non ci sono cookie di profilazione né strumenti di tracciamento. Per i cookie tecnici non serve il consenso (art. 122 D.Lgs. 196/2003), quindi non viene mostrato alcun banner.",
+    "technical": "I servizi usano solo cookie tecnici, necessari per accedere all’account, mantenere attiva la sessione e proteggere i servizi dagli abusi. Non ci sono cookie di profilazione né strumenti di tracciamento. Per i cookie tecnici non serve il consenso (art. 122 D.Lgs. 196/2003), quindi non viene mostrato alcun banner.",
     "clicks": "I clic sui link brevi di <polinetcc>polinet.cc</polinetcc> vengono contati in forma anonima e senza cookie. Per ogni link si salvano solo il totale dei clic, quanti sono stati ogni giorno e il giorno dell’ultimo: questi conteggi non contengono alcun dato su chi ha cliccato.",
+    "security": "Quando si apre il link di un gruppo su <polinetcc>polinet.cc</polinetcc>, Cloudflare può controllare il browser per verificare che la richiesta venga da una persona: serve a impedire la raccolta automatica dei link di invito. Chi supera il controllo riceve un cookie tecnico di sicurezza (<i>cf_clearance</i>), che evita di ripeterlo per alcune ore. Bloccando questo cookie potrebbe non essere possibile aprire i link dei gruppi.",
     "preferences": "Alcune preferenze, come il tema, la lingua e le aule preferite, restano salvate solo nel browser dell’Interessato. Bloccando i cookie non è possibile accedere ai servizi che richiedono un account."
   },
   "rights": {
