@@ -7,7 +7,7 @@ import { Hero } from "@/components/ui/hero"
 import { cn } from "@/lib/utils"
 
 /** The day the text was last changed: update it with the text, the page shows it in the visitor's language */
-const UPDATED = new Date("2026-10-14T12:00:00+02:00")
+const UPDATED = new Date("2026-12-26T12:00:00+01:00")
 
 /** In the order of the text, which refers to them by number (Section 8): the ids are the old site's anchors */
 const SECTIONS = [
@@ -161,11 +161,13 @@ export function PrivacyPolicy() {
           "sessions",
           "messages",
           "spam",
+          "profiles",
           "moderation",
           "audit",
           "commands",
           "logs",
           "rateLimit",
+          "clicks",
           "backups",
         ])}
         <p>{rich("retention.longer")}</p>
@@ -183,6 +185,7 @@ export function PrivacyPolicy() {
     cookies: (
       <>
         <p>{rich("cookies.technical")}</p>
+        <p>{rich("cookies.clicks")}</p>
         <p>{rich("cookies.preferences")}</p>
       </>
     ),
