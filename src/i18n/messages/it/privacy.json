@@ -89,11 +89,13 @@
       "sessions": "<b>sessioni di accesso:</b> scadono dopo 7 giorni senza utilizzo e vengono cancellate entro 30 giorni dalla scadenza;",
       "messages": "<b>messaggi nei gruppi Telegram:</b> 7 giorni;",
       "spam": "<b>dati per riconoscere lo spam su Telegram:</b> 30 giorni;",
+      "profiles": "<b>profili Telegram di chi partecipa ai gruppi:</b> 365 giorni dall’ultima attività registrata dai bot (ad es. un messaggio), o finché servono per un provvedimento di moderazione o un’autorizzazione temporanea;",
       "moderation": "<b>provvedimenti di moderazione:</b> 24 mesi dopo la scadenza se temporanei, fino alla revoca se permanenti;",
       "audit": "<b>registro delle operazioni amministrative:</b> 5 anni;",
       "commands": "<b>uso dei comandi dei bot Telegram:</b> 90 giorni;",
       "logs": "<b>log tecnici:</b> 30 giorni;",
       "rateLimit": "<b>conteggio delle richieste per indirizzo IP:</b> 1 ora;",
+      "clicks": "<b>conteggi anonimi dei clic sui link di polinet.cc:</b> senza limiti di tempo, perché non permettono di risalire a chi ha cliccato;",
       "backups": "<b>backup:</b> 90 giorni; i dati cancellati restano nei backup fino a questa scadenza."
     },
     "longer": "I dati possono essere conservati più a lungo solo se serve per rispettare un obbligo di legge o per difendere i diritti dell’Associazione.",
@@ -113,7 +115,8 @@
   },
   "cookies": {
     "title": "Cookie",
-    "technical": "I servizi usano solo cookie tecnici, necessari per accedere all’account e mantenere attiva la sessione. Non ci sono cookie di profilazione né strumenti di analisi o di tracciamento. Per i cookie tecnici non serve il consenso (art. 122 D.Lgs. 196/2003), quindi non viene mostrato alcun banner.",
+    "technical": "I servizi usano solo cookie tecnici, necessari per accedere all’account e mantenere attiva la sessione. Non ci sono cookie di profilazione né strumenti di tracciamento. Per i cookie tecnici non serve il consenso (art. 122 D.Lgs. 196/2003), quindi non viene mostrato alcun banner.",
+    "clicks": "I clic sui link brevi di <polinetcc>polinet.cc</polinetcc> vengono contati in forma anonima e senza cookie. Per ogni link si salvano solo il totale dei clic, quanti sono stati ogni giorno e il giorno dell’ultimo: questi conteggi non contengono alcun dato su chi ha cliccato.",
     "preferences": "Alcune preferenze, come il tema, la lingua e le aule preferite, restano salvate solo nel browser dell’Interessato. Bloccando i cookie non è possibile accedere ai servizi che richiedono un account."
   },
   "rights": {
