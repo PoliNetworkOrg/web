@@ -167,6 +167,7 @@ export function PrivacyPolicy() {
           "commands",
           "logs",
           "rateLimit",
+          "clicks",
           "backups",
         ])}
         <p>{rich("retention.longer")}</p>
@@ -184,6 +185,7 @@ export function PrivacyPolicy() {
     cookies: (
       <>
         <p>{rich("cookies.technical")}</p>
+        <p>{rich("cookies.clicks")}</p>
         <p>{rich("cookies.preferences")}</p>
       </>
     ),

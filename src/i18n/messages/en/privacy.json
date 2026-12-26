@@ -95,6 +95,7 @@
       "commands": "<b>use of the Telegram bots’ commands:</b> 90 days;",
       "logs": "<b>technical logs:</b> 30 days;",
       "rateLimit": "<b>count of requests per IP address:</b> 1 hour;",
+      "clicks": "<b>anonymous counts of clicks on polinet.cc links:</b> no time limit, as they cannot be traced back to who clicked;",
       "backups": "<b>backups:</b> 90 days; deleted data stays in the backups until then."
     },
     "longer": "Data may be kept longer only when needed to comply with a legal obligation or to defend the Association’s rights.",
@@ -114,7 +115,8 @@
   },
   "cookies": {
     "title": "Cookies",
-    "technical": "The services only use technical cookies, needed to sign in to the account and keep the session active. There are no profiling cookies and no analytics or tracking tools. Technical cookies need no consent (Art. 122 of Italian Legislative Decree 196/2003), so no banner is shown.",
+    "technical": "The services only use technical cookies, needed to sign in to the account and keep the session active. There are no profiling cookies and no tracking tools. Technical cookies need no consent (Art. 122 of Italian Legislative Decree 196/2003), so no banner is shown.",
+    "clicks": "Clicks on the short links of <polinetcc>polinet.cc</polinetcc> are counted anonymously and without cookies. For each link, only the total number of clicks, how many there were each day and the day of the last one are stored: these counts contain no data about who clicked.",
     "preferences": "Some preferences, such as the theme, the language and favourite classrooms, are stored only in the Data Subject’s browser. Blocking cookies makes it impossible to sign in to the services that require an account."
   },
   "rights": {
