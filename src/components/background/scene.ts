@@ -25,22 +25,6 @@ export type SceneShape = {
   rotate: number
   /** Looper only: vertical stretch of the curve, for instances Figma resized out of their aspect ratio */
   stretch?: number
-  /** Scroll: parallax offset in px (negative is further away, slower than the page) and rotation in degrees */
-  depth: number
-  spin: number
-  /** Passive motion: drift amplitude (px), sway (deg), breathing scale, their periods (s) and phase (0-1) */
-  driftX: number
-  driftY: number
-  sway: number
-  breathe: number
-  periodX: number
-  periodY: number
-  periodSway: number
-  phase: number
-  /** Looper only: extra angle between lines (deg) driven by scroll, and its passive oscillation */
-  spread: number
-  fan: number
-  periodFan: number
 }
 
 /** The outer band of the page, in % of its width, that holds each looper (see `sceneSegment`, and the frames' loopers) */
@@ -64,27 +48,6 @@ function prng(seed: number) {
   }
 }
 
-/** The passive and scroll-driven motion of a shape, jittered from `rand` */
-function motionFor(rand: () => number, variant: SceneShape["variant"], depth: [number, number]) {
-  const between = (min: number, max: number) => min + rand() * (max - min)
-  const looper = variant === "looper"
-  return {
-    depth: between(...depth),
-    spin: looper ? between(6, 10) : between(-8, 8),
-    driftX: between(12, 32),
-    driftY: between(12, 32),
-    sway: looper ? between(2, 4) : between(5, 12),
-    breathe: looper ? 0 : between(0.02, 0.05),
-    periodX: between(34, 58),
-    periodY: between(38, 62),
-    periodSway: between(58, 94),
-    phase: between(0, 1),
-    spread: looper ? between(1, 1.3) : 0,
-    fan: looper ? between(0.25, 0.4) : 0,
-    periodFan: between(22, 38),
-  }
-}
-
 /**
  * Deterministically generates the shapes of one segment (a screen-ish tall
  * slice) of the page background, for pages that weren't drawn in Figma. Every
@@ -102,7 +65,7 @@ export function sceneSegment(pathname: string, index: number): SceneShape[] {
 
   const shapes: SceneShape[] = []
   /** `x` from -1 (left edge) to 1 (right edge) of the page, `y` in segments, `size` in `--bg-unit`s */
-  const add = (variant: SceneShape["variant"], x: number, y: number, size: number, depth: [number, number]) => {
+  const add = (variant: SceneShape["variant"], x: number, y: number, size: number) => {
     const looper = variant === "looper"
     const height = looper ? size * LOOPER_ASPECT : size
     shapes.push({
@@ -121,24 +84,22 @@ export function sceneSegment(pathname: string, index: number): SceneShape[] {
         height: `calc(${height} * var(--bg-unit))`,
       },
       rotate: between(0, 360),
-      ...motionFor(rand, variant, depth),
     })
   }
 
   // main cluster: the blobs overlap, so the looper's white lines show on top of them
   const cx = side * between(0.35, 0.8)
   const cy = between(0.15, 0.45)
-  add("big-blue", cx + side * between(-0.1, 0.15), cy - between(0, 0.2), between(650, 900), [-140, -60])
-  add("big-teal", cx, cy, between(800, 1050), [-70, 30])
-  add("small-blue", cx - side * between(0.1, 0.25), cy + between(0.05, 0.2), between(380, 520), [100, 200])
-  add("looper", side, cy + between(-0.05, 0.2), between(900, 1150), [-240, -140])
+  add("big-blue", cx + side * between(-0.1, 0.15), cy - between(0, 0.2), between(650, 900))
+  add("big-teal", cx, cy, between(800, 1050))
+  add("small-blue", cx - side * between(0.1, 0.25), cy + between(0.05, 0.2), between(380, 520))
+  add("looper", side, cy + between(-0.05, 0.2), between(900, 1150))
 
   // counterweight on the other side
   const ox = -side * between(0.55, 0.95)
   const oy = between(0.6, 0.9)
-  add(rand() < 0.5 ? "big-blue" : "big-teal", ox, oy, between(550, 850), [-120, -20])
-  if (rand() < 0.5)
-    add("small-blue", ox + side * between(0.1, 0.3), oy - between(0, 0.15), between(250, 400), [120, 220])
+  add(rand() < 0.5 ? "big-blue" : "big-teal", ox, oy, between(550, 850))
+  if (rand() < 0.5) add("small-blue", ox + side * between(0.1, 0.3), oy - between(0, 0.15), between(250, 400))
 
   return shapes
 }
@@ -217,7 +178,7 @@ function pageY(y: number, { height, footer }: FigmaFrame) {
 }
 
 /** The shapes of a Figma frame, placed on the page and sized like the frame (as wide as the screen) */
-function frameShapes(frame: FigmaFrame, layout: "desktop" | "mobile", rand: () => number): SceneShape[] {
+function frameShapes(frame: FigmaFrame, layout: "desktop" | "mobile"): SceneShape[] {
   const px = (value: number) => `${round(value / frame.width)} * 100cqw`
   return frame.shapes.map(([variant, x, y, w, h, rotate], i) => {
     const looper = variant === "looper"
@@ -238,8 +199,6 @@ function frameShapes(frame: FigmaFrame, layout: "desktop" | "mobile", rand: () =
       image: looper ? undefined : blobImage(variant, Math.sqrt(w * h)),
       rotate,
       stretch: looper ? round(h / (w * LOOPER_ASPECT)) : undefined,
-      // a gentler parallax than the generated scenes, so each shape stays behind its section
-      ...motionFor(rand, variant, [-40, 40]),
     }
   })
 }
@@ -253,6 +212,5 @@ export function figmaScene(route: string): SceneShape[] | null {
     : FIGMA_SECTIONS.find((section) => matchesRoutePrefix(pathname, section))
   const scene = key && FIGMA_SCENES[key]
   if (!scene) return null
-  const rand = prng(hash(key))
-  return [...frameShapes(scene.desktop, "desktop", rand), ...frameShapes(scene.mobile, "mobile", rand)]
+  return [...frameShapes(scene.desktop, "desktop"), ...frameShapes(scene.mobile, "mobile")]
 }
