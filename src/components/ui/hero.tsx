@@ -65,7 +65,7 @@ export function Hero({
         // In the dark theme Figma swaps it for the horizontal text-to-blue highlight
         className={cn(
           "typo-title-large sm:typo-headline-small bg-(image:--hero-gradient-mobile) sm:bg-(image:--hero-gradient-desktop) max-w-195 text-balance bg-clip-text text-center text-transparent dark:text-gradient-highlight",
-          "[animation-delay:45ms] motion-safe:animate-hero-enter",
+          "[animation-delay:var(--motion-step)] motion-safe:animate-hero-enter",
           descriptionClassName
         )}
         style={descriptionGradientStyle}

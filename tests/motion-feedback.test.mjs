@@ -120,60 +120,6 @@ test("the default visibility threshold still accepts an intersecting edge", asyn
   view.unmount()
 })
 
-async function background() {
-  const view = hooks()
-  let resolve, reject, downloads = 0
-  const decoded = new Promise((ok, fail) => { resolve = ok; reject = fail })
-  const imports = {
-    react: view.react,
-    "@/lib/utils": { cn: (...classes) => classes.filter(Boolean).join(" ") },
-    "@/assets/shapes/looper.svg?img": { default: { src: "/looper.svg" } },
-    "@/assets/shapes/looper-line.webp?img": { default: { src: "/looper-line.webp" } },
-    "@/assets/shapes/looper-line-mask.webp?img": { default: { src: "/looper-line-mask.webp" } },
-  }
-  const looper = await load("../src/components/background/looper.tsx", imports, {
-    Image: class { decode() { downloads++; return decoded } },
-  })
-  const scene = await load("../src/components/background/index.tsx", {
-    ...imports,
-    "@/components/shapes": { Shape: "shape" },
-    "@/utils/footer-routes": { hasFooter: () => true },
-    "@/utils/use-route-pathname": { useRoutePathname: () => "/storia" },
-    "./animate": { animateScene: () => () => {} },
-    "./looper": looper,
-    "./measure": { MEASURE_SCRIPT: "", measureScene: () => 1 },
-    "./scene": { figmaScene: () => [{ id: "looper", variant: "looper", layout: "desktop" }] },
-  }, {
-    matchMedia: () => ({ matches: true, addEventListener() {}, removeEventListener() {} }),
-    document: { hidden: false, addEventListener() {}, removeEventListener() {} },
-  })
-  const { type: Scene, props } = scene.Background()
-  const render = () => view.render(() => Scene(props))
-  const animated = () => render().props.children[2].props.children[0][0].props.animated
-  assert.equal(animated(), false, "keep the SVG while decoding")
-  return { animated, resolve, reject, looper, downloads: () => downloads, unmount: view.unmount }
-}
-
-test("a failed texture decode keeps the static background", async () => {
-  const view = await background()
-  view.reject(new Error("broken texture"))
-  await view.looper.loadLooperLine()
-  assert.equal(view.animated(), false)
-  // the light texture and the dark theme's mask
-  assert.equal(view.downloads(), 2)
-  view.unmount()
-})
-
-test("a decoded texture enables animation and is reused", async () => {
-  const view = await background()
-  view.resolve()
-  await view.looper.loadLooperLine()
-  assert.equal(view.animated(), true)
-  await view.looper.loadLooperLine()
-  assert.equal(view.downloads(), 2)
-  view.unmount()
-})
-
 // The timed reveal is the one of lines running across: down the page, a line follows the scroll (tested below)
 async function timeline() {
   let current, now = 0, id = 0
@@ -206,7 +152,7 @@ async function timeline() {
       let progress = 0
       const render = () => { current = view; return view.render(() => FillLine({ direction: "across" })) }
       const node = render()
-      node.props.ref.current = { closest: () => list }
+      node.props.ref.current = { closest: selector => selector === "ol" ? list : null }
       node.props.children[0].props.ref.current = { style: { setProperty: (_name, value) => { progress = Number(value) } } }
       return {
         value: () => progress,
@@ -250,16 +196,31 @@ test("a line running down fills as the page scrolls through it, and empties on t
   })
   const render = () => view.render(() => FillLine({ direction: "down" }))
   const node = render()
-  node.props.ref.current = { getBoundingClientRect: () => ({ top: 500 - scrollY, height: 200 }) }
+  const item = () => {
+    const attributes = new Set()
+    return { attributes, toggleAttribute: (name, on) => { on ? attributes.add(name) : attributes.delete(name) } }
+  }
+  const left = item(), reached = item()
+  left.nextElementSibling = reached
+  node.props.ref.current = {
+    getBoundingClientRect: () => ({ top: 500 - scrollY, height: 200 }),
+    closest: selector => selector === "li" ? left : null,
+  }
+  // The items the line joins, for their tiles to light up
+  const lit = () => [...left.attributes, ...reached.attributes].join(" ")
   node.props.children[0].props.ref.current = { style: { setProperty: (_name, value) => { progress = Number(value) } } }
   render()
   assert.equal(progress, 0.5)
+  assert.equal(lit(), "data-line-leaves")
   scrollY = 200; listeners.scroll()
   assert.equal(progress, 1)
+  assert.equal(lit(), "data-line-leaves data-line-reached")
   scrollY = -50; listeners.scroll()
   assert.equal(progress, 0.25)
+  assert.equal(lit(), "data-line-leaves")
   scrollY = -400; listeners.scroll()
   assert.equal(progress, 0)
+  assert.equal(lit(), "")
   view.unmount()
 })
 

@@ -1,4 +1,11 @@
 {
+  "keyDates": {
+    "title": "Key academic calendar dates",
+    "exams": "Exam sessions",
+    "midterms": "Midterms",
+    "vacations": "Breaks",
+    "holidays": "Public holidays"
+  },
   "meta": {
     "title": "Academic calendar 2026/2027",
     "description": "Lessons, exam sessions, midterms, graduations and holidays of the 2026/2027 academic year at Politecnico di Milano."
@@ -45,6 +52,6 @@
   },
   "notes": {
     "territorial": "Regional campuses (Cremona, Mantova, Piacenza, Lecco)",
-    "milan": "Milan campuses (Leonardo, Bovisa Candiani, Bovisa Durando)"
+    "milan": "Milan campuses (Leonardo, Bovisa Durando, Bovisa La Masa)"
   }
 }

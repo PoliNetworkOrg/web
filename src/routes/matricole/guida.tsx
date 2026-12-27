@@ -33,7 +33,7 @@ function GuidaMatricolaPage() {
           href="/matricole"
           className="typo-body-medium flex w-fit items-center gap-2 rounded-sm text-blue-secondary underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-blue-secondary"
         >
-          <FiArrowLeft aria-hidden className="size-4 shrink-0" /> {t("back")}
+          <FiArrowLeft aria-hidden className="nudge-left size-4 shrink-0" /> {t("back")}
         </Link>
         <LanguageToggle />
       </div>

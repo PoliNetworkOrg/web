@@ -39,6 +39,7 @@ export function ProjectCard({
       caption={localized(project, "description", locale)}
       image={hideIcons || hideLogo ? undefined : (project.logo ?? undefined)}
       href={projectPath(project)}
+      opensPage
       className="h-full w-full gap-3 p-6"
       titleClassName="typo-title-large wrap-anywhere text-balance"
       captionClassName="line-clamp-4 text-pretty"
@@ -53,7 +54,9 @@ export function ProjectCard({
                   : resourceTitle(t(`resources.${summary.resource.kind}.title`), summary.resource)}
               </span>
             )}
-            {!hideIcons && <FiArrowRight aria-hidden className="ml-auto size-4 shrink-0 text-blue-secondary" />}
+            {!hideIcons && (
+              <FiArrowRight aria-hidden className="nudge-right ml-auto size-4 shrink-0 text-blue-secondary" />
+            )}
           </span>
         )
       }

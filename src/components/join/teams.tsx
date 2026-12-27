@@ -26,7 +26,7 @@ export function TeamsSection() {
         </div>
         <Button asChild size="lg" className="mt-2 max-w-full">
           <Link href="/team">
-            {t("discover")} <FiArrowUpRight aria-hidden />
+            {t("discover")} <FiArrowUpRight aria-hidden className="nudge-out" />
           </Link>
         </Button>
       </div>

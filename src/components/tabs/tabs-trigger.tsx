@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef } from "react"
 import { CardHoverBackground } from "@/components/card-icon/hover-background"
 
 import { cn } from "@/lib/utils"
+import { EASE_SPRING, SCENE_MS } from "@/utils/motion"
 import { useTabsState } from "./tabs"
 
 const REDUCE = "(prefers-reduced-motion: reduce)"
@@ -32,11 +33,7 @@ function ActivePill({ pill }: { pill: React.RefObject<DOMRect | null> }) {
         { transform: "none" },
       ],
       // A soft spring: slight overshoot, then settles
-      {
-        duration: 450,
-        easing:
-          "linear(0, 0.13 6%, 0.45 15%, 0.8 26%, 0.98 36%, 1.04 44%, 1.05 50%, 1.03 60%, 1.005 75%, 0.998 85%, 1)",
-      }
+      { duration: SCENE_MS, easing: EASE_SPRING }
     )
   }, [pill])
   // Leaving: the next pill reads where this one ended, mid-slide too

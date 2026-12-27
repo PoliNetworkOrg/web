@@ -1,8 +1,9 @@
 {
   "meta": {
     "title": "Associations",
-    "description": "Discover the student associations at Politecnico di Milano"
+    "description": "Explore student associations at Politecnico di Milano. Find out what they do, get in touch with them and see their upcoming events."
   },
+  "heroDescription": "Discover the student associations at Politecnico di Milano",
   "listLabel": "Meet the associations",
   "empty": "The associations aren't available right now. Please try again later.",
   "portal": "Do you represent an association? <link>Register it or request access to its profile</link>.",

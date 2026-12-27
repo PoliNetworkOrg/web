@@ -23,8 +23,8 @@
         "mobile": "Studenti raggiunti ogni anno"
       },
       "event": {
-        "description": "<blue>Persone</blue> nel nostro evento più grande",
-        "mobile": "Persone al nostro evento più grande"
+        "description": "<blue>Partecipanti</blue> al nostro evento più grande",
+        "mobile": "Partecipanti al nostro evento più grande"
       },
       "teams": {
         "description": "<blue>Team Operativi</blue> pronti a collaborare",

@@ -1,7 +1,8 @@
 import { notFound } from "@tanstack/react-router"
+import { FiUsers } from "react-icons/fi"
 import { useTranslations } from "use-intl"
 import { CardCourseGroup } from "@/components/card-course-group"
-import { EMPTY_STATE } from "@/components/layout/page"
+import { EmptyState } from "@/components/ui/empty-state"
 import { getLevel, getSchool } from "@/components/wizard/constants"
 import { WizardShell } from "@/components/wizard/wizard-shell"
 import { cohortLabelText, humanizeSlug } from "@/utils/labels"
@@ -100,7 +101,7 @@ export function GroupsResult({
           <GroupSection key={cohort} title={t("result.cohort", { cohort: cohortLabelText(cohort) })} groups={groups} />
         ))}
 
-        {!hasAnyGroup && <p className={EMPTY_STATE}>{t("result.empty")}</p>}
+        {!hasAnyGroup && <EmptyState icon={FiUsers}>{t("result.empty")}</EmptyState>}
       </div>
     </WizardShell>
   )

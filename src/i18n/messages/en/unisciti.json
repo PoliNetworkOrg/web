@@ -10,7 +10,7 @@
   "intro": {
     "title": "What it means to be part of PoliNetwork",
     "students": "PoliNetwork is run entirely by <blue>students of Politecnico di Milano</blue>.",
-    "volunteers": "Students keep everything running. They moderate hundreds of groups every day, develop tools, and handle communications, recruitment and events. <blue>They do it all voluntarily, without pay.</blue>",
+    "volunteers": "Students keep everything running. They moderate hundreds of groups every day, develop tools, and handle communications, recruitment and events. <blue>Everyone who contributes does so without pay.</blue>",
     "impact": "PoliNetwork is a <blue>project with real, measurable impact</blue>. Over time, you’ll build skills that are hard to gain elsewhere and get <blue>the kind of experience people often look for after graduation, while you’re still studying.</blue>",
     "ways": "There are three ways to get involved with PoliNetwork: <blue>become a group admin</blue>, <blue>join one of our teams</blue> or <blue>become a formal member of the association</blue>."
   },
@@ -64,19 +64,19 @@
     "discover": "Discover the teams and how to join",
     "cards": {
       "development": {
-        "title": "Tech development",
+        "title": "IT",
         "description": "Builds digital products that are live and used by thousands of people"
       },
       "communication": {
-        "title": "Communication",
+        "title": "Design & Marketing",
         "description": "Manages the association’s communications and visual identity, from Instagram content to event graphics…"
       },
       "hr": {
-        "title": "HR management",
-        "description": "Develops recruitment and onboarding processes and coordinates the network’s volunteers"
+        "title": "HR",
+        "description": "Manages recruitment and onboarding and coordinates the admins who run the network"
       },
       "eventsPartnership": {
-        "title": "Events and partnerships",
+        "title": "Events & Partnership",
         "description": "Organises events and builds partnerships with companies and external associations"
       }
     }

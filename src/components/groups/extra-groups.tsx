@@ -1,7 +1,8 @@
+import { FiUsers } from "react-icons/fi"
 import { useTranslations } from "use-intl"
 import { CardCourseGroup } from "@/components/card-course-group"
 import { FLOW_MAIN, FlowHeader } from "@/components/layout/flow-header"
-import { EMPTY_STATE } from "@/components/layout/page"
+import { EmptyState } from "@/components/ui/empty-state"
 import type { MergedGroup } from "@/utils/merge-groups"
 
 /** `groups`: the extra groups, already merged by title and sorted (see `fetchExtraGroups`) */
@@ -25,7 +26,7 @@ export function ExtraGroups({ groups: extraGroups }: { groups: MergedGroup[] }) 
           ))}
         </div>
       ) : (
-        <p className={EMPTY_STATE}>{t("empty")}</p>
+        <EmptyState icon={FiUsers}>{t("empty")}</EmptyState>
       )}
     </main>
   )

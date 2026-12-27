@@ -40,7 +40,7 @@
     "subjectOneLine": "L’oggetto deve stare su una sola riga.",
     "descriptionTooShort": "Descrivi il problema con almeno 20 caratteri.",
     "descriptionTooLong": "Usa al massimo 5000 caratteri.",
-    "tooManyReports": "Hai inviato troppe segnalazioni. Attendi qualche minuto e riprova.",
+    "tooManyReports": "Al momento non possiamo accettare altre segnalazioni. Riprova più tardi oppure scrivi a {address}.",
     "sendFailed": "Non siamo riusciti a inviare la segnalazione. I dati sono ancora qui: riprova tra poco oppure scrivi a {address}."
   }
 }

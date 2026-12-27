@@ -16,7 +16,7 @@ export default function CalloutItem({ title, href, buttonText, className }: Call
           <Button variant="primary" size="lg" asChild className="gap-8 pr-6 pl-10 has-[>svg]:pr-6 has-[>svg]:pl-10">
             <Link href={href}>
               {buttonText}
-              <FiArrowUpRight aria-hidden="true" />
+              <FiArrowUpRight aria-hidden="true" className="nudge-out" />
             </Link>
           </Button>
         </ItemActions>

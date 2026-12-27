@@ -1,4 +1,18 @@
 {
+  "search": {
+    "webeepsync": {
+      "title": "WeBeep Sync – Scarica e sincronizza i file di WeBeep",
+      "description": "Scarica WeBeep Sync, l’app desktop per tenere sincronizzati sul computer i file dei tuoi corsi WeBeep del Politecnico di Milano."
+    },
+    "the-tol-project": {
+      "title": "The TOL Project – Simulazione gratuita del TOL PoliMi",
+      "description": "Preparati al test di ammissione a Ingegneria del Politecnico di Milano con The TOL Project, il simulatore gratuito del TOL."
+    },
+    "graduatorie-polimi": {
+      "title": "Graduatorie di ammissione del Politecnico di Milano",
+      "description": "Consulta l’archivio PoliNetwork delle graduatorie di ammissione pubblicate dal Politecnico di Milano, comprese quelle degli anni precedenti."
+    }
+  },
   "meta": {
     "title": "Progetti",
     "description": "Esplora e contribuisci ai progetti degli studenti"
@@ -87,7 +101,7 @@
     },
     "more": {
       "title": "Scopri gli altri progetti",
-      "lead": "Strumenti e app realizzati dagli studenti del Politecnico, per gli studenti del Politecnico."
+      "lead": "Strumenti e app sviluppati dalla community di PoliNetwork per semplificare la vita al Politecnico."
     }
   },
   "platforms": {

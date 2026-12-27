@@ -42,7 +42,7 @@ export function Materials() {
         <Button variant="primary" size="lg" className="w-fit" asChild>
           <Link href={MATERIALS_URL}>
             {t("cta")}
-            <FiArrowUpRight />
+            <FiArrowUpRight className="nudge-out" />
           </Link>
         </Button>
       </div>

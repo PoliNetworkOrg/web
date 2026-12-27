@@ -28,7 +28,7 @@ function ScrollButton({ side, enabled, onClick }: { side: "left" | "right"; enab
       disabled={!enabled}
       onClick={onClick}
       className={cn(
-        "press-feedback flex size-8 shrink-0 items-center justify-center rounded-full border border-edge/70 bg-surface/80 text-text-primary shadow-sm transition-opacity duration-200 ease-out hover:bg-surface max-sm:hidden",
+        "press-feedback flex size-8 shrink-0 items-center justify-center rounded-full border border-edge/70 bg-surface/80 text-text-primary shadow-sm transition-opacity hover:bg-surface max-sm:hidden",
         "disabled:pointer-events-none disabled:opacity-30"
       )}
     >

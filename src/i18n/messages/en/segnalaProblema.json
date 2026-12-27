@@ -40,7 +40,7 @@
     "subjectOneLine": "Keep the subject on one line.",
     "descriptionTooShort": "Describe the problem in at least 20 characters.",
     "descriptionTooLong": "Use no more than 5,000 characters.",
-    "tooManyReports": "You’ve sent too many reports. Wait a few minutes and try again.",
+    "tooManyReports": "We can’t accept more reports right now. Please try again later or write to {address}.",
     "sendFailed": "We couldn’t send your report. Your details are still here: try again shortly or write to {address}."
   }
 }

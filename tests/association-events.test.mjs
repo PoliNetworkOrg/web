@@ -1,12 +1,13 @@
 import assert from "node:assert/strict"
 import test from "node:test"
 
-import { parseUpcomingEvents } from "../src/lib/association-events.ts"
+import { renderableEvents } from "../src/lib/association-events.ts"
 
 const event = {
   id: "00000000-0000-4000-8000-000000000001",
   associationId: 3,
   associationName: "Associazione Alfa",
+  coOrganizers: [],
   title: "Torneo di scacchi",
   descriptionIt: "Aperto a tutti",
   descriptionEn: "Open to all",
@@ -15,48 +16,36 @@ const event = {
   endsAt: null,
   online: false,
   venue: "Aula studio",
-  campus: { slug: "leonardo", nameIt: "Milano Leonardo", nameEn: "Milan Leonardo" },
+  campus: null,
   link: "https://example.org",
   poster: null,
 }
 
-void test("an older backend without events, or an error, yields no events", () => {
-  assert.deepEqual(parseUpcomingEvents(undefined), [])
-  assert.deepEqual(parseUpcomingEvents({ error: "NOT_FOUND" }), [])
-})
-
-void test("malformed events are dropped one by one", () => {
-  const events = parseUpcomingEvents([event, { ...event, id: "x", startsAt: "soon" }, { ...event, link: "javascript:x" }])
-  assert.deepEqual(
-    events.map((e) => e.id),
-    [event.id]
-  )
-})
-
-void test("an event without co-organizers reads as none, and one without a status is dropped", () => {
-  const [parsed] = parseUpcomingEvents([event])
-  assert.equal(parsed.status, "approved")
-  assert.deepEqual(parsed.coOrganizers, [])
-  const { status: _, ...withoutStatus } = event
+void test("events with dates the calendar can't place, or links that aren't HTTP(S), are dropped one by one", () => {
   const quiet = console.error
   console.error = () => {}
   try {
-    assert.deepEqual(parseUpcomingEvents([withoutStatus]), [])
+    const events = renderableEvents([
+      event,
+      { ...event, id: "dates", startsAt: "soon" },
+      { ...event, id: "end", endsAt: "2026-12-03" },
+      { ...event, id: "link", link: "javascript:x" },
+      { ...event, id: "poster", poster: "data:image/png;base64,AAAA" },
+    ])
+    assert.deepEqual(
+      events.map((e) => e.id),
+      [event.id]
+    )
   } finally {
     console.error = quiet
   }
 })
 
-void test("cancelled events, co-organizers and free-text venues without a campus are kept", () => {
-  const coOrganizers = [{ id: 4, name: "Associazione Beta" }]
-  const [parsed] = parseUpcomingEvents([{ ...event, status: "cancelled", campus: null, coOrganizers }])
-  assert.equal(parsed.status, "cancelled")
-  assert.equal(parsed.campus, null)
-  assert.deepEqual(parsed.coOrganizers, coOrganizers)
-  assert.deepEqual(parseUpcomingEvents([{ ...event, status: "draft" }]), [])
-})
-
-void test("PoliNetwork's own events have no association and are kept", () => {
-  const [parsed] = parseUpcomingEvents([{ ...event, associationId: null, associationName: "PoliNetwork" }])
-  assert.deepEqual([parsed.associationId, parsed.associationName], [null, "PoliNetwork"])
+void test("cancelled events, PoliNetwork's own and those with a poster and an end are kept as they are", () => {
+  const kept = [
+    { ...event, id: "cancelled", status: "cancelled", coOrganizers: [{ id: 4, name: "Associazione Beta" }] },
+    { ...event, id: "own", associationId: null, associationName: "PoliNetwork" },
+    { ...event, id: "full", endsAt: "2026-12-03T20:00:00+01:00", poster: "https://example.org/poster.png" },
+  ]
+  assert.deepEqual(renderableEvents(kept), kept)
 })

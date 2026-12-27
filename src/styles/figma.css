@@ -10,7 +10,7 @@
   /* neutrals */
   --figma-background: var(--color-slate-100);
   --figma-background-blur: color-mix(in oklab, var(--color-slate-50) 40%, transparent);
-  /* the lines of the background loopers: the light theme draws them from the image, see background.css */
+  /* the lines of the background loopers: their SVGs hold these colors, the dark one fading at both ends */
   --figma-background-blur-looper: color-mix(in oklab, var(--color-slate-50) 40%, transparent);
   --figma-grey: var(--color-slate-300);
   --figma-text-primary: var(--color-slate-950);

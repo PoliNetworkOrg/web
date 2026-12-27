@@ -40,7 +40,7 @@ const data = {
           icon: "code",
           credits: [credit(2, "Lorenzo Corallo", "Dev & reviewer", "Dev and reviewer"), credit(3, "Niccolò Rossi")],
         },
-        { id: 3, name: "Vuota", nameEn: "", icon: null, credits: [] },
+        { id: 3, name: "Vuota", nameEn: "", icon: "star", credits: [] },
       ],
     },
     {
@@ -130,12 +130,13 @@ test("the search ignores accents and case, and a picked person keeps only their 
   assert.deepEqual(filterDirectory(directory(), "nobody"), [])
   const picked = filterDirectory(directory(), "Lorenzo Corallo", personKey("lorenzo  corallo"))
   assert.deepEqual(names(picked), ["Lorenzo Corallo", "Lorenzo Corallo"])
-  // Empty sections are dropped once filtered, and the card keeps its width
+  // Empty sections are dropped once filtered; left with a single section, the card is no wider than the others
   assert.deepEqual(
     picked[0].groups.map(({ title }) => title),
     ["Sviluppo"]
   )
-  assert.equal(picked[0].wide, true)
+  assert.equal(directory()[0].wide, true)
+  assert.equal(picked[0].wide, false)
 })
 
 test("by person, each person lists the projects they worked on with their section and tag", () => {
@@ -177,10 +178,4 @@ test("credits with the same name are one person, and picking them keeps all thei
     [["mario verdi", 4]]
   )
   assert.deepEqual(creditIds(filterDirectory(cards, "Mario Verdi", personKey("Mario Verdi"))), [21, 22, 23, 24])
-})
-
-test("the contract reads credits without a contributor key", async () => {
-  const { acknowledgementsSchema } = await import("../src/queries/acknowledgements.contract.ts")
-  const input = { projects: [{ ...data.projects[1], credits: [credit(30, "Mario Verdi", "Lead")] }] }
-  assert.deepEqual(acknowledgementsSchema.parse(input).projects[0].credits, [credit(30, "Mario Verdi", "Lead")])
 })

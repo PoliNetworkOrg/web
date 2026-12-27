@@ -1,12 +1,12 @@
 import { FiArrowUpRight } from "react-icons/fi"
-import { useTranslations } from "use-intl"
+import { useFormatter, useTranslations } from "use-intl"
 import chatIcon from "@/assets/icons/collabora/chat.svg?img"
 import groupIcon from "@/assets/icons/collabora/group.svg?img"
 import handshakeIcon from "@/assets/icons/collabora/handshake.svg?img"
 import schoolIcon from "@/assets/icons/collabora/school.svg?img"
+import { CardDeck } from "@/components/card-deck"
 import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
 import { Link } from "@/components/link"
-import { PeekCarousel } from "@/components/peek-carousel"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { InfoCard, type InfoCardData } from "./info-card"
@@ -19,17 +19,18 @@ const ICON = "mr-3.75 size-7 object-contain md:mr-0 md:size-12.5"
 const figures = [
   { key: "telegram", title: "18k+", icon: chatIcon },
   { key: "students", title: "45k+", icon: schoolIcon },
-  { key: "event", title: "1000+", icon: groupIcon },
+  { key: "event", attendees: 1500, icon: groupIcon },
   { key: "teams", title: "4", icon: handshakeIcon },
 ] as const
 
 export function AboutSection() {
   const t = useTranslations("collabora.about")
-  const cards: InfoCardData[] = figures.map(({ key, title, icon }) => ({
-    title,
-    description: t.rich(`figures.${key}.description`, { blue: highlight }),
-    mobileDescription: t(`figures.${key}.mobile`),
-    icon,
+  const format = useFormatter()
+  const cards: InfoCardData[] = figures.map((figure) => ({
+    title: "attendees" in figure ? `${format.number(figure.attendees, { useGrouping: "always" })}+` : figure.title,
+    description: t.rich(`figures.${figure.key}.description`, { blue: highlight }),
+    mobileDescription: t(`figures.${figure.key}.mobile`),
+    icon: figure.icon,
     iconClassName: ICON,
   }))
   return (
@@ -49,7 +50,7 @@ export function AboutSection() {
             <Button asChild variant="primary" size="lg" className="px-6.5 has-[>svg]:px-6.5">
               <Link href="/storia">
                 {t("story")}
-                <FiArrowUpRight className="size-5" />
+                <FiArrowUpRight className="nudge-out size-5" />
               </Link>
             </Button>
           </div>
@@ -61,7 +62,7 @@ export function AboutSection() {
           ))}
         </div>
 
-        <PeekCarousel
+        <CardDeck
           items={cards}
           getKey={(card) => card.title}
           render={(card) => <InfoCard card={card} className="h-full min-h-26.25" />}

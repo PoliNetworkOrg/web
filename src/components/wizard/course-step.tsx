@@ -1,9 +1,9 @@
 import { notFound } from "@tanstack/react-router"
-import { FiChevronRight } from "react-icons/fi"
+import { FiChevronRight, FiSearch } from "react-icons/fi"
 import { useTranslations } from "use-intl"
 import { CardCourse } from "@/components/card-course"
-import { EMPTY_STATE } from "@/components/layout/page"
 import { Link } from "@/components/link"
+import { EmptyState } from "@/components/ui/empty-state"
 import { getLevel, getSchool } from "@/components/wizard/constants"
 import { CourseFilters, type FilterOption } from "@/components/wizard/course-filters"
 import { WizardShell } from "@/components/wizard/wizard-shell"
@@ -84,7 +84,7 @@ export function CourseStep({
       }
     >
       <div className="flex flex-col gap-3">
-        {shown.length === 0 && <p className={EMPTY_STATE}>{t("wizard.course.empty")}</p>}
+        {shown.length === 0 && <EmptyState icon={FiSearch}>{t("wizard.course.empty")}</EmptyState>}
         {shown.map(({ slug: course, facets }) => {
           const courseCampus = campusFacet(facets)
           const courseLanguage = languageFacet(facets)

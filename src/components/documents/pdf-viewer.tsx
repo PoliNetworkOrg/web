@@ -22,6 +22,7 @@ import "react-pdf/dist/Page/TextLayer.css"
 import { Button } from "@/components/ui/button"
 import { Tooltip } from "@/components/ui/tooltip"
 import { cn } from "@/lib/utils"
+import { EASE_MOVE, MOVE_MS } from "@/utils/motion"
 import { PdfPage } from "./pdf-page"
 import { findPdfMatches, highlightPdfText, type PdfMatchSegment } from "./pdf-search"
 import { PdfThumbnail } from "./pdf-thumbnail"
@@ -39,8 +40,8 @@ const estimatedPageSize = { width: 595, height: 842 }
  * The thumbnails drawer's motion, shared by everything that moves with it (the drawer, the title pill, the pages
  * stretching), both ways: moving together, they read as one change. The classes below spell out the same values
  */
-const DRAWER_MOTION = { duration: 240, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" }
-const drawerMotionClass = "duration-240 ease-(--ease-ui-out)"
+const DRAWER_MOTION = { duration: MOVE_MS, easing: EASE_MOVE }
+const drawerMotionClass = "duration-(--motion-move) ease-(--ease-ui-move)"
 
 /** The title pill's widest when the margin beside the page is narrower: enough for a short title to show whole */
 const TITLE_MIN_WIDTH = 320

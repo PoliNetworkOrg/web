@@ -1,7 +1,5 @@
 import { useEffect, useRef } from "react"
-import { useReducedMotion } from "@/utils/motion"
-
-const EASE = "cubic-bezier(0.22, 1, 0.36, 1)"
+import { EASE_MOVE, MOVE_MS, useReducedMotion } from "@/utils/motion"
 
 /**
  * For tabs whose panels differ a lot in height: on a switch the panels' box eases from the old height to the new one
@@ -38,8 +36,8 @@ export function useEasedHeight() {
       running.current?.cancel()
       // `fill` holds the end height until `release` hands the box back to its content
       const animation = el.animate([{ height: `${start}px` }, { height: `${end}px` }], {
-        duration: 380,
-        easing: EASE,
+        duration: MOVE_MS,
+        easing: EASE_MOVE,
         fill: "forwards",
       })
       running.current = animation

@@ -1,17 +1,17 @@
 {
   "meta": {
     "title": "Our story",
-    "description": "From a Telegram group to a network built by students, for students. Discover the story of PoliNetwork, from 2016 to today."
+    "description": "See how PoliNetwork grew from one group in 2016 into a network of groups, resources and events for PoliMi students."
   },
   "hero": {
     "title": "Our story",
-    "description": "From a Telegram group to a network built by students, for students."
+    "description": "From the first group in 2016 to the community we are today."
   },
   "today": "Today",
   "origin": {
     "title": "A simple question, a big idea",
     "start": "It all began in 2016, when an incoming student was looking for somewhere to meet their future classmates and get answers to their first questions about university life.",
-    "growth": "That need gave rise to a shared project, which over time grew into a <accent>far-reaching network built by students, for students</accent>."
+    "growth": "That need gave rise to a shared project, which over time grew into a <accent>network of groups for programmes, class sections and campuses</accent>."
   },
   "firstQuestion": {
     "messages": {
@@ -23,12 +23,12 @@
   },
   "timeline": {
     "title": "Our journey",
-    "lead": "From a simple group to a network built by students, for students.",
+    "lead": "Milestones in PoliNetwork’s growth.",
     "milestones": {
       "firstGroup": "The first group starts with a simple purpose: to help students find information and talk to others on their programme.",
       "groupsMultiply": "More groups spring up on Telegram and WhatsApp, and we start covering every degree programme.",
       "association": "PoliNetwork becomes a social promotion association (APS) in Italy’s third sector, with an elected Board and an even more democratic structure.",
-      "today": "Over 200 volunteer admins and a community that supports thousands of Politecnico di Milano students every day."
+      "today": "About {count, number} active admins moderate groups that support thousands of Politecnico di Milano students every day."
     }
   },
   "chapters": {
@@ -36,10 +36,10 @@
     "network": {
       "title": "Building the network",
       "subtitle": "From the first group to a network for every programme.",
-      "description": "We use the first group as a model for others. The first admins and volunteers join, and we test the model with Computer Science students, setting up a separate group for each class section. The trial works. From the following December, months before lectures begin, we roll it out to every programme on Telegram and WhatsApp.",
+      "description": "We use the first group as a model for others. The first admins and contributors join, and we test the model with Computer Science students, setting up a separate group for each class section. The trial works. From the following December, months before lectures begin, we roll it out to every programme on Telegram and WhatsApp.",
       "steps": {
         "firstGroup": "The first group",
-        "firstAdmins": "The first admins and volunteers",
+        "firstAdmins": "The first admins and contributors",
         "trial": "Trial with Computer Science students",
         "allCourses": "Every programme"
       }
@@ -67,7 +67,7 @@
     "teams": {
       "title": "From departments to teams",
       "subtitle": "From people doing everything to people working together.",
-      "description": "As we grow, we set up our first departments: IT, HR, events, internal management, social media and marketing. We introduce more formal processes, start recruiting and organise new events. The network grows to more than 200 active admins, and the departments become the basis for today’s teams.",
+      "description": "As we grow, we set up our first departments: IT, HR, events, internal management, social media and marketing. We introduce more formal processes, start recruiting and organise new events. The departments become the basis for today’s teams.",
       "before": {
         "title": "The first departments",
         "items": {

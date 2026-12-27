@@ -141,6 +141,7 @@
       "summary": "The {platform} link for “{group}” doesn’t work."
     },
     "error": "We couldn't send the report. Please try again in a few minutes.",
+    "rateLimited": "We can’t accept more reports right now. Please try again later.",
     "send": "Send report",
     "sending": "Sending…",
     "broken": {

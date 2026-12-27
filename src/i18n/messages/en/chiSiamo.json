@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Who we are",
-    "description": "We make information about PoliMi simpler."
+    "description": "See how PoliNetwork APS supports students at Politecnico di Milano with course groups, free tools, help for first-year students and community events."
   },
   "hero": {
     "title": "Who we are",
@@ -37,7 +37,7 @@
     "cards": {
       "community": {
         "title": "Community",
-        "description": "Telegram and WhatsApp groups for programmes, class sections, campuses and interests. A network moderated every day by volunteer admins."
+        "description": "Telegram and WhatsApp groups for programmes, class sections, campuses and interests. A network moderated every day by admins."
       },
       "tools": {
         "title": "Tools",
@@ -80,13 +80,14 @@
     }
   },
   "numbers": {
+    "approximate": "About {count, number}",
     "title": "In numbers",
-    "lead": "Since <accent>2016</accent>, an ever-growing network, built by students, for students.",
+    "lead": "The PoliNetwork community has been growing since <accent>2016</accent>.",
     "stats": {
       "groups": "active Telegram and WhatsApp groups",
       "programmes": "degree programmes covered",
       "students": "students reached every year",
-      "admins": "volunteer admins across every campus",
+      "admins": "active admins",
       "teams": "operational teams",
       "openSource": "tech projects released as open source"
     }
@@ -94,7 +95,7 @@
   "history": {
     "story": {
       "title": "Where we come from",
-      "description": "From the first Telegram group in 2016 to a network built by students, for students.",
+      "description": "From the first group in 2016 to the community we are today.",
       "cta": "Our story"
     },
     "structure": {

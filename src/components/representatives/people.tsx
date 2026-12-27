@@ -27,7 +27,7 @@ export function EmailLink({
       aria-label={label ?? t("personEmailLabel", { name: name ?? email, email })}
       title={email}
       className={cn(
-        "typo-label-medium block max-w-full truncate rounded-sm text-blue-secondary decoration-1 underline-offset-4 outline-none transition-colors duration-200 hover:text-blue-primary hover:underline focus-visible:underline focus-visible:ring-2 focus-visible:ring-blue-secondary",
+        "typo-label-medium block max-w-full truncate rounded-sm text-blue-secondary decoration-1 underline-offset-4 outline-none transition-colors hover:text-blue-primary hover:underline focus-visible:underline focus-visible:ring-2 focus-visible:ring-blue-secondary",
         className
       )}
     >

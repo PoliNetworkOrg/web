@@ -1,7 +1,7 @@
 import { useLocale, useTranslations } from "use-intl"
+import { CardDeck } from "@/components/card-deck"
 import { CardIcon } from "@/components/card-icon"
 import { CONTAINER, SECTION_TITLE } from "@/components/layout/page"
-import { PeekCarousel } from "@/components/peek-carousel"
 import { cn } from "@/lib/utils"
 import type { FreshmanContent } from "@/queries/types"
 import { CardGroup } from "../card-group"
@@ -42,7 +42,7 @@ export function MatricoleGuides({ content }: { content: FreshmanContent }) {
             ))}
           </div>
           {/* Phones and small tablets: a carousel instead of stacked cards */}
-          <PeekCarousel
+          <CardDeck
             items={guides}
             getKey={(guide) => guide.id}
             render={(guide) => (

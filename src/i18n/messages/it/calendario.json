@@ -1,4 +1,11 @@
 {
+  "keyDates": {
+    "title": "Date principali del calendario accademico",
+    "exams": "Sessioni d’esame",
+    "midterms": "Prove in itinere",
+    "vacations": "Vacanze",
+    "holidays": "Festività"
+  },
   "meta": {
     "title": "Calendario accademico 2026/2027",
     "description": "Lezioni, sessioni d’esame, prove in itinere, lauree e vacanze dell’anno accademico 2026/2027 del Politecnico di Milano."
@@ -45,6 +52,6 @@
   },
   "notes": {
     "territorial": "Poli territoriali (Cremona, Mantova, Piacenza, Lecco)",
-    "milan": "Poli di Milano (Leonardo, Bovisa Candiani, Bovisa Durando)"
+    "milan": "Poli di Milano (Leonardo, Bovisa Durando, Bovisa La Masa)"
   }
 }

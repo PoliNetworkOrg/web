@@ -20,7 +20,7 @@ export function LegalStatus() {
         <Button asChild size="lg" className="mt-2">
           <Link href="/documenti">
             {t("documents")}
-            <FiArrowUpRight aria-hidden />
+            <FiArrowUpRight aria-hidden className="nudge-out" />
           </Link>
         </Button>
       </div>
