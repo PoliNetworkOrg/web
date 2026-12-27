@@ -222,6 +222,10 @@
     background: rgb(255 255 255 / 0.72);
     backdrop-filter: blur(24px);
     opacity: var(--viewer-veil, 1);
+
+    .dark & {
+      background: color-mix(in oklab, var(--color-background) 72%, transparent);
+    }
   }
 
   .photo-viewer-scroller {
