@@ -31,7 +31,7 @@ export type ShapeProps = {
 }
 
 /**
- * Static decorative shape. The page background is animated and generated in
+ * Static decorative shape. The page background is composed in
  * `@/components/background`, this is for decorations inside components.
  */
 export const Shape: React.FC<ShapeProps> = ({ variant, src, className, style }) => (
