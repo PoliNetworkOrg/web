@@ -1,5 +1,6 @@
 import { trpc } from "@/lib/backend.server"
 import { takeLinkReport } from "@/lib/report-limit.server"
+import { backendRequest } from "@/queries/backend-request.server"
 import type { GroupLinkReportInput, GroupLinkReportResult, SearchGroup, VisibleGroup } from "@/queries/types"
 import { courseFacetsForLevel } from "@/utils/labels"
 
@@ -10,22 +11,17 @@ import { courseFacetsForLevel } from "@/utils/labels"
  */
 
 export async function searchGroups(query: string, limit: number = 6): Promise<SearchGroup[]> {
-  const { groups } = await trpc.groups.search.search.query({ query, limit })
+  const { groups } = await backendRequest("group search", () => trpc.groups.search.search.query({ query, limit }))
   return groups.flatMap(({ hide, joinUrl, telegramId, title, type }) =>
     !hide && joinUrl ? [{ telegramId, title, type, joinUrl }] : []
   )
 }
 
 export async function getVisibleGroups(signal?: AbortSignal): Promise<VisibleGroup[]> {
-  try {
-    const groups = await trpc.groups.search.getAll.query(undefined, { signal })
-    return groups.flatMap(({ hide, joinUrl, id, title, type, labels }) =>
-      !hide && joinUrl ? [{ id, title, type, labels, joinUrl }] : []
-    )
-  } catch (error) {
-    console.error(error)
-    return []
-  }
+  const groups = await backendRequest("groups", () => trpc.groups.search.getAll.query(undefined, { signal }))
+  return groups.flatMap(({ hide, joinUrl, id, title, type, labels }) =>
+    !hide && joinUrl ? [{ id, title, type, labels, joinUrl }] : []
+  )
 }
 
 export async function getCoursesForLevel(school: string, level: string) {

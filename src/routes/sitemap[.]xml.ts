@@ -79,7 +79,7 @@ async function withinDeadline(name: string, section: (signal: AbortSignal) => Pr
     }, SECTION_TIMEOUT_MS)
   })
   try {
-    return await Promise.race([section(controller.signal), deadline])
+    return await Promise.race([section(controller.signal).catch(() => []), deadline])
   } finally {
     clearTimeout(timer)
   }
@@ -95,7 +95,9 @@ export const Route = createFileRoute("/sitemap.xml")({
         // Each project's page includes the deprecated ones: they are listed on /progetti, and several are the old
         // site's pages search engines already know. With the backend down there are none, and the rest still answers.
         const [projects, courses, documents] = await Promise.all([
-          getAllProjects().then((all) => all.map(projectPath)),
+          getAllProjects()
+            .catch(() => [])
+            .then((all) => all.map(projectPath)),
           withinDeadline("courses", coursePaths),
           withinDeadline("documents", documentPaths),
         ])

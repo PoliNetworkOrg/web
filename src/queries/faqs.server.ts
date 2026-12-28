@@ -1,10 +1,6 @@
 import { trpc } from "@/lib/backend.server"
+import { backendRequest } from "@/queries/backend-request.server"
 
-export async function getAllFaqs() {
-  try {
-    return await trpc.web.faqs.getAllFaqs.query()
-  } catch (error) {
-    console.error("Failed to fetch faqs", error)
-    return []
-  }
+export function getAllFaqs() {
+  return backendRequest("FAQs", () => trpc.web.faqs.getAllFaqs.query())
 }
