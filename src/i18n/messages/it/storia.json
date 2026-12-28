@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "La nostra storia",
-    "description": "Scopri come PoliNetwork è cresciuta dal primo gruppo del 2016 a una rete di gruppi, risorse ed eventi per chi studia al PoliMi."
+    "description": "Scopri come PoliNetwork è cresciuta dal primo gruppo del 2016 a una rete di gruppi, risorse ed eventi per chi studia al Polimi."
   },
   "hero": {
     "title": "La nostra storia",
@@ -125,7 +125,7 @@
           "status": "Iscritta come ETS"
         },
         "albo": {
-          "title": "Albo PoliMi",
+          "title": "Albo Polimi",
           "status": "Ancora da raggiungere"
         }
       }

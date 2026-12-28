@@ -5,7 +5,7 @@
   },
   "hero": {
     "title": "Join us",
-    "description": "Work on real projects from the start. Find out how you can make a difference for thousands of PoliMi students"
+    "description": "Work on real projects from the start. Find out how you can make a difference for thousands of Polimi students"
   },
   "intro": {
     "title": "What it means to be part of PoliNetwork",
@@ -17,8 +17,8 @@
   "admin": {
     "title": "Become an admin",
     "presence": "Admins are the face of PoliNetwork in the groups every day.",
-    "skills": "You don’t need specialist skills. You just need <blue>to know how PoliMi works, be willing to answer questions and be patient</blue> when the same questions come up each year.",
-    "community": "As an admin, you’ll join hundreds of students from every degree programme and campus at PoliMi. Together you’ll <blue>keep something practical and useful running</blue>.",
+    "skills": "You don’t need specialist skills. You just need <blue>to know how Polimi works, be willing to answer questions and be patient</blue> when the same questions come up each year.",
+    "community": "As an admin, you’ll join hundreds of students from every degree programme and campus at Polimi. Together you’ll <blue>keep something practical and useful running</blue>.",
     "cards": {
       "answers": {
         "title": "Answers",
@@ -95,7 +95,7 @@
     },
     "emailSubject": "Richiesta ammissione sotto la qualifica di socio",
     "emailTips": {
-      "address": "Use a valid PoliMi address if you can.",
+      "address": "Use a valid Polimi address if you can.",
       "subject": "Subject: “{subject}” (Italian for “membership application”).",
       "details": "Include any useful information, such as your Telegram username.",
       "roles": "If you already hold roles in PoliNetwork, mention them."
