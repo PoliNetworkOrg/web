@@ -27,7 +27,7 @@ function CalendarPage() {
         <Hero title={t("hero.title")} description={t("hero.description")} />
       </section>
       {/* Wider than the other pages' column: the PDF is a wide board of thirteen months side by side */}
-      <section className="mx-auto w-full max-w-450 px-3 sm:px-6">
+      <section className="mx-auto w-full max-w-450 pr-[max(0.75rem,env(safe-area-inset-right))] pl-[max(0.75rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))]">
         <Downloads />
         <KeyDates />
         <Calendar />
