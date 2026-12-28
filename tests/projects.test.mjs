@@ -132,14 +132,15 @@ test("a completed projects query clears its deadline", async (t) => {
 
 test("the sitemap lists each course with groups and each listed document, in each language", async () => {
   globalThis.projectsQuery = async () => projects
+  const joinUrl = "https://polinet.cc/g/ABC12"
   globalThis.groupsQuery = async () => [
-    { labels: ["didattica.ingegneria-industriale-informazione.triennale.ingegneria-informatica", "ita"], link: "x" },
-    { labels: ["didattica.auic.ciclo-unico.architettura"], link: "x" },
-    { labels: ["didattica.design.triennale.caffè"], link: "x" },
-    { labels: ["didattica.design.triennale.invalid-course .26-27"], link: "x" },
-    // Hidden or without a link: not on the site, so not in the sitemap
-    { labels: ["didattica.design.triennale.design-della-moda"], link: "x", hide: true },
-    { labels: ["didattica.design.magistrale.interior-design"], link: null },
+    { labels: ["didattica.ingegneria-industriale-informazione.triennale.ingegneria-informatica", "ita"], joinUrl },
+    { labels: ["didattica.auic.ciclo-unico.architettura"], joinUrl },
+    { labels: ["didattica.design.triennale.caffè"], joinUrl },
+    { labels: ["didattica.design.triennale.invalid-course .26-27"], joinUrl },
+    // Hidden or without a join URL: not on the site, so not in the sitemap
+    { labels: ["didattica.design.triennale.design-della-moda"], joinUrl, hide: true },
+    { labels: ["didattica.design.magistrale.interior-design"], joinUrl: null },
   ]
   globalThis.documentsQuery = async () => [
     {

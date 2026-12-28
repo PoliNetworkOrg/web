@@ -1,17 +1,41 @@
 import { trpc } from "@/lib/backend.server"
 import { takeLinkReport } from "@/lib/report-limit.server"
-import type { GroupLinkReportInput, GroupLinkReportResult, VisibleGroup } from "@/queries/types"
+import type { GroupLinkReportInput, GroupLinkReportResult, SearchGroup, VisibleGroup } from "@/queries/types"
 import { courseFacetsForLevel } from "@/utils/labels"
 
-export async function searchGroups(query: string, limit: number = 6) {
-  const res = await trpc.groups.search.search.query({ query, limit })
-  return res
+// The backend owns the code and the shortener's domain. Older deployments may omit joinUrl.
+function publicJoinUrl(group: { hide: boolean }): string | null {
+  if (group.hide || !("joinUrl" in group) || typeof group.joinUrl !== "string") return null
+  const url = URL.parse(group.joinUrl)
+  if (
+    !url ||
+    url.protocol !== "https:" ||
+    url.username ||
+    url.password ||
+    url.search ||
+    url.hash ||
+    !/^\/g\/[a-z\d]+$/i.test(url.pathname)
+  ) {
+    return null
+  }
+  return url.href
+}
+
+export async function searchGroups(query: string, limit: number = 6): Promise<SearchGroup[]> {
+  const { groups } = await trpc.groups.search.search.query({ query, limit })
+  return groups.flatMap((group) => {
+    const joinUrl = publicJoinUrl(group)
+    return joinUrl ? [{ telegramId: group.telegramId, title: group.title, type: group.type, joinUrl }] : []
+  })
 }
 
 export async function getVisibleGroups(signal?: AbortSignal): Promise<VisibleGroup[]> {
   try {
     const groups = await trpc.groups.search.getAll.query(undefined, { signal })
-    return groups.filter((g): g is VisibleGroup => !g.hide && !!g.link)
+    return groups.flatMap((group) => {
+      const joinUrl = publicJoinUrl(group)
+      return joinUrl ? [{ id: group.id, title: group.title, type: group.type, labels: group.labels, joinUrl }] : []
+    })
   } catch (error) {
     console.error(error)
     return []
