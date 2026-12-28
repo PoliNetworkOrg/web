@@ -1,14 +1,10 @@
 import { env } from "@/env.server"
 import { renderableEvents } from "@/lib/association-events"
 import { trpc } from "@/lib/backend.server"
+import { backendRequest } from "@/queries/backend-request.server"
 
-export async function getAllAssociations() {
-  try {
-    return await trpc.web.associations.getAllAssociations.query()
-  } catch (error) {
-    console.error("Failed to fetch associations", error)
-    return []
-  }
+export function getAllAssociations() {
+  return backendRequest("associations", () => trpc.web.associations.getAllAssociations.query())
 }
 
 /** The association portal of the admin dashboard, where representatives register an association or ask for access */

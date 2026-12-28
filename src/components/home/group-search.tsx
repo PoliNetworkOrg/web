@@ -128,7 +128,7 @@ export function GroupSearch({
               {pending ? (
                 <Spinner className="fill-blue-primary text-blue-primary/20" />
               ) : result?.groups === null ? (
-                t("unavailable")
+                <span role="alert">{t("unavailable")}</span>
               ) : (
                 t("noResults")
               )}

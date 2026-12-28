@@ -39,25 +39,12 @@ const quietly = async (body) => {
 }
 
 // The course pages (/guide/corso/… and /gruppi/didattica/…) decide that a course exists when it has visible groups
-// (`fetchCourseExists`, `fetchCourseGroups`), and answer a missing course with a 404. `getVisibleGroups` turns a
-// failed backend call into an empty list, so during an outage every course page answers 404 and every level lists no
-// course. The todo tests below state the behaviour we want; they pass once an outage reaches the pages as an error.
-test(
-  "an outage is not an empty group list",
-  { todo: "getVisibleGroups returns [] when the backend fails: course pages answer a false 404" },
-  async () => {
-    await quietly(() => assert.rejects(getVisibleGroups()))
-  }
-)
+// (`fetchCourseExists`, `fetchCourseGroups`), and answer a missing course with a 404. During a backend outage,
+// `getVisibleGroups` rejects so course and level pages surface an error instead of a false 404 or empty list.
+test("an outage is not an empty group list", async () => {
+  await quietly(() => assert.rejects(getVisibleGroups()))
+})
 
-test(
-  "an outage does not list a level as having no courses",
-  { todo: "getCoursesForLevel inherits the empty list: the level page shows no courses" },
-  async () => {
-    await quietly(() => assert.rejects(getCoursesForLevel("ingegneria", "triennale")))
-  }
-)
-
-test("today an outage reads as no groups (the behaviour the todo tests replace)", async () => {
-  assert.deepEqual(await quietly(() => getVisibleGroups()), [])
+test("an outage does not list a level as having no courses", async () => {
+  await quietly(() => assert.rejects(getCoursesForLevel("ingegneria", "triennale")))
 })

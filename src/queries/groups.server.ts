@@ -1,21 +1,16 @@
 import { trpc } from "@/lib/backend.server"
 import { takeLinkReport } from "@/lib/report-limit.server"
+import { backendRequest } from "@/queries/backend-request.server"
 import type { GroupLinkReportInput, GroupLinkReportResult, VisibleGroup } from "@/queries/types"
 import { courseFacetsForLevel } from "@/utils/labels"
 
-export async function searchGroups(query: string, limit: number = 6) {
-  const res = await trpc.groups.search.search.query({ query, limit })
-  return res
+export function searchGroups(query: string, limit: number = 6) {
+  return backendRequest("group search", () => trpc.groups.search.search.query({ query, limit }))
 }
 
 export async function getVisibleGroups(signal?: AbortSignal): Promise<VisibleGroup[]> {
-  try {
-    const groups = await trpc.groups.search.getAll.query(undefined, { signal })
-    return groups.filter((g): g is VisibleGroup => !g.hide && !!g.link)
-  } catch (error) {
-    console.error(error)
-    return []
-  }
+  const groups = await backendRequest("groups", () => trpc.groups.search.getAll.query(undefined, { signal }))
+  return groups.filter((g): g is VisibleGroup => !g.hide && !!g.link)
 }
 
 export async function getCoursesForLevel(school: string, level: string) {
