@@ -100,6 +100,8 @@
         transform: var(--deck-transform, none);
         transform-origin: 100% 50%;
         opacity: var(--deck-card, 1);
+        will-change: transform;
+        backface-visibility: hidden;
       }
 
       /*
