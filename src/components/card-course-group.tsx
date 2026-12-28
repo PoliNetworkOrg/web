@@ -25,19 +25,19 @@ export const cardCourseGroupVariants = cva(
 
 export function CardCourseGroup({
   groupName,
-  waLink,
+  waJoinUrl,
   waGroupId,
   iconWhatsApp: IconWhatsApp = FaWhatsapp,
-  tgLink,
+  tgJoinUrl,
   tgGroupId,
   iconTelegram: IconTelegram = LiaTelegramPlane,
   secondary = false,
 }: {
   groupName: string
-  waLink?: string
+  waJoinUrl?: string
   waGroupId?: number
   iconWhatsApp?: IconType
-  tgLink?: string
+  tgJoinUrl?: string
   tgGroupId?: number
   iconTelegram?: IconType
 } & VariantProps<typeof cardCourseGroupVariants>) {
@@ -61,7 +61,7 @@ export function CardCourseGroup({
           <PlatformAction
             platform="wa"
             platformLabel="WhatsApp"
-            link={waLink}
+            joinUrl={waJoinUrl}
             groupId={waGroupId}
             icon={IconWhatsApp}
             groupName={groupName}
@@ -70,7 +70,7 @@ export function CardCourseGroup({
           <PlatformAction
             platform="tg"
             platformLabel="Telegram"
-            link={tgLink}
+            joinUrl={tgJoinUrl}
             groupId={tgGroupId}
             icon={IconTelegram}
             groupName={groupName}
@@ -85,7 +85,7 @@ export function CardCourseGroup({
 function PlatformAction({
   platform,
   platformLabel,
-  link,
+  joinUrl,
   groupId,
   icon,
   groupName,
@@ -93,21 +93,21 @@ function PlatformAction({
 }: {
   platform: "wa" | "tg"
   platformLabel: string
-  link?: string
+  joinUrl?: string
   groupId?: number
   icon: IconType
   groupName: string
   actionClassName: string
 }) {
   const t = useTranslations("gruppi.card")
-  if (!link) return null
+  if (!joinUrl) return null
 
   return (
     <>
       <a
-        href={link}
+        href={joinUrl}
         target="_blank"
-        rel="noopener noreferrer"
+        rel="noopener noreferrer nofollow"
         aria-label={t("open", { group: groupName, platform: platformLabel })}
         className="group/action rounded-full outline-none focus-visible:ring-2 focus-visible:ring-blue-secondary"
       >
@@ -115,7 +115,7 @@ function PlatformAction({
       </a>
       {groupId !== undefined && (
         <ReportFinderDialog
-          selectedReport={{ groupId, type: platform, reportType: "broken_link", reportedLink: link }}
+          selectedReport={{ groupId, type: platform, reportType: "broken_link", reportedLink: joinUrl }}
           selectedGroupName={groupName}
           trigger={
             <button

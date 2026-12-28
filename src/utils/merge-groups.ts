@@ -4,9 +4,9 @@ export type MergedGroup = {
   /** Stable React key — `type:id`, since numeric ids aren't guaranteed unique across the tg/wa namespaces. */
   key: string
   title: string
-  waLink?: string
+  waJoinUrl?: string
   waGroupId?: number
-  tgLink?: string
+  tgJoinUrl?: string
   tgGroupId?: number
 }
 
@@ -19,18 +19,18 @@ export function mergeGroupsByTitle(groups: VisibleGroup[]): MergedGroup[] {
   const openByTitle = new Map<string, MergedGroup[]>()
   const result: MergedGroup[] = []
   for (const g of groups) {
-    const linkField = g.type === "wa" ? "waLink" : "tgLink"
+    const linkField = g.type === "wa" ? "waJoinUrl" : "tgJoinUrl"
     const groupIdField = g.type === "wa" ? "waGroupId" : "tgGroupId"
     const candidates = openByTitle.get(g.title) ?? []
     const openEntry = candidates.find((m) => !m[linkField])
     if (openEntry) {
-      openEntry[linkField] = g.link
+      openEntry[linkField] = g.joinUrl
       openEntry[groupIdField] = g.id
     } else {
       const merged: MergedGroup = {
         key: `${g.type}:${g.id}`,
         title: g.title,
-        [linkField]: g.link,
+        [linkField]: g.joinUrl,
         [groupIdField]: g.id,
       }
       candidates.push(merged)
