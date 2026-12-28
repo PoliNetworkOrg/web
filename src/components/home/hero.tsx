@@ -8,7 +8,7 @@ export function Hero() {
   const t = useTranslations("home.hero")
   return (
     // Full screen from sm; on phones it ends after the buttons, so the projects follow at the site's section rhythm
-    <section className="flex min-h-svh w-full flex-col items-center justify-center px-6 pt-36 pb-14 sm:px-10 sm:py-36">
+    <section className="flex min-h-svh w-full flex-col items-center justify-center pt-36 pr-[max(1.5rem,env(safe-area-inset-right))] pb-14 pl-[max(1.5rem,env(safe-area-inset-left))] sm:py-36 sm:pr-[max(2.5rem,env(safe-area-inset-right))] sm:pl-[max(2.5rem,env(safe-area-inset-left))]">
       <div className="flex w-full max-w-6xl flex-col items-center gap-10 text-center sm:gap-14">
         <h1 className="typo-display-fluid-large text-balance text-gradient-grey motion-safe:animate-hero-light">
           {t("title")}

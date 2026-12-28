@@ -29,7 +29,7 @@ export function WizardFrame({ depth, children }: { depth: number; children: Reac
   return (
     // Followed by the footer like any content page, so the same space before it (`CONTENT_END`)
     <main
-      className={`${PAGE_HERO_TOP} ${CONTENT_END} flex min-h-svh w-full min-w-0 flex-col items-center pl-[max(1.5rem,env(safe-area-inset-left))] pr-[max(1.5rem,env(safe-area-inset-right))]`}
+      className={`${PAGE_HERO_TOP} ${CONTENT_END} flex min-h-svh w-full min-w-0 flex-col items-center pr-[max(1.5rem,env(safe-area-inset-right))] pl-[max(1.5rem,env(safe-area-inset-left))]`}
     >
       {/* Anchored to the top, not centred: centred, it would also move while changing height */}
       <Glass className="mx-auto w-full max-w-7xl border-0 bg-transparent p-0 backdrop-blur-none md:rounded-rectangles md:border md:border-white/50 md:bg-background-blur md:backdrop-blur-md">

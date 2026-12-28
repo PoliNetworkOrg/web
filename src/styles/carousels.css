@@ -41,11 +41,18 @@
     --deck-peek: 1.75rem;
     /* How wide a card is: `--deck-show` of them side by side, leaving room for the edges of the pile */
     --deck-width: calc(
-      (100cqi - 2 * var(--deck-gutter) - var(--deck-peek) - (var(--deck-show) - 1) * var(--deck-gap)) /
+      (
+        100cqi -
+        var(--deck-gutter-left) -
+        var(--deck-gutter-right) -
+        var(--deck-peek) -
+        (var(--deck-show) - 1) *
+        var(--deck-gap)
+      ) /
       var(--deck-show)
     );
     container-type: inline-size;
-    margin-inline: calc(-1 * var(--deck-gutter));
+    margin-inline: calc(-1 * var(--deck-gutter-left)) calc(-1 * var(--deck-gutter-right));
     /* As a flex or grid item, never as wide as its cards side by side, nor as narrow as nothing (`items-center`) */
     min-width: 0;
     align-self: stretch;
@@ -62,7 +69,7 @@
     display: flex;
     gap: var(--deck-gap);
     width: max-content;
-    padding-inline: var(--deck-gutter) calc(var(--deck-gutter) + var(--deck-peek));
+    padding-inline: var(--deck-gutter-left) calc(var(--deck-gutter-right) + var(--deck-peek));
 
     & > li {
       position: relative;
@@ -85,7 +92,7 @@
   }
 
   .card-deck-controls {
-    padding-inline: var(--deck-gutter);
+    padding-inline: var(--deck-gutter-left) var(--deck-gutter-right);
     margin-top: 1.25rem;
   }
 
@@ -93,7 +100,7 @@
     .card-deck[data-deck] {
       & .card-deck-list > li {
         position: sticky;
-        right: var(--deck-gutter);
+        right: var(--deck-gutter-right);
       }
 
       & .card-deck-card {
