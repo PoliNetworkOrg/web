@@ -146,3 +146,14 @@
     margin-right: 0px !important;
   }
 }
+
+/* iOS zooms the page into a focused field whose text is under 16px, and stays zoomed. Unlayered, so it wins over the
+   typo-* and text-* utilities. Touch only: desktop keeps the design's sizes. Better than `maximum-scale=1` in the
+   viewport, which would also stop people from zooming on Android */
+@media (pointer: coarse) {
+  input,
+  select,
+  textarea {
+    font-size: 1rem;
+  }
+}
