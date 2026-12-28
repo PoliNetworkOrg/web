@@ -70,7 +70,7 @@ function Deck<T>({ items, getKey, render, label, className, controlsClassName }:
       const style = getComputedStyle(row)
       const start = Number.parseFloat(style.paddingLeft)
       const end = Number.parseFloat(style.paddingRight)
-      const gap = step - (card.getBoundingClientRect?.().width || card.offsetWidth)
+      const gap = step - Number.parseFloat(getComputedStyle(card).width)
       shown.current = Math.max(1, Math.round((width - start - end + gap) / step))
       // The row ends with the gutter it starts with, and the room for the edges of the pile
       const peek = end - start

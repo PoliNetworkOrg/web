@@ -6,7 +6,7 @@ import { transformWithOxc } from "vite"
 import * as physics from "../src/utils/rail-physics.ts"
 
 /** A row of 300px items, 12px apart, in a window of 336px: the real hook on simulated scrolling, pointers and frames */
-async function mountRail({ reduced = false, items = 5, first, glide = 0.12 } = {}) {
+async function mountRail({ reduced = false, items = 5, first, glide = 0.12, itemWidth = 300, rectWidth } = {}) {
   const source = readFileSync(new URL("../src/utils/rail.ts", import.meta.url), "utf8")
   const { code } = await transformWithOxc(source, "rail.ts", { target: "es2022" })
   const compiled = code
@@ -26,9 +26,17 @@ async function mountRail({ reduced = false, items = 5, first, glide = 0.12 } = {
     }
     setPointerCapture() {}
   }
-  const item = Object.assign(new HTMLElement(), { offsetWidth: 300 })
+  const item = Object.assign(new HTMLElement(), {
+    offsetWidth: Math.round(itemWidth),
+    ...(rectWidth !== undefined ? { getBoundingClientRect: () => ({ width: rectWidth }) } : {}),
+  })
   const list = Object.assign(new HTMLElement(), { firstElementChild: item })
-  const scroller = Object.assign(new HTMLElement(), { clientWidth: 336, scrollWidth: 24 + items * 312, scrollLeft: 0 })
+  const stepWidth = itemWidth + 12
+  const scroller = Object.assign(new HTMLElement(), {
+    clientWidth: 336,
+    scrollWidth: 24 + items * stepWidth,
+    scrollLeft: 0,
+  })
 
   let now = 1000
   let frames = []
@@ -39,7 +47,7 @@ async function mountRail({ reduced = false, items = 5, first, glide = 0.12 } = {
     exports,
     HTMLElement,
     performance: { now: () => now },
-    getComputedStyle: () => ({ columnGap: "12px" }),
+    getComputedStyle: () => ({ columnGap: "12px", width: `${itemWidth}px` }),
     requestAnimationFrame: (callback) => frames.push(callback),
     cancelAnimationFrame: (id) => {
       if (id) frames[id - 1] = () => {}
@@ -182,6 +190,12 @@ test("a thrown row slows down from the first frame, however far it goes", () => 
       speed = velocity
     }
   }
+})
+
+test("fractional computed widths are kept and transforms do not affect measurement", async () => {
+  const { rail, scroller } = await mountRail({ reduced: true, itemWidth: 300.5, rectWidth: 279 })
+  rail.goTo(2)
+  assert.equal(scroller.scrollLeft, 2 * 312.5)
 })
 
 test("leaving the page removes every listener", async () => {

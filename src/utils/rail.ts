@@ -96,7 +96,7 @@ export function useRail({
       const item = row.firstElementChild
       // Hidden: another layout is showing
       if (!(item instanceof HTMLElement) || !item.offsetWidth) return
-      const width = item.getBoundingClientRect?.().width || item.offsetWidth
+      const width = Number.parseFloat(getComputedStyle(item).width)
       step.current = width + (Number.parseFloat(getComputedStyle(row).columnGap) || 0)
       setLast(Math.max(0, Math.round(limit() / step.current)))
       if (opening.current) el.scrollLeft = opening.current * step.current
