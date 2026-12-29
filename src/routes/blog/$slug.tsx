@@ -61,5 +61,5 @@ function ArticlePage() {
       />
     )
   }
-  return <ArticleView article={article} actions={<ShareButton title={article.title} />} />
+  return <ArticleView article={article} actions={<ShareButton title={article.title} shortUrl={article.shortUrl} />} />
 }

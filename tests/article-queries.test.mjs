@@ -105,6 +105,15 @@ test("an article is in the language asked for, at its current address", async (t
   assert.equal((await getArticle("nuovo", "it")).article.title, "Titolo")
 })
 
+test("an article has the short link of its language, when there is one", async (t) => {
+  let links = { shortUrlIt: "https://short.example.test/b/it", shortUrlEn: "https://short.example.test/b/en" }
+  backend(t, { "web.posts.get": () => ({ ...POST, ...links }) })
+  assert.equal((await getArticle("nuovo", "it")).article.shortUrl, links.shortUrlIt)
+  assert.equal((await getArticle("nuovo", "en")).article.shortUrl, links.shortUrlEn)
+  links = { shortUrlIt: null, shortUrlEn: null }
+  assert.equal((await getArticle("nuovo", "en")).article.shortUrl, null)
+})
+
 test("an article has a last update only after it was published", async (t) => {
   let updatedAt = POST.publishedAt
   backend(t, { "web.posts.get": () => ({ ...POST, updatedAt }) })
