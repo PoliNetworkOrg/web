@@ -3,39 +3,25 @@ import { takeLinkReport } from "@/lib/report-limit.server"
 import type { GroupLinkReportInput, GroupLinkReportResult, SearchGroup, VisibleGroup } from "@/queries/types"
 import { courseFacetsForLevel } from "@/utils/labels"
 
-// The backend owns the code and the shortener's domain. Older deployments may omit joinUrl.
-function publicJoinUrl(group: { hide: boolean }): string | null {
-  if (group.hide || !("joinUrl" in group) || typeof group.joinUrl !== "string") return null
-  const url = URL.parse(group.joinUrl)
-  if (
-    !url ||
-    url.protocol !== "https:" ||
-    url.username ||
-    url.password ||
-    url.search ||
-    url.hash ||
-    !/^\/g\/[a-z\d]+$/i.test(url.pathname)
-  ) {
-    return null
-  }
-  return url.href
-}
+/*
+ * A group's link on the site is its `joinUrl`, the permanent short URL. `link` may be the invite itself, which must not
+ * reach a page or a server function's answer: only the fields the site shows are passed on, and a group without a
+ * short URL is left out.
+ */
 
 export async function searchGroups(query: string, limit: number = 6): Promise<SearchGroup[]> {
   const { groups } = await trpc.groups.search.search.query({ query, limit })
-  return groups.flatMap((group) => {
-    const joinUrl = publicJoinUrl(group)
-    return joinUrl ? [{ telegramId: group.telegramId, title: group.title, type: group.type, joinUrl }] : []
-  })
+  return groups.flatMap(({ hide, joinUrl, telegramId, title, type }) =>
+    !hide && joinUrl ? [{ telegramId, title, type, joinUrl }] : []
+  )
 }
 
 export async function getVisibleGroups(signal?: AbortSignal): Promise<VisibleGroup[]> {
   try {
     const groups = await trpc.groups.search.getAll.query(undefined, { signal })
-    return groups.flatMap((group) => {
-      const joinUrl = publicJoinUrl(group)
-      return joinUrl ? [{ id: group.id, title: group.title, type: group.type, labels: group.labels, joinUrl }] : []
-    })
+    return groups.flatMap(({ hide, joinUrl, id, title, type, labels }) =>
+      !hide && joinUrl ? [{ id, title, type, labels, joinUrl }] : []
+    )
   } catch (error) {
     console.error(error)
     return []

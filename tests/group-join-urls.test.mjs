@@ -43,7 +43,7 @@ test("the course and extra groups payloads use short URLs and retain platform ID
     telegram,
     whatsapp,
     { ...telegram, id: 3, hide: true },
-    { ...telegram, id: 4, joinUrl: "https://t.me/joinchat/EXAMPLE" },
+    { ...telegram, id: 4, joinUrl: null },
   ]
   const groups = await getVisibleGroups()
   assert.deepEqual(groups, [

@@ -42,6 +42,17 @@ instead of copying the backend's shapes into the site.
 ## Contributing
 If you are contributing, you may check [GUIDES.md](./GUIDES.md)
 
+## Group links
+
+The site links a group by its `joinUrl`, the permanent short URL (`https://polinet.cc/g/<code>`), and never by its
+Telegram or WhatsApp invite: anyone could collect those from the pages. The functions in `src/queries/*.server.ts` pass on
+only the fields the site shows, and leave out a group that has no short URL yet. Broken-link reports send the short URL
+with the group's ID and platform. `tests/invite-links.test.mjs` starts the built site and fails if a page contains an
+invite, so run `pnpm build` before `pnpm test`; without a build it is skipped (never in CI).
+
+Links that editors write themselves (FAQs, projects, associations, events) are shown as written: use the group's short
+URL there too. Public usernames such as `t.me/polinetwork` are fine.
+
 ## Freshman content
 
 `/matricole` reads resources, Telegram links and the five selected FAQs from `web.freshman.getContent`

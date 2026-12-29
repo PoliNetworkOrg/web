@@ -12,8 +12,9 @@ export type MissingGroupLinkReportInput = Extract<GroupLinkReportInput, { report
 
 export type GroupLinkReportResult = { ok: true } | { ok: false; error: "UNKNOWN" | "RATE_LIMITED" }
 
-export type FreshmanContent = ApiOutput["web"]["freshman"]["getContent"]
-export type FreshmanCard = FreshmanContent["resources"][number]
+type FreshmanOutput = ApiOutput["web"]["freshman"]["getContent"]
+export type FreshmanCard = FreshmanOutput["resources"][number]
+export type FreshmanContent = Pick<FreshmanOutput, "resources" | "faqs"> & { telegram: FreshmanCard[] }
 
 export type Acknowledgements = ApiOutput["web"]["acknowledgements"]["list"]
 export type AcknowledgementCredit = Acknowledgements["projects"][number]["credits"][number]

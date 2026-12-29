@@ -25,6 +25,7 @@ export type SharedCardProps = {
   size?: ResponsiveCardSize
   align?: CardAlign
   href?: string
+  rel?: string
   /** An action card uses a native button instead of a link. */
   onClick?: () => void
   /** Defaults to whether the card has a link or an action. */
