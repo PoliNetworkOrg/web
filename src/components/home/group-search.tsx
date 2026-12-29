@@ -3,10 +3,9 @@ import { FaWhatsapp } from "react-icons/fa"
 import { FiSearch } from "react-icons/fi"
 import { LiaTelegramPlane } from "react-icons/lia"
 import { useTranslations } from "use-intl"
-import { Link } from "@/components/link"
 import { Input } from "@/components/ui/input"
 import { searchGroupsFn } from "@/queries/functions"
-import type { ApiOutput } from "@/types"
+import type { SearchGroup } from "@/queries/types"
 import { useReducedMotion } from "@/utils/motion"
 import { typeExamples } from "@/utils/type-examples"
 import { Glass } from "../glass"
@@ -17,8 +16,6 @@ const PLATFORM_LABEL = { tg: "Telegram", wa: "WhatsApp" }
 
 const resultClass =
   "block w-full text-start outline-none transition-colors hover:glass-glow focus-visible:glass-glow focus-visible:ring-2 focus-visible:ring-blue-secondary focus-visible:ring-inset"
-
-export type SearchGroup = ApiOutput["groups"]["search"]["search"]["groups"][number] & { link: string }
 
 /** The light that crosses the home's title reaches its end: the examples start */
 const EXAMPLES_DELAY = 1100
@@ -46,9 +43,8 @@ export function GroupSearch({
     const controller = new AbortController()
     const timer = setTimeout(async () => {
       try {
-        const response = await searchGroupsFn({ data: { query: term, limit: 20 }, signal: controller.signal })
-        if (!controller.signal.aborted)
-          setResult({ term, groups: response.groups.filter((group): group is SearchGroup => !!group.link) })
+        const groups = await searchGroupsFn({ data: { query: term, limit: 20 }, signal: controller.signal })
+        if (!controller.signal.aborted) setResult({ term, groups })
       } catch {
         if (!controller.signal.aborted) setResult({ term, groups: null })
       }
@@ -116,9 +112,15 @@ export function GroupSearch({
                       {content}
                     </button>
                   ) : (
-                    <Link key={`${g.type}:${g.telegramId}`} href={g.link} target="_blank" className={resultClass}>
+                    <a
+                      key={`${g.type}:${g.telegramId}`}
+                      href={g.joinUrl}
+                      target="_blank"
+                      rel="noopener noreferrer nofollow"
+                      className={resultClass}
+                    >
                       {content}
-                    </Link>
+                    </a>
                   )
                 })}
               </div>
