@@ -18,6 +18,10 @@
     "page": "Pagina {page} di {pages}",
     "related": "Continua a leggere"
   },
+  "home": {
+    "title": "Dal blog",
+    "cta": "Tutti gli articoli"
+  },
   "byline": {
     "author": "di {name}",
     "updated": "Aggiornato il",
