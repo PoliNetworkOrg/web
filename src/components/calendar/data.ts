@@ -7,6 +7,8 @@
 export type Fill = "lesson" | "exam" | "oral" | "vacation" | "holiday" | "master" | "bachelor" | "activity"
 /** The second category on a day the PDF prints with two colours */
 export type Tail = "midterm" | "activity" | "lesson"
+/** Category keys from `calendario.legend` shown as coloured cells */
+export type Category = Exclude<Fill, "lesson"> | Tail
 /** The small caption some days carry, as the PDF prints it (`calendario.labels.<key>`) */
 export type Label = "firstSemester" | "secondSemester" | "christmas" | "easter" | "easterMonday" | "jewish"
 /** Which campuses graduate that day (`calendario.sites.<key>`) */
@@ -128,6 +130,14 @@ function dayOf(date: Date): Day {
 
   if (JEWISH_HOLIDAYS.has(iso)) day.label = "jewish"
   return day
+}
+
+/** The non-default categories painted on a day, in legend key order; empty on regular lesson days */
+export function dayCategories(day: Pick<Day, "fill" | "tail">): Category[] {
+  const categories: Category[] = []
+  if (day.fill !== "lesson") categories.push(day.fill)
+  if (day.tail) categories.push(day.tail)
+  return categories
 }
 
 /** `2027-01-05` as a Date at noon UTC, which is the same day in Milan and anywhere else */
