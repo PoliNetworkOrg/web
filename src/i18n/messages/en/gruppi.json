@@ -155,6 +155,7 @@
       "extra": "Student life group",
       "school": "Which school is the group for?",
       "noCourses": "No programmes available at the moment.",
+      "coursesUnavailable": "Programmes couldn't load right now.",
       "specify": "Describe the missing group"
     },
     "details": {

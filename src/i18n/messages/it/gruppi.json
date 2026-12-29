@@ -155,6 +155,7 @@
       "extra": "Extra",
       "school": "Da quale Scuola vuoi partire?",
       "noCourses": "Nessun corso disponibile al momento.",
+      "coursesUnavailable": "Al momento non è possibile caricare i corsi.",
       "specify": "Specifica il gruppo mancante"
     },
     "details": {

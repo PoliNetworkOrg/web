@@ -45,7 +45,6 @@ function FeaturedCard({ item }: { item: Featured }) {
 /** `projects`: matches in `FEATURED` order, or `null` if the backend is unavailable. */
 export function HistoryProjects({ projects }: { projects: (Project | null)[] | null }) {
   const t = useTranslations("storia.projects")
-  const errors = useTranslations("common.errors")
   const featured: Featured[] = FEATURED.map((key, index) => {
     const project = projects?.[index]
     return project ? { project } : { key }
@@ -70,7 +69,6 @@ export function HistoryProjects({ projects }: { projects: (Project | null)[] | n
       </div>
 
       {/* Four in a row, like the projects on the home page; a carousel on phones */}
-      {projects === null && <p className="typo-body-large text-center">{errors("projects")}</p>}
       <ul className="hidden auto-rows-fr gap-6 md:grid md:grid-cols-2 xl:grid-cols-4">
         {featured.map((item) => (
           <li key={key(item)} className="min-w-0">
