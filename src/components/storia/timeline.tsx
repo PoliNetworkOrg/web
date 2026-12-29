@@ -224,16 +224,22 @@ function ChapterVisual({ chapter }: { chapter: Chapter }) {
       )
     case "register":
       return (
-        <ul className="grid w-full grid-cols-[auto_auto_minmax(0,1fr)] items-center gap-x-3 gap-y-3">
+        <ul className="flex w-full flex-col gap-4">
           {REGISTER.map((item) => (
-            <li key={item.key} className="contents">
+            <li key={item.key} className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 gap-y-0.5">
               {item.done ? (
-                <FiCheck aria-label={t("register.reached")} className="size-5 text-blue-secondary" />
+                <FiCheck
+                  aria-label={t("register.reached")}
+                  className="row-span-2 mt-1 size-5 shrink-0 text-blue-secondary"
+                />
               ) : (
-                <FiClock aria-label={t("register.notReached")} className="size-5 text-text-secondary" />
+                <FiClock
+                  aria-label={t("register.notReached")}
+                  className="row-span-2 mt-1 size-5 shrink-0 text-text-secondary"
+                />
               )}
-              <span className="typo-title-medium">{t(`register.items.${item.key}.title`)}</span>
-              <span className="typo-body-medium sm:typo-body-large text-text-secondary">
+              <span className="typo-title-medium text-pretty">{t(`register.items.${item.key}.title`)}</span>
+              <span className="typo-body-medium sm:typo-body-large text-pretty text-text-secondary">
                 {t(`register.items.${item.key}.status`)}
               </span>
             </li>
