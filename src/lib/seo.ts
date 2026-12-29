@@ -2,19 +2,25 @@ import { isNotFound, notFound } from "@tanstack/react-router"
 
 const SITE_NAME = "PoliNetwork APS"
 
+type PageImage = { url: string; width: number; height: number; alt: string }
+
 type PageMeta = {
   /** Shown as "<title> | PoliNetwork APS"; without it the page keeps the site's name alone */
   title?: string
   description?: string
   /** Keeps the page out of search results */
   noindex?: boolean
+  /** Replaces the site's logo in link previews, shown large. Its `url` must be absolute. */
+  image?: PageImage
+  /** `og:type`, when the page isn't a plain page of the website */
+  type?: "article"
 }
 
 /**
  * The `meta` of a route's `head`: the title and description, repeated for link previews (Open Graph, Twitter). The tags
  * every page shares (site name, image, card type) are set once by the root route; a tag set here replaces the root's.
  */
-export function pageMeta({ title, description, noindex }: PageMeta = {}) {
+export function pageMeta({ title, description, noindex, image, type }: PageMeta = {}) {
   const fullTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME
   return [
     { title: fullTitle },
@@ -28,6 +34,18 @@ export function pageMeta({ title, description, noindex }: PageMeta = {}) {
         ]
       : []),
     ...(noindex ? [{ name: "robots", content: "noindex" }] : []),
+    ...(type ? [{ property: "og:type", content: type }] : []),
+    ...(image
+      ? [
+          { property: "og:image", content: image.url },
+          { property: "og:image:width", content: String(image.width) },
+          { property: "og:image:height", content: String(image.height) },
+          { property: "og:image:alt", content: image.alt },
+          { name: "twitter:card", content: "summary_large_image" },
+          { name: "twitter:image", content: image.url },
+          { name: "twitter:image:alt", content: image.alt },
+        ]
+      : []),
   ]
 }
 
