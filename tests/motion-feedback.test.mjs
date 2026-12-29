@@ -279,7 +279,8 @@ test("history navigation never reopens a previously open mobile menu", async () 
     "@/components/link": { Link: "link" },
     "@/lib/utils": { cn: (...classes) => classes.filter(Boolean).join(" ") },
     "@/utils/use-route-pathname": { useRoutePathname: () => pathname },
-    "./constants": { headerMenuItems: [], isActiveHref: () => false },
+    "./constants": { isActiveHref: () => false },
+    "./use-menu-items": { useMenuItems: () => [] },
     "./logo": { Logo: "logo" },
   }, {
     document: { addEventListener() {}, removeEventListener() {} },

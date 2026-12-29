@@ -2,6 +2,7 @@ import { createFileRoute, redirect } from "@tanstack/react-router"
 import { useLocale, useTranslations } from "use-intl"
 import { ArticleNotice } from "@/components/blog/article-notice"
 import { ArticleView } from "@/components/blog/article-view"
+import { RelatedArticles } from "@/components/blog/related-articles"
 import { ShareButton } from "@/components/blog/share-button"
 import { Button } from "@/components/ui/button"
 import { translate } from "@/i18n"
@@ -61,5 +62,11 @@ function ArticlePage() {
       />
     )
   }
-  return <ArticleView article={article} actions={<ShareButton title={article.title} />} />
+  return (
+    <ArticleView
+      article={article}
+      actions={<ShareButton title={article.title} />}
+      after={"related" in article && <RelatedArticles articles={article.related} />}
+    />
+  )
 }

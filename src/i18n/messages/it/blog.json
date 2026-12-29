@@ -1,6 +1,23 @@
 {
   "notFound": "Articolo non trovato",
   "tags": "Argomenti",
+  "list": {
+    "title": "Blog",
+    "description": "Gli articoli di PoliNetwork sulla vita al Politecnico, scritti da studenti per studenti.",
+    "filters": "Filtra per argomento",
+    "all": "Tutti",
+    "articles": "Articoli",
+    "empty": "Non abbiamo ancora pubblicato articoli. Torna a trovarci.",
+    "past": "Questa pagina non c’è: gli articoli finiscono prima.",
+    "firstPage": "Vai alla prima pagina",
+    "unavailable": "In questo momento non riusciamo a caricare gli articoli. Riprova tra qualche minuto.",
+    "retry": "Riprova",
+    "pages": "Pagine",
+    "previous": "Più recenti",
+    "next": "Meno recenti",
+    "page": "Pagina {page} di {pages}",
+    "related": "Continua a leggere"
+  },
   "byline": {
     "author": "di {name}",
     "updated": "Aggiornato il",

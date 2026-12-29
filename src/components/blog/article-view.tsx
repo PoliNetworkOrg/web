@@ -2,11 +2,11 @@ import type { ReactNode } from "react"
 import { useTranslations } from "use-intl"
 import { Image } from "@/components/image"
 import { SECTION_LEAD } from "@/components/layout/page"
-import { Badge } from "@/components/ui/badge"
 import type { Article } from "@/lib/articles"
 import { cn } from "@/lib/utils"
 import { ArticleBody } from "./article-body"
 import { ArticleByline } from "./article-byline"
+import { ArticleTags } from "./article-tags"
 import { ARTICLE_COLUMN, ARTICLE_IMAGE_SIZES, ARTICLE_MAIN } from "./layout"
 
 /** The shapes a cover can have: a taller one would fill a phone's screen, a wider one would be a stripe */
@@ -18,10 +18,12 @@ type ArticleViewProps = {
   banner?: ReactNode
   /** Next to the author and the date */
   actions?: ReactNode
+  /** Under the article, in the page's full width */
+  after?: ReactNode
 }
 
 /** An article: the published one and the preview of a draft, which can lack any of its texts, are the same page. */
-export function ArticleView({ article, banner, actions }: ArticleViewProps) {
+export function ArticleView({ article, banner, actions, after }: ArticleViewProps) {
   const t = useTranslations("blog")
   const { title, summary, cover, tags, body } = article
   return (
@@ -37,15 +39,7 @@ export function ArticleView({ article, banner, actions }: ArticleViewProps) {
             <ArticleByline {...article} />
             {actions}
           </div>
-          {tags.length > 0 && (
-            <ul aria-label={t("tags")} className="flex flex-wrap gap-2">
-              {tags.map((tag) => (
-                <li key={tag.slug} className="max-w-full">
-                  <Badge className="wrap-anywhere shrink">{tag.name}</Badge>
-                </li>
-              ))}
-            </ul>
-          )}
+          <ArticleTags tags={tags} />
         </header>
         {cover && (
           <Image
@@ -65,6 +59,7 @@ export function ArticleView({ article, banner, actions }: ArticleViewProps) {
           <p className="typo-body-large text-slate-600 dark:text-slate-300">{t("preview.noBody")}</p>
         )}
       </article>
+      {after}
     </main>
   )
 }

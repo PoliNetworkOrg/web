@@ -16,7 +16,7 @@ import { TIME_ZONE, translate } from "@/i18n"
 import { LOCALES, localizePath, OG_LOCALES, splitLocalePath } from "@/i18n/config"
 import { loadMessages } from "@/i18n/messages"
 import { DYNAMIC_PAGE_HEADERS, missingPageMeta, pageMeta } from "@/lib/seo"
-import { fetchSiteOrigin } from "@/queries/functions"
+import { fetchHasPosts, fetchSiteOrigin } from "@/queries/functions"
 import appCss from "@/styles/globals.css?url"
 
 /** The Latin files of the three typefaces: every page needs them to draw its text */
@@ -31,10 +31,14 @@ export const Route = createRootRoute({
     const { locale } = splitLocalePath(new URL(location.publicHref, "http://localhost").pathname)
     return { locale, messages: await loadMessages(locale) }
   },
-  loader: () => fetchSiteOrigin(),
-  // The origin never changes while the site is open: ask once
+  loader: async () => {
+    const [origin, hasPosts] = await Promise.all([fetchSiteOrigin(), fetchHasPosts()])
+    return { origin, hasPosts }
+  },
+  // The origin never changes while the site is open, and the blog gets its first post once: ask once
   staleTime: Number.POSITIVE_INFINITY,
-  head: ({ loaderData: origin, match, matches }) => {
+  head: ({ loaderData, match, matches }) => {
+    const origin = loaderData?.origin
     const { locale } = match.context
     const t = translate(match.context, "common.meta")
     // The page whose loader found its content missing still names itself in the 404's title

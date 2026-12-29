@@ -6,12 +6,14 @@ import { LanguageList } from "@/components/language/language-switch"
 import { Link } from "@/components/link"
 import { cn } from "@/lib/utils"
 import { useRoutePathname } from "@/utils/use-route-pathname"
-import { headerMenuItems, isActiveHref } from "./constants"
+import { isActiveHref } from "./constants"
 import { Logo } from "./logo"
+import { useMenuItems } from "./use-menu-items"
 
 export const MobileLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
   const t = useTranslations("header")
   const pathname = useRoutePathname()
+  const menuItems = useMenuItems()
   const [openOn, setOpenOn] = useState<string | null>(null)
   // The links are mounted the first time the menu opens, then kept: hydrating a page doesn't pay for a closed menu
   const [rendered, setRendered] = useState(false)
@@ -102,7 +104,7 @@ export const MobileLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
               aria-label={t("mainMenu")}
               className="max-h-[calc(100dvh-var(--nav-top)*2-5rem)] min-h-0 overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
-              {headerMenuItems.map((item) => (
+              {menuItems.map((item) => (
                 <div key={item.key} className="mt-5">
                   {/* As in Figma, a larger title in the blue gradient: Figma's title/large, a little smaller (20px) */}
                   <p className="typo-title-large w-fit text-[1.25rem] text-gradient-blue">{t(`menu.${item.key}`)}</p>

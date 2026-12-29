@@ -1,6 +1,23 @@
 {
   "notFound": "Article not found",
   "tags": "Topics",
+  "list": {
+    "title": "Blog",
+    "description": "PoliNetwork’s articles on life at Politecnico, written by students for students.",
+    "filters": "Filter by topic",
+    "all": "All",
+    "articles": "Articles",
+    "empty": "We haven’t published any articles yet. Come back soon.",
+    "past": "There is no such page: the articles end before it.",
+    "firstPage": "Go to the first page",
+    "unavailable": "We can’t load the articles right now. Try again in a few minutes.",
+    "retry": "Try again",
+    "pages": "Pages",
+    "previous": "Newer",
+    "next": "Older",
+    "page": "Page {page} of {pages}",
+    "related": "Keep reading"
+  },
   "byline": {
     "author": "by {name}",
     "updated": "Updated on",

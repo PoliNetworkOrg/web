@@ -14,14 +14,16 @@ import {
 import { LOCALE_NAMES, LOCALES } from "@/i18n/config"
 import { cn } from "@/lib/utils"
 import { useRoutePathname } from "@/utils/use-route-pathname"
-import { headerMenuItems, isActiveHref } from "./constants"
+import { isActiveHref } from "./constants"
 import { Logo } from "./logo"
+import { useMenuItems } from "./use-menu-items"
 
 export const DesktopLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
   const t = useTranslations("header.menu")
   const tLanguage = useTranslations("language")
   const locale = useLocale()
   const pathname = useRoutePathname()
+  const menuItems = useMenuItems()
   const removeDefaultHoverEffectClass = "hover:bg-transparent focus:bg-transparent bg-transparent!"
   const customHoverEffectClass =
     "hover:underline decoration-1 decoration-blue-secondary focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-blue-secondary"
@@ -57,7 +59,7 @@ export const DesktopLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
           )}
 
           {!logoOnly &&
-            headerMenuItems.map((item) => (
+            menuItems.map((item) => (
               <NavigationMenuItem key={item.key}>
                 {"menu" in item ? (
                   <>

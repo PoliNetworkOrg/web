@@ -4,6 +4,7 @@ import { constants, createGzip, gzipSync } from "node:zlib"
 import { createMiddleware, createStart } from "@tanstack/react-start"
 import { DEFAULT_LOCALE, localizePath, splitLocalePath } from "@/i18n/config"
 import { STATIC_PAGE_HEADERS } from "@/lib/seo"
+import { hasPublishedPosts } from "@/queries/blog-presence.server"
 
 // The old site's addresses (shared links, bookmarks, search results) go to the pages that replaced them
 const RENAMED: Record<string, string> = {
@@ -113,12 +114,20 @@ function compressed(request: Request, response: Response) {
 
 const acceptsGzip = (request: Request) => /\bgzip\b/.test(request.headers.get("Accept-Encoding") ?? "")
 
-type StaticPage = { html: Uint8Array<ArrayBuffer>; gzip: Uint8Array<ArrayBuffer>; etag: string; headers: Headers }
+type StaticPage = {
+  html: Uint8Array<ArrayBuffer>
+  gzip: Uint8Array<ArrayBuffer>
+  etag: string
+  headers: Headers
+  /** Whether its navigation shows the blog: the one thing in it that changes without a deploy */
+  blog: boolean
+}
 
 /**
  * The pages that are the same for everyone until the next deploy (see `STATIC_PAGE_HEADERS`), by path. Each is
  * rendered once, on its first request, and kept with its `ETag`: later requests cost no rendering, and a browser that
- * already has the page is told so with a 304 instead of receiving it again.
+ * already has the page is told so with a 304 instead of receiving it again. It is rendered again when the blog
+ * appears in the navigation, or leaves it.
  */
 const staticPages = new Map<string, StaticPage>()
 
@@ -136,8 +145,10 @@ function serveStatic(request: Request, page: StaticPage) {
 
 const delivery = createMiddleware().server(async ({ request, pathname, next }) => {
   const readOnly = request.method === "GET" || request.method === "HEAD"
+  // Asked before the page is rendered, which asks too: a page whose answer changed meanwhile isn't kept
+  const blog = readOnly && (await hasPublishedPosts())
   const known = readOnly ? staticPages.get(pathname) : undefined
-  if (known) return serveStatic(request, known)
+  if (known && known.blog === blog) return serveStatic(request, known)
 
   const result = await next()
   const { response } = result
@@ -155,8 +166,9 @@ const delivery = createMiddleware().server(async ({ request, pathname, next }) =
       gzip: new Uint8Array(gzipSync(html)),
       etag: `"${createHash("sha1").update(html).digest("base64url")}"`,
       headers,
+      blog,
     }
-    staticPages.set(pathname, page)
+    if (blog === (await hasPublishedPosts())) staticPages.set(pathname, page)
     return { ...result, response: serveStatic(request, page) }
   }
   return { ...result, response: compressed(request, response) }

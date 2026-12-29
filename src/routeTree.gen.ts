@@ -34,6 +34,7 @@ import { Route as StoriaRouteImport } from './routes/storia'
 import { Route as StrutturaRouteImport } from './routes/struttura'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as UniscitiRouteImport } from './routes/unisciti'
+import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as DocumentiIndexRouteImport } from './routes/documenti/index'
 import { Route as GruppiIndexRouteImport } from './routes/gruppi/index'
@@ -181,6 +182,11 @@ const TeamRoute = TeamRouteImport.update({
 const UniscitiRoute = UniscitiRouteImport.update({
   id: '/unisciti',
   path: '/unisciti',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogSlugRoute = BlogSlugRouteImport.update({
@@ -337,6 +343,7 @@ export interface FileRoutesByFullPath {
   '/guide/generali': typeof GuideGeneraliRoute
   '/matricole/guida': typeof MatricoleGuidaRoute
   '/progetti/$slug': typeof ProgettiSlugRoute
+  '/blog/': typeof BlogIndexRoute
   '/documenti/': typeof DocumentiIndexRoute
   '/gruppi/': typeof GruppiIndexRoute
   '/guide/': typeof GuideIndexRoute
@@ -382,6 +389,7 @@ export interface FileRoutesByTo {
   '/guide/generali': typeof GuideGeneraliRoute
   '/matricole/guida': typeof MatricoleGuidaRoute
   '/progetti/$slug': typeof ProgettiSlugRoute
+  '/blog': typeof BlogIndexRoute
   '/documenti': typeof DocumentiIndexRoute
   '/gruppi': typeof GruppiIndexRoute
   '/guide': typeof GuideIndexRoute
@@ -433,6 +441,7 @@ export interface FileRoutesById {
   '/guide/generali': typeof GuideGeneraliRoute
   '/matricole/guida': typeof MatricoleGuidaRoute
   '/progetti/$slug': typeof ProgettiSlugRoute
+  '/blog/': typeof BlogIndexRoute
   '/documenti/': typeof DocumentiIndexRoute
   '/gruppi/': typeof GruppiIndexRoute
   '/guide/': typeof GuideIndexRoute
@@ -485,6 +494,7 @@ export interface FileRouteTypes {
     | '/guide/generali'
     | '/matricole/guida'
     | '/progetti/$slug'
+    | '/blog/'
     | '/documenti/'
     | '/gruppi/'
     | '/guide/'
@@ -530,6 +540,7 @@ export interface FileRouteTypes {
     | '/guide/generali'
     | '/matricole/guida'
     | '/progetti/$slug'
+    | '/blog'
     | '/documenti'
     | '/gruppi'
     | '/guide'
@@ -580,6 +591,7 @@ export interface FileRouteTypes {
     | '/guide/generali'
     | '/matricole/guida'
     | '/progetti/$slug'
+    | '/blog/'
     | '/documenti/'
     | '/gruppi/'
     | '/guide/'
@@ -627,6 +639,7 @@ export interface RootRouteChildren {
   BlogSlugRoute: typeof BlogSlugRoute
   MatricoleGuidaRoute: typeof MatricoleGuidaRoute
   ProgettiSlugRoute: typeof ProgettiSlugRoute
+  BlogIndexRoute: typeof BlogIndexRoute
   MatricoleIndexRoute: typeof MatricoleIndexRoute
   ProgettiIndexRoute: typeof ProgettiIndexRoute
   BlogAnteprimaTokenRoute: typeof BlogAnteprimaTokenRoute
@@ -807,6 +820,13 @@ declare module '@tanstack/react-router' {
       path: '/unisciti'
       fullPath: '/unisciti'
       preLoaderRoute: typeof UniscitiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/$slug': {
@@ -1085,6 +1105,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlogSlugRoute: BlogSlugRoute,
   MatricoleGuidaRoute: MatricoleGuidaRoute,
   ProgettiSlugRoute: ProgettiSlugRoute,
+  BlogIndexRoute: BlogIndexRoute,
   MatricoleIndexRoute: MatricoleIndexRoute,
   ProgettiIndexRoute: ProgettiIndexRoute,
   BlogAnteprimaTokenRoute: BlogAnteprimaTokenRoute,
