@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Our story",
-    "description": "See how PoliNetwork grew from one group in 2016 into a network of groups, resources and events for PoliMi students."
+    "description": "See how PoliNetwork grew from one group in 2016 into a network of groups, resources and events for Polimi students."
   },
   "hero": {
     "title": "Our story",
@@ -112,7 +112,7 @@
     "register": {
       "title": "Still seeking a place on the student association register",
       "subtitle": "An ambition we’re still working towards.",
-      "description": "PoliNetwork is a social promotion association (APS) listed in Italy’s national register of third sector organisations (RUNTS). We are still working towards a place on PoliMi’s student association register. The university’s rules do not provide for the legal form we chose.",
+      "description": "PoliNetwork is a social promotion association (APS) listed in Italy’s national register of third sector organisations (RUNTS). We are still working towards a place on Polimi’s student association register. The university’s rules do not provide for the legal form we chose.",
       "reached": "Achieved",
       "notReached": "Not achieved yet",
       "items": {
@@ -125,7 +125,7 @@
           "status": "Registered as a third sector organisation"
         },
         "albo": {
-          "title": "PoliMi student association register",
+          "title": "Polimi student association register",
           "status": "Not reached yet"
         }
       }

@@ -1,5 +1,6 @@
 /** Content column of the redesigned pages: Figma's ~1272px column with the homepage's 24/40/64px gutters. */
-export const CONTAINER = "mx-auto w-full max-w-350 px-6 sm:px-10 lg:px-16"
+export const CONTAINER =
+  "mx-auto w-full max-w-350 pl-[max(1.5rem,env(safe-area-inset-left))] pr-[max(1.5rem,env(safe-area-inset-right))] sm:pl-[max(2.5rem,env(safe-area-inset-left))] sm:pr-[max(2.5rem,env(safe-area-inset-right))] lg:pl-[max(4rem,env(safe-area-inset-left))] lg:pr-[max(4rem,env(safe-area-inset-right))]"
 
 /** Size and wrapping of a section title, without its colour */
 export const SECTION_TITLE_TYPE = "typo-headline-medium sm:typo-display-medium text-balance"

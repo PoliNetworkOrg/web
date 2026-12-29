@@ -49,7 +49,7 @@ export const MobileLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
     <Glass
       ref={panelRef}
       className={cn(
-        "fixed inset-x-6 top-(--nav-top) z-20 box-border rounded-[36px] px-6 py-5",
+        "fixed top-(--nav-top) right-[max(1.5rem,env(safe-area-inset-right))] left-[max(1.5rem,env(safe-area-inset-left))] z-20 box-border rounded-[36px] px-6 py-5",
         // The Figma frame is a full device screen, so its 56px offset includes the status bar, while the
         // browser viewport already starts below it. Keep a small gap that grows toward the desktop's 40px,
         // and fall back to the safe-area inset when the page is drawn under the status bar.

@@ -76,7 +76,7 @@ export const Route = createRootRoute({
         : [],
       meta: [
         { charSet: "utf-8" },
-        { name: "viewport", content: "width=device-width, initial-scale=1" },
+        { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
         ...pageMeta({ title: missing?.title, description: missing?.description ?? t("description") }),
         // No `og:url`: every page inherits these tags, and a single URL would point every preview at the homepage
         { property: "og:site_name", content: "PoliNetwork" },

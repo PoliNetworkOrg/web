@@ -40,7 +40,7 @@ export const DesktopLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
   )
 
   return (
-    <div className="fixed inset-x-6 top-10 z-20 mx-auto box-border max-w-261.25 rounded-full">
+    <div className="fixed top-10 right-[max(1.5rem,env(safe-area-inset-right))] left-[max(1.5rem,env(safe-area-inset-left))] z-20 mx-auto box-border max-w-261.25 rounded-full">
       <Glass className="pointer-events-none absolute inset-0 rounded-full" />
 
       <NavigationMenu

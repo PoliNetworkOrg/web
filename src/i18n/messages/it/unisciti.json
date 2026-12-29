@@ -5,7 +5,7 @@
   },
   "hero": {
     "title": "Unisciti a noi",
-    "description": "Nessuna simulazione, solo progetti reali. Scopri come fare la differenza per migliaia di studenti del PoliMi"
+    "description": "Nessuna simulazione, solo progetti reali. Scopri come fare la differenza per migliaia di studenti del Polimi"
   },
   "intro": {
     "title": "Cosa significa far parte di PoliNetwork",
@@ -18,7 +18,7 @@
     "title": "Diventa Admin",
     "presence": "Un admin è la presenza di PoliNetwork nei gruppi ogni giorno.",
     "skills": "Non servono competenze specifiche ma solamente <blue>conoscenza del Politecnico, disponibilità a rispondere e pazienza</blue> con le domande che si ripetono ogni anno.",
-    "community": "Chi diventa admin entra a far parte di una community di centinaia di studenti distribuiti su tutti i corsi e tutte le sedi del PoliMi, con cui <blue>condivide l’esperienza di tenere in piedi qualcosa di concreto e utile</blue>.",
+    "community": "Chi diventa admin entra a far parte di una community di centinaia di studenti distribuiti su tutti i corsi e tutte le sedi del Polimi, con cui <blue>condivide l’esperienza di tenere in piedi qualcosa di concreto e utile</blue>.",
     "cards": {
       "answers": {
         "title": "Risponde",
@@ -95,7 +95,7 @@
     },
     "emailSubject": "Richiesta ammissione sotto la qualifica di socio",
     "emailTips": {
-      "address": "Utilizza preferibilmente un indirizzo PoliMi valido.",
+      "address": "Utilizza preferibilmente un indirizzo Polimi valido.",
       "subject": "Oggetto: “{subject}”.",
       "details": "Inserisci ogni informazione utile da avere, ad esempio il tuo username Telegram.",
       "roles": "Se ricopri già ruoli in PoliNetwork, specificali."

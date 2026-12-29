@@ -5,11 +5,11 @@
   },
   "hero": {
     "title": "Who we are",
-    "description": "We make information about PoliMi simpler."
+    "description": "We make information about Polimi simpler."
   },
   "problem": {
     "title": "The problem",
-    "lead": "PoliMi is complex. Information shouldn’t be.",
+    "lead": "Polimi is complex. Information shouldn’t be.",
     "questions": {
       "courseGroup": "Where do I find my programme’s group?",
       "studyPlan": "How does the study plan work?",

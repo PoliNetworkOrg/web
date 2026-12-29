@@ -36,7 +36,7 @@ export function PdfViewerDialog({ document }: { document: DocumentItem }) {
           onEscapeKeyDown={(event) => {
             if (event.target instanceof HTMLInputElement && event.target.type === "search") event.preventDefault()
           }}
-          className="fixed inset-2 z-50 flex animate-popover flex-col overflow-hidden rounded-[calc(var(--pdf-control-radius)+9px)] border border-white/60 bg-background-blur shadow-xl outline-none backdrop-blur-2xl [--pdf-control-radius:20px] sm:inset-4 motion-safe:[--enter-offset:8px] motion-safe:[--exit-offset:4px] sm:[--pdf-control-radius:18px]"
+          className="fixed top-[max(0.5rem,env(safe-area-inset-top))] right-[max(0.5rem,env(safe-area-inset-right))] bottom-[max(0.5rem,env(safe-area-inset-bottom))] left-[max(0.5rem,env(safe-area-inset-left))] z-50 flex animate-popover flex-col overflow-hidden rounded-[calc(var(--pdf-control-radius)+9px)] border border-white/60 bg-background-blur shadow-xl outline-none backdrop-blur-2xl [--pdf-control-radius:20px] sm:top-[max(1rem,env(safe-area-inset-top))] sm:right-[max(1rem,env(safe-area-inset-right))] sm:bottom-[max(1rem,env(safe-area-inset-bottom))] sm:left-[max(1rem,env(safe-area-inset-left))] motion-safe:[--enter-offset:8px] motion-safe:[--exit-offset:4px] sm:[--pdf-control-radius:18px]"
         >
           <ClientOnly fallback={loading}>
             <Suspense fallback={loading}>
