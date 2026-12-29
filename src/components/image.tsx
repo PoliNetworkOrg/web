@@ -1,17 +1,20 @@
 import type { ComponentProps, CSSProperties } from "react"
 
-/** What `import image from "./file.png?img"` gives (see `tools/vite-image-imports.ts`). */
+/**
+ * What `import image from "./file.png?img"` gives (see `tools/vite-image-imports.ts`), and what `articleImage` makes of
+ * an image uploaded to the backend with its resized copies.
+ */
 export type StaticImage = {
   /** The file to load without `srcset`: the largest resized copy, or the file itself when it has none */
   src: string
   /** Intrinsic size of the source file, which reserves the image's space before it loads */
   width: number
   height: number
-  /** The resized copies written by `scripts/optimize-images.mjs`, smallest first */
+  /** The resized copies (`scripts/optimize-images.mjs` writes the ones of `src/assets`), smallest first */
   srcSet?: { src: string; width: number }[]
 }
 
-/** An imported image (`?img`), or the URL of a file that is served as it is (`public/`, the backend's uploads) */
+/** An image with its resized copies, or the URL of a file that is served as it is (`public/`, other uploads) */
 export type ImageSource = StaticImage | string
 
 type ImageProps = Omit<ComponentProps<"img">, "src" | "srcSet" | "width" | "height" | "alt" | "loading"> & {
@@ -54,7 +57,7 @@ function sources(image: StaticImage, width: number | undefined, sizes: string | 
 
 /**
  * An `<img>` that never shifts the page while it loads (it always knows its size or fills its box), loads lazily unless
- * told otherwise, and picks among the pre-resized copies of an imported image.
+ * told otherwise, and picks among the pre-resized copies of an image that has them.
  */
 export function Image({
   src,

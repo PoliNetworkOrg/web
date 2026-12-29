@@ -1,0 +1,56 @@
+{
+  "notFound": "Article not found",
+  "tags": "Topics",
+  "byline": {
+    "author": "by {name}",
+    "updated": "Updated on",
+    "readingTime": "{minutes} min read"
+  },
+  "share": {
+    "label": "Share",
+    "copied": "Link copied",
+    "failed": "The link could not be copied: copy it from the address bar."
+  },
+  "body": {
+    "anchor": "Link to the section “{heading}”",
+    "code": "Code",
+    "table": "Table",
+    "done": "Done",
+    "toDo": "To do",
+    "notes": "Notes",
+    "note": "Note {number}",
+    "backToText": "Back to the text from note {number}, mention {reference}"
+  },
+  "unavailable": {
+    "title": "Article temporarily unavailable",
+    "description": "We can’t load the article right now. Try again in a few minutes.",
+    "retry": "Try again"
+  },
+  "preview": {
+    "metaTitle": "Preview",
+    "title": "Draft, not published",
+    "complete": "Nothing is missing: the article can be published.",
+    "incomplete": "Still missing before the article can be published:",
+    "untitled": "Untitled",
+    "noBody": "The English text has not been written yet.",
+    "fields": {
+      "titleIt": "the Italian title",
+      "titleEn": "the English title",
+      "summaryIt": "the Italian summary",
+      "summaryEn": "the English summary",
+      "bodyIt": "the Italian text",
+      "bodyEn": "the English text",
+      "coverAltIt": "the Italian alternative text of the cover",
+      "coverAltEn": "the English alternative text of the cover"
+    },
+    "imageAlt": {
+      "bodyIt": "the alternative text of an image, at line {line} of the Italian text",
+      "bodyEn": "the alternative text of an image, at line {line} of the English text"
+    },
+    "expired": {
+      "title": "This preview link no longer works",
+      "description": "The link has expired or was revoked. Ask whoever sent it to you for a new one.",
+      "home": "Go to the home page"
+    }
+  }
+}
