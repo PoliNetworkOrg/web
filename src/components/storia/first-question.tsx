@@ -37,7 +37,7 @@ export function FirstQuestion() {
               "typo-body-medium sm:typo-body-large w-fit max-w-[85%] text-pretty rounded-2xl px-4 py-2.5",
               message.from === "them"
                 ? "origin-bottom-left rounded-bl-sm border border-edge/60 bg-surface/70 text-text-primary"
-                : "origin-bottom-right self-end rounded-br-sm bg-blue-secondary text-text-accent-darkbg"
+                : "origin-bottom-right self-end rounded-br-sm bg-blue-secondary text-text-accent-darkbg dark:text-text-accent-lightbg"
             )}
           >
             {t(`messages.${message.key}`)}

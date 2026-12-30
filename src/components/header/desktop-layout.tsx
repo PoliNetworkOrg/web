@@ -129,7 +129,8 @@ export const DesktopLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
             ))}
 
           {!logoOnly && (
-            <NavigationMenuItem>
+            // One item for both icons, so they sit together instead of being spread like the text links
+            <NavigationMenuItem className="flex items-center gap-2">
               {/* Only the globe in the bar; the languages open in a glass panel like the other menus */}
               <NavigationMenuTrigger
                 className={cn(
@@ -173,11 +174,7 @@ export const DesktopLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
                   </ul>
                 </Glass>
               </NavigationMenuContent>
-            </NavigationMenuItem>
-          )}
-          {!logoOnly && (
-            <NavigationMenuItem className="flex items-center">
-              <ThemeButton size={20} />
+              <ThemeButton size={20} className="p-0.75" />
             </NavigationMenuItem>
           )}
         </NavigationMenuList>

@@ -872,7 +872,7 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
                 <Button
                   key={value}
                   variant="glass"
-                  className="h-9 px-2 aria-pressed:bg-blue-tertiary"
+                  className="h-9 px-2 aria-pressed:bg-blue-tertiary aria-pressed:text-text-accent-lightbg"
                   aria-pressed={fit === value}
                   onClick={() => {
                     changeFit(value)
