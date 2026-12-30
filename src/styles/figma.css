@@ -23,7 +23,9 @@
   --figma-text-muted: var(--color-slate-600);
   /* not in Figma: the fill of raised surfaces (dialogs, hovered tiles) and the rim of glass panels, used with an opacity */
   --figma-surface: var(--color-white);
-  --figma-edge: var(--color-white);
+  /* white at 20%: a full white rim stood out as an outline on the pale page. `border-edge/50` is a 10% hint of an
+     edge; the light along a glass panel's top side comes from `glass-light` */
+  --figma-edge: color-mix(in oklab, var(--color-white) 20%, transparent);
   /* logo blue in Figma */
   --figma-logo: #1156ae;
   /* accents */
