@@ -187,11 +187,12 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
   const iconClass = "size-5 sm:size-4.5"
   const groupClass = "flex items-center overflow-hidden rounded-full bg-background-blur"
   const groupedControlClass = "rounded-none bg-transparent backdrop-blur-none hover:glass-glow focus-visible:ring-inset"
-  // A toggle that is on gets a light blue circle with a dark icon, in both themes, and keeps it on hover
+  // A toggle that is on gets a light blue circle with a dark icon, in both themes. The circle is drawn 4px inside the
+  // button, so it never touches the edge of the group or of the button's own glass, which still glows on hover
   const pressedClass =
-    "aria-pressed:rounded-full aria-pressed:bg-blue-tertiary aria-pressed:bg-none aria-pressed:text-text-accent-lightbg aria-pressed:hover:bg-blue-tertiary aria-pressed:hover:bg-none"
+    "relative isolate aria-pressed:text-text-accent-lightbg aria-pressed:before:absolute aria-pressed:before:inset-1 aria-pressed:before:-z-10 aria-pressed:before:rounded-full aria-pressed:before:bg-blue-tertiary"
   const expandedClass =
-    "aria-expanded:rounded-full aria-expanded:bg-blue-tertiary aria-expanded:bg-none aria-expanded:text-text-accent-lightbg aria-expanded:hover:bg-blue-tertiary aria-expanded:hover:bg-none"
+    "relative isolate aria-expanded:text-text-accent-lightbg aria-expanded:before:absolute aria-expanded:before:inset-1 aria-expanded:before:-z-10 aria-expanded:before:rounded-full aria-expanded:before:bg-blue-tertiary"
 
   const saveReadingPosition = useCallback(() => {
     const root = viewport.current
