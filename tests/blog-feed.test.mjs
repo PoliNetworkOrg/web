@@ -260,6 +260,27 @@ test("a failure isn't kept: the next reader asks again", async (t) => {
   assert.equal((await getFeed("/blog/feed.xml")).status, 200)
 })
 
+test("a body that fails stops the requests for the others", { timeout: 5000 }, async (t) => {
+  const posts = [post("uno", 20), post("due", 19)]
+  const waiting = Promise.withResolvers()
+  backend(t, posts)
+  const reply = answer
+  answer = async (req) => {
+    const { pathname, search } = new URL(req.url)
+    if (!pathname.includes("web.posts.get")) return reply(req)
+    if (search.includes("due")) {
+      await waiting.promise
+      return new Response("[]", { status: 500 })
+    }
+    return new Promise((_, reject) => {
+      req.signal.addEventListener("abort", () => reject(req.signal.reason))
+      waiting.resolve(req.signal)
+    })
+  }
+  assert.equal((await getFeed("/blog/feed.xml")).status, 503)
+  assert.equal((await waiting.promise).aborted, true)
+})
+
 test("a backend that doesn't answer doesn't hold the feed beyond the deadline", { timeout: 5000 }, async (t) => {
   const asked = Promise.withResolvers()
   t.after(() => asked.resolve())
