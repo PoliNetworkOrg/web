@@ -187,10 +187,11 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
   const iconClass = "size-5 sm:size-4.5"
   const groupClass = "flex items-center overflow-hidden rounded-full bg-background-blur"
   const groupedControlClass = "rounded-none bg-transparent backdrop-blur-none hover:glass-glow focus-visible:ring-inset"
-  // A toggle's "on" tint gives way to the hover glow: over it, the glow's colour was hidden and only its gradient showed.
-  // In the dark theme the surface is the same slate as the glass under it, so the tint is the light edge instead
-  const pressedClass = "aria-pressed:[&:not(:hover)]:bg-surface/50 dark:aria-pressed:[&:not(:hover)]:bg-edge"
-  const expandedClass = "aria-expanded:[&:not(:hover)]:bg-surface/50 dark:aria-expanded:[&:not(:hover)]:bg-edge"
+  // A toggle that is on gets a light blue circle with a dark icon, in both themes, and keeps it on hover
+  const pressedClass =
+    "aria-pressed:rounded-full aria-pressed:bg-blue-tertiary aria-pressed:bg-none aria-pressed:text-text-accent-lightbg aria-pressed:hover:bg-blue-tertiary aria-pressed:hover:bg-none"
+  const expandedClass =
+    "aria-expanded:rounded-full aria-expanded:bg-blue-tertiary aria-expanded:bg-none aria-expanded:text-text-accent-lightbg aria-expanded:hover:bg-blue-tertiary aria-expanded:hover:bg-none"
 
   const saveReadingPosition = useCallback(() => {
     const root = viewport.current
@@ -545,7 +546,11 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
               <span className="absolute inset-0 flex items-center justify-center text-[8px]">1:1</span>
             </span>
           ) : (
-            <img src={`/icons/pdf/fit-${value}.svg`} alt="" className="size-5 dark:invert" />
+            <img
+              src={`/icons/pdf/fit-${value}.svg`}
+              alt=""
+              className="size-5 dark:invert dark:in-aria-pressed:invert-0"
+            />
           )}
         </Button>
       ))}
