@@ -51,7 +51,14 @@ export function CollaboraSection() {
             key={partner.key}
             className={`absolute aspect-[4/3] w-[68%] overflow-hidden rounded-rectangles shadow-xl ${partner.className}`}
           >
-            <Image src={partner.image} alt="" fill sizes="(min-width: 1024px) 380px, 68vw" className="object-cover" />
+            <Image
+              src={partner.image}
+              alt=""
+              fill
+              // The 3:2 photo covers a 4:3 box, so it is drawn 1.125 times as wide as the box
+              sizes="(min-width: 640px) 441px, 77vw"
+              className="object-cover"
+            />
             <Glass
               className={`typo-label-large absolute left-3 rounded-full border-white/60 bg-white/70 px-3 py-1.5 text-blue-secondary sm:left-4 ${partner.labelClassName}`}
             >

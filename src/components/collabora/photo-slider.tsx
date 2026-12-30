@@ -119,7 +119,8 @@ export function PhotoSlider() {
               alt={alt}
               fill
               loading={near ? "eager" : "lazy"}
-              sizes="(min-width: 1920px) 20vw, (min-width: 1024px) 29vw, (min-width: 640px) 60vw, 80vw"
+              // Below 1024px the 3:2 photos cover a 4:3 box, so they are drawn 1.125 times as wide as it
+              sizes="(min-width: 1920px) 20vw, (min-width: 1024px) 29vw, (min-width: 640px) 63vw, 88vw"
               className="object-cover transition-transform duration-(--motion-scene) ease-(--ease-ui-move) motion-safe:group-hover/photo:scale-104"
               style={position ? { objectPosition: position } : undefined}
             />
