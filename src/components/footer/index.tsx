@@ -5,18 +5,31 @@ import discord from "@/assets/icons/discord.svg?img"
 import telegram from "@/assets/icons/telegram.svg?img"
 import { CardMultipleIcons } from "@/components/card-multiple-icons"
 import { Glass } from "@/components/glass"
-import { Image } from "@/components/image"
 import { CONTAINER, SECTION_TITLE } from "@/components/layout/page"
 import { Link } from "@/components/link"
 import { Button } from "@/components/ui/button"
 import { documentsHref } from "@/lib/documents"
 import { cn } from "@/lib/utils"
 
+/**
+ * A black SVG drawn in the text colour, like the Feather icons beside it: the image is only the shape (a mask), so it
+ * follows the theme instead of being inverted.
+ */
+function MaskIcon({ src, className }: { src: string; className: string }) {
+  return (
+    <span
+      aria-hidden
+      className={cn("bg-current [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain]", className)}
+      style={{ maskImage: `url(${src})` }}
+    />
+  )
+}
+
 const socials: { label: string; href: string; icon: ReactNode }[] = [
   {
     label: "Telegram",
     href: "https://t.me/polinetwork",
-    icon: <Image src={telegram} alt="" className="size-6 dark:invert" />,
+    icon: <MaskIcon src={telegram.src} className="size-6" />,
   },
   { label: "Instagram", href: "https://instagram.com/polinetwork_", icon: <FiInstagram /> },
   { label: "LinkedIn", href: "https://www.linkedin.com/company/polinetwork", icon: <FiLinkedin /> },
@@ -25,7 +38,7 @@ const socials: { label: string; href: string; icon: ReactNode }[] = [
   {
     label: "Discord",
     href: "https://discord.gg/Fp7ZHcC",
-    icon: <Image src={discord} alt="" className="size-7 dark:invert" />,
+    icon: <MaskIcon src={discord.src} className="size-7" />,
   },
   { label: "GitHub", href: "https://github.com/PoliNetworkOrg", icon: <FiGithub /> },
 ]
@@ -80,7 +93,8 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="hover:glass-glow flex size-9 items-center justify-center rounded-full outline-none transition-colors focus-visible:ring-2 focus-visible:ring-blue-secondary sm:size-10"
+                // On the dark page full white looked too heavy: the icons are a softer white, like the header's logo
+                className="hover:glass-glow flex size-9 items-center justify-center rounded-full outline-none transition-colors focus-visible:ring-2 focus-visible:ring-blue-secondary sm:size-10 dark:text-slate-300"
               >
                 {icon}
               </a>
