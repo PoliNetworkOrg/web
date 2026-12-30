@@ -182,5 +182,7 @@ export async function withDeadline<T>(
     return await Promise.race([query(controller.signal), deadline])
   } finally {
     clearTimeout(timer)
+    // One request that fails ends the query while others may still be running, with no deadline left to stop them
+    controller.abort()
   }
 }
