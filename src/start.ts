@@ -81,7 +81,7 @@ const pageMethods = createMiddleware().server(({ request, pathname, next }) => {
   return methodNotAllowed()
 })
 
-const COMPRESSIBLE = /^(text\/html|application\/(json|x-ndjson)|text\/x-)/
+const COMPRESSIBLE = /^(text\/html|application\/(json|x-ndjson|rss\+xml)|text\/x-)/
 
 /**
  * Compresses what the server renders: pages, and the data for navigations between them. The files in
@@ -112,7 +112,12 @@ function compressed(request: Request, response: Response) {
   })
 }
 
-const acceptsGzip = (request: Request) => /\bgzip\b/.test(request.headers.get("Accept-Encoding") ?? "")
+/** `gzip;q=0` refuses it */
+const acceptsGzip = (request: Request) =>
+  (request.headers.get("Accept-Encoding") ?? "").split(",").some((coding) => {
+    const [name, ...parameters] = coding.split(";").map((part) => part.trim().toLowerCase())
+    return name === "gzip" && !parameters.some((parameter) => /^q=0(\.0*)?$/.test(parameter))
+  })
 
 type StaticPage = {
   html: Uint8Array<ArrayBuffer>

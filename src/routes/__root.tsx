@@ -49,7 +49,9 @@ export const Route = createRootRoute({
     // The page's own address, then the same page in each language, for search engines. A missing page has neither.
     const leaf = matches.at(-1)
     const found = !missing && leaf && !matches.some((m) => m._notFound)
-    const path = leaf && leaf.pathname.length > 1 ? leaf.pathname.replace(/\/$/, "") : "/"
+    // A page whose query changes what it shows names its own address, with it
+    const own = (leaf?.loaderData as { canonical?: string } | undefined)?.canonical
+    const path = own ?? (leaf && leaf.pathname.length > 1 ? leaf.pathname.replace(/\/$/, "") : "/")
     const organization =
       found && origin && (path === "/" || path === "/noi")
         ? {

@@ -151,10 +151,14 @@ function body(post: Pick<PostPreview, "bodyIt" | "bodyEn" | "images">, locale: L
  * preview's token is in it.
  */
 function missing(error: unknown): Missing {
-  const data = error instanceof TRPCClientError ? (error.data as Partial<ApiError["data"]> | undefined) : undefined
-  if (data && "reason" in data && data.reason === "POST_NOT_FOUND") return { article: null, unavailable: false }
+  if (isMissingPost(error)) return { article: null, unavailable: false }
   logFailure("Failed to fetch a post:", error)
   return { article: null, unavailable: true }
+}
+
+export function isMissingPost(error: unknown) {
+  const data = error instanceof TRPCClientError ? (error.data as Partial<ApiError["data"]> | undefined) : undefined
+  return !!data && "reason" in data && data.reason === "POST_NOT_FOUND"
 }
 
 export function logFailure(message: string, error: unknown) {
@@ -180,5 +184,7 @@ export async function withDeadline<T>(
     return await Promise.race([query(controller.signal), deadline])
   } finally {
     clearTimeout(timer)
+    // One request that fails ends the query while others may still be running, with no deadline left to stop them
+    controller.abort()
   }
 }
