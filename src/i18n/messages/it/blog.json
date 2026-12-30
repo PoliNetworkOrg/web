@@ -21,6 +21,7 @@
     "previous": "Più recenti",
     "next": "Meno recenti",
     "page": "Pagina {page} di {pages}",
+    "pageTitle": "Pagina {page}",
     "related": "Continua a leggere"
   },
   "byline": {

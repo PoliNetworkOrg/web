@@ -36,7 +36,7 @@ export const Route = createFileRoute("/blog/feed.xml")({
         return new Response(feed, {
           headers: {
             "Content-Type": "application/rss+xml; charset=utf-8",
-            // Readers ask often and every answer costs a call per article
+            // Readers ask often
             "Cache-Control": "public, max-age=300",
           },
         })

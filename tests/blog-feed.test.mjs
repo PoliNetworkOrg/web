@@ -99,8 +99,13 @@ const SPECIAL = post("speciale", 20, {
   ].join("\n\n"),
 })
 
+// The feed keeps its posts for some minutes: each backend answers an hour after the one before
+let now = Date.parse("2026-12-10T10:00:00.000Z")
+
 /** Answers as the backend does; `get` can be made to fail */
 function backend(t, posts, { get, list } = {}) {
+  now += 3_600_000
+  t.mock.method(Date, "now", () => now)
   const rpc = initTRPC.create({
     transformer: SuperJSON,
     errorFormatter: ({ shape, error }) => ({
@@ -133,7 +138,8 @@ function backend(t, posts, { get, list } = {}) {
 
 const getFeed = (path) => feed.options.server.handlers.GET({ request: new Request(`https://site.example.test${path}`) })
 
-const hasXmllint = !spawnSync("xmllint", ["--version"]).error
+// CI installs it: there a missing `xmllint` fails the tests instead of skipping them
+const skip = !process.env.CI && Boolean(spawnSync("xmllint", ["--version"]).error)
 /** What an XML parser reads at `path`; the parse fails for a document that isn't well formed */
 function xpath(xml, path) {
   const result = spawnSync("xmllint", ["--xpath", `string(${path})`, "-"], { input: xml, encoding: "utf8" })
@@ -141,7 +147,7 @@ function xpath(xml, path) {
   return result.stdout.replace(/\n$/, "")
 }
 
-test("the feed is well formed and gives back special characters as written", { skip: !hasXmllint }, async (t) => {
+test("the feed is well formed and gives back special characters as written", { skip }, async (t) => {
   backend(t, [SPECIAL, post("due", 19)])
   const response = await getFeed("/en/blog/feed.xml")
   assert.equal(response.status, 200)
@@ -169,7 +175,7 @@ test("the feed is well formed and gives back special characters as written", { s
   assert.doesNotMatch(html, /<script|href="\/|src="\//)
 })
 
-test("a CDATA section keeps its own end inside it", { skip: !hasXmllint }, () => {
+test("a CDATA section keeps its own end inside it", { skip }, () => {
   const text = "a ]]> b ]]]]> <c>"
   assert.equal(xpath(`<r>${cdata(text)}</r>`, "/r"), text)
 })
@@ -211,6 +217,47 @@ test("an article unpublished meanwhile is left out; any other failure fails the 
   const response = await getFeed("/blog/feed.xml")
   assert.equal(response.status, 503)
   assert.equal(response.headers.get("Cache-Control"), "no-store")
+})
+
+test("the articles are read once every five minutes, for all readers and both languages", async (t) => {
+  let posts = [post("uno", 20)]
+  let calls = 0
+  backend(t, posts, {
+    list: () => {
+      calls++
+      return { items: posts, total: posts.length }
+    },
+    get: ({ slug }) => {
+      calls++
+      return posts.find((p) => p.slug === slug)
+    },
+  })
+  const [italian, english] = await Promise.all([getFeed("/blog/feed.xml"), getFeed("/en/blog/feed.xml")])
+  assert.match(await italian.text(), /Testo uno/)
+  assert.match(await english.text(), /Text uno/)
+  assert.equal(calls, 2, "one list and one article, shared by who asks together")
+
+  posts = [post("due", 21), ...posts]
+  now += 299_000
+  assert.doesNotMatch(await (await getFeed("/blog/feed.xml")).text(), /Testo due/)
+  assert.equal(calls, 2)
+
+  now += 1000
+  assert.match(await (await getFeed("/blog/feed.xml")).text(), /Testo due/)
+  assert.equal(calls, 5)
+})
+
+test("a failure isn't kept: the next reader asks again", async (t) => {
+  let failing = true
+  backend(t, [], {
+    list: () => {
+      if (failing) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" })
+      return { items: [], total: 0 }
+    },
+  })
+  assert.equal((await getFeed("/blog/feed.xml")).status, 503)
+  failing = false
+  assert.equal((await getFeed("/blog/feed.xml")).status, 200)
 })
 
 test("a backend that doesn't answer doesn't hold the feed beyond the deadline", { timeout: 5000 }, async (t) => {
