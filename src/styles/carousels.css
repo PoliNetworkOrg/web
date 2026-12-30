@@ -60,7 +60,7 @@
   }
 
   .card-deck-scroller {
-    /* Room for the focus rings and the tip of a card put away, which the scroll container would cut */
+    /* Room for the focus rings, which the scroll container would cut */
     padding-block: 1rem;
     margin-block: -1rem;
   }

@@ -2,10 +2,8 @@ const between = (min: number, value: number, max: number) => Math.min(max, Math.
 
 /** Cards that show an edge behind the front ones; the ones after them are out of sight */
 const VISIBLE_EDGES = 2
-/** How much smaller each card behind is */
-const SHRINK = 0.06
-/** How far a card tips as it is put away, in degrees */
-const TIP = 2.5
+/** How much smaller each card behind is. Kept slight: a zoom on top of the sideways movement causes motion sickness */
+const SHRINK = 0.02
 
 /**
  * How a card of the deck looks when it is `position` places from the start of the row (0 is the first in front, 1 the
@@ -15,10 +13,8 @@ const TIP = 2.5
 export function deckPose(position: number, { shown, step, peek }: { shown: number; step: number; peek: number }) {
   // How deep in the pile: 0 once it lies in front
   const depth = position - (shown - 1)
-  if (depth <= 0) {
-    const away = between(0, -position, 1)
-    return { transform: `rotate(${-away * TIP}deg)`, card: 1, text: 1 }
-  }
+  // In front or put away, a card only slides: tipping it as it leaves causes motion sickness
+  if (depth <= 0) return { transform: "none", card: 1, text: 1 }
   const edge = between(0, depth, VISIBLE_EDGES) / VISIBLE_EDGES
   // `position: sticky` already holds the card back at `peek` px past the front one, until its own place is nearer
   const held = Math.min(depth * step, peek)
