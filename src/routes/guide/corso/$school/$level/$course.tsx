@@ -20,8 +20,9 @@ function courseMeta(context: I18nContext, params: { school: string; level: strin
 export const Route = createFileRoute("/guide/corso/$school/$level/$course")({
   loader: async ({ context, params }) => {
     if (!getSchool(params.school) || !getLevel(params.school, params.level)) throw notFound()
-    // A course exists on the site when it has groups
-    if (!(await fetchCourseExists({ data: params }))) throw missingPage(courseMeta(context, params))
+    // A course exists on the site when it has groups. While the backend can't say (null), the page is shown: the
+    // guides don't come from the groups, and a 404 would tell search engines the course is gone
+    if ((await fetchCourseExists({ data: params })) === false) throw missingPage(courseMeta(context, params))
   },
   head: ({ match, params }) => ({ meta: pageMeta(courseMeta(match.context, params)) }),
   component: GuidesResultPage,

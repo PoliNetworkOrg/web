@@ -1,5 +1,5 @@
 import { notFound } from "@tanstack/react-router"
-import { FiUsers } from "react-icons/fi"
+import { FiCloudOff, FiUsers } from "react-icons/fi"
 import { useTranslations } from "use-intl"
 import { CardCourseGroup } from "@/components/card-course-group"
 import { EmptyState } from "@/components/ui/empty-state"
@@ -53,13 +53,15 @@ type CourseGroups = {
   /** The groups of each cohort ("26-27"), by cohort */
   cohorts: { cohort: string; groups: MergedGroup[] }[]
   hasAnyGroup: boolean
+  /** The backend couldn't be asked: the lists are empty, and the page says why */
+  unavailable: boolean
 }
 
 export function GroupsResult({
   school: schoolSlug,
   level,
   course,
-  groups: { general: generalGroups, cohorts, hasAnyGroup },
+  groups: { general: generalGroups, cohorts, hasAnyGroup, unavailable },
 }: {
   school: string
   level: string
@@ -101,7 +103,11 @@ export function GroupsResult({
           <GroupSection key={cohort} title={t("result.cohort", { cohort: cohortLabelText(cohort) })} groups={groups} />
         ))}
 
-        {!hasAnyGroup && <EmptyState icon={FiUsers}>{t("result.empty")}</EmptyState>}
+        {unavailable ? (
+          <EmptyState icon={FiCloudOff}>{t("unavailable")}</EmptyState>
+        ) : (
+          !hasAnyGroup && <EmptyState icon={FiUsers}>{t("result.empty")}</EmptyState>
+        )}
       </div>
     </WizardShell>
   )

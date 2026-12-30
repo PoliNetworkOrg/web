@@ -14,5 +14,6 @@ export const Route = createFileRoute("/gruppi/extra")({
 })
 
 function ExtraGroupsPage() {
-  return <ExtraGroups groups={Route.useLoaderData()} />
+  const { groups, unavailable } = Route.useLoaderData()
+  return <ExtraGroups groups={groups} unavailable={unavailable} />
 }

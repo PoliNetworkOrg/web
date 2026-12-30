@@ -1,5 +1,5 @@
 import { notFound } from "@tanstack/react-router"
-import { FiChevronRight, FiSearch } from "react-icons/fi"
+import { FiChevronRight, FiCloudOff, FiSearch } from "react-icons/fi"
 import { useTranslations } from "use-intl"
 import { CardCourse } from "@/components/card-course"
 import { Link } from "@/components/link"
@@ -42,6 +42,7 @@ export function CourseStep({
   campus,
   lang,
   courses,
+  unavailable = false,
   landingHref,
   stepHref,
 }: {
@@ -51,6 +52,8 @@ export function CourseStep({
   lang?: string
   /** Every course of the level, sorted by slug */
   courses: Course[]
+  /** The backend couldn't be asked: `courses` is empty, and the page says why */
+  unavailable?: boolean
   landingHref: string
   stepHref: StepHrefBuilder
 }) {
@@ -84,7 +87,11 @@ export function CourseStep({
       }
     >
       <div className="flex flex-col gap-3">
-        {shown.length === 0 && <EmptyState icon={FiSearch}>{t("wizard.course.empty")}</EmptyState>}
+        {unavailable ? (
+          <EmptyState icon={FiCloudOff}>{t("unavailable")}</EmptyState>
+        ) : (
+          shown.length === 0 && <EmptyState icon={FiSearch}>{t("wizard.course.empty")}</EmptyState>
+        )}
         {shown.map(({ slug: course, facets }) => {
           const courseCampus = campusFacet(facets)
           const courseLanguage = languageFacet(facets)

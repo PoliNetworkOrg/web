@@ -3,6 +3,7 @@
     "title": "Groups",
     "description": "Explore Politecnico di Milano student groups, from degree programme groups to groups for life outside class."
   },
+  "unavailable": "Groups aren't available right now. Please try again later.",
   "home": {
     "title": "Groups",
     "cards": {

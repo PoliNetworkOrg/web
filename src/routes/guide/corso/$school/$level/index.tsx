@@ -38,13 +38,15 @@ function CoursePage() {
   const { school, level } = Route.useParams()
   // Read as they are: validating the search would make the router redirect any URL it would write differently
   const { campus, lang }: { campus?: unknown; lang?: unknown } = Route.useSearch()
+  const { courses, unavailable } = Route.useLoaderData()
   return (
     <CourseStep
       school={school}
       level={level}
       campus={filter(campus)}
       lang={filter(lang)}
-      courses={Route.useLoaderData()}
+      courses={courses}
+      unavailable={unavailable}
       landingHref="/guide"
       stepHref={stepHref}
     />

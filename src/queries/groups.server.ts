@@ -16,16 +16,15 @@ export async function searchGroups(query: string, limit: number = 6): Promise<Se
   )
 }
 
+/**
+ * The groups the site lists. It rejects when the backend can't be asked: an outage is not "no groups", which would
+ * turn every course page into a 404. Callers say so on the page instead.
+ */
 export async function getVisibleGroups(signal?: AbortSignal): Promise<VisibleGroup[]> {
-  try {
-    const groups = await trpc.groups.search.getAll.query(undefined, { signal })
-    return groups.flatMap(({ hide, joinUrl, id, title, type, labels }) =>
-      !hide && joinUrl ? [{ id, title, type, labels, joinUrl }] : []
-    )
-  } catch (error) {
-    console.error(error)
-    return []
-  }
+  const groups = await trpc.groups.search.getAll.query(undefined, { signal })
+  return groups.flatMap(({ hide, joinUrl, id, title, type, labels }) =>
+    !hide && joinUrl ? [{ id, title, type, labels, joinUrl }] : []
+  )
 }
 
 export async function getCoursesForLevel(school: string, level: string) {

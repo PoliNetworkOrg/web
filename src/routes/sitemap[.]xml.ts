@@ -7,6 +7,7 @@ import { SITE_URL } from "@/lib/site.server"
 import { getDocumentCatalog } from "@/queries/documents.server"
 import { getVisibleGroups } from "@/queries/groups.server"
 import { getAllProjects } from "@/queries/projects.server"
+import type { VisibleGroup } from "@/queries/types"
 import { courseFacetsForLevel } from "@/utils/labels"
 import { isWellFormedPathname } from "@/utils/request-path"
 
@@ -43,9 +44,18 @@ const WIZARD_ROUTES = SCHOOLS.flatMap((school) => [
   ...getLevelsForSchool(school.slug).map((level) => `/gruppi/didattica/${school.slug}/${level.slug}`),
 ])
 
-/** The page of each course with groups, the one people land on when they search for their course's group */
+/**
+ * The page of each course with groups, the one people land on when they search for their course's group. None while
+ * the backend is down, so the rest of the sitemap still answers.
+ */
 async function coursePaths(signal: AbortSignal) {
-  const groups = await getVisibleGroups(signal)
+  let groups: VisibleGroup[]
+  try {
+    groups = await getVisibleGroups(signal)
+  } catch (error) {
+    console.error(error)
+    return []
+  }
   return SCHOOLS.flatMap((school) =>
     getLevelsForSchool(school.slug).flatMap((level) =>
       [...courseFacetsForLevel(groups, school.slug, level.slug).keys()]
