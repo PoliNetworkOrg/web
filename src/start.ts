@@ -112,7 +112,12 @@ function compressed(request: Request, response: Response) {
   })
 }
 
-const acceptsGzip = (request: Request) => /\bgzip\b/.test(request.headers.get("Accept-Encoding") ?? "")
+/** `gzip;q=0` refuses it */
+const acceptsGzip = (request: Request) =>
+  (request.headers.get("Accept-Encoding") ?? "").split(",").some((coding) => {
+    const [name, ...parameters] = coding.split(";").map((part) => part.trim().toLowerCase())
+    return name === "gzip" && !parameters.some((parameter) => /^q=0(\.0*)?$/.test(parameter))
+  })
 
 type StaticPage = {
   html: Uint8Array<ArrayBuffer>
