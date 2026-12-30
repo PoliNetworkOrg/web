@@ -76,11 +76,13 @@ export type BlogPage =
 export async function getBlogPage(locale: Locale, { tag, page }: { tag?: string; page: number }): Promise<BlogPage> {
   try {
     const tagsQuery = withDeadline((signal) => trpc.web.posts.tags.published.query(undefined, { signal }))
-    // The backend lists nothing for a tag it doesn't know: whether it does is asked first
-    const listQuery = tagsQuery.then(async (tags) => {
-      const active = tags.find((candidate) => candidate.slug === tag)?.slug
-      return { active: active ?? null, ...(await listArticles(locale, { tag: active, page })) }
+    const list = async (active?: string) => ({
+      active: active ?? null,
+      ...(await listArticles(locale, { tag: active, page })),
     })
+    // The backend lists nothing for a tag it doesn't know: whether it does is asked first
+    const listQuery =
+      tag === undefined ? list() : tagsQuery.then((tags) => list(tags.find(({ slug }) => slug === tag)?.slug))
     const [tags, { active, items, total }] = await Promise.all([tagsQuery, listQuery])
     return {
       unavailable: false,

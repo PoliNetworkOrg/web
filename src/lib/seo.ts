@@ -64,7 +64,8 @@ export function missingPageMeta(error: unknown): Pick<PageMeta, "title" | "descr
 
 /**
  * Response headers of a page that is the same for everyone and changes only with a deploy, or when the blog appears in
- * the navigation or leaves it: a shared cache in front of the site may keep it, for a few minutes. Every other page is rendered from the backend's data on each request and must not be stored.
+ * the navigation or leaves it: a shared cache in front of the site may keep it, for a few minutes. Every other page is
+ * rendered from the backend's data on each request and must not be stored.
  */
 export const STATIC_PAGE_HEADERS = { "Cache-Control": "s-maxage=300" }
 export const DYNAMIC_PAGE_HEADERS = { "Cache-Control": "private, no-cache, no-store, max-age=0, must-revalidate" }
