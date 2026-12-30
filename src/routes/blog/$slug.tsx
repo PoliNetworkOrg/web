@@ -26,6 +26,8 @@ export const Route = createFileRoute("/blog/$slug")({
         search: true,
         hash: true,
         statusCode: 301,
+        // Browsers would keep it for good: an article that takes its old address back would send them round in circles
+        headers: { "Cache-Control": "no-cache" },
       })
     }
     return result.article
