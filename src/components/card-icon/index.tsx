@@ -38,7 +38,7 @@ export function CardIcon(props: CardIconProps) {
   return (
     <Glass
       className={cn(
-        "w-full overflow-hidden rounded-rectangles border-white/50 bg-background-blur p-0 text-card-foreground",
+        "w-full overflow-hidden rounded-rectangles border-edge/50 bg-background-blur p-0 text-card-foreground",
         (href || onClick) &&
           "transition-transform has-[>a:active]:scale-[0.98] has-[>button:active]:scale-[0.98] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-blue-secondary",
         className
@@ -120,7 +120,7 @@ export function CardIcon(props: CardIconProps) {
 
             {cta && (
               <div className="mt-auto flex w-full justify-end pt-4">
-                <span className={cn(buttonVariants({ variant: "tertiary", size: "lg" }))}>{cta}</span>
+                <span className={cn(buttonVariants({ variant: "secondary", size: "lg" }))}>{cta}</span>
               </div>
             )}
           </div>

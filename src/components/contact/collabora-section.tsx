@@ -61,7 +61,7 @@ export function CollaboraSection() {
               className="object-cover"
             />
             <Glass
-              className={`typo-label-large absolute left-3 rounded-full border-white/60 bg-white/70 px-3 py-1.5 text-blue-secondary sm:left-4 ${partner.labelClassName}`}
+              className={`typo-label-large absolute left-3 rounded-full border-edge/60 bg-surface/70 px-3 py-1.5 text-blue-secondary sm:left-4 ${partner.labelClassName}`}
             >
               {t(`partners.${partner.key}`)}
             </Glass>

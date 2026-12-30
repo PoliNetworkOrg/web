@@ -14,8 +14,8 @@ type EmptyStateProps = {
 }
 
 /**
- * Shown in place of a list with nothing to show: a soft glass panel with the icon of what is missing, in the same white
- * tile as the team cards' icons, the message, and the action that fixes it when there is one.
+ * Shown in place of a list with nothing to show: a soft glass panel with the icon of what is missing, in the same tile
+ * as the team cards' icons, the message, and the action that fixes it when there is one.
  */
 export function EmptyState({ icon = FiInbox, children, action, role, className }: EmptyStateProps) {
   return (
@@ -26,7 +26,7 @@ export function EmptyState({ icon = FiInbox, children, action, role, className }
         className
       )}
     >
-      <span className="flex size-12 shrink-0 items-center justify-center rounded-rectangles bg-white/70 sm:size-14 dark:bg-white/10">
+      <span className="dark:icon-tile flex size-12 shrink-0 items-center justify-center rounded-lg bg-white/70 sm:size-14">
         <GradientIcon icon={icon} className="size-6" />
       </span>
       <div className="typo-body-large max-w-120 text-pretty text-text-secondary">{children}</div>

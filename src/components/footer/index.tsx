@@ -5,20 +5,41 @@ import discord from "@/assets/icons/discord.svg?img"
 import telegram from "@/assets/icons/telegram.svg?img"
 import { CardMultipleIcons } from "@/components/card-multiple-icons"
 import { Glass } from "@/components/glass"
-import { Image } from "@/components/image"
 import { CONTAINER, SECTION_TITLE } from "@/components/layout/page"
 import { Link } from "@/components/link"
 import { Button } from "@/components/ui/button"
 import { documentsHref } from "@/lib/documents"
 import { cn } from "@/lib/utils"
 
+/**
+ * A black SVG drawn in the text colour, like the Feather icons beside it: the image is only the shape (a mask), so it
+ * follows the theme instead of being inverted.
+ */
+function MaskIcon({ src, className }: { src: string; className: string }) {
+  return (
+    <span
+      aria-hidden
+      className={cn("bg-current [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain]", className)}
+      style={{ maskImage: `url(${src})` }}
+    />
+  )
+}
+
 const socials: { label: string; href: string; icon: ReactNode }[] = [
-  { label: "Telegram", href: "https://t.me/polinetwork", icon: <Image src={telegram} alt="" className="size-6" /> },
+  {
+    label: "Telegram",
+    href: "https://t.me/polinetwork",
+    icon: <MaskIcon src={telegram.src} className="size-6" />,
+  },
   { label: "Instagram", href: "https://instagram.com/polinetwork_", icon: <FiInstagram /> },
   { label: "LinkedIn", href: "https://www.linkedin.com/company/polinetwork", icon: <FiLinkedin /> },
   { label: "Facebook", href: "https://www.facebook.com/PolitecnicoDiMilanoNetwork", icon: <FiFacebook /> },
   // The Discord glyph has its own padding: at 28px it matches the others
-  { label: "Discord", href: "https://discord.gg/Fp7ZHcC", icon: <Image src={discord} alt="" className="size-7" /> },
+  {
+    label: "Discord",
+    href: "https://discord.gg/Fp7ZHcC",
+    icon: <MaskIcon src={discord.src} className="size-7" />,
+  },
   { label: "GitHub", href: "https://github.com/PoliNetworkOrg", icon: <FiGithub /> },
 ]
 
@@ -60,7 +81,7 @@ export function Footer() {
   const t = useTranslations("footer")
   return (
     <footer className={cn(CONTAINER, "pt-8 pb-6 md:pt-12 md:pb-8")}>
-      <Glass className="rounded-[32px] border-white/60 bg-background-blur px-4 py-8 backdrop-blur-xl sm:rounded-[36px] sm:px-10 sm:py-10 md:rounded-[48px] md:px-14 md:py-12">
+      <Glass className="rounded-[32px] border-edge/60 bg-background-blur px-4 py-8 backdrop-blur-xl sm:rounded-[36px] sm:px-10 sm:py-10 md:rounded-[48px] md:px-14 md:py-12">
         <div className="flex flex-col items-center gap-6">
           <h2 className={cn(SECTION_TITLE, "text-center")}>{t("keepInTouch")}</h2>
           <CardMultipleIcons
@@ -72,7 +93,8 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="hover:glass-glow flex size-9 items-center justify-center rounded-full outline-none transition-colors focus-visible:ring-2 focus-visible:ring-blue-secondary sm:size-10"
+                // On the dark page full white looked too heavy: the icons are a softer white, like the header's logo
+                className="hover:glass-glow flex size-9 items-center justify-center rounded-full outline-none transition-colors focus-visible:ring-2 focus-visible:ring-blue-secondary sm:size-10 dark:text-slate-300"
               >
                 {icon}
               </a>
@@ -94,7 +116,7 @@ export function Footer() {
             <dl className="flex flex-col gap-4">
               {legal.map(({ label, title, href }) => (
                 <div key={title} className="flex flex-col gap-0.5">
-                  <dt className="typo-body-medium text-slate-600">{t(`legal.${label}`)}</dt>
+                  <dt className="typo-body-medium text-text-muted">{t(`legal.${label}`)}</dt>
                   <dd className="typo-body-large text-text-primary">
                     <FooterLink href={href}>{t(`legal.${title}`)}</FooterLink>
                   </dd>
@@ -113,7 +135,7 @@ export function Footer() {
             <dl className="flex flex-col gap-4">
               {emails.map(({ label, email }) => (
                 <div key={email} className="flex flex-col gap-0.5">
-                  <dt className="typo-body-medium text-slate-600">{t(`contacts.${label}`)}</dt>
+                  <dt className="typo-body-medium text-text-muted">{t(`contacts.${label}`)}</dt>
                   <dd className="typo-body-large text-text-primary">
                     <a href={`mailto:${email}`} className={LINK}>
                       {email}
@@ -133,7 +155,7 @@ export function Footer() {
             </div>
             <div className="flex flex-col items-center gap-4 md:items-start">
               <h3 className={HEADING}>{t("report.title")}</h3>
-              <Button variant="tertiary" size="lg" className="mt-auto" asChild>
+              <Button variant="secondary" size="lg" className="mt-auto" asChild>
                 <Link href="/segnala-problema">
                   <FiMessageSquare aria-hidden="true" />
                   {t("report.cta")}
@@ -143,7 +165,7 @@ export function Footer() {
           </div>
 
           {/* A lighter tile, not a second glass layer inside the panel; as wide as its content at every size */}
-          <div className="hover:glass-glow relative flex w-fit max-w-full flex-col items-center gap-1 self-start justify-self-center rounded-rectangles border border-white/70 bg-white/40 px-5 py-4 transition-colors has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-blue-secondary sm:col-span-2 sm:flex-row sm:gap-8 sm:px-8 sm:text-left md:col-span-1 md:col-start-1 md:row-span-2 md:row-start-2 md:flex-col md:items-start md:gap-1 md:justify-self-start lg:col-span-6 lg:flex-row lg:items-center lg:gap-8">
+          <div className="hover:glass-glow glass-light relative flex w-fit max-w-full flex-col items-center gap-1 self-start justify-self-center rounded-rectangles border border-edge/70 bg-surface/40 px-5 py-4 transition-colors has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-blue-secondary sm:col-span-2 sm:flex-row sm:gap-8 sm:px-8 sm:text-left md:col-span-1 md:col-start-1 md:row-span-2 md:row-start-2 md:flex-col md:items-start md:gap-1 md:justify-self-start lg:col-span-6 lg:flex-row lg:items-center lg:gap-8">
             <p className="typo-headline-large sm:typo-display-small shrink-0 bg-linear-to-b from-blue-secondary to-blue-primary bg-clip-text text-transparent">
               5x1000
             </p>
@@ -154,13 +176,15 @@ export function Footer() {
               >
                 {t("support.cta")}
               </Link>
-              <p className="typo-body-medium text-slate-600 tabular-nums">{t("support.taxCode", { code: TAX_CODE })}</p>
+              <p className="typo-body-medium text-text-muted tabular-nums">
+                {t("support.taxCode", { code: TAX_CODE })}
+              </p>
             </div>
           </div>
         </div>
 
-        {/* slate-600 rather than text-secondary (slate-500, 4.3:1 on the page background) so the small print passes AA */}
-        <div className="typo-body-small md:typo-body-medium mx-auto mt-10 flex max-w-6xl flex-col items-center gap-1 text-slate-600 sm:flex-row sm:justify-between md:mt-12">
+        {/* text-muted rather than text-secondary (4.3:1 on the page background) so the small print passes AA */}
+        <div className="typo-body-small md:typo-body-medium mx-auto mt-10 flex max-w-6xl flex-col items-center gap-1 text-text-muted sm:flex-row sm:justify-between md:mt-12">
           {/* The server's year and the visitor's can differ for a few hours around New Year: either is fine */}
           <p suppressHydrationWarning>{t("copyright", { year: String(new Date().getFullYear()) })}</p>
           <p>{t("rights")}</p>

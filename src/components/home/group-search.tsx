@@ -70,7 +70,7 @@ export function GroupSearch({
         placeholder={t("placeholder")}
         aria-label={t("placeholder")}
         // While the examples type, the field is as bright as when it is in use
-        containerClassName="w-full has-data-examples:border-white has-data-examples:bg-white/70"
+        containerClassName="w-full has-data-examples:border-edge has-data-examples:bg-surface/70"
         className="typo-body-medium"
         value={query}
         onChange={(e) => {
@@ -94,7 +94,7 @@ export function GroupSearch({
                       <div
                         role="img"
                         aria-label={PLATFORM_LABEL[g.type]}
-                        className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#74D4FF]"
+                        className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#74D4FF] dark:text-text-accent-lightbg"
                       >
                         <Icon className="size-4.5" />
                       </div>

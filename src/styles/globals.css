@@ -147,6 +147,87 @@
   }
 }
 
+/*
+  Depth without a rim, for the header and its menus: a soft shadow lifts the glass off the page, and light catches its
+  top side only. On the dark page the shadow barely shows, so the highlight does most of the work.
+*/
+@utility glass-depth {
+  box-shadow:
+    inset 0 1px 2px color-mix(in oklab, white 55%, transparent),
+    0 6px 32px -14px color-mix(in oklab, var(--color-slate-900) 8%, transparent);
+
+  @variant dark {
+    box-shadow:
+      inset 0 1px 2px color-mix(in oklab, white 6%, transparent),
+      0 6px 32px -14px color-mix(in oklab, black 30%, transparent);
+  }
+}
+
+/*
+  Light catching the top side of a glass surface, in place of a visible rim all around. An inset shadow of Tailwind's
+  own, so it adds to the element's shadow instead of replacing it.
+*/
+@utility glass-light {
+  --tw-inset-shadow: inset 0 1px 0 0 color-mix(in oklab, white 50%, transparent);
+  box-shadow:
+    var(--tw-inset-shadow), var(--tw-inset-ring-shadow, 0 0 #0000), var(--tw-ring-offset-shadow, 0 0 #0000),
+    var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow, 0 0 #0000);
+
+  @variant dark {
+    --tw-inset-shadow: inset 0 1px 0 0 color-mix(in oklab, white 9%, transparent);
+  }
+}
+
+/*
+  The tile behind a decorative icon or number in dark mode: the accent light blue, with a dark symbol. A `GradientIcon`
+  draws with the two blues, so they are the symbol's color in here; images become a dark silhouette.
+*/
+@utility icon-tile {
+  --color-blue-secondary: var(--color-text-accent-lightbg);
+  --color-blue-primary: var(--color-text-accent-lightbg);
+  background-color: var(--color-blue-tertiary);
+  color: var(--color-text-accent-lightbg);
+
+  & > img {
+    filter: brightness(0);
+  }
+}
+
+/*
+  A timeline's tile in dark mode before its line arrives and fills it with light blue. Its opaque base keeps the symbol
+  legible over the background, even where a bright shape is behind it.
+*/
+@utility icon-tile-unlit {
+  background-color: var(--color-background);
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--color-blue-primary) 20%, transparent),
+    color-mix(in oklab, var(--color-blue-primary) 8%, transparent)
+  );
+  color: var(--color-blue-tertiary);
+}
+
+/*
+  Transparent, monochrome SVGs exported in Figma's accent blue (#1074B9) are lifted in dark mode.
+*/
+@utility image-icon {
+  @variant dark {
+    filter: hue-rotate(12deg) saturate(0.6) brightness(1.6);
+  }
+}
+
+/*
+  Paints an `image-icon` in Figma's blue gradient instead: the image is moved out of its box, whose background shows
+  through the icon's shape. The element sets `--icon` to the image's `url()`.
+*/
+@utility icon-gradient {
+  background-image: linear-gradient(to bottom, var(--color-blue-secondary), var(--color-blue-primary));
+  mask-image: var(--icon);
+  mask-size: 100% 100%;
+  object-position: -100vw 0;
+  filter: none;
+}
+
 /* iOS zooms the page into a focused field whose text is under 16px, and stays zoomed. Unlayered, so it wins over the
    typo-* and text-* utilities. Touch only: desktop keeps the design's sizes. Better than `maximum-scale=1` in the
    viewport, which would also stop people from zooming on Android */

@@ -538,6 +538,17 @@
   background-clip: text;
   color: transparent;
 
+  /* At rest it is `text-gradient-highlight`, whose blue is on the left: there it comes in from the left */
+  @variant dark {
+    --arrive-from: 100% 0;
+    background-image: linear-gradient(
+      -89.84deg in srgb,
+      var(--color-text-primary) 45.355%,
+      var(--color-blue-primary) 105.795%
+    );
+    background-position: 0 0;
+  }
+
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
       animation: gradient-arrive linear both;
@@ -549,6 +560,6 @@
 
 @keyframes gradient-arrive {
   from {
-    background-position: 0 0;
+    background-position: var(--arrive-from, 0 0);
   }
 }

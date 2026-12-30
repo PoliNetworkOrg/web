@@ -21,7 +21,7 @@ import { memberPrivacyHref, regulationsHref, statuteHref } from "@/lib/documents
 
 type JoinMessages = Messages["unisciti"]
 
-const iconClassName = "mr-3 h-auto w-7 md:mr-0 md:w-13"
+const iconClassName = "dark:icon-gradient mr-3 h-auto w-7 md:mr-0 md:w-13"
 
 /** A card's look; its title and description are in the messages under its key */
 export type JoinCard<Key extends string> = Omit<InfoCardData, "title" | "description"> & { key: Key }

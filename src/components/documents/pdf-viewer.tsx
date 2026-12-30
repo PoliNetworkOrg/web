@@ -187,9 +187,14 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
   const iconClass = "size-5 sm:size-4.5"
   const groupClass = "flex items-center overflow-hidden rounded-full bg-background-blur"
   const groupedControlClass = "rounded-none bg-transparent backdrop-blur-none hover:glass-glow focus-visible:ring-inset"
-  // A toggle's "on" tint gives way to the hover glow: over it, the glow's colour was hidden and only its gradient showed
-  const pressedClass = "aria-pressed:[&:not(:hover)]:bg-white/50"
-  const expandedClass = "aria-expanded:[&:not(:hover)]:bg-white/50"
+  // A toggle that is on gets a light blue circle with a dark icon, in both themes, and keeps it on hover. On its own
+  // the whole button is the circle; inside a group the circle is drawn 4px in, so it does not touch the group's edge
+  const pressedClass =
+    "aria-pressed:rounded-full aria-pressed:bg-blue-tertiary aria-pressed:bg-none aria-pressed:text-text-accent-lightbg aria-pressed:hover:bg-blue-tertiary aria-pressed:hover:bg-none"
+  const groupedPressedClass =
+    "relative isolate aria-pressed:text-text-accent-lightbg aria-pressed:before:absolute aria-pressed:before:inset-1 aria-pressed:before:-z-10 aria-pressed:before:rounded-full aria-pressed:before:bg-blue-tertiary"
+  const expandedClass =
+    "aria-expanded:rounded-full aria-expanded:bg-blue-tertiary aria-expanded:bg-none aria-expanded:text-text-accent-lightbg aria-expanded:hover:bg-blue-tertiary aria-expanded:hover:bg-none"
 
   const saveReadingPosition = useCallback(() => {
     const root = viewport.current
@@ -532,7 +537,7 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
           key={value}
           variant="glass"
           size="icon"
-          className={cn(controlClass, groupedControlClass, pressedClass)}
+          className={cn(controlClass, groupedControlClass, groupedPressedClass)}
           title={t(`viewer.fit.${value}`)}
           aria-label={t(`viewer.fit.${value}`)}
           aria-pressed={fit === value}
@@ -544,7 +549,11 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
               <span className="absolute inset-0 flex items-center justify-center text-[8px]">1:1</span>
             </span>
           ) : (
-            <img src={`/icons/pdf/fit-${value}.svg`} alt="" className="size-5" />
+            <img
+              src={`/icons/pdf/fit-${value}.svg`}
+              alt=""
+              className="size-5 dark:invert dark:in-aria-pressed:invert-0"
+            />
           )}
         </Button>
       ))}
@@ -871,7 +880,7 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
                 <Button
                   key={value}
                   variant="glass"
-                  className="h-9 px-2 aria-pressed:bg-blue-tertiary"
+                  className="h-9 px-2 aria-pressed:bg-blue-tertiary aria-pressed:text-text-accent-lightbg"
                   aria-pressed={fit === value}
                   onClick={() => {
                     changeFit(value)

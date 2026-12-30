@@ -8,7 +8,8 @@ export function ClosingCta({ title, lead, action }: { title: ReactNode; lead: Re
   return (
     <section className={cn(CONTAINER, "flex flex-col items-center gap-8 text-center")}>
       <h2 className={cn(SECTION_TITLE_TYPE, "max-w-200 text-gradient-blue")}>{title}</h2>
-      <p className={cn(SECTION_LEAD, "max-w-200 text-balance")}>{lead}</p>
+      {/* In the dark theme Figma draws the lead in the text-to-blue highlight */}
+      <p className={cn(SECTION_LEAD, "max-w-200 text-balance dark:text-gradient-highlight")}>{lead}</p>
       {action}
     </section>
   )

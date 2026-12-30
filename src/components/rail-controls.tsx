@@ -66,7 +66,7 @@ export function RailButton({
       // Not `disabled`: at the end of the row the button would drop the keyboard focus it has
       aria-disabled={disabled}
       onClick={disabled ? undefined : onClick}
-      className="press-feedback hover:glass-glow grid size-10 shrink-0 place-items-center rounded-full border border-white/70 bg-white/60 text-text-primary outline-none focus-visible:ring-2 focus-visible:ring-blue-secondary aria-disabled:pointer-events-none aria-disabled:text-text-secondary/50"
+      className="press-feedback hover:glass-glow grid size-10 shrink-0 place-items-center rounded-full border border-edge/70 bg-surface/60 text-text-primary outline-none focus-visible:ring-2 focus-visible:ring-blue-secondary aria-disabled:pointer-events-none aria-disabled:text-text-secondary/50"
     >
       {children}
     </button>

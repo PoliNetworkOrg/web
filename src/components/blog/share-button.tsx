@@ -45,7 +45,7 @@ export function ShareButton({ title }: { title: string }) {
   return (
     // Without JavaScript it could do nothing
     <div className="flex noscript:hidden flex-wrap items-center gap-3">
-      <Button variant="tertiary" onClick={share}>
+      <Button variant="secondary" onClick={share}>
         {copied ? <FiCheck aria-hidden className="animate-tick" /> : <FiShare2 aria-hidden />}
         <span aria-live="polite">{copied ? t("copied") : t("label")}</span>
       </Button>

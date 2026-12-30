@@ -70,7 +70,7 @@ export function FaqsTabs({ categories }: { categories: FaqCategory[] }) {
             icon={searching ? FiSearch : FiHelpCircle}
             action={
               searching && (
-                <Button variant="tertiary" onClick={() => setQuery("")}>
+                <Button variant="secondary" onClick={() => setQuery("")}>
                   {t("search.clear")}
                 </Button>
               )

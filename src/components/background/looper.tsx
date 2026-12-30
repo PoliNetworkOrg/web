@@ -2,7 +2,7 @@ import type { CSSProperties } from "react"
 import { Shape } from "@/components/shapes"
 import { cn } from "@/lib/utils"
 
-/** Size of `assets/shapes/looper.svg`, Figma's looper */
+/** Size of Figma's looper, `assets/shapes/looper.svg` and `looper-dark.svg` */
 const VIEW = { width: 1610, height: 1562 }
 
 export const LOOPER_ASPECT = VIEW.height / VIEW.width
