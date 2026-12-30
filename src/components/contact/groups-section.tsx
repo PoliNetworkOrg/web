@@ -1,6 +1,6 @@
 import { FiArrowUpRight } from "react-icons/fi"
 import { useTranslations } from "use-intl"
-import groupPhoto from "@/assets/images/contact/group.png?img"
+import groupPhoto from "@/assets/images/contact/group.jpg?img"
 import { Highlight } from "@/components/collabora/section"
 import { Image } from "@/components/image"
 import { CONTAINER, SECTION_LEAD, SECTION_TITLE } from "@/components/layout/page"
@@ -29,10 +29,7 @@ export function GroupsSection() {
       <Image
         src={groupPhoto}
         alt={t("photoAlt")}
-        width={512}
-        height={246}
         sizes="(min-width: 80rem) 600px, (min-width: 42rem) 672px, 100vw"
-        // The source is only 512px wide: capped at 672px so it never stretches past ~1.3x
         className="mx-auto h-auto w-full max-w-2xl rounded-rectangles xl:max-w-none"
       />
     </section>

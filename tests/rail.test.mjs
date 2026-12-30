@@ -36,7 +36,8 @@ test("a released drag settles on the nearest item, a flick moves at least one, a
 const pose = (position, shown = 1) => deckPose(position, { shown, step: 311, peek: 28 })
 
 test("the cards in front are whole, the waiting ones have no text to show through the glass", () => {
-  assert.deepEqual(pose(0), { transform: "rotate(0deg)", card: 1, text: 1 })
+  assert.deepEqual(pose(0), { transform: "none", card: 1, text: 1 })
+  assert.deepEqual(pose(-0.5), pose(0), "a card put away slides without tipping")
   assert.equal(pose(1).text, 0)
   assert.equal(pose(1).card, 1)
   assert.equal(pose(2, 3).text, 1, "three in front: the third is one of them")
@@ -51,5 +52,5 @@ test("a waiting card grows into its place with no jump", () => {
     assert.ok(text >= previous)
     previous = text
   }
-  assert.equal(pose(0.001).transform, "translateX(-0.29px) scale(0.9999)")
+  assert.equal(pose(0.001).transform, "translateX(-0.29px) scale(1.0000)")
 })

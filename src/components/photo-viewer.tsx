@@ -21,8 +21,8 @@ const DISMISS_SPEED = 0.5
 
 /**
  * A photo as large as the screen, over the page. It grows out of its thumbnail and goes back into it: the one it came
- * from or, after a few swipes, the one it has got to. Escape, a tap beside the photo, a swipe down and the back gesture
- * of the phone close it too.
+ * from or, after a few swipes, the one it has got to. A tap on the photo or beside it, Escape, a swipe down and the
+ * back gesture of the phone close it too.
  */
 export function PhotoViewer({
   label,
@@ -188,13 +188,7 @@ export function PhotoViewer({
       >
         <ul ref={list} className="photo-viewer-list">
           {photos.map(({ image, alt }, photo) => (
-            <li
-              key={alt}
-              aria-hidden={photo !== index}
-              onClick={(event) => {
-                if (!(event.target instanceof HTMLImageElement)) close()
-              }}
-            >
+            <li key={alt} aria-hidden={photo !== index} onClick={close}>
               {/* The ones next to it are ready for a swipe */}
               {Math.abs(photo - index) <= 1 && (
                 <figure style={{ "--photo-ratio": image.width / image.height } as CSSProperties}>
