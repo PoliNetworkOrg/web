@@ -33,7 +33,7 @@ export const DesktopLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
   // Stronger blur than the header pill: the panel opens over the page titles. Same rounding as the site's other glass
   // panels (tabs, accordions), not Glass's default
   const menuPanelClass =
-    "w-fit text-nowrap rounded-3xl border-edge/50 p-3 backdrop-blur-xl group-data-[state=closed]/menu:animate-fade-out group-data-[state=open]/menu:animate-fade-in"
+    "glass-depth w-fit text-nowrap rounded-3xl border-0 p-3 backdrop-blur-xl group-data-[state=closed]/menu:animate-fade-out group-data-[state=open]/menu:animate-fade-in"
   const menuLinkClass = cn(
     "flex shrink-0 flex-row flex-nowrap items-center justify-between gap-6 px-3 py-2",
     removeDefaultHoverEffectClass,
@@ -42,7 +42,7 @@ export const DesktopLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
 
   return (
     <div className="fixed top-10 right-[max(1.5rem,env(safe-area-inset-right))] left-[max(1.5rem,env(safe-area-inset-left))] z-20 mx-auto box-border max-w-261.25 rounded-full">
-      <Glass className="pointer-events-none absolute inset-0 rounded-full" />
+      <Glass className="glass-depth pointer-events-none absolute inset-0 rounded-full border-0" />
 
       <NavigationMenu
         viewport={false}
@@ -129,7 +129,8 @@ export const DesktopLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
             ))}
 
           {!logoOnly && (
-            <NavigationMenuItem>
+            // One item for both icons, so they sit together instead of being spread like the text links
+            <NavigationMenuItem className="flex items-center gap-2">
               {/* Only the globe in the bar; the languages open in a glass panel like the other menus */}
               <NavigationMenuTrigger
                 className={cn(
@@ -173,11 +174,7 @@ export const DesktopLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
                   </ul>
                 </Glass>
               </NavigationMenuContent>
-            </NavigationMenuItem>
-          )}
-          {!logoOnly && (
-            <NavigationMenuItem className="flex items-center">
-              <ThemeButton size={20} />
+              <ThemeButton size={20} className="p-0.75" />
             </NavigationMenuItem>
           )}
         </NavigationMenuList>

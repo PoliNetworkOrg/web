@@ -65,7 +65,10 @@ export function TabsTrigger({ className, children, ...props }: React.ComponentPr
       {/* The active fill slides from the previous tab to the new one */}
       {active && tabs && <ActivePill pill={tabs.pill} />}
       <CardHoverBackground className="rounded-xl group-hover/tab:opacity-100 group-focus-visible/tab:opacity-100 group-data-[state=active]/tab:hidden" />
-      <span className="relative z-10 flex items-center gap-1.5">{children}</span>
+      {/* The fill is the same light blue in both themes, so the text on it stays dark */}
+      <span className="relative z-10 flex items-center gap-1.5 group-data-[state=active]/tab:text-text-accent-lightbg motion-safe:transition-colors">
+        {children}
+      </span>
     </TabsPrimitive.Trigger>
   )
 }
