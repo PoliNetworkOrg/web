@@ -162,7 +162,9 @@ export function Footer() {
               >
                 {t("support.cta")}
               </Link>
-              <p className="typo-body-medium text-text-muted tabular-nums">{t("support.taxCode", { code: TAX_CODE })}</p>
+              <p className="typo-body-medium text-text-muted tabular-nums">
+                {t("support.taxCode", { code: TAX_CODE })}
+              </p>
             </div>
           </div>
         </div>
