@@ -39,11 +39,21 @@ export const Route = createFileRoute("/blog/")({
   },
   head: ({ loaderData, match, matches }) => {
     const t = translate(match.context, "blog")
+    const { tag, tags } = loaderData && !loaderData.unavailable ? loaderData : { tag: null, tags: [] }
+    const page = match.loaderDeps.page
+    // Each tag and page is an address of its own: the title tells them apart in tabs and search results
+    const title = [
+      tags.find(({ slug }) => slug === tag)?.name,
+      t("list.title"),
+      page > 1 ? t("list.pageTitle", { page }) : undefined,
+    ]
+      .filter(Boolean)
+      .join(" · ")
     // Nothing for a search engine to keep on a page that shows no article
     const noindex = loaderData && (loaderData.unavailable || loaderData.items.length === 0)
     const image = blogImage(siteOrigin(matches), t("imageAlt"))
     return {
-      meta: pageMeta({ title: t("list.title"), description: t("list.description"), noindex, image }),
+      meta: pageMeta({ title, description: t("list.description"), noindex, image }),
       links: [feedLink(match.context.locale, t("feed.title"))],
     }
   },
