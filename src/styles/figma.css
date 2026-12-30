@@ -70,7 +70,8 @@
   --figma-background: #0d0f1c;
   /* background-blur-cards in Figma */
   --figma-background-blur: color-mix(in oklab, var(--color-slate-700) 40%, transparent);
-  --figma-background-blur-looper: color-mix(in oklab, var(--figma-blue-primary) 70%, transparent);
+  /* 70% in Figma: on the dark page the lines stood out far more than the light theme's, which hardly show */
+  --figma-background-blur-looper: color-mix(in oklab, var(--figma-blue-primary) 20%, transparent);
   --figma-grey: var(--color-slate-400);
   --figma-text-primary: var(--color-slate-50);
   --figma-text-secondary: var(--color-slate-400);
