@@ -23,6 +23,10 @@
     "page": "Page {page} of {pages}",
     "related": "Keep reading"
   },
+  "home": {
+    "title": "From the blog",
+    "cta": "All articles"
+  },
   "byline": {
     "author": "by {name}",
     "updated": "Updated on",

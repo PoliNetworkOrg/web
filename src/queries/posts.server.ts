@@ -11,7 +11,7 @@ import {
 } from "@/lib/articles"
 import { trpc } from "@/lib/backend.server"
 import { SITE_URL } from "@/lib/site.server"
-import type { ApiError } from "@/types"
+import type { ApiError, ApiOutput } from "@/types"
 
 const POSTS_TIMEOUT_MS = 15_000
 /** The other articles are an extra at the end of one: they never hold it back for long */
@@ -53,11 +53,12 @@ export async function listArticles(
     (signal) => trpc.web.posts.list.query({ tag, page, limit }, { signal }),
     timeout
   )
-  const articles: ArticleCardData[] = items.map((post) => {
-    const { slug, publishedAt, authorName } = post
-    return { ...articleSummary(post, locale), slug, publishedAt, authorName }
-  })
-  return { items: articles, total }
+  return { items: items.map((post) => articleCard(post, locale)), total }
+}
+
+export function articleCard(post: ApiOutput["web"]["posts"]["list"]["items"][number], locale: Locale): ArticleCardData {
+  const { slug, publishedAt, authorName } = post
+  return { ...articleSummary(post, locale), slug, publishedAt, authorName }
 }
 
 export type BlogPage =

@@ -19,7 +19,7 @@ import {
 import { mergeGroupsByTitle } from "@/utils/merge-groups"
 import { getAcknowledgements } from "./acknowledgements.server"
 import { associationPortalUrl, getAllAssociations, getUpcomingEvents } from "./associations.server"
-import { hasPublishedPosts } from "./blog-presence.server"
+import { hasPublishedPosts, latestArticles } from "./blog-presence.server"
 import { findDocument, getDocumentCatalog } from "./documents.server"
 import { getAllFaqs } from "./faqs.server"
 import { getFreshmanContent } from "./freshman.server"
@@ -114,6 +114,11 @@ export const fetchBlogPage = createServerFn()
 
 /** Whether the navigation shows the blog */
 export const fetchHasPosts = createServerFn().handler(() => hasPublishedPosts())
+
+/** The latest articles of the home page: from the same kept answer, so it never waits for them */
+export const fetchLatestArticles = createServerFn()
+  .validator(z.object({ locale: z.enum(LOCALES) }))
+  .handler(({ data }) => latestArticles(data.locale))
 
 /** A draft, by the token of its preview link. A POST: the token would be in the address of a GET, which servers log. */
 export const fetchArticlePreview = createServerFn({ method: "POST" })
