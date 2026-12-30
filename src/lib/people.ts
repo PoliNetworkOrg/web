@@ -29,7 +29,7 @@ export type NoteKey = keyof PeopleMessages["notes"]
 export type Holder = { name?: string; role?: RoleKey }
 
 export type Term = {
-  /** Nome del mandato, quando ne ha uno (es. "Direttivo 1"): its key in `people.terms` */
+  /** Nome del mandato, quando ne ha uno (es. "1° Direttivo"): its key in `people.terms` */
   title?: TermKey
   from?: When
   to?: When
