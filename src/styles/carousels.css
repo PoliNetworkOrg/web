@@ -60,7 +60,7 @@
   }
 
   .card-deck-scroller {
-    /* Room for the focus rings and the tip of a card put away, which the scroll container would cut */
+    /* Room for the focus rings, which the scroll container would cut */
     padding-block: 1rem;
     margin-block: -1rem;
   }
@@ -272,6 +272,11 @@
       background-position: center;
       background-size: cover;
       transform-origin: 0 0;
+    }
+
+    /* A click puts it back; during a drag the hand stays */
+    .photo-viewer-scroller:not([data-dragging]) & img {
+      cursor: zoom-out;
     }
 
     & figcaption {
