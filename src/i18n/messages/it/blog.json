@@ -1,0 +1,56 @@
+{
+  "notFound": "Articolo non trovato",
+  "tags": "Argomenti",
+  "byline": {
+    "author": "di {name}",
+    "updated": "Aggiornato il",
+    "readingTime": "{minutes} min di lettura"
+  },
+  "share": {
+    "label": "Condividi",
+    "copied": "Link copiato",
+    "failed": "Non è stato possibile copiare il link: copialo dalla barra degli indirizzi."
+  },
+  "body": {
+    "anchor": "Link alla sezione “{heading}”",
+    "code": "Codice",
+    "table": "Tabella",
+    "done": "Fatto",
+    "toDo": "Da fare",
+    "notes": "Note",
+    "note": "Nota {number}",
+    "backToText": "Torna al testo dalla nota {number}, richiamo {reference}"
+  },
+  "unavailable": {
+    "title": "Articolo temporaneamente non disponibile",
+    "description": "In questo momento non riusciamo a caricare l’articolo. Riprova tra qualche minuto.",
+    "retry": "Riprova"
+  },
+  "preview": {
+    "metaTitle": "Anteprima",
+    "title": "Bozza, non pubblicata",
+    "complete": "Non manca niente: l’articolo può essere pubblicato.",
+    "incomplete": "Per pubblicare l’articolo mancano ancora:",
+    "untitled": "Senza titolo",
+    "noBody": "Il testo in italiano non è ancora stato scritto.",
+    "fields": {
+      "titleIt": "il titolo in italiano",
+      "titleEn": "il titolo in inglese",
+      "summaryIt": "il riassunto in italiano",
+      "summaryEn": "il riassunto in inglese",
+      "bodyIt": "il testo in italiano",
+      "bodyEn": "il testo in inglese",
+      "coverAltIt": "il testo alternativo della copertina in italiano",
+      "coverAltEn": "il testo alternativo della copertina in inglese"
+    },
+    "imageAlt": {
+      "bodyIt": "il testo alternativo di un’immagine, alla riga {line} del testo in italiano",
+      "bodyEn": "il testo alternativo di un’immagine, alla riga {line} del testo in inglese"
+    },
+    "expired": {
+      "title": "Questo link di anteprima non funziona più",
+      "description": "Il link è scaduto o è stato revocato. Chiedine uno nuovo a chi te l’ha mandato.",
+      "home": "Vai alla home"
+    }
+  }
+}
