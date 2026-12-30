@@ -1,6 +1,11 @@
 {
   "notFound": "Article not found",
   "tags": "Topics",
+  "imageAlt": "PoliNetwork’s blog cover",
+  "feed": {
+    "title": "PoliNetwork’s blog",
+    "link": "RSS feed"
+  },
   "list": {
     "title": "Blog",
     "description": "PoliNetwork’s articles on life at Politecnico, written by students for students.",

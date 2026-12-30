@@ -1,6 +1,11 @@
 {
   "notFound": "Articolo non trovato",
   "tags": "Argomenti",
+  "imageAlt": "Copertina del blog di PoliNetwork",
+  "feed": {
+    "title": "Il blog di PoliNetwork",
+    "link": "Feed RSS"
+  },
   "list": {
     "title": "Blog",
     "description": "Gli articoli di PoliNetwork sulla vita al Politecnico, scritti da studenti per studenti.",
