@@ -144,6 +144,23 @@ test("a page of the blog is filtered by a tag that exists, and by nothing otherw
   assert.deepEqual([past.items.length, past.total], [0, 2])
 })
 
+test("without a tag to look up, the list doesn't wait for the tags", { timeout: 5000 }, async (t) => {
+  const listed = Promise.withResolvers()
+  backend(t, {
+    tags: async () => {
+      await listed.promise
+      return [EVENTS]
+    },
+    list: (input) => {
+      listed.resolve()
+      return lists([post("uno", 20, [EVENTS])])(input)
+    },
+  })
+  const result = await getBlogPage("it", { page: 1 })
+  assert.deepEqual(slugs(result.items), ["uno"])
+  assert.deepEqual(result.tags, [{ slug: "eventi", name: "Eventi" }])
+})
+
 test("a backend that fails is not an empty blog", async (t) => {
   const down = () => {
     throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" })
