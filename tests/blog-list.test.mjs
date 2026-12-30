@@ -167,6 +167,19 @@ test("the other articles share a tag first, then are the newest, never the one b
   assert.deepEqual(slugs(related), ["guida", "eventi-vecchio", "recente"])
 })
 
+test("a list that fails doesn't take the other related articles away", async (t) => {
+  const list = lists([post("recente", 25), post("letto", 24, [EVENTS, GUIDES]), post("guida", 12, [GUIDES])])
+  const { logged } = backend(t, {
+    list: (input) => {
+      if (input.tag === EVENTS.slug) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" })
+      return list(input)
+    },
+  })
+  const related = await getRelatedArticles({ slug: "letto", tags: [EVENTS, GUIDES] }, "it")
+  assert.deepEqual(slugs(related), ["guida", "recente"])
+  assert.ok(logged.includes("INTERNAL_SERVER_ERROR"))
+})
+
 test("the navigation's answer is kept, refreshed in the background and never waited for long", async (t) => {
   t.mock.timers.enable({ apis: ["setTimeout", "Date"], now: Date.parse("2026-12-01T00:00:00Z") })
   let release
@@ -207,4 +220,24 @@ test("the navigation's answer is kept, refreshed in the background and never wai
   for (let turn = 0; turn < 1000 && (await hasPublishedPosts()); turn++) await new Promise(setImmediate)
   assert.equal(await hasPublishedPosts(), false)
   assert.equal(calls.length, 3)
+
+  // Nobody came for a while: the page waits for the new answer
+  reply = () => ({ items: [], total: 1 })
+  t.mock.timers.tick(10 * 60_000)
+  assert.equal(await hasPublishedPosts(), true)
+  assert.equal(calls.length, 4)
+
+  // It is slow: the page goes on with the last one, and the next pages don't wait
+  release = undefined
+  reply = () => new Promise((resolve) => (release = resolve))
+  t.mock.timers.tick(10 * 60_000)
+  const late = hasPublishedPosts()
+  await until(() => release)
+  t.mock.timers.tick(500)
+  assert.equal(await late, true)
+  assert.equal(await hasPublishedPosts(), true)
+  assert.equal(calls.length, 5)
+  release({ items: [], total: 0 })
+  for (let turn = 0; turn < 1000 && (await hasPublishedPosts()); turn++) await new Promise(setImmediate)
+  assert.equal(await hasPublishedPosts(), false)
 })

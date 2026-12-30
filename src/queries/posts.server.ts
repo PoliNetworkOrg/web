@@ -97,25 +97,29 @@ export async function getBlogPage(locale: Locale, { tag, page }: { tag?: string;
   }
 }
 
-/** A few other articles to read after one: the ones sharing a tag with it first, then the newest */
+/**
+ * A few other articles to read after one: the ones sharing a tag with it first, then the newest. A list that can't be
+ * read only takes its own articles away.
+ */
 export async function getRelatedArticles(
   { slug, tags }: { slug: string; tags: { slug: string }[] },
   locale: Locale
 ): Promise<ArticleCardData[]> {
-  try {
-    // One more than needed: the article itself is among them
-    const options = { limit: RELATED_COUNT + 1, timeout: RELATED_TIMEOUT_MS }
-    const [latest, ...tagged] = await Promise.all(
-      [undefined, ...tags.map((tag) => tag.slug)].map((tag) => listArticles(locale, { ...options, tag }))
-    )
-    const sameTag = tagged.flatMap((list) => list.items).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
-    const others = new Map([...sameTag, ...(latest?.items ?? [])].map((article) => [article.slug, article]))
-    others.delete(slug)
-    return [...others.values()].slice(0, RELATED_COUNT)
-  } catch (error) {
-    logFailure("Failed to fetch the related posts:", error)
-    return []
+  const read = async (tag?: string) => {
+    try {
+      // One more than needed: the article itself is among them
+      const list = await listArticles(locale, { limit: RELATED_COUNT + 1, timeout: RELATED_TIMEOUT_MS, tag })
+      return list.items
+    } catch (error) {
+      logFailure("Failed to fetch the related posts:", error)
+      return []
+    }
   }
+  const [latest, tagged] = await Promise.all([read(), Promise.all(tags.map((tag) => read(tag.slug)))])
+  const sameTag = tagged.flat().sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+  const others = new Map([...sameTag, ...latest].map((article) => [article.slug, article]))
+  others.delete(slug)
+  return [...others.values()].slice(0, RELATED_COUNT)
 }
 
 /** The draft a preview link shows */

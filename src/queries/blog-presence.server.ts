@@ -7,27 +7,31 @@ import { logFailure, withDeadline } from "@/queries/posts.server"
  */
 
 const FRESH_MS = 60_000
-/** How long the pages asked before the first answer wait for it */
-const FIRST_ANSWER_MS = 500
+/** Nobody asked for this long: the answer may be about another day, so it is worth waiting for a new one */
+const STALE_MS = 10 * 60_000
+/** How long the pages wait for the first answer, or for the one that replaces a stale one */
+const ANSWER_WAIT_MS = 500
 
 let known: boolean | undefined
 let askedAt = 0
 let asking: Promise<void> | undefined
 
 export async function hasPublishedPosts(): Promise<boolean> {
-  if (!asking && (known === undefined || Date.now() - askedAt >= FRESH_MS)) asking = ask()
-  if (known !== undefined) return known
+  const age = Date.now() - askedAt
+  if (!asking && (known === undefined || age >= FRESH_MS)) asking = ask()
+  if (known !== undefined && age < STALE_MS) return known
 
   let timer: ReturnType<typeof setTimeout> | undefined
   await Promise.race([
     asking,
     new Promise<void>((resolve) => {
-      timer = setTimeout(resolve, FIRST_ANSWER_MS)
+      timer = setTimeout(resolve, ANSWER_WAIT_MS)
     }),
   ])
   clearTimeout(timer)
   // Too slow: no page waits for it again, and the answer counts when it arrives
   known ??= false
+  askedAt = Math.max(askedAt, Date.now() - FRESH_MS)
   return known
 }
 

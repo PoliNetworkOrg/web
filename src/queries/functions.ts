@@ -91,7 +91,10 @@ export const fetchArticle = createServerFn()
       if (result.unavailable) setResponseStatus(503)
       return result
     }
-    return { article: { ...result.article, related: await getRelatedArticles(result.article, data.locale) } }
+    // An article that moved is only a redirect: nobody reads what comes after it
+    const moved = result.article.slug !== data.slug
+    const related = moved ? [] : await getRelatedArticles(result.article, data.locale)
+    return { article: { ...result.article, related } }
   })
 
 /** A page of the list of articles */
