@@ -545,7 +545,7 @@ export default function PdfViewer({ document }: { document: DocumentItem }) {
               <span className="absolute inset-0 flex items-center justify-center text-[8px]">1:1</span>
             </span>
           ) : (
-            <img src={`/icons/pdf/fit-${value}.svg`} alt="" className="size-5" />
+            <img src={`/icons/pdf/fit-${value}.svg`} alt="" className="size-5 dark:invert" />
           )}
         </Button>
       ))}
