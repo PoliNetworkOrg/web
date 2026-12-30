@@ -13,7 +13,7 @@ export function CourseStep({
   onSpecifyMissing,
 }: {
   path: string
-  courses: string[] | null
+  courses: string[] | "loading" | "error"
   onBack: () => void
   onSelectCourse: (course: string) => void
   onSpecifyMissing: () => void
@@ -25,26 +25,28 @@ export function CourseStep({
         <DialogDescription>{path}</DialogDescription>
       </DialogHeader>
       <div className="flex max-h-68 flex-col gap-3 overflow-y-auto pr-1">
-        {courses ? (
-          courses.length > 0 ? (
-            courses.map((course) => (
-              <button
-                key={course}
-                type="button"
-                data-course-option
-                className="press-feedback rounded-rectangles text-left focus-visible:ring-2 focus-visible:ring-blue-primary"
-                onClick={() => onSelectCourse(course)}
-              >
-                <CardCourse courseName={humanizeSlug(course)} />
-              </button>
-            ))
-          ) : (
-            <p className="typo-body-medium text-text-secondary">{t("noCourses")}</p>
-          )
-        ) : (
+        {courses === "loading" ? (
           <div className="flex justify-center py-8">
             <Spinner className="fill-blue-primary text-blue-primary/20" />
           </div>
+        ) : courses === "error" ? (
+          <p role="alert" className="typo-body-medium text-text-secondary">
+            {t("coursesUnavailable")}
+          </p>
+        ) : courses.length > 0 ? (
+          courses.map((course) => (
+            <button
+              key={course}
+              type="button"
+              data-course-option
+              className="press-feedback rounded-rectangles text-left focus-visible:ring-2 focus-visible:ring-blue-primary"
+              onClick={() => onSelectCourse(course)}
+            >
+              <CardCourse courseName={humanizeSlug(course)} />
+            </button>
+          ))
+        ) : (
+          <p className="typo-body-medium text-text-secondary">{t("noCourses")}</p>
         )}
       </div>
       <DialogFooter>

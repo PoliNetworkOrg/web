@@ -34,7 +34,7 @@ export function ReportMissingLinkFlow({
   const [step, setStep] = useState<ReportMissingLinkStep>(target ? "details" : "category")
   const [category, setCategory] = useState<ReportMissingLinkCategory | null>(target?.category ?? null)
   const [selection, setSelection] = useState<ReportMissingLinkSelection>({ school: null, level: null, course: null })
-  const [courses, setCourses] = useState<string[] | null>(null)
+  const [courses, setCourses] = useState<string[] | "loading" | "error">("loading")
   const [details, setDetails] = useState("")
   const [detailsFrom, setDetailsFrom] = useState<ReportMissingLinkStep | null>(null)
   const courseRequest = useRef(0)
@@ -43,13 +43,13 @@ export function ReportMissingLinkFlow({
     if (!selection.school || !selection.level) return
 
     const request = ++courseRequest.current
-    setCourses(null)
+    setCourses("loading")
     void fetchCourseSlugs({ data: { school: selection.school, level: selection.level } })
       .then((result) => {
         if (request === courseRequest.current) setCourses(result)
       })
       .catch(() => {
-        if (request === courseRequest.current) setCourses([])
+        if (request === courseRequest.current) setCourses("error")
       })
   }, [selection.level, selection.school])
 

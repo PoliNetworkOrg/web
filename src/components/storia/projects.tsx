@@ -42,11 +42,11 @@ function FeaturedCard({ item }: { item: Featured }) {
   return "project" in item ? <ProjectCard project={item.project} /> : <FallbackCard featured={item.key} />
 }
 
-/** `projects`: for each of `FEATURED`, in order, its project from the backend or `null` */
-export function HistoryProjects({ projects }: { projects: (Project | null)[] }) {
+/** `projects`: matches in `FEATURED` order, or `null` if the backend is unavailable. */
+export function HistoryProjects({ projects }: { projects: (Project | null)[] | null }) {
   const t = useTranslations("storia.projects")
   const featured: Featured[] = FEATURED.map((key, index) => {
-    const project = projects[index]
+    const project = projects?.[index]
     return project ? { project } : { key }
   })
   const key = (item: Featured) => ("project" in item ? String(item.project.id) : item.key)
