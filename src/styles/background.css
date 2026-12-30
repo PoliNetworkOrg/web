@@ -45,4 +45,10 @@
 .dark {
   --shape-tint-blue: url(#shape-tint-blue);
   --shape-tint-teal: url(#shape-tint-teal);
+  --shape-hover-color: color-mix(in oklab, var(--color-blue-600) 42%, transparent);
+
+  & .card-hover-background {
+    /* the blur softens the edge, which the stronger color would draw as an outline */
+    --shape-tint-teal: url(#shape-tint-hover) blur(12px);
+  }
 }
