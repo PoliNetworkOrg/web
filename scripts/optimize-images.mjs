@@ -31,7 +31,7 @@ const IMAGES = [
   { files: "images/ringraziamenti.webp", min: 384, max: 2048 },
   { files: "images/storia/site-desktop.webp", min: 256, max: 2048 },
   { files: "images/storia/site-mobile.webp", min: 64, max: 828 },
-  { files: "images/contact/group.png", min: 384, max: 2048 },
+  { files: "images/contact/group.jpg", min: 384, max: 2048 },
   // Always 224px wide
   { files: "images/join/network-logo.png", min: 256, max: 828 },
   // 180px in the wizard's cards, 24px inline
