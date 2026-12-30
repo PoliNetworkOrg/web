@@ -94,7 +94,7 @@ export function GroupSearch({
                       <div
                         role="img"
                         aria-label={PLATFORM_LABEL[g.type]}
-                        className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#74D4FF]"
+                        className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#74D4FF] dark:text-text-accent-lightbg"
                       >
                         <Icon className="size-4.5" />
                       </div>

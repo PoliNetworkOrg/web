@@ -7,7 +7,7 @@ export function DoneMark({ className }: { className?: string }) {
     <span
       aria-hidden
       className={cn(
-        "flex size-12 shrink-0 animate-land items-center justify-center rounded-[23.5%] bg-linear-to-b from-blue-secondary to-blue-primary text-white dark:text-text-accent-lightbg",
+        "flex size-12 shrink-0 animate-land items-center justify-center rounded-lg bg-linear-to-b from-blue-secondary to-blue-primary text-white dark:text-text-accent-lightbg",
         className
       )}
     >

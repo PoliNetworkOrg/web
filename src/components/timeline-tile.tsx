@@ -10,7 +10,7 @@ export function TimelineTile({ className, ...props }: React.ComponentProps<"span
     <span
       {...props}
       className={cn(
-        "timeline-tile dark:icon-tile flex shrink-0 items-center justify-center rounded-[23.5%] bg-background-blur text-blue-secondary",
+        "timeline-tile dark:icon-tile-unlit flex shrink-0 items-center justify-center rounded-lg bg-background-blur text-blue-secondary",
         className
       )}
     />

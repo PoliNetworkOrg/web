@@ -164,10 +164,25 @@
 }
 
 /*
-  A tinted surface for decorative icon tiles in dark mode. Its opaque base keeps the icon legible over the
-  animated background, even where a bright shape passes behind it.
+  The tile behind a decorative icon or number in dark mode: the accent light blue, with a dark symbol. A `GradientIcon`
+  draws with the two blues, so they are the symbol's color in here; images become a dark silhouette.
 */
 @utility icon-tile {
+  --color-blue-secondary: var(--color-text-accent-lightbg);
+  --color-blue-primary: var(--color-text-accent-lightbg);
+  background-color: var(--color-blue-tertiary);
+  color: var(--color-text-accent-lightbg);
+
+  & > img {
+    filter: brightness(0);
+  }
+}
+
+/*
+  A timeline's tile in dark mode before its line arrives and fills it with light blue. Its opaque base keeps the symbol
+  legible over the background, even where a bright shape is behind it.
+*/
+@utility icon-tile-unlit {
   background-color: var(--color-background);
   background-image: linear-gradient(
     to bottom,
