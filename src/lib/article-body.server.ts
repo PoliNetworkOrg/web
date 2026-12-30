@@ -1,4 +1,14 @@
-import type { Definition, FootnoteDefinition, List, Nodes, PhrasingContent, RootContent, Table } from "mdast"
+import type {
+  Definition,
+  FootnoteDefinition,
+  Link,
+  LinkReference,
+  List,
+  Nodes,
+  PhrasingContent,
+  RootContent,
+  Table,
+} from "mdast"
 import { fromMarkdown } from "mdast-util-from-markdown"
 import { gfmFromMarkdown } from "mdast-util-gfm"
 import { gfm } from "micromark-extension-gfm"
@@ -22,7 +32,7 @@ type Options = {
 }
 
 /**
- * Reads a post's Markdown (CommonMark with GFM, as the backend's `docs/blog-syntax.md` defines it) into what the page
+ * Reads a post's Markdown (CommonMark with GFM, as the backend's `docs/blog.md` defines it) into what the page
  * draws. Raw HTML has no place in the result, and a link or an image the syntax doesn't allow leaves only its text or
  * nothing: the backend already refuses them, this is what makes the page safe on its own.
  */
@@ -121,7 +131,8 @@ export function parseArticleBody(markdown: string, { images, siteOrigin }: Optio
       text = []
     }
     for (const node of nodes) {
-      const only = node.type === "link" && node.children.length === 1 ? node.children[0] : undefined
+      const linked = node.type === "link" || node.type === "linkReference" ? node : undefined
+      const only = linked?.children.length === 1 ? linked.children[0] : undefined
       const image = node.type === "image" ? node : only?.type === "image" ? only : undefined
       if (!image) {
         text.push(node)
@@ -135,7 +146,7 @@ export function parseArticleBody(markdown: string, { images, siteOrigin }: Optio
         image: articleImage(source),
         alt: image.alt ?? "",
         caption: image.title?.trim() || null,
-        link: node.type === "link" ? linkTo(node.url) : null,
+        link: linked ? linkTo(addressOf(linked)) : null,
       })
     }
     endText()
@@ -159,9 +170,8 @@ export function parseArticleBody(markdown: string, { images, siteOrigin }: Optio
       case "break":
         return [{ type: "break" }]
       case "link":
-        return link(node.url, node.children)
       case "linkReference":
-        return link(definitions.get(node.identifier)?.url ?? "", node.children)
+        return link(addressOf(node), node.children)
       case "image": {
         const source = imageOf(node.url)
         return source ? [{ type: "image", image: articleImage(source), alt: node.alt ?? "" }] : []
@@ -181,6 +191,11 @@ export function parseArticleBody(markdown: string, { images, siteOrigin }: Optio
     const { rest, notes: numbers } = withoutNoteReferences(children)
     // A link without anything to press would still take the keyboard's focus
     return rest.length > 0 ? [{ type: "link", ...target, children: rest }, ...numbers] : numbers
+  }
+
+  /** Written in the link, or in a definition elsewhere in the text */
+  function addressOf(node: Link | LinkReference) {
+    return node.type === "link" ? node.url : (definitions.get(node.identifier)?.url ?? "")
   }
 
   function linkTo(url: string) {

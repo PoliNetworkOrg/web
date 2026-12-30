@@ -230,6 +230,10 @@ test("an image becomes a figure between the text around it", () => {
       link: { kind: "external", href: "https://example.org" },
     },
   ])
+  assert.deepEqual(
+    parse('[![Alt](image:7 "Didascalia")][x]\n\n[x]: https://example.org').blocks,
+    parse('[![Alt](image:7 "Didascalia")](https://example.org)').blocks
+  )
   assert.equal(parse("[![Alt](image:7)](javascript:alert(1))").blocks[0].link, null)
 })
 
