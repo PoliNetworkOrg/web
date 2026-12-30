@@ -25,6 +25,7 @@ export function ShareButton({ title }: { title: string }) {
     if ("share" in navigator && window.matchMedia("(pointer: coarse)").matches) {
       try {
         await navigator.share({ title, url })
+        setFailed(false)
         return
       } catch (error) {
         // The menu was closed without choosing: nothing to do instead

@@ -95,6 +95,12 @@ test("reads lists, quotes, code and dividers", () => {
   assert.equal(parse("- a\n\n- b").blocks[0].loose, true)
 })
 
+test("leaves out the note cited only in a table cell in excess", () => {
+  const { blocks, notes } = parse("| a |\n| - |\n| x | y[^a] |\n\n[^a]: Note.")
+  assert.equal(blocks[0].rows[0].length, 1)
+  assert.deepEqual(notes, [])
+})
+
 test("gives every row of a table the columns of its header", () => {
   const [table] = parse("| a | b |\n| :-: | --: |\n| 1 |\n| 1 | 2 | 3 |").blocks
   assert.deepEqual(table, {

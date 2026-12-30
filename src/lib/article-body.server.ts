@@ -94,14 +94,18 @@ export function parseArticleBody(markdown: string, { images, siteOrigin }: Optio
   }
 
   function table(node: Table): ArticleBlock[] {
-    const [head, ...rows] = node.children.map((row) => row.children.map((cell) => inlines(cell.children)))
+    // Every row as wide as the first: GFM fills the cells that are missing and ignores the ones in excess, which are
+    // left out before they are read, or the notes only they mention would be listed too
+    const columns = node.children[0]?.children.length
+    const [head, ...rows] = node.children.map((row) =>
+      row.children.slice(0, columns).map((cell) => inlines(cell.children))
+    )
     if (!head) return []
     return [
       {
         type: "table",
         align: head.map((_, column) => node.align?.[column] ?? null),
         head,
-        // Every row as wide as the first: GFM fills the cells that are missing and ignores the ones in excess
         rows: rows.map((row) => head.map((_, column) => row[column] ?? [])),
       },
     ]

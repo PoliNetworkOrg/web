@@ -14,7 +14,9 @@ import { fetchArticlePreview } from "@/queries/functions"
 /** A draft, for whoever has its link. The token in the address is all it takes to read it: it must not leave the page. */
 export const Route = createFileRoute("/blog/anteprima/$token")({
   loader: ({ params, context }) => fetchArticlePreview({ data: { token: params.token, locale: context.locale } }),
-  // Each visit asks again: the draft changes while it is written, and its link can be revoked
+  // Each visit asks again: the draft changes while it is written, and its link can be revoked. A preload would be shown
+  // for half a minute, whatever the times below
+  preload: false,
   staleTime: 0,
   gcTime: 0,
   head: ({ loaderData, match }) => {
