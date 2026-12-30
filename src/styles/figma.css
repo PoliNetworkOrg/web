@@ -75,8 +75,9 @@
   --figma-text-accent-variable: var(--color-slate-100);
   --figma-text-muted: var(--color-slate-300);
   --figma-surface: var(--color-slate-700);
-  /* white at 20%: `border-edge/50` gives the 10% rim of a dark glass panel */
-  --figma-edge: color-mix(in oklab, var(--color-white) 20%, transparent);
+  /* white at 8%: on the dark page a brighter rim read as a solid grey outline. `border-edge/50` is a 4% hint of an
+     edge; the light along a glass panel's top side comes from `glass-light` */
+  --figma-edge: color-mix(in oklab, var(--color-white) 8%, transparent);
   /* logo blue in Figma */
   --figma-logo: #1a78f0;
   /* accents */

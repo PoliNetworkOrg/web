@@ -164,6 +164,19 @@
 }
 
 /*
+  Light catching the top side of a glass surface on the dark page, in place of a visible rim all around. An inset
+  shadow of Tailwind's own, so it adds to the element's shadow instead of replacing it.
+*/
+@utility glass-light {
+  @variant dark {
+    --tw-inset-shadow: inset 0 1px 0 0 color-mix(in oklab, white 9%, transparent);
+    box-shadow:
+      var(--tw-inset-shadow), var(--tw-inset-ring-shadow, 0 0 #0000), var(--tw-ring-offset-shadow, 0 0 #0000),
+      var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow, 0 0 #0000);
+  }
+}
+
+/*
   The tile behind a decorative icon or number in dark mode: the accent light blue, with a dark symbol. A `GradientIcon`
   draws with the two blues, so they are the symbol's color in here; images become a dark silhouette.
 */

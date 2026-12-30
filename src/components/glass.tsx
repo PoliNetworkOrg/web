@@ -8,7 +8,7 @@ export function Glass({ children, ...props }: GlassProps) {
       {...props}
       // A gray-200 rim would glare on a dark page: there it takes the faint light edge of the other panels
       className={cn(
-        "rounded-lg border border-gray-200 bg-surface/40 p-4 backdrop-blur-md dark:border-edge/50",
+        "glass-light rounded-lg border border-gray-200 bg-surface/40 p-4 backdrop-blur-md dark:border-edge/50",
         props.className
       )}
     >
