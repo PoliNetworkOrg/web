@@ -20,7 +20,7 @@ export function HistorySection() {
           <Button variant="primary" size="lg" className="mt-auto w-fit" asChild>
             <Link href={block.href}>
               {t(`${block.key}.cta`)}
-              <FiArrowUpRight aria-hidden className="nudge-out" />
+              <FiArrowUpRight aria-hidden />
             </Link>
           </Button>
         </div>

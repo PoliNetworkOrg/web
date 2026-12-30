@@ -52,7 +52,7 @@ export function WizardShell({
         <ButtonIcon
           variant="glass"
           icon={FiArrowLeft}
-          iconClassName="nudge-left size-5"
+          iconClassName="size-5"
           className="md:rounded-full md:bg-surface/60 md:backdrop-blur-none"
           aria-label={t("back")}
           onClick={() => (backHref ? router.navigate({ href: backHref, replace: true }) : router.history.back())}

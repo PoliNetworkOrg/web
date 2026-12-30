@@ -43,7 +43,7 @@ export function CardCourse({
         )}
       </div>
       <CardContent className="relative flex shrink-0 items-center">
-        <IconSelect className="nudge-right h-4 w-4 text-text-primary" strokeWidth={2} />
+        <IconSelect className="h-4 w-4 text-text-primary" strokeWidth={2} />
       </CardContent>
     </Card>
   )
