@@ -28,12 +28,17 @@ export function LatestArticles({ articles }: { articles: ArticleCardData[] }) {
       </h2>
 
       <div className="w-full min-w-0">
-        <ArticleGrid articles={articles} heading="h3" className={cn("hidden lg:grid", COLUMNS[articles.length])} />
+        {/* Two cards fit next to each other from `sm`; the deck would show one at a time, as wide as the page */}
+        <ArticleGrid
+          articles={articles}
+          heading="h3"
+          className={cn("hidden lg:grid", articles.length === 2 && "sm:grid", COLUMNS[articles.length])}
+        />
         <CardDeck
           items={articles}
           getKey={(article) => article.slug}
           render={(article) => <ArticleCard article={article} heading="h3" />}
-          className={cn("lg:hidden", articles.length === 1 && "mx-auto max-w-lg")}
+          className={cn("lg:hidden", articles.length === 1 && "mx-auto max-w-lg", articles.length === 2 && "sm:hidden")}
         />
       </div>
 
