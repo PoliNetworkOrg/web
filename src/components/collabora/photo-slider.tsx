@@ -89,6 +89,13 @@ const photos: Photo[] = [
   { image: apematricoleChiacchiere, alt: "apematricoleChiacchiere" },
 ]
 
+/**
+ * How wide the wall draws its photos. Below 1024px the slide is 4:3, so a wider photo covers it at 1.125 times its
+ * width: a 4:3, square or portrait one is drawn just as wide as the slide.
+ */
+const WIDE_SIZES = "(min-width: 1920px) 20vw, (min-width: 1024px) 29vw, (min-width: 640px) 63vw, 88vw"
+const SIZES = "(min-width: 1920px) 20vw, (min-width: 1024px) 29vw, (min-width: 640px) 56vw, 78vw"
+
 /** Photos of past events and collaborations, between the two invitations and the contacts: any of them opens large. */
 export function PhotoSlider() {
   const t = useTranslations("collabora.photos")
@@ -119,8 +126,7 @@ export function PhotoSlider() {
               alt={alt}
               fill
               loading={near ? "eager" : "lazy"}
-              // Below 1024px the 3:2 photos cover a 4:3 box, so they are drawn 1.125 times as wide as it
-              sizes="(min-width: 1920px) 20vw, (min-width: 1024px) 29vw, (min-width: 640px) 63vw, 88vw"
+              sizes={image.width / image.height > 4 / 3 ? WIDE_SIZES : SIZES}
               className="object-cover transition-transform duration-(--motion-scene) ease-(--ease-ui-move) motion-safe:group-hover/photo:scale-104"
               style={position ? { objectPosition: position } : undefined}
             />

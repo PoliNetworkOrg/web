@@ -55,8 +55,9 @@ export function CollaboraSection() {
               src={partner.image}
               alt=""
               fill
-              // The 3:2 photo covers a 4:3 box, so it is drawn 1.125 times as wide as the box
-              sizes="(min-width: 640px) 441px, 77vw"
+              // The 3:2 photo covers a 4:3 box, so it is drawn 1.125 times as wide as the box. In two columns the box
+              // narrows with the screen until the column reaches `max-w-xl`, at 1344px
+              sizes="(min-width: 1344px) 441px, (min-width: 1024px) calc(38.25vw - 73px), (min-width: 640px) 441px, 77vw"
               className="object-cover"
             />
             <Glass
