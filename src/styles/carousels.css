@@ -274,6 +274,11 @@
       transform-origin: 0 0;
     }
 
+    /* A click puts it back; during a drag the hand stays */
+    .photo-viewer-scroller:not([data-dragging]) & img {
+      cursor: zoom-out;
+    }
+
     & figcaption {
       max-width: 34rem;
       text-align: center;
