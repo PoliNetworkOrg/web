@@ -5,11 +5,11 @@
   },
   "hero": {
     "title": "Su di noi",
-    "description": "Rendiamo le informazioni sul PoliMi più semplici."
+    "description": "Rendiamo le informazioni sul Polimi più semplici."
   },
   "problem": {
     "title": "Il problema",
-    "lead": "Il PoliMi è complesso. Le informazioni non dovrebbero esserlo.",
+    "lead": "Il Polimi è complesso. Le informazioni non dovrebbero esserlo.",
     "questions": {
       "courseGroup": "Dove trovo il gruppo del mio corso?",
       "studyPlan": "Come funziona il piano degli studi?",
@@ -71,7 +71,7 @@
       },
       "track": {
         "title": "Indirizzo",
-        "description": "Informazioni chiare per decidere il tuo futuro al PoliMi."
+        "description": "Informazioni chiare per decidere il tuo futuro al Polimi."
       },
       "graduation": {
         "title": "Laurea",

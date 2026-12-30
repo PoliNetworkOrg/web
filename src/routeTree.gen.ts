@@ -34,6 +34,7 @@ import { Route as StoriaRouteImport } from './routes/storia'
 import { Route as StrutturaRouteImport } from './routes/struttura'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as UniscitiRouteImport } from './routes/unisciti'
+import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as DocumentiIndexRouteImport } from './routes/documenti/index'
 import { Route as GruppiIndexRouteImport } from './routes/gruppi/index'
 import { Route as GruppiDidatticaRouteRouteImport } from './routes/gruppi/didattica/route'
@@ -45,6 +46,7 @@ import { Route as MatricoleIndexRouteImport } from './routes/matricole/index'
 import { Route as MatricoleGuidaRouteImport } from './routes/matricole/guida'
 import { Route as ProgettiIndexRouteImport } from './routes/progetti/index'
 import { Route as ProgettiSlugRouteImport } from './routes/progetti/$slug'
+import { Route as BlogAnteprimaTokenRouteImport } from './routes/blog/anteprima/$token'
 import { Route as DocumentiFileSlugRouteImport } from './routes/documenti/file.$slug'
 import { Route as DocumentiViewSlugRouteImport } from './routes/documenti/view.$slug'
 import { Route as GruppiDidatticaIndexRouteImport } from './routes/gruppi/didattica/index'
@@ -181,6 +183,11 @@ const UniscitiRoute = UniscitiRouteImport.update({
   path: '/unisciti',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DocumentiIndexRoute = DocumentiIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -234,6 +241,11 @@ const ProgettiIndexRoute = ProgettiIndexRouteImport.update({
 const ProgettiSlugRoute = ProgettiSlugRouteImport.update({
   id: '/progetti/$slug',
   path: '/progetti/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogAnteprimaTokenRoute = BlogAnteprimaTokenRouteImport.update({
+  id: '/blog/anteprima/$token',
+  path: '/blog/anteprima/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocumentiFileSlugRoute = DocumentiFileSlugRouteImport.update({
@@ -320,6 +332,7 @@ export interface FileRoutesByFullPath {
   '/unisciti': typeof UniscitiRoute
   '/gruppi/didattica': typeof GruppiDidatticaRouteRouteWithChildren
   '/guide/corso': typeof GuideCorsoRouteRouteWithChildren
+  '/blog/$slug': typeof BlogSlugRoute
   '/gruppi/extra': typeof GruppiExtraRoute
   '/guide/generali': typeof GuideGeneraliRoute
   '/matricole/guida': typeof MatricoleGuidaRoute
@@ -329,6 +342,7 @@ export interface FileRoutesByFullPath {
   '/guide/': typeof GuideIndexRoute
   '/matricole/': typeof MatricoleIndexRoute
   '/progetti/': typeof ProgettiIndexRoute
+  '/blog/anteprima/$token': typeof BlogAnteprimaTokenRoute
   '/documenti/file/$slug': typeof DocumentiFileSlugRoute
   '/documenti/view/$slug': typeof DocumentiViewSlugRoute
   '/gruppi/didattica/': typeof GruppiDidatticaIndexRoute
@@ -363,6 +377,7 @@ export interface FileRoutesByTo {
   '/struttura': typeof StrutturaRoute
   '/team': typeof TeamRoute
   '/unisciti': typeof UniscitiRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/gruppi/extra': typeof GruppiExtraRoute
   '/guide/generali': typeof GuideGeneraliRoute
   '/matricole/guida': typeof MatricoleGuidaRoute
@@ -372,6 +387,7 @@ export interface FileRoutesByTo {
   '/guide': typeof GuideIndexRoute
   '/matricole': typeof MatricoleIndexRoute
   '/progetti': typeof ProgettiIndexRoute
+  '/blog/anteprima/$token': typeof BlogAnteprimaTokenRoute
   '/documenti/file/$slug': typeof DocumentiFileSlugRoute
   '/documenti/view/$slug': typeof DocumentiViewSlugRoute
   '/gruppi/didattica': typeof GruppiDidatticaIndexRoute
@@ -412,6 +428,7 @@ export interface FileRoutesById {
   '/unisciti': typeof UniscitiRoute
   '/gruppi/didattica': typeof GruppiDidatticaRouteRouteWithChildren
   '/guide/corso': typeof GuideCorsoRouteRouteWithChildren
+  '/blog/$slug': typeof BlogSlugRoute
   '/gruppi/extra': typeof GruppiExtraRoute
   '/guide/generali': typeof GuideGeneraliRoute
   '/matricole/guida': typeof MatricoleGuidaRoute
@@ -421,6 +438,7 @@ export interface FileRoutesById {
   '/guide/': typeof GuideIndexRoute
   '/matricole/': typeof MatricoleIndexRoute
   '/progetti/': typeof ProgettiIndexRoute
+  '/blog/anteprima/$token': typeof BlogAnteprimaTokenRoute
   '/documenti/file/$slug': typeof DocumentiFileSlugRoute
   '/documenti/view/$slug': typeof DocumentiViewSlugRoute
   '/gruppi/didattica/': typeof GruppiDidatticaIndexRoute
@@ -462,6 +480,7 @@ export interface FileRouteTypes {
     | '/unisciti'
     | '/gruppi/didattica'
     | '/guide/corso'
+    | '/blog/$slug'
     | '/gruppi/extra'
     | '/guide/generali'
     | '/matricole/guida'
@@ -471,6 +490,7 @@ export interface FileRouteTypes {
     | '/guide/'
     | '/matricole/'
     | '/progetti/'
+    | '/blog/anteprima/$token'
     | '/documenti/file/$slug'
     | '/documenti/view/$slug'
     | '/gruppi/didattica/'
@@ -505,6 +525,7 @@ export interface FileRouteTypes {
     | '/struttura'
     | '/team'
     | '/unisciti'
+    | '/blog/$slug'
     | '/gruppi/extra'
     | '/guide/generali'
     | '/matricole/guida'
@@ -514,6 +535,7 @@ export interface FileRouteTypes {
     | '/guide'
     | '/matricole'
     | '/progetti'
+    | '/blog/anteprima/$token'
     | '/documenti/file/$slug'
     | '/documenti/view/$slug'
     | '/gruppi/didattica'
@@ -553,6 +575,7 @@ export interface FileRouteTypes {
     | '/unisciti'
     | '/gruppi/didattica'
     | '/guide/corso'
+    | '/blog/$slug'
     | '/gruppi/extra'
     | '/guide/generali'
     | '/matricole/guida'
@@ -562,6 +585,7 @@ export interface FileRouteTypes {
     | '/guide/'
     | '/matricole/'
     | '/progetti/'
+    | '/blog/anteprima/$token'
     | '/documenti/file/$slug'
     | '/documenti/view/$slug'
     | '/gruppi/didattica/'
@@ -600,10 +624,12 @@ export interface RootRouteChildren {
   StrutturaRoute: typeof StrutturaRoute
   TeamRoute: typeof TeamRoute
   UniscitiRoute: typeof UniscitiRoute
+  BlogSlugRoute: typeof BlogSlugRoute
   MatricoleGuidaRoute: typeof MatricoleGuidaRoute
   ProgettiSlugRoute: typeof ProgettiSlugRoute
   MatricoleIndexRoute: typeof MatricoleIndexRoute
   ProgettiIndexRoute: typeof ProgettiIndexRoute
+  BlogAnteprimaTokenRoute: typeof BlogAnteprimaTokenRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -783,6 +809,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UniscitiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/documenti/': {
       id: '/documenti/'
       path: '/'
@@ -858,6 +891,13 @@ declare module '@tanstack/react-router' {
       path: '/progetti/$slug'
       fullPath: '/progetti/$slug'
       preLoaderRoute: typeof ProgettiSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/anteprima/$token': {
+      id: '/blog/anteprima/$token'
+      path: '/blog/anteprima/$token'
+      fullPath: '/blog/anteprima/$token'
+      preLoaderRoute: typeof BlogAnteprimaTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/documenti/file/$slug': {
@@ -1042,10 +1082,12 @@ const rootRouteChildren: RootRouteChildren = {
   StrutturaRoute: StrutturaRoute,
   TeamRoute: TeamRoute,
   UniscitiRoute: UniscitiRoute,
+  BlogSlugRoute: BlogSlugRoute,
   MatricoleGuidaRoute: MatricoleGuidaRoute,
   ProgettiSlugRoute: ProgettiSlugRoute,
   MatricoleIndexRoute: MatricoleIndexRoute,
   ProgettiIndexRoute: ProgettiIndexRoute,
+  BlogAnteprimaTokenRoute: BlogAnteprimaTokenRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -18,6 +18,7 @@ export function CardIcon(props: CardIconProps) {
     icon,
     size = "md",
     href,
+    rel,
     onClick,
     hoverEffect = Boolean(href || onClick),
     align = "center",
@@ -45,6 +46,7 @@ export function CardIcon(props: CardIconProps) {
     >
       <Root
         href={href}
+        rel={href ? rel : undefined}
         type={onClick && !href ? "button" : undefined}
         onClick={onClick}
         aria-label={onClick && !href ? title : undefined}

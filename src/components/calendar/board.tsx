@@ -3,7 +3,7 @@ import { LuGraduationCap } from "react-icons/lu"
 import { useFormatter, useTranslations } from "use-intl"
 import { Glass } from "@/components/glass"
 import { cn } from "@/lib/utils"
-import { buildMonths, type Day, type Month, parseDate } from "./data"
+import { buildMonths, type Day, dayCategories, type Month, parseDate } from "./data"
 import { FILL_CLASSES, SATURDAY_CLASSES, TAIL_CLASSES } from "./styles"
 
 const MONTHS = buildMonths()
@@ -64,6 +64,8 @@ function DayCell({ day, weekday }: { day: Day; weekday: string }) {
   const text = `${day.day} ${weekday}`
   const label = day.label ? t(`labels.${day.label}`) : null
   const site = day.graduation ? t(`sites.${day.graduation}`) : null
+  const categories = dayCategories(day)
+  const categoryText = categories.length > 0 ? categories.map((key) => t(`legend.${key}`)).join(", ") : null
 
   return (
     <li style={{ gridRow: day.day }} className={cn(CELL, FILL_CLASSES[base])}>
@@ -91,6 +93,7 @@ function DayCell({ day, weekday }: { day: Day; weekday: string }) {
       ) : (
         <span className="relative px-2">{text}</span>
       )}
+      {categoryText && <span className="sr-only">{` — ${categoryText}${label || site ? ", " : ""}`}</span>}
       {(label || site) && (
         <span
           className={cn(

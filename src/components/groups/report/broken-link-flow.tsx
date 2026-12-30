@@ -1,7 +1,7 @@
 import { useTranslations } from "use-intl"
-import { GroupSearch, type SearchGroup } from "@/components/home/group-search"
+import { GroupSearch } from "@/components/home/group-search"
 import { DialogDescription, DialogHeader } from "@/components/ui/dialog"
-import type { BrokenGroupLinkReportInput } from "@/queries/types"
+import type { BrokenGroupLinkReportInput, SearchGroup } from "@/queries/types"
 
 export function ReportBrokenLinkFlow({
   onBack,
@@ -17,7 +17,7 @@ export function ReportBrokenLinkFlow({
         groupId: group.telegramId,
         type: group.type,
         reportType: "broken_link",
-        reportedLink: group.link,
+        reportedLink: group.joinUrl,
       },
       group.title
     )

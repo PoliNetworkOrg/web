@@ -8,13 +8,13 @@ const FILES = [
   { key: "mobile", href: "/calendario/calendario-accademico-2026-2027-mobile.pdf" },
 ] as const
 
-/** The two downloads, at the top right of the calendar */
+/** The two downloads, centered above the calendar */
 export function Downloads() {
   const t = useTranslations("calendario")
   return (
     <nav
       aria-label={t("download.label")}
-      className="mx-auto mb-4 flex w-full max-w-450 flex-wrap justify-end gap-2 sm:gap-3"
+      className="mx-auto mb-4 flex w-full max-w-450 flex-wrap justify-center gap-2 sm:gap-3"
     >
       {FILES.map(({ key, href }) => (
         <Button key={key} asChild variant="glass" size="lg" className="typo-label-medium border border-edge/50">

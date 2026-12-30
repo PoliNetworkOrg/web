@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start"
+import { setResponseStatus } from "@tanstack/react-start/server"
 import { z } from "zod"
 import type { Project } from "@/components/projects/resources"
 import { TIME_ZONE } from "@/i18n"
@@ -23,6 +24,7 @@ import { getAllFaqs } from "./faqs.server"
 import { getFreshmanContent } from "./freshman.server"
 import { getCoursesForLevel, getVisibleGroups, reportGroupLink, searchGroups } from "./groups.server"
 import { getLatestGuidaMatricola } from "./guida-matricola.server"
+import { getArticle, getArticlePreview } from "./posts.server"
 import { getAllProjects, getProject } from "./projects.server"
 
 /**
@@ -78,6 +80,24 @@ export const fetchDocumentCatalog = createServerFn().handler(() => getDocumentCa
 export const fetchDocument = createServerFn()
   .validator(z.object({ slug: z.string() }))
   .handler(({ data }) => findDocument(data.slug))
+
+/** An article in one language. The page of an outage says so in its status too, so it isn't taken for the article */
+export const fetchArticle = createServerFn()
+  .validator(z.object({ slug: z.string(), locale: z.enum(LOCALES) }))
+  .handler(async ({ data }) => {
+    const result = await getArticle(data.slug, data.locale)
+    if (!result.article && result.unavailable) setResponseStatus(503)
+    return result
+  })
+
+/** A draft, by the token of its preview link. A POST: the token would be in the address of a GET, which servers log. */
+export const fetchArticlePreview = createServerFn({ method: "POST" })
+  .validator(z.object({ token: z.string(), locale: z.enum(LOCALES) }))
+  .handler(async ({ data }) => {
+    const result = await getArticlePreview(data.token, data.locale)
+    if (!result.article) setResponseStatus(result.unavailable ? 503 : 404)
+    return result
+  })
 
 const levelInput = z.object({ school: z.string(), level: z.string() })
 const courseInput = levelInput.extend({ course: z.string() })

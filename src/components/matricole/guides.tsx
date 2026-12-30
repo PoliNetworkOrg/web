@@ -55,7 +55,13 @@ export function MatricoleGuides({ content }: { content: FreshmanContent }) {
         <CardGroup title={t("hub.title")} description={t("hub.description")}>
           <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-6 xl:grid-cols-4">
             {content.telegram.map((card) => (
-              <CardIcon key={card.id} {...freshmanCardProps(card, locale)} align="inline" size="inline" />
+              <CardIcon
+                key={card.id}
+                {...freshmanCardProps(card, locale)}
+                rel="nofollow"
+                align="inline"
+                size="inline"
+              />
             ))}
           </div>
         </CardGroup>

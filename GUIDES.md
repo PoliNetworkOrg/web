@@ -75,7 +75,7 @@ Italian is the source: the English files must have exactly the same keys (`pnpm 
   locale)`. What it stores only in Italian (group names, documents) is shown as it is.
 - Dates and numbers: `useFormatter()` in components, never `Intl.*("it-IT")` with a hard-coded language.
 - Links inside the site use `Link` with the Italian path (`/team`): on English pages it adds the `/en` by itself.
-- Names (PoliNetwork, Politecnico di Milano, PoliMi, names of people and associations) stay as they are.
+- Names (PoliNetwork, Politecnico di Milano, Polimi, names of people and associations) stay as they are.
 
 ## How to add motion to the site
 Something moves to say what happened: what opened, where it came from, that a press was felt. If it says nothing, it

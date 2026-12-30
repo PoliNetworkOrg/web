@@ -49,7 +49,8 @@ export function CardDeck<T>({
 }
 
 /** The gutters of `CONTAINER`, which the row runs over */
-const BLEED = "[--deck-gutter:1.5rem] sm:[--deck-gutter:2.5rem] lg:[--deck-gutter:4rem]"
+const BLEED =
+  "[--deck-gutter-left:max(1.5rem,env(safe-area-inset-left))] [--deck-gutter-right:max(1.5rem,env(safe-area-inset-right))] sm:[--deck-gutter-left:max(2.5rem,env(safe-area-inset-left))] sm:[--deck-gutter-right:max(2.5rem,env(safe-area-inset-right))] lg:[--deck-gutter-left:max(4rem,env(safe-area-inset-left))] lg:[--deck-gutter-right:max(4rem,env(safe-area-inset-right))]"
 
 function Deck<T>({ items, getKey, render, label, className, controlsClassName }: Parameters<typeof CardDeck<T>>[0]) {
   const scroller = useRef<HTMLDivElement>(null)
@@ -70,10 +71,12 @@ function Deck<T>({ items, getKey, render, label, className, controlsClassName }:
       const style = getComputedStyle(row)
       const start = Number.parseFloat(style.paddingLeft)
       const end = Number.parseFloat(style.paddingRight)
-      const gap = step - card.offsetWidth
+      const gap = step - Number.parseFloat(getComputedStyle(card).width)
       shown.current = Math.max(1, Math.round((width - start - end + gap) / step))
-      // The row ends with the gutter it starts with, and the room for the edges of the pile
-      const peek = end - start
+      // The row ends with the right gutter and the room for the edges of the pile
+      const deck = scroller.current?.parentElement
+      const endGutter = deck ? -Number.parseFloat(getComputedStyle(deck).marginRight) : start
+      const peek = end - endGutter
       Array.from(row.children).forEach((item, index) => {
         if (!(item instanceof HTMLElement)) return
         const pose = deckPose(index - progress, { shown: shown.current, step, peek })
