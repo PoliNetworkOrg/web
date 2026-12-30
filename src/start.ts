@@ -81,7 +81,7 @@ const pageMethods = createMiddleware().server(({ request, pathname, next }) => {
   return methodNotAllowed()
 })
 
-const COMPRESSIBLE = /^(text\/html|application\/(json|x-ndjson)|text\/x-)/
+const COMPRESSIBLE = /^(text\/html|application\/(json|x-ndjson|rss\+xml)|text\/x-)/
 
 /**
  * Compresses what the server renders: pages, and the data for navigations between them. The files in
