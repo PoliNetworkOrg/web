@@ -37,6 +37,9 @@ const TINTS = {
   "big-teal": { id: "teal", color: "--color-blue-tertiary-blur" },
 } as const satisfies Record<BlobVariant, { id: string; color: string }>
 
+/** A stronger tint for the blobs a card shows on hover: the page's one hardly stands out on a dark card */
+const HOVER_TINT = { id: "hover", color: "--shape-hover-color" }
+
 /** The blobs' images are drawn at Figma's 40% opacity, which the theme colors already include */
 const IMAGE_OPACITY = 0.4
 
@@ -45,7 +48,7 @@ const IMAGE_OPACITY = 0.4
  * its theme color. Rendered once per page, they read the colors from the theme, so they follow it.
  */
 export function ShapeTints() {
-  const tints = [...new Map(Object.values(TINTS).map((tint) => [tint.id, tint])).values()]
+  const tints = [...new Map([...Object.values(TINTS), HOVER_TINT].map((tint) => [tint.id, tint])).values()]
   return (
     <svg aria-hidden="true" width="0" height="0" className="absolute">
       <defs>
