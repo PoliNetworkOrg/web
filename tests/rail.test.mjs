@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import test from "node:test"
-import { deckPose } from "../src/utils/deck-pose.ts"
+import { deckCut, deckPose } from "../src/utils/deck-pose.ts"
 import { settleIndex, springAt } from "../src/utils/rail-physics.ts"
 
 test("the spring starts where the drag left it, at its speed, and lands on the target without passing it", () => {
@@ -53,4 +53,34 @@ test("a waiting card grows into its place with no jump", () => {
     previous = text
   }
   assert.equal(pose(0.001).transform, "translateX(-0.29px) scale(1.0000)")
+})
+
+const box = { shown: 1, step: 311, peek: 28, width: 299, height: 200, radius: 32 }
+/** The left, top, right and bottom of the hole a waiting card has, in its own coordinates */
+const hole = (position, options) => {
+  const [, path] = deckCut(position, { ...box, ...options }).split("Z")
+  const [left, top] = path.match(/^M(\S+) (\S+?)H/).slice(1).map(Number)
+  const [right, bottom] = [...path.matchAll(/A\S+ \S+ 0 0 1 (\S+) ([\d.-]+)/g)].map((arc) => arc.slice(1).map(Number)).reduce(([x, y], [a, b]) => [Math.max(x, a), Math.max(y, b)])
+  return { left, top, right, bottom }
+}
+
+test("only the edge a card shows past the one before it is drawn", () => {
+  assert.equal(deckCut(0, box), "none", "the card in front is whole")
+  assert.equal(deckCut(-1, box), "none")
+  assert.equal(deckCut(1, { ...box, shown: 2 }), "none", "two in front: the second is one of them")
+  const next = hole(1)
+  const edge = 28 * (1 - 0.5 ** 1.5)
+  assert.ok(Math.abs(next.right - (299 - edge / 0.98)) < 0.02)
+  assert.ok(next.top < 0 && next.bottom > 200, "the card before is larger")
+  assert.ok(hole(3).right >= 298.99, "past the visible edges a card is covered whole")
+})
+
+test("the hole follows the front card out as it is put away", () => {
+  let previous = hole(1).right
+  for (let position = 0.9; position > 0.1; position -= 0.1) {
+    const { right } = hole(position)
+    assert.ok(right < previous)
+    previous = right
+  }
+  assert.ok(hole(0.001).right < 0, "in its place, a card is whole")
 })

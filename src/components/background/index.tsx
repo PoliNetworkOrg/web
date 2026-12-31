@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react"
 import { Shape } from "@/components/shapes"
 import { cn } from "@/lib/utils"
 import { hasFooter } from "@/utils/footer-routes"
@@ -44,6 +44,22 @@ export function Background() {
   return <Scene key={key} pathname={key} footer={hasFooter(pathname)} shared={SHARED_SCENES.includes(key)} />
 }
 
+const DESKTOP_MEDIA = "(min-width: 48rem)"
+
+const subscribeDesktop = (onChange: () => void) => {
+  const media = matchMedia(DESKTOP_MEDIA)
+  media.addEventListener("change", onChange)
+  return () => media.removeEventListener("change", onChange)
+}
+
+/** The Figma frame that shows at this width; `null` on the server and while hydrating, when both are in the page */
+const useActiveLayout = () =>
+  useSyncExternalStore<"mobile" | "desktop" | null>(
+    subscribeDesktop,
+    () => (matchMedia(DESKTOP_MEDIA).matches ? "desktop" : "mobile"),
+    () => null
+  )
+
 /**
  * `shared`: the scene of a flow (see `SHARED_SCENES`). Its Figma shapes are spread over the content as tall as it was
  * when the flow opened, not as it is now, so moving to a taller or shorter step doesn't move them.
@@ -51,13 +67,22 @@ export function Background() {
 function Scene({ pathname, footer, shared }: { pathname: string; footer: boolean; shared: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
   const [segments, setSegments] = useState(INITIAL_SEGMENTS)
+  // The server renders both frames, so the first paint is right at any width; then only the one that shows is kept
+  const activeLayout = useActiveLayout()
   // Pages composed in Figma keep their layout; the others get a generated segment per screen of page
   const fixedShapes = useMemo(() => figmaScene(pathname), [pathname])
-  const shapes = useMemo(
-    () => fixedShapes ?? Array.from({ length: segments }, (_, i) => sceneSegment(pathname, i)).flat(),
-    [fixedShapes, pathname, segments]
+  const shapes = useMemo(() => {
+    if (fixedShapes) {
+      return activeLayout ? fixedShapes.filter((shape) => !shape.layout || shape.layout === activeLayout) : fixedShapes
+    }
+    return Array.from({ length: segments }, (_, i) => sceneSegment(pathname, i)).flat()
+  }, [fixedShapes, activeLayout, pathname, segments])
+  // When View Transitions cross-fade the whole page, a second 600ms opacity fade on a tall scene container is redundant
+  // and forces a full-page offscreen compositing layer.
+  const [fadeIn] = useState(
+    () =>
+      session.navigated && (typeof CSS === "undefined" || !CSS.supports("selector(:active-view-transition-type(a))"))
   )
-  const [fadeIn] = useState(() => session.navigated)
 
   useEffect(() => {
     session.navigated = true

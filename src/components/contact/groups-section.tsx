@@ -29,6 +29,7 @@ export function GroupsSection() {
       <Image
         src={groupPhoto}
         alt={t("photoAlt")}
+        priority
         sizes="(min-width: 80rem) 600px, (min-width: 42rem) 672px, 100vw"
         className="mx-auto h-auto w-full max-w-2xl rounded-rectangles xl:max-w-none"
       />

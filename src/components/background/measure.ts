@@ -23,6 +23,8 @@ export function measureScene(el: HTMLElement | null) {
   // Shown from now on (see `.shape-scene` in background.css). "parse": measured by the inline script, while the page
   // was still loading, so the shapes fade in
   el.dataset.measured ||= document.readyState === "loading" ? "parse" : "1"
+  // A frozen scene is drawn in Figma: it has no generated segments
+  if (el.dataset.freeze !== undefined) return 0
   const segment = Number.parseFloat(getComputedStyle(el).getPropertyValue("--bg-segment"))
   return Math.max(1, Math.ceil(el.offsetHeight / segment))
 }

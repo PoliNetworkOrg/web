@@ -101,22 +101,13 @@
       & .card-deck-list > li {
         position: sticky;
         right: var(--deck-gutter-right);
+        contain: layout style;
       }
 
       & .card-deck-card {
-        transform: var(--deck-transform, none);
         transform-origin: 100% 50%;
-        opacity: var(--deck-card, 1);
-        will-change: transform;
+        will-change: transform, opacity;
         backface-visibility: hidden;
-      }
-
-      /*
-        What is written on the card, not the card: an opacity around its glass would cut the glass off from the page
-        behind it. The hover shapes keep the opacity they have.
-      */
-      & .card-deck-card > * > :not(.card-hover-background) {
-        opacity: var(--deck-text, 1);
       }
     }
   }
@@ -192,11 +183,11 @@
       .photo-wall-list {
         transform-style: preserve-3d;
         transform: translateZ(calc(var(--wall-back) * -9cqi));
-        transition: transform var(--motion-scene) var(--ease-ui-out);
 
         & > li {
           transform-style: preserve-3d;
           view-timeline: --photo inline;
+          contain: layout style;
         }
       }
 
@@ -396,4 +387,13 @@
       )
       rotateY(calc(1rad * var(--wall-turn)));
   }
+}
+
+/*
+  The cards of a deck lie on one another, and a live blur on each made iOS drop to a few frames per second during a
+  swipe. They stay see-through without it, as the shapes behind are already blurred, and `deckCut` keeps the covered
+  ones from showing through. Outside the layers, or the utilities on the cards (`backdrop-blur-md`) would win.
+*/
+.card-deck-card > * {
+  backdrop-filter: none;
 }

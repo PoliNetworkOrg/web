@@ -15,6 +15,24 @@ import smallBlue07 from "@/assets/shapes/blur/small-blue-07.webp?img"
 import smallBlue14 from "@/assets/shapes/blur/small-blue-14.webp?img"
 import smallBlue025 from "@/assets/shapes/blur/small-blue-025.webp?img"
 import smallBlue035 from "@/assets/shapes/blur/small-blue-035.webp?img"
+import darkBigBlue from "@/assets/shapes/dark/big-blue.webp?img"
+import darkBigBlue05 from "@/assets/shapes/dark/big-blue-05.webp?img"
+import darkBigBlue07 from "@/assets/shapes/dark/big-blue-07.webp?img"
+import darkBigBlue14 from "@/assets/shapes/dark/big-blue-14.webp?img"
+import darkBigBlue025 from "@/assets/shapes/dark/big-blue-025.webp?img"
+import darkBigBlue035 from "@/assets/shapes/dark/big-blue-035.webp?img"
+import darkBigTeal from "@/assets/shapes/dark/big-teal.webp?img"
+import darkBigTeal05 from "@/assets/shapes/dark/big-teal-05.webp?img"
+import darkBigTeal07 from "@/assets/shapes/dark/big-teal-07.webp?img"
+import darkBigTeal14 from "@/assets/shapes/dark/big-teal-14.webp?img"
+import darkBigTeal025 from "@/assets/shapes/dark/big-teal-025.webp?img"
+import darkBigTeal035 from "@/assets/shapes/dark/big-teal-035.webp?img"
+import darkSmallBlue from "@/assets/shapes/dark/small-blue.webp?img"
+import darkSmallBlue05 from "@/assets/shapes/dark/small-blue-05.webp?img"
+import darkSmallBlue07 from "@/assets/shapes/dark/small-blue-07.webp?img"
+import darkSmallBlue14 from "@/assets/shapes/dark/small-blue-14.webp?img"
+import darkSmallBlue025 from "@/assets/shapes/dark/small-blue-025.webp?img"
+import darkSmallBlue035 from "@/assets/shapes/dark/small-blue-035.webp?img"
 import smallBlue from "@/assets/shapes/small-blue.webp?img"
 import type { StaticImage } from "@/components/image"
 import type { BlobVariant } from "@/components/shapes"
@@ -31,27 +49,43 @@ export const BLOB_BLEED = 100
 const SCALES = [0.25, 0.35, 0.5, 0.7, 1, 1.4] as const
 type BlobScale = (typeof SCALES)[number]
 
+/** A light/dark pair of pre-tinted blob bitmaps, drawn directly with no runtime SVG or CSS filter */
+export type ThemedBlob = { light: StaticImage; dark: StaticImage }
+
 /**
  * Resizing an instance in Figma doesn't resize its blur: a blob drawn at half its master's size is twice as blurry,
  * relative to its size, as the master. These images are the masters rendered with the blur (and bleed) they get at
- * each size, so scaling them gives the same result without a CSS filter, which would be re-run on every frame of
- * the animation. Made from the masters' SVGs, like the default images, with a stdDeviation of 50/scale.
+ * each size — and pre-tinted for the dark theme too — so scaling or switching theme never runs a CSS or SVG filter.
  */
-const IMAGES: Record<BlobVariant, Record<BlobScale, StaticImage>> = {
-  "big-blue": { 0.25: bigBlue025, 0.35: bigBlue035, 0.5: bigBlue05, 0.7: bigBlue07, 1: bigBlue, 1.4: bigBlue14 },
-  "big-teal": { 0.25: bigTeal025, 0.35: bigTeal035, 0.5: bigTeal05, 0.7: bigTeal07, 1: bigTeal, 1.4: bigTeal14 },
+const IMAGES: Record<BlobVariant, Record<BlobScale, ThemedBlob>> = {
+  "big-blue": {
+    0.25: { light: bigBlue025, dark: darkBigBlue025 },
+    0.35: { light: bigBlue035, dark: darkBigBlue035 },
+    0.5: { light: bigBlue05, dark: darkBigBlue05 },
+    0.7: { light: bigBlue07, dark: darkBigBlue07 },
+    1: { light: bigBlue, dark: darkBigBlue },
+    1.4: { light: bigBlue14, dark: darkBigBlue14 },
+  },
+  "big-teal": {
+    0.25: { light: bigTeal025, dark: darkBigTeal025 },
+    0.35: { light: bigTeal035, dark: darkBigTeal035 },
+    0.5: { light: bigTeal05, dark: darkBigTeal05 },
+    0.7: { light: bigTeal07, dark: darkBigTeal07 },
+    1: { light: bigTeal, dark: darkBigTeal },
+    1.4: { light: bigTeal14, dark: darkBigTeal14 },
+  },
   "small-blue": {
-    0.25: smallBlue025,
-    0.35: smallBlue035,
-    0.5: smallBlue05,
-    0.7: smallBlue07,
-    1: smallBlue,
-    1.4: smallBlue14,
+    0.25: { light: smallBlue025, dark: darkSmallBlue025 },
+    0.35: { light: smallBlue035, dark: darkSmallBlue035 },
+    0.5: { light: smallBlue05, dark: darkSmallBlue05 },
+    0.7: { light: smallBlue07, dark: darkSmallBlue07 },
+    1: { light: smallBlue, dark: darkSmallBlue },
+    1.4: { light: smallBlue14, dark: darkSmallBlue14 },
   },
 }
 
-/** The image of a blob whose layer is `size` (in Figma px) wide: the one rendered at the closest scale */
-export function blobImage(variant: BlobVariant, size: number): StaticImage {
+/** The light/dark images of a blob whose layer is `size` (in Figma px) wide: the pair rendered at the closest scale */
+export function blobImage(variant: BlobVariant, size: number): ThemedBlob {
   const scale = size / BLOB_MASTER_SIZE[variant]
   const closest = SCALES.reduce((best, s) =>
     Math.abs(Math.log(s / scale)) < Math.abs(Math.log(best / scale)) ? s : best

@@ -25,3 +25,41 @@ export function deckPose(position: number, { shown, step, peek }: { shown: numbe
     text: between(0, 1.2 - depth * 1.45, 1),
   }
 }
+
+/** Room left around a card's own box, so that its focus ring is not cut */
+const CUT_MARGIN = 24
+
+type CardBox = { shown: number; step: number; peek: number; width: number; height: number; radius: number }
+
+/** Where the right edge of a card is, from the one of the last card in front, and how large it is drawn */
+function rightEdge(position: number, { shown, step, peek }: CardBox) {
+  const depth = position - (shown - 1)
+  if (depth <= 0) return { right: depth * step, scale: 1 }
+  const edge = between(0, depth, VISIBLE_EDGES) / VISIBLE_EDGES
+  return { right: peek * (1 - (1 - edge) ** 1.5), scale: 1 - SHRINK * edge * VISIBLE_EDGES }
+}
+
+/**
+ * The `clip-path` that leaves out of a waiting card what the card before it covers: the cards are see-through, and the
+ * outlines of the pile would cross the text of the one in front. It is the card's box with a hole in the shape of the
+ * other card, in the card's own coordinates (`deckPose` scales it from the middle of its right side).
+ */
+export function deckCut(position: number, box: CardBox) {
+  if (position - (box.shown - 1) <= 0) return "none"
+  const { width, height, radius } = box
+  const own = rightEdge(position, box)
+  const over = rightEdge(position - 1, box)
+  const size = over.scale / own.scale
+  const right = width + (over.right - own.right) / own.scale
+  const left = right - width * size
+  const top = (height * (1 - size)) / 2
+  const bottom = height - top
+  const r = radius * size
+  const [x0, x1, y0, y1] = [-CUT_MARGIN, width + CUT_MARGIN, -CUT_MARGIN, height + CUT_MARGIN]
+  // Gone past the left of the card, the other one covers nothing
+  if (right <= x0) return "none"
+  const n = (value: number) => value.toFixed(2)
+  const arc = (x: number, y: number) => `A${n(r)} ${n(r)} 0 0 1 ${n(x)} ${n(y)}`
+  const hole = `M${n(left + r)} ${n(top)}H${n(right - r)}${arc(right, top + r)}V${n(bottom - r)}${arc(right - r, bottom)}H${n(left + r)}${arc(left, bottom - r)}V${n(top + r)}${arc(left + r, top)}Z`
+  return `path(evenodd, "M${n(x0)} ${n(y0)}H${n(x1)}V${n(y1)}H${n(x0)}Z${hole}")`
+}

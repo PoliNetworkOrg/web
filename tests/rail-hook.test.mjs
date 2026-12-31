@@ -41,6 +41,7 @@ async function mountRail({ reduced = false, items = 5, first, glide = 0.12, item
   let now = 1000
   let frames = []
   const state = {}
+  const observed = new Map()
   const cleanups = []
   const exports = {}
   runInNewContext(compiled, {
@@ -56,7 +57,8 @@ async function mountRail({ reduced = false, items = 5, first, glide = 0.12, item
       constructor(measure) {
         this.measure = measure
       }
-      observe() {
+      observe(element) {
+        observed.set(element, this.measure)
         this.measure()
       }
       disconnect() {}
@@ -107,7 +109,7 @@ async function mountRail({ reduced = false, items = 5, first, glide = 0.12, item
     now += hold
     send("pointerup", { clientX: 200 + distance, ...event })
   }
-  return { rail, scroller, send, settle, drag, wait: (ms) => (now += ms), unmount: () => cleanups.map((run) => run?.()) }
+  return { rail, scroller, list, observed, send, settle, drag, wait: (ms) => (now += ms), unmount: () => cleanups.map((run) => run?.()) }
 }
 
 test("a row never moves by itself", async () => {
@@ -203,4 +205,29 @@ test("leaving the page removes every listener", async () => {
   assert.ok(scroller.listeners.size > 5)
   unmount()
   assert.equal(scroller.listeners.size, 0)
+})
+
+test("scroll frames reuse cached geometry instead of re-reading scrollWidth and clientWidth", async () => {
+  const { scroller, send, settle } = await mountRail()
+  settle()
+  let widthReads = 0
+  const scrollWidth = scroller.scrollWidth
+  const clientWidth = scroller.clientWidth
+  Object.defineProperty(scroller, "scrollWidth", { get: () => { widthReads++; return scrollWidth } })
+  Object.defineProperty(scroller, "clientWidth", { get: () => { widthReads++; return clientWidth } })
+  scroller.scrollLeft = 120
+  send("scroll")
+  settle()
+  assert.equal(widthReads, 0, "paint must not read scrollWidth or clientWidth during scroll frames")
+})
+
+test("a row that gets more items can be scrolled to its new end", async () => {
+  const { rail, scroller, list, observed, settle } = await mountRail({ items: 2 })
+  settle()
+  scroller.scrollWidth = 24 + 6 * 312
+  // The window of the row is as wide as before: only the list has changed
+  observed.get(list)()
+  rail.goTo(4)
+  settle()
+  assert.equal(scroller.scrollLeft, 4 * 312)
 })

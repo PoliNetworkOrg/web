@@ -31,19 +31,28 @@ export function useReducedMotion() {
 
 /**
  * Whether the element is on screen. `amount` is the share of it that has to be visible; with `once` it stays true
- * after the first time.
+ * after the first time. `rootMargin` expands or shrinks the trigger area (e.g. `"600px 0px"` to warm up media ahead
+ * of scroll).
  */
-export function useInView(ref: RefObject<Element | null>, { amount = 0, once = false } = {}) {
+export function useInView(
+  ref: RefObject<Element | null>,
+  {
+    amount = 0,
+    once = false,
+    rootMargin,
+    enabled = true,
+  }: { amount?: number; once?: boolean; rootMargin?: string; enabled?: boolean } = {}
+) {
   const [inView, setInView] = useState(false)
   useEffect(() => {
     const el = ref.current
-    if (!el || (once && inView)) return
+    if (!enabled || !el || (once && inView)) return
     const observer = new IntersectionObserver(
       ([entry]) => setInView(!!entry?.isIntersecting && entry.intersectionRatio >= amount),
-      { threshold: amount }
+      { threshold: amount, rootMargin }
     )
     observer.observe(el)
     return () => observer.disconnect()
-  }, [ref, amount, once, inView])
+  }, [ref, amount, once, rootMargin, enabled, inView])
   return inView
 }

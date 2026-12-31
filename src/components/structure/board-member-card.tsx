@@ -27,7 +27,7 @@ export function BoardMemberCard({
     <Card
       hoverBackground={false}
       className={cn(
-        "relative aspect-[223.429/263] h-auto w-full max-w-56 rounded-rectangles border-edge/50 p-0 shadow-sm",
+        "relative aspect-[223.429/263] h-auto w-full max-w-56 rounded-rectangles border-edge/50 p-0 shadow-sm backdrop-blur-none",
         // Linked portraits react like the site's other clickable cards: they lift their photo and shrink when pressed
         member.linkedin &&
           "transition-transform has-[a:active]:scale-[0.98] has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-blue-secondary [&:has(a:hover)_img]:scale-105",

@@ -291,6 +291,24 @@
 }
 
 /*
+  A touch screen has no hover: there the shapes are not rendered at all, so they are neither fetched nor composited,
+  except where something else shows them (the keyboard's focus, an open filter). The active tab never has them.
+*/
+@media (hover: none) {
+  .card-hover-background {
+    display: none;
+  }
+
+  :is(a, button):not([data-state="active"]):focus-visible .card-hover-background,
+  [data-slot="card"]:has(:focus-visible) .card-hover-background,
+  [data-slot="select-trigger"][data-state="open"] .card-hover-background,
+  .group\/accordion:has([data-slot="accordion-trigger"]:focus-visible) .card-hover-background,
+  .group\/row:has([data-row-link]:focus-visible) .card-hover-background {
+    display: block;
+  }
+}
+
+/*
   While a card shows its hover shapes, its semi-transparent white border would sit on them as a white rim: it goes.
   The card is the one holding the shapes, or the parent of the link that does (CardIcon); an accordion lights up from
   its trigger, a document row from its viewer link.
@@ -436,8 +454,8 @@
 
 .chat-reveal[data-shown] > li {
   opacity: 1;
-  animation: chat-pop 500ms var(--ease-ui-spring) both;
-  animation-delay: calc(100ms + var(--i) * 500ms);
+  animation: chat-pop 380ms var(--ease-ui-spring) both;
+  animation-delay: calc(40ms + var(--i) * 240ms);
 }
 
 .chat-reveal[data-shown] > .chat-reveal-badge {
@@ -500,7 +518,7 @@
     @media (prefers-reduced-motion: no-preference) {
       animation: gradient-arrive linear both;
       animation-timeline: view();
-      animation-range: entry 50% cover 45%;
+      animation-range: entry 15% cover 38%;
     }
   }
 }

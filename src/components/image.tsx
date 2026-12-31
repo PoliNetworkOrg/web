@@ -70,7 +70,8 @@ export function Image({
   unoptimized = false,
   sizes,
   style,
-  decoding = "async",
+  decoding,
+  fetchPriority,
   ...rest
 }: ImageProps) {
   const image = typeof src === "string" ? { src, width: width ?? 0, height: height ?? 0 } : src
@@ -96,6 +97,7 @@ export function Image({
           href={picked.srcSet ? undefined : picked.src}
           imageSrcSet={picked.srcSet}
           imageSizes={picked.sizes}
+          fetchPriority="high"
         />
       )}
       <img
@@ -104,7 +106,8 @@ export function Image({
         loading={lazy ? "lazy" : loading}
         width={w}
         height={h}
-        decoding={decoding}
+        decoding={decoding ?? (priority ? "auto" : "async")}
+        fetchPriority={fetchPriority ?? (priority ? "high" : undefined)}
         style={{ ...(fill ? FILL_STYLE : undefined), color: "transparent", ...style }}
         sizes={picked.sizes}
         srcSet={picked.srcSet}

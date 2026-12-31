@@ -21,7 +21,7 @@ const messages = [
 export function FirstQuestion() {
   const t = useTranslations("storia.firstQuestion")
   const list = useRef<HTMLOListElement>(null)
-  const shown = useInView(list, { amount: 0.6, once: true })
+  const shown = useInView(list, { amount: 0.15, once: true })
 
   return (
     <Glass

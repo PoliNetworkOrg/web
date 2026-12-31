@@ -1,8 +1,18 @@
-import { type CSSProperties, type ReactNode, useCallback, useEffect, useRef, useState } from "react"
+import {
+  type CSSProperties,
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react"
 import { RailControls } from "@/components/rail-controls"
 import { cn } from "@/lib/utils"
-import { deckPose } from "@/utils/deck-pose"
-import { type RailFrame, useRail } from "@/utils/rail"
+import { deckCut, deckPose } from "@/utils/deck-pose"
+import { useReducedMotion } from "@/utils/motion"
+import { type RailFrame, type RailMeasure, useRail } from "@/utils/rail"
 
 /**
  * The site's carousel for things to read: projects, guides, contacts, figures. The card in front is whole and legible;
@@ -52,54 +62,157 @@ export function CardDeck<T>({
 const BLEED =
   "[--deck-gutter-left:max(1.5rem,env(safe-area-inset-left))] [--deck-gutter-right:max(1.5rem,env(safe-area-inset-right))] sm:[--deck-gutter-left:max(2.5rem,env(safe-area-inset-left))] sm:[--deck-gutter-right:max(2.5rem,env(safe-area-inset-right))] lg:[--deck-gutter-left:max(4rem,env(safe-area-inset-left))] lg:[--deck-gutter-right:max(4rem,env(safe-area-inset-right))]"
 
+type CachedPose = { transform: string; cut: string; card: number; text: number }
+
+const quantize = (value: number) => Math.round(value * 1000) / 1000
+
+/** Direct non-hover content children inside a card wrapper, faded out while a card waits under the front one */
+function contentNodes(cardEl: HTMLElement): (HTMLElement | SVGElement)[] {
+  const surface = cardEl.firstElementChild
+  if (!surface) return []
+  const nodes: (HTMLElement | SVGElement)[] = []
+  for (let i = 0; i < surface.children.length; i++) {
+    const child = surface.children[i]
+    // An icon can be a direct child too
+    if (!(child instanceof HTMLElement || child instanceof SVGElement)) continue
+    if (!child.classList.contains("card-hover-background")) nodes.push(child)
+  }
+  return nodes
+}
+
 function Deck<T>({ items, getKey, render, label, className, controlsClassName }: Parameters<typeof CardDeck<T>>[0]) {
   const scroller = useRef<HTMLDivElement>(null)
   const list = useRef<HTMLUListElement>(null)
   const fill = useRef<HTMLSpanElement>(null)
-  /** How many cards lie side by side in front, as last measured */
-  const shown = useRef(1)
+  const reduceMotion = useReducedMotion()
+  /** Geometry read once on resize (never per frame): how many cards lie in front, the room for waiting edges, a card's box */
+  const layout = useRef({ shown: 1, peek: 0, width: 0, height: 0, radius: 0 })
+  /** Last written pose per card, so unchanged or offscreen cards skip DOM mutations entirely */
+  const poses = useRef<CachedPose[]>([])
+  const lastFrame = useRef<RailFrame | null>(null)
+  const indexRef = useRef(0)
   // The cards pile up once the script that moves them is here
   const [ready, setReady] = useState(false)
   useEffect(() => setReady(true), [])
 
   const count = items.length
+
+  // Clear inline transforms if reduced motion is enabled while the page is open
+  useEffect(() => {
+    const row = list.current
+    poses.current = []
+    if (!reduceMotion || !row) return
+    for (let i = 0; i < row.children.length; i++) {
+      const cardEl = row.children[i]?.firstElementChild
+      if (!(cardEl instanceof HTMLElement)) continue
+      cardEl.style.transform = ""
+      cardEl.style.opacity = ""
+      cardEl.style.clipPath = ""
+      for (const node of contentNodes(cardEl)) node.style.opacity = ""
+    }
+  }, [reduceMotion])
+
+  const onMeasure = useCallback(({ step, width }: RailMeasure) => {
+    const row = list.current
+    const card = row?.firstElementChild
+    if (!row || !(card instanceof HTMLElement) || !step) return
+    const style = getComputedStyle(row)
+    const start = Number.parseFloat(style.paddingLeft)
+    const end = Number.parseFloat(style.paddingRight)
+    const cardWidth = Number.parseFloat(getComputedStyle(card).width)
+    const gap = step - cardWidth
+    const shown = Math.max(1, Math.round((width - start - end + gap) / step))
+    // The row ends with the right gutter and the room for the edges of the pile
+    const deck = scroller.current?.parentElement
+    const endGutter = deck ? -Number.parseFloat(getComputedStyle(deck).marginRight) : start
+    const surface = card.firstElementChild?.firstElementChild
+    const radius = surface ? Number.parseFloat(getComputedStyle(surface).borderTopRightRadius) || 0 : 0
+    layout.current = { shown, peek: end - endGutter, width: cardWidth, height: card.offsetHeight, radius }
+    poses.current = []
+  }, [])
+
   const onFrame = useCallback(
-    ({ progress, step, width }: RailFrame) => {
+    (frame: RailFrame) => {
+      lastFrame.current = frame
+      const { progress, step } = frame
       const row = list.current
-      const card = row?.firstElementChild
-      if (!row || !(card instanceof HTMLElement)) return
-      const style = getComputedStyle(row)
-      const start = Number.parseFloat(style.paddingLeft)
-      const end = Number.parseFloat(style.paddingRight)
-      const gap = step - Number.parseFloat(getComputedStyle(card).width)
-      shown.current = Math.max(1, Math.round((width - start - end + gap) / step))
-      // The row ends with the right gutter and the room for the edges of the pile
-      const deck = scroller.current?.parentElement
-      const endGutter = deck ? -Number.parseFloat(getComputedStyle(deck).marginRight) : start
-      const peek = end - endGutter
-      Array.from(row.children).forEach((item, index) => {
-        if (!(item instanceof HTMLElement)) return
-        const pose = deckPose(index - progress, { shown: shown.current, step, peek })
-        item.style.setProperty("--deck-transform", pose.transform)
-        item.style.setProperty("--deck-card", String(pose.card))
-        item.style.setProperty("--deck-text", String(pose.text))
-      })
+      if (!row) return
+      const { shown, peek } = layout.current
+      if (!reduceMotion) {
+        const children = row.children
+        for (let index = 0; index < children.length; index++) {
+          const cardEl = children[index]?.firstElementChild
+          if (!(cardEl instanceof HTMLElement)) continue
+          const raw = deckPose(index - progress, { shown, step, peek })
+          const cut = deckCut(index - progress, { ...layout.current, step })
+          const card = quantize(raw.card)
+          const text = quantize(raw.text)
+          const prev = poses.current[index]
+          if (!prev || prev.transform !== raw.transform) {
+            cardEl.style.transform = raw.transform === "none" ? "" : raw.transform
+          }
+          if (!prev || prev.cut !== cut) cardEl.style.clipPath = cut === "none" ? "" : cut
+          if (!prev || prev.card !== card) {
+            // Never `visibility: hidden`: the buried cards must stay in the tab order and be read by screen readers
+            cardEl.style.opacity = card === 1 ? "" : String(card)
+          }
+          if (!prev || prev.text !== text) {
+            const value = text === 1 ? "" : String(text)
+            for (const node of contentNodes(cardEl)) node.style.opacity = value
+          }
+          poses.current[index] = { transform: raw.transform, cut, card, text }
+        }
+      }
       if (fill.current) {
-        const done = Math.min(1, (progress + shown.current) / count)
+        const done = Math.min(1, (progress + shown) / count)
         fill.current.style.transform = `translateX(${(done - 1) * 100}%)`
       }
     },
-    [count]
+    [count, reduceMotion]
   )
-  const { index, last, goTo, goBy } = useRail({ scroller, list, glide: 0.12, onFrame })
+  // The poses are kept by position: other items in the same places have to be posed again
+  useLayoutEffect(() => {
+    poses.current = []
+    if (lastFrame.current) onFrame(lastFrame.current)
+  }, [items, onFrame])
+
+  const { index, last, goTo, goBy } = useRail({ scroller, list, glide: 0.12, onFrame, onMeasure })
+  indexRef.current = index
 
   /** Brings a card that waits under the others, or that was put away, to the front */
-  const uncover = (card: number) => {
-    if (card < index) goTo(card)
-    else if (card > index + shown.current - 1) goTo(card - shown.current + 1)
-    else return false
-    return true
-  }
+  const uncover = useCallback(
+    (card: number) => {
+      const current = indexRef.current
+      if (card < current) goTo(card)
+      else if (card > current + layout.current.shown - 1) goTo(card - layout.current.shown + 1)
+      else return false
+      return true
+    },
+    [goTo]
+  )
+
+  // Decouple card rendering from `index` updates so crossing card midpoints during a swipe never re-renders cards
+  const cardItems = useMemo(
+    () =>
+      items.map((item, position) => (
+        <li
+          key={getKey(item)}
+          style={{ zIndex: count - position } as CSSProperties}
+          // The edge of a waiting card brings it forward: what it links to can't be read yet
+          onClickCapture={(event) => {
+            if (!uncover(position)) return
+            event.preventDefault()
+            event.stopPropagation()
+          }}
+          onFocusCapture={(event) => {
+            if (event.target.matches(":focus-visible")) uncover(position)
+          }}
+        >
+          <div className="card-deck-card">{render(item)}</div>
+        </li>
+      )),
+    [items, getKey, render, count, uncover]
+  )
 
   return (
     <section
@@ -124,23 +237,7 @@ function Deck<T>({ items, getKey, render, label, className, controlsClassName }:
         }}
       >
         <ul ref={list} className="card-deck-list">
-          {items.map((item, position) => (
-            <li
-              key={getKey(item)}
-              style={{ zIndex: count - position } as CSSProperties}
-              // The edge of a waiting card brings it forward: what it links to can't be read yet
-              onClickCapture={(event) => {
-                if (!uncover(position)) return
-                event.preventDefault()
-                event.stopPropagation()
-              }}
-              onFocusCapture={(event) => {
-                if (event.target.matches(":focus-visible")) uncover(position)
-              }}
-            >
-              <div className="card-deck-card">{render(item)}</div>
-            </li>
-          ))}
+          {cardItems}
         </ul>
         {/* Where the row stops. The cards can't say it themselves: the waiting ones aren't at their place in the row */}
         {items.map((item, position) => (

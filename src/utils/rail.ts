@@ -27,9 +27,17 @@ export type RailFrame = {
   width: number
 }
 
+export type RailMeasure = {
+  /** Width of an item plus the gap after it, in px */
+  step: number
+  /** Width of the visible part, in px */
+  width: number
+}
+
 /**
  * Drives the scrollable `scroller`, whose direct list of equally wide items is `list`. `onFrame` draws a frame: it runs
- * outside React, once per animation frame and only while the row moves.
+ * outside React, once per animation frame and only while the row moves. `onMeasure` runs only when sizes change, so
+ * callers never need `getComputedStyle` inside `onFrame`.
  */
 export function useRail({
   scroller,
@@ -37,6 +45,7 @@ export function useRail({
   glide,
   first = 0,
   onFrame,
+  onMeasure,
 }: {
   scroller: RefObject<HTMLElement | null>
   list: RefObject<HTMLElement | null>
@@ -45,20 +54,26 @@ export function useRail({
   /** The item the row opens on */
   first?: number
   onFrame: (frame: RailFrame) => void
+  onMeasure?: (measure: RailMeasure) => void
 }) {
   const reduceMotion = useReducedMotion()
   /** The item at the start of the row, and the last one that can be */
   const [index, setIndex] = useState(first)
   const [last, setLast] = useState<number | null>(null)
+  const indexRef = useRef(first)
   const spring = useRef<(to: number, velocity?: number) => void>(() => {})
   const step = useRef(0)
   const opening = useRef(first)
   /** Where the spring is heading, in px; `null` at rest */
   const heading = useRef<number | null>(null)
   const draw = useRef(onFrame)
+  const measured = useRef(onMeasure)
   useEffect(() => {
     draw.current = onFrame
   }, [onFrame])
+  useEffect(() => {
+    measured.current = onMeasure
+  }, [onMeasure])
 
   useEffect(() => {
     const el = scroller.current
@@ -66,13 +81,14 @@ export function useRail({
     if (!el || !row) return
     let frame = 0
     let settling = 0
+    let maxScroll = 0
+    let viewportWidth = 0
     let previous = { x: el.scrollLeft, time: 0 }
-    const limit = () => el.scrollWidth - el.clientWidth
 
     const paint = (time: number) => {
       frame = 0
       if (!step.current) return
-      const x = Math.min(limit(), Math.max(0, el.scrollLeft))
+      const x = Math.min(maxScroll, Math.max(0, el.scrollLeft))
       const elapsed = time - previous.time
       // After a pause the last position says nothing about the speed
       const velocity = elapsed > 0 && elapsed < 100 ? ((x - previous.x) / elapsed) * 1000 : 0
@@ -82,9 +98,13 @@ export function useRail({
         progress: x / step.current,
         velocity: velocity / step.current,
         step: step.current,
-        width: el.clientWidth,
+        width: viewportWidth,
       })
-      setIndex(Math.round(x / step.current))
+      const nextIndex = Math.round(x / step.current)
+      if (nextIndex !== indexRef.current) {
+        indexRef.current = nextIndex
+        setIndex(nextIndex)
+      }
       // One frame more after the last movement, so a pose that depends on the speed comes to rest
       if (moved) schedule()
     }
@@ -98,7 +118,10 @@ export function useRail({
       if (!(item instanceof HTMLElement) || !item.offsetWidth) return
       const width = Number.parseFloat(getComputedStyle(item).width)
       step.current = width + (Number.parseFloat(getComputedStyle(row).columnGap) || 0)
-      setLast(Math.max(0, Math.round(limit() / step.current)))
+      viewportWidth = el.clientWidth
+      maxScroll = Math.max(0, el.scrollWidth - viewportWidth)
+      measured.current?.({ step: step.current, width: viewportWidth })
+      setLast(Math.max(0, Math.round(maxScroll / step.current)))
       if (opening.current) el.scrollLeft = opening.current * step.current
       opening.current = 0
       schedule()
@@ -116,7 +139,7 @@ export function useRail({
     }
     spring.current = (to, velocity = 0) => {
       stop()
-      const target = Math.min(limit(), Math.max(0, to))
+      const target = Math.min(maxScroll, Math.max(0, to))
       if (reduceMotion) {
         el.scrollLeft = target
         return rest()
@@ -193,7 +216,7 @@ export function useRail({
         velocity,
         step: step.current,
         glide,
-        last: Math.ceil(limit() / step.current - 0.01),
+        last: Math.ceil(maxScroll / step.current - 0.01),
       })
       spring.current(target * step.current, velocity)
     }
@@ -209,6 +232,8 @@ export function useRail({
 
     const observer = new ResizeObserver(measure)
     observer.observe(el)
+    // The row changes width on its own when its items change, and the end of the scroll with it
+    observer.observe(row)
     el.addEventListener("scroll", schedule, { passive: true })
     el.addEventListener("wheel", rest, { passive: true })
     el.addEventListener("pointerdown", down)

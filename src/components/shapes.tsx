@@ -1,95 +1,56 @@
 import type { CSSProperties } from "react"
 import bigBlue from "@/assets/shapes/big-blue.webp?img"
 import bigTeal from "@/assets/shapes/big-teal.webp?img"
+import darkBigBlue from "@/assets/shapes/dark/big-blue.webp?img"
+import darkBigTeal from "@/assets/shapes/dark/big-teal.webp?img"
+import darkSmallBlue from "@/assets/shapes/dark/small-blue.webp?img"
 import looper from "@/assets/shapes/looper.svg?img"
 import looperDark from "@/assets/shapes/looper-dark.svg?img"
 import smallBlue from "@/assets/shapes/small-blue.webp?img"
+import { blobImage, type ThemedBlob } from "@/components/background/blobs"
 import { Image, type StaticImage } from "@/components/image"
 import { cn } from "@/lib/utils"
 
 /**
  * The blobs are rasterized from the Figma SVGs (a path with a 50px gaussian
- * blur): Firefox re-runs the blur every time an SVG image is drawn at a new
- * scale, which made animating them unbearably slow. Being so blurry, a small
- * bitmap upscaled looks the same.
+ * blur) for both themes: runtime SVG and CSS filters on dozens of large shapes
+ * force offscreen rasterization and crush scroll performance on mobile WebKit.
+ * Being so blurry, a small pre-tinted bitmap upscaled looks identical.
  */
 const SOURCES = {
-  "big-blue": bigBlue,
-  "big-teal": bigTeal,
-  "small-blue": smallBlue,
-}
+  "big-blue": { light: bigBlue, dark: darkBigBlue },
+  "big-teal": { light: bigTeal, dark: darkBigTeal },
+  "small-blue": { light: smallBlue, dark: darkSmallBlue },
+  looper: { light: looper, dark: looperDark },
+} as const satisfies Record<string, ThemedBlob>
 
-export type BlobVariant = keyof typeof SOURCES
-export type ShapeVariant = BlobVariant | "looper"
+export type BlobVariant = Exclude<keyof typeof SOURCES, "looper">
+export type ShapeVariant = keyof typeof SOURCES
 
 export type ShapeProps = {
   variant: ShapeVariant
   /** Another rendering of the same shape, e.g. a blurrier one (see `@/components/background/blobs`) */
-  src?: StaticImage
+  src?: ThemedBlob
+  /** Overrides only the dark-theme image (e.g. a stronger tint for card hover shapes) */
+  darkSrc?: StaticImage
   className?: string
   style?: CSSProperties
 }
-
-/** The theme color each blob is painted in, the variable Figma fills it with */
-const TINTS = {
-  "big-blue": { id: "blue", color: "--color-blue-primary-blur" },
-  "small-blue": { id: "blue", color: "--color-blue-primary-blur" },
-  "big-teal": { id: "teal", color: "--color-blue-tertiary-blur" },
-} as const satisfies Record<BlobVariant, { id: string; color: string }>
-
-/** A stronger tint for the blobs a card shows on hover: the page's one hardly stands out on a dark card */
-const HOVER_TINT = { id: "hover", color: "--shape-hover-color" }
-
-/** The blobs' images are drawn at Figma's 40% opacity, which the theme colors already include */
-const IMAGE_OPACITY = 0.4
-
-/**
- * The SVG filters the dark theme recolors the blobs with (see background.css): each paints the image's shape in
- * its theme color. Rendered once per page, they read the colors from the theme, so they follow it.
- */
-export function ShapeTints() {
-  const tints = [...new Map([...Object.values(TINTS), HOVER_TINT].map((tint) => [tint.id, tint])).values()]
-  return (
-    <svg aria-hidden="true" width="0" height="0" className="absolute">
-      <defs>
-        {tints.map(({ id, color }) => (
-          <filter key={id} id={`shape-tint-${id}`} colorInterpolationFilters="sRGB">
-            {/* Back to full opacity before the color is applied: scaling up its faint result left visible bands */}
-            <feComponentTransfer in="SourceAlpha" result="shape">
-              <feFuncA type="linear" slope={1 / IMAGE_OPACITY} />
-            </feComponentTransfer>
-            <feFlood style={{ floodColor: `var(${color})` }} />
-            <feComposite in2="shape" operator="in" />
-          </filter>
-        ))}
-      </defs>
-    </svg>
-  )
-}
-
-/**
- * Adds the theme's tint to a blob's filter: the tints are only set in the dark theme, and an unset `var()` with an
- * empty fallback drops out, leaving the light theme's images without a filter.
- */
-const withTint = (variant: BlobVariant, style?: CSSProperties): CSSProperties => ({
-  ...style,
-  filter: `${style?.filter ?? ""} var(--shape-tint-${TINTS[variant].id},)`.trim(),
-})
 
 /**
  * Static decorative shape. The page background is composed in
  * `@/components/background`, this is for decorations inside components.
  *
- * The blobs are one image recolored by the theme. The looper has an SVG for each theme, as Figma's dark one also fades
- * the ends of its lines: CSS shows the right one, since the server doesn't know the theme.
+ * Every shape has a pre-baked light and dark asset, switched with CSS (`dark:hidden` / `not-dark:hidden`) so SSR
+ * paints the right theme immediately without runtime filters. `loading="lazy"` ensures browsers skip fetching and
+ * decoding hidden (`display: none`) and far-offscreen shapes.
  */
-export const Shape: React.FC<ShapeProps> = ({ variant, src, className, style }) => {
-  if (variant !== "looper")
-    return <ShapeImage src={src ?? SOURCES[variant]} className={className} style={withTint(variant, style)} />
+export const Shape: React.FC<ShapeProps> = ({ variant, src, darkSrc, className, style }) => {
+  const pair = src ?? SOURCES[variant]
   return (
     <>
-      <ShapeImage src={looper} className={cn(className, "dark:hidden")} style={style} />
-      <ShapeImage src={looperDark} className={cn(className, "not-dark:hidden")} style={style} />
+      <ShapeImage src={pair.light} className={cn(className, "dark:hidden")} style={style} />
+      <ShapeImage src={darkSrc ?? pair.dark} className={cn(className, "not-dark:hidden")} style={style} />
     </>
   )
 }
@@ -98,8 +59,9 @@ function ShapeImage({ src, className, style }: { src: StaticImage; className?: s
   return (
     <Image
       src={src}
-      // the same few tiny images are reused everywhere: lazy loading them only delays the first paint
-      loading="eager"
+      // Lazy so `display: none` (wrong theme, wrong viewport, hidden mobile hover shapes) and far-below-the-fold
+      // shapes are neither downloaded nor decoded into GPU textures until needed.
+      loading="lazy"
       unoptimized
       aria-hidden
       alt=""
@@ -118,7 +80,6 @@ const FIGMA_SHAPE_MASTER_SIZE: Record<ShapeVariant, number | null> = {
 }
 
 /** The masters' layer blur: 100px (a 50px standard deviation), which the images include as 100px of bleed per side. */
-const FIGMA_SHAPE_BLUR = 50
 const FIGMA_SHAPE_BLEED = 100
 
 export type FigmaShapePlacement = {
@@ -144,22 +105,19 @@ type FigmaShapeProps = FigmaShapePlacement & {
 
 /**
  * Places a `<Shape>` from its Figma geometry, scaling with the reference box. Must be inside a `@container` as wide
- * as the box.
- *
- * Resizing an instance in Figma doesn't scale its blur, while scaling the image does: shapes smaller than their
- * master get the missing blur from a CSS filter (Gaussian blurs add up in quadrature).
+ * as the box. Uses pre-blurred blob scales (`blobImage`) instead of a live CSS `blur()` filter.
  */
 function FigmaShape({ variant, x, y, w, h, matrix, refWidth, refHeight, className }: FigmaShapeProps) {
   const master = FIGMA_SHAPE_MASTER_SIZE[variant]
-  const ratio = master ? w / master : 1
-  const bleed = master ? FIGMA_SHAPE_BLEED * ratio : 0
+  const looper = variant === "looper"
+  const bleed = master ? FIGMA_SHAPE_BLEED : 0
   const width = w + 2 * bleed
   const height = h + 2 * bleed
-  const missingBlur = master ? FIGMA_SHAPE_BLUR * Math.sqrt(Math.max(0, 1 - ratio ** 2)) : 0
 
   return (
     <Shape
       variant={variant}
+      src={looper ? undefined : blobImage(variant, Math.sqrt(w * h))}
       className={className}
       style={{
         left: `${(x / refWidth) * 100}%`,
@@ -168,7 +126,6 @@ function FigmaShape({ variant, x, y, w, h, matrix, refWidth, refHeight, classNam
         height: "auto",
         aspectRatio: `${width} / ${height}`,
         transform: `translate(-50%, -50%)${matrix ? ` matrix(${matrix.join(", ")}, 0, 0)` : ""}`,
-        filter: missingBlur > 0.5 ? `blur(${((missingBlur / refWidth) * 100).toFixed(3)}cqw)` : undefined,
       }}
     />
   )

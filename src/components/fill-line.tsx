@@ -23,6 +23,89 @@ const ACROSS_FROM: Record<Direction, string | null> = {
 /** A line running down is full where it has scrolled past this fraction of the viewport's height */
 const READING_LINE = 0.6
 
+type ScrollEntry = {
+  line: HTMLElement
+  fill: HTMLElement
+  joins: "next" | "previous"
+  progress: { current: number }
+  lastWritten: number
+  lastLeaves: boolean | null
+  lastReached: boolean | null
+}
+
+/**
+ * Shared scroll coordinator for all vertical FillLines on the page. Reading every `getBoundingClientRect()` in one
+ * pass before any DOM writes eliminates N-way layout thrashing on pages with dozens of timeline segments.
+ */
+const scrollEntries = new Set<ScrollEntry>()
+let scrollFrame = 0
+let mounting = false
+
+function applyScrollEntry(entry: ScrollEntry, next: number) {
+  entry.progress.current = next
+  if (next !== entry.lastWritten) {
+    entry.lastWritten = next
+    entry.fill.style.setProperty("--fill", String(next))
+  }
+  const leaves = next > 0
+  const reached = next === 1
+  if (leaves !== entry.lastLeaves || reached !== entry.lastReached) {
+    entry.lastLeaves = leaves
+    entry.lastReached = reached
+    markItems(entry.line, entry.joins, next)
+  }
+}
+
+function flushScrollLines() {
+  cancelAnimationFrame(scrollFrame)
+  scrollFrame = 0
+  if (!scrollEntries.size) return
+  const readingLine = window.innerHeight * READING_LINE
+  const readings: { entry: ScrollEntry; progress: number }[] = []
+  for (const entry of scrollEntries) {
+    const box = entry.line.getBoundingClientRect()
+    // A hidden track (another layout's line) has no height: it is left alone. The line shown in its place marks the same
+    // items, so this one has to mark them again when it comes back
+    if (!box.height) {
+      entry.lastLeaves = null
+      entry.lastReached = null
+      continue
+    }
+    readings.push({ entry, progress: Math.min(1, Math.max(0, (readingLine - box.top) / box.height)) })
+  }
+  for (const { entry, progress } of readings) applyScrollEntry(entry, progress)
+}
+
+function scheduleScrollLines() {
+  if (!scrollFrame) scrollFrame = requestAnimationFrame(flushScrollLines)
+}
+
+function registerScrollEntry(entry: ScrollEntry) {
+  const first = scrollEntries.size === 0
+  scrollEntries.add(entry)
+  if (first) {
+    window.addEventListener("scroll", scheduleScrollLines, { passive: true })
+    window.addEventListener("resize", scheduleScrollLines)
+  }
+  // The lines of a page mount together: measured in one pass once they are all here, still before the next paint
+  if (!mounting) {
+    mounting = true
+    queueMicrotask(() => {
+      mounting = false
+      flushScrollLines()
+    })
+  }
+  return () => {
+    scrollEntries.delete(entry)
+    if (scrollEntries.size === 0) {
+      cancelAnimationFrame(scrollFrame)
+      scrollFrame = 0
+      window.removeEventListener("scroll", scheduleScrollLines)
+      window.removeEventListener("resize", scheduleScrollLines)
+    }
+  }
+}
+
 /** Whether the line runs down the page now: then it follows the scroll. `null` until measured, after the first render */
 function useRunsDown(direction: Direction) {
   const [down, setDown] = useState<boolean | null>(null)
@@ -73,36 +156,25 @@ export function FillLine({
   const track = useRef<HTMLSpanElement>(null)
   const fill = useRef<HTMLSpanElement>(null)
   const progress = useRef(0)
-  const inView = useInView(track)
   const reduceMotion = useReducedMotion()
   const runsDown = useRunsDown(direction)
+  // Only attach an IntersectionObserver when the line actually runs across
+  const inView = useInView(track, { enabled: runsDown === false && !reduceMotion })
 
-  // Down: the fill is where the reading line is along the track, written on every scroll frame
+  // Down: register in the shared batched scroll coordinator (one scroll listener + one read phase for the whole page)
   useEffect(() => {
     const el = fill.current
     const line = track.current
     if (!runsDown || reduceMotion || !el || !line) return
-    let frame = 0
-    const update = () => {
-      frame = 0
-      const box = line.getBoundingClientRect()
-      // A hidden track (another layout's line) has no height: it is left alone
-      if (!box.height) return
-      progress.current = Math.min(1, Math.max(0, (window.innerHeight * READING_LINE - box.top) / box.height))
-      el.style.setProperty("--fill", String(progress.current))
-      markItems(line, joins, progress.current)
-    }
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(update)
-    }
-    update()
-    window.addEventListener("scroll", schedule, { passive: true })
-    window.addEventListener("resize", schedule)
-    return () => {
-      cancelAnimationFrame(frame)
-      window.removeEventListener("scroll", schedule)
-      window.removeEventListener("resize", schedule)
-    }
+    return registerScrollEntry({
+      line,
+      fill: el,
+      joins,
+      progress,
+      lastWritten: Number.NaN,
+      lastLeaves: null,
+      lastReached: null,
+    })
   }, [runsDown, reduceMotion, joins])
 
   // Across: reveal once in reading order (see above)
@@ -117,9 +189,15 @@ export function FillLine({
       if (reduceMotion) fillUp()
       return
     }
-    if (reduceMotion || progress.current === 1) {
+    if (reduceMotion) {
       progress.current = 1
       fillUp()
+      return
+    }
+    if (progress.current === 1) {
+      el.style.setProperty("--fill", "1")
+      // Out of view it may be hidden, with another layout's line marking the same items: it marks them when it's back
+      if (inView) markItems(track.current, joins, 1)
       return
     }
     if (!inView) return
@@ -157,7 +235,7 @@ export function FillLine({
       ref={track}
       aria-hidden
       data-fill-line
-      className={cn("overflow-hidden rounded-full bg-blue-primary/25", className)}
+      className={cn("overflow-hidden rounded-full bg-blue-primary/25 [contain:style_paint]", className)}
     >
       <span
         ref={fill}

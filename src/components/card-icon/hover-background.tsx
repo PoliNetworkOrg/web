@@ -1,3 +1,4 @@
+import hoverTealDark from "@/assets/shapes/dark/hover-teal.webp?img"
 import { Shape } from "@/components/shapes"
 import { cn } from "@/lib/utils"
 
@@ -10,8 +11,8 @@ export function CardHoverBackground({ className }: { className?: string }) {
         className
       )}
     >
-      <Shape variant="big-teal" className="-top-16 -right-20 absolute h-40 w-40" />
-      <Shape variant="big-teal" className="-bottom-21 -left-2 absolute h-70 w-70" />
+      <Shape variant="big-teal" darkSrc={hoverTealDark} className="-top-16 -right-20 absolute h-40 w-40" />
+      <Shape variant="big-teal" darkSrc={hoverTealDark} className="-bottom-21 -left-2 absolute h-70 w-70" />
       <div className="-top-36 -left-32 absolute h-168 w-2xl">
         <div className="-rotate-70 relative h-full w-full origin-center">
           <Shape variant="looper" className="absolute inset-0 h-full w-full object-contain" />
