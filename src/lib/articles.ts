@@ -1,5 +1,5 @@
 import type { StaticImage } from "@/components/image"
-import type { Locale } from "@/i18n/config"
+import { type Locale, localizePath } from "@/i18n/config"
 import type { ApiOutput } from "@/types"
 
 /**
@@ -25,6 +25,28 @@ export function isPostSlug(slug: string) {
 }
 
 export const articlePath = (slug: string) => `/blog/${slug}`
+
+/** The RSS feed, in the language of its address: see `localizePath` */
+export const feedPath = "/blog/feed.xml"
+
+/** The `<link>` that tells feed readers where the blog's feed is */
+export const feedLink = (locale: Locale, title: string) => ({
+  rel: "alternate",
+  type: "application/rss+xml",
+  title,
+  href: localizePath(feedPath, locale),
+})
+
+/** Posts on a page of `/blog`; the backend takes at most 50 */
+export const BLOG_PAGE_SIZE = 12
+
+/** The list of the articles, of one tag or of all of them: page 1 has no `?page` */
+export function blogPath({ tag, page = 1 }: { tag?: string; page?: number } = {}) {
+  const search = new URLSearchParams()
+  if (tag) search.set("tag", tag)
+  if (page > 1) search.set("page", String(page))
+  return search.size > 0 ? `/blog?${search}` : "/blog"
+}
 
 export type ArticleInline =
   | { type: "text"; value: string }
@@ -83,6 +105,8 @@ export function articleSummary(post: PostSummary, locale: Locale) {
     cover: post.cover && {
       image: articleImage(post.cover.image),
       alt: english ? post.cover.altEn : post.cover.altIt,
+      /** The 1200×630 copy, for link previews */
+      linkPreviewUrl: post.cover.image.linkPreviewUrl,
     },
     tags: post.tags.map((tag) => ({ slug: tag.slug, name: english ? tag.nameEn : tag.nameIt })),
     authorName: post.authorName,
@@ -95,3 +119,5 @@ export function articleSummary(post: PostSummary, locale: Locale) {
 
 export type ArticleSummary = ReturnType<typeof articleSummary>
 export type Article = ArticleSummary & { body: ArticleBody }
+/** What a card of a published article shows: see `ArticleCard` */
+export type ArticleCardData = ArticleSummary & { slug: string; publishedAt: string; authorName: string }

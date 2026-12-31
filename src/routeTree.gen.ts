@@ -34,7 +34,9 @@ import { Route as StoriaRouteImport } from './routes/storia'
 import { Route as StrutturaRouteImport } from './routes/struttura'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as UniscitiRouteImport } from './routes/unisciti'
+import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
+import { Route as BlogFeedDotxmlRouteImport } from './routes/blog/feed[.]xml'
 import { Route as DocumentiIndexRouteImport } from './routes/documenti/index'
 import { Route as GruppiIndexRouteImport } from './routes/gruppi/index'
 import { Route as GruppiDidatticaRouteRouteImport } from './routes/gruppi/didattica/route'
@@ -183,9 +185,19 @@ const UniscitiRoute = UniscitiRouteImport.update({
   path: '/unisciti',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogSlugRoute = BlogSlugRouteImport.update({
   id: '/blog/$slug',
   path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogFeedDotxmlRoute = BlogFeedDotxmlRouteImport.update({
+  id: '/blog/feed.xml',
+  path: '/blog/feed.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocumentiIndexRoute = DocumentiIndexRouteImport.update({
@@ -333,10 +345,12 @@ export interface FileRoutesByFullPath {
   '/gruppi/didattica': typeof GruppiDidatticaRouteRouteWithChildren
   '/guide/corso': typeof GuideCorsoRouteRouteWithChildren
   '/blog/$slug': typeof BlogSlugRoute
+  '/blog/feed.xml': typeof BlogFeedDotxmlRoute
   '/gruppi/extra': typeof GruppiExtraRoute
   '/guide/generali': typeof GuideGeneraliRoute
   '/matricole/guida': typeof MatricoleGuidaRoute
   '/progetti/$slug': typeof ProgettiSlugRoute
+  '/blog/': typeof BlogIndexRoute
   '/documenti/': typeof DocumentiIndexRoute
   '/gruppi/': typeof GruppiIndexRoute
   '/guide/': typeof GuideIndexRoute
@@ -378,10 +392,12 @@ export interface FileRoutesByTo {
   '/team': typeof TeamRoute
   '/unisciti': typeof UniscitiRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/blog/feed.xml': typeof BlogFeedDotxmlRoute
   '/gruppi/extra': typeof GruppiExtraRoute
   '/guide/generali': typeof GuideGeneraliRoute
   '/matricole/guida': typeof MatricoleGuidaRoute
   '/progetti/$slug': typeof ProgettiSlugRoute
+  '/blog': typeof BlogIndexRoute
   '/documenti': typeof DocumentiIndexRoute
   '/gruppi': typeof GruppiIndexRoute
   '/guide': typeof GuideIndexRoute
@@ -429,10 +445,12 @@ export interface FileRoutesById {
   '/gruppi/didattica': typeof GruppiDidatticaRouteRouteWithChildren
   '/guide/corso': typeof GuideCorsoRouteRouteWithChildren
   '/blog/$slug': typeof BlogSlugRoute
+  '/blog/feed.xml': typeof BlogFeedDotxmlRoute
   '/gruppi/extra': typeof GruppiExtraRoute
   '/guide/generali': typeof GuideGeneraliRoute
   '/matricole/guida': typeof MatricoleGuidaRoute
   '/progetti/$slug': typeof ProgettiSlugRoute
+  '/blog/': typeof BlogIndexRoute
   '/documenti/': typeof DocumentiIndexRoute
   '/gruppi/': typeof GruppiIndexRoute
   '/guide/': typeof GuideIndexRoute
@@ -481,10 +499,12 @@ export interface FileRouteTypes {
     | '/gruppi/didattica'
     | '/guide/corso'
     | '/blog/$slug'
+    | '/blog/feed.xml'
     | '/gruppi/extra'
     | '/guide/generali'
     | '/matricole/guida'
     | '/progetti/$slug'
+    | '/blog/'
     | '/documenti/'
     | '/gruppi/'
     | '/guide/'
@@ -526,10 +546,12 @@ export interface FileRouteTypes {
     | '/team'
     | '/unisciti'
     | '/blog/$slug'
+    | '/blog/feed.xml'
     | '/gruppi/extra'
     | '/guide/generali'
     | '/matricole/guida'
     | '/progetti/$slug'
+    | '/blog'
     | '/documenti'
     | '/gruppi'
     | '/guide'
@@ -576,10 +598,12 @@ export interface FileRouteTypes {
     | '/gruppi/didattica'
     | '/guide/corso'
     | '/blog/$slug'
+    | '/blog/feed.xml'
     | '/gruppi/extra'
     | '/guide/generali'
     | '/matricole/guida'
     | '/progetti/$slug'
+    | '/blog/'
     | '/documenti/'
     | '/gruppi/'
     | '/guide/'
@@ -625,8 +649,10 @@ export interface RootRouteChildren {
   TeamRoute: typeof TeamRoute
   UniscitiRoute: typeof UniscitiRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  BlogFeedDotxmlRoute: typeof BlogFeedDotxmlRoute
   MatricoleGuidaRoute: typeof MatricoleGuidaRoute
   ProgettiSlugRoute: typeof ProgettiSlugRoute
+  BlogIndexRoute: typeof BlogIndexRoute
   MatricoleIndexRoute: typeof MatricoleIndexRoute
   ProgettiIndexRoute: typeof ProgettiIndexRoute
   BlogAnteprimaTokenRoute: typeof BlogAnteprimaTokenRoute
@@ -809,11 +835,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UniscitiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/$slug': {
       id: '/blog/$slug'
       path: '/blog/$slug'
       fullPath: '/blog/$slug'
       preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/feed.xml': {
+      id: '/blog/feed.xml'
+      path: '/blog/feed.xml'
+      fullPath: '/blog/feed.xml'
+      preLoaderRoute: typeof BlogFeedDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/documenti/': {
@@ -1083,8 +1123,10 @@ const rootRouteChildren: RootRouteChildren = {
   TeamRoute: TeamRoute,
   UniscitiRoute: UniscitiRoute,
   BlogSlugRoute: BlogSlugRoute,
+  BlogFeedDotxmlRoute: BlogFeedDotxmlRoute,
   MatricoleGuidaRoute: MatricoleGuidaRoute,
   ProgettiSlugRoute: ProgettiSlugRoute,
+  BlogIndexRoute: BlogIndexRoute,
   MatricoleIndexRoute: MatricoleIndexRoute,
   ProgettiIndexRoute: ProgettiIndexRoute,
   BlogAnteprimaTokenRoute: BlogAnteprimaTokenRoute,

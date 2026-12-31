@@ -21,6 +21,7 @@ export const headerMenuItems: HeaderMenuItem[] = [
       { key: "associations", href: "/associazioni", icon: FiChevronRight },
       { key: "events", href: "/eventi", icon: FiChevronRight },
       { key: "representatives", href: "/rappresentanti", icon: FiChevronRight },
+      { key: "blog", href: "/blog", icon: FiChevronRight },
     ],
   },
   {

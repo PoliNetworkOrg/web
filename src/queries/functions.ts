@@ -19,12 +19,13 @@ import {
 import { mergeGroupsByTitle } from "@/utils/merge-groups"
 import { getAcknowledgements } from "./acknowledgements.server"
 import { associationPortalUrl, getAllAssociations, getUpcomingEvents } from "./associations.server"
+import { hasPublishedPosts } from "./blog-presence.server"
 import { findDocument, getDocumentCatalog } from "./documents.server"
 import { getAllFaqs } from "./faqs.server"
 import { getFreshmanContent } from "./freshman.server"
 import { getCoursesForLevel, getVisibleGroups, reportGroupLink, searchGroups } from "./groups.server"
 import { getLatestGuidaMatricola } from "./guida-matricola.server"
-import { getArticle, getArticlePreview } from "./posts.server"
+import { getArticle, getArticlePreview, getBlogPage, getRelatedArticles } from "./posts.server"
 import { getAllProjects, getProject } from "./projects.server"
 
 /**
@@ -86,9 +87,33 @@ export const fetchArticle = createServerFn()
   .validator(z.object({ slug: z.string(), locale: z.enum(LOCALES) }))
   .handler(async ({ data }) => {
     const result = await getArticle(data.slug, data.locale)
-    if (!result.article && result.unavailable) setResponseStatus(503)
+    if (!result.article) {
+      if (result.unavailable) setResponseStatus(503)
+      return result
+    }
+    // An article that moved is only a redirect: nobody reads what comes after it
+    const moved = result.article.slug !== data.slug
+    const related = moved ? [] : await getRelatedArticles(result.article, data.locale)
+    return { article: { ...result.article, related } }
+  })
+
+/** A page of the list of articles */
+export const fetchBlogPage = createServerFn()
+  .validator(
+    z.object({
+      locale: z.enum(LOCALES),
+      tag: z.string().max(100).optional(),
+      page: z.number().int().min(1).max(10_000),
+    })
+  )
+  .handler(async ({ data: { locale, ...options } }) => {
+    const result = await getBlogPage(locale, options)
+    if (result.unavailable) setResponseStatus(503)
     return result
   })
+
+/** Whether the navigation shows the blog */
+export const fetchHasPosts = createServerFn().handler(() => hasPublishedPosts())
 
 /** A draft, by the token of its preview link. A POST: the token would be in the address of a GET, which servers log. */
 export const fetchArticlePreview = createServerFn({ method: "POST" })

@@ -1,5 +1,13 @@
 import type { ReactNode } from "react"
-import { FiArrowUpRight, FiFacebook, FiGithub, FiInstagram, FiLinkedin, FiMessageSquare } from "react-icons/fi"
+import {
+  FiArrowRight,
+  FiArrowUpRight,
+  FiFacebook,
+  FiGithub,
+  FiInstagram,
+  FiLinkedin,
+  FiMessageSquare,
+} from "react-icons/fi"
 import { useTranslations } from "use-intl"
 import discord from "@/assets/icons/discord.svg?img"
 import telegram from "@/assets/icons/telegram.svg?img"
@@ -10,6 +18,7 @@ import { Link } from "@/components/link"
 import { Button } from "@/components/ui/button"
 import { documentsHref } from "@/lib/documents"
 import { cn } from "@/lib/utils"
+import { useHasPosts } from "@/utils/use-has-posts"
 
 /**
  * A black SVG drawn in the text colour, like the Feather icons beside it: the image is only the shape (a mask), so it
@@ -79,6 +88,7 @@ function FooterLink({ href, children, className }: { href: string; children: Rea
 
 export function Footer() {
   const t = useTranslations("footer")
+  const hasPosts = useHasPosts()
   return (
     <footer className={cn(CONTAINER, "pt-8 pb-6 md:pt-12 md:pb-8")}>
       <Glass className="rounded-[32px] border-edge/60 bg-background-blur px-4 py-8 backdrop-blur-xl sm:rounded-[36px] sm:px-10 sm:py-10 md:rounded-[48px] md:px-14 md:py-12">
@@ -100,6 +110,12 @@ export function Footer() {
               </a>
             ))}
           />
+          {hasPosts && (
+            <FooterLink href="/blog" className="typo-title-large text-text-primary">
+              {t("blog")}
+              <FiArrowRight className="ml-1 inline size-5 align-[-0.15em]" aria-hidden />
+            </FooterLink>
+          )}
         </div>
 
         {/* Centred on phones, the two lists side by side from sm and the 5x1000 last. From md, the legal section and
