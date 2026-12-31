@@ -71,7 +71,7 @@ function ArticlePage() {
       ))}
       <ArticleView
         article={article}
-        actions={<ShareButton title={article.title} />}
+        actions={<ShareButton title={article.title} shortUrl={article.shortUrl} />}
         after={"related" in article && <RelatedArticles articles={article.related} />}
       />
     </>
