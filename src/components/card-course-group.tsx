@@ -13,7 +13,7 @@ export const cardCourseGroupVariants = cva(
   {
     variants: {
       secondary: {
-        true: "bg-[rgba(148,192,237,0.40)] max-md:bg-[rgba(148,192,237,0.40)] dark:max-md:bg-[rgba(148,192,237,0.40)]",
+        true: "bg-[rgba(148,192,237,0.40)]",
         false: "",
       },
     },

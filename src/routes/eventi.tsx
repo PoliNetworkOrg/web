@@ -9,6 +9,8 @@ import { fetchEventsPage } from "@/queries/functions"
 
 export const Route = createFileRoute("/eventi")({
   loader: () => fetchEventsPage(),
+  // Built from what the backend and the clock say now: a page preloaded a moment ago is asked for again when it opens
+  preloadStaleTime: 0,
   head: ({ match }) => {
     const t = translate(match.context, "eventi")
     return { meta: pageMeta({ title: t("title"), description: t("description") }) }

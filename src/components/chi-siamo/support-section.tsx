@@ -76,7 +76,7 @@ function DesktopSupport() {
         <Shape variant="big-teal" className="-top-16 right-[8%] size-110" />
         <Shape variant="small-blue" className="bottom-0 left-[6%] size-80" />
       </div>
-      <Glass className="relative grid grid-cols-2 gap-16 rounded-rectangles border-edge/60 bg-background-blur p-14 backdrop-blur-md">
+      <Glass className="relative grid grid-cols-2 gap-16 rounded-rectangles border-edge/60 bg-background-blur p-14 backdrop-blur-xl">
         <div className="relative flex min-w-0 flex-col gap-6">
           <h2 className={SECTION_TITLE}>{t("title")}</h2>
           <p className="typo-body-large max-w-140 text-pretty">{t("intro")}</p>

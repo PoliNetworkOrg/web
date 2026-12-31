@@ -15,6 +15,8 @@ const single = (value: unknown) => {
 
 export const Route = createFileRoute("/associazioni")({
   loader: () => fetchAssociationsPage(),
+  // Built from what the backend and the clock say now: a page preloaded a moment ago is asked for again when it opens
+  preloadStaleTime: 0,
   head: ({ match }) => {
     const t = translate(match.context, "associazioni")
     return { meta: pageMeta({ title: t("meta.title"), description: t("meta.description") }) }

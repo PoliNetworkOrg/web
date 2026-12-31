@@ -31,10 +31,7 @@ export function DetailsStep({
       <label className="flex flex-col gap-2" htmlFor="missing-link-details">
         <span className="typo-body-medium text-text-primary">{t("details.label")}</span>
         {/* The textarea drops its outline: the field brightens instead, like the Input */}
-        <Glass
-          frosted
-          className="border-edge/50 bg-background-blur p-0 transition-colors duration-200 focus-within:border-edge focus-within:bg-surface/70 dark:border-edge dark:focus-within:border-white/60"
-        >
+        <Glass className="border-edge/50 bg-background-blur p-0 transition-colors duration-200 focus-within:border-edge focus-within:bg-surface/70 dark:border-edge dark:focus-within:border-white/60">
           <textarea
             id="missing-link-details"
             className="typo-body-medium min-h-28 w-full resize-y bg-transparent p-4 text-text-primary outline-none placeholder:text-text-secondary"
