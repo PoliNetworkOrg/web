@@ -17,7 +17,7 @@ const stats = [
   { key: "openSource", value: "100%", icon: FiBookOpen },
 ] as const
 
-const COUNT_MS = 900
+const COUNT_MS = 650
 
 /**
  * The figure counts up from 0 the first time it scrolls into view, written straight to the page so that nothing renders
@@ -28,7 +28,7 @@ function CountUp({ value }: { value: string }) {
   const t = useTranslations("chiSiamo.numbers")
   const ref = useRef<HTMLSpanElement>(null)
   const figure = useRef<HTMLSpanElement>(null)
-  const inView = useInView(ref, { amount: 0.6, once: true })
+  const inView = useInView(ref, { amount: 0.15, once: true })
   const reduceMotion = useReducedMotion()
   const [, prefix = "", number = "0", suffix = ""] = value.match(/^(≈?)(\d+)(.*)$/) ?? []
   const target = Number(number)

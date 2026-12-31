@@ -73,6 +73,7 @@ function AcknowledgementsPage() {
             src={groupPhoto}
             alt={t("intro.photoAlt")}
             fill
+            priority
             sizes="(min-width: 1440px) 663px, (min-width: 1024px) 45vw, (min-width: 640px) 664px, 332px"
             className="rounded-images lg:rounded-rectangles"
           />

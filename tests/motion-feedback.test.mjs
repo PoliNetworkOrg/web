@@ -120,6 +120,93 @@ test("the default visibility threshold still accepts an intersecting edge", asyn
   view.unmount()
 })
 
+test("useInView forwards rootMargin and skips observing when disabled", async () => {
+  const view = hooks()
+  const observed = []
+  const { useInView } = await load("../src/utils/motion.ts", { react: view.react }, {
+    IntersectionObserver: class {
+      constructor(_cb, options) { observed.push(options) }
+      observe() {}
+      disconnect() {}
+    },
+  })
+  const ref = { current: {} }
+  view.render(() => useInView(ref, { enabled: false, rootMargin: "600px 0px" }))
+  assert.equal(observed.length, 0, "disabled observer must not instantiate IntersectionObserver")
+  view.render(() => useInView(ref, { enabled: true, rootMargin: "600px 0px" }))
+  assert.equal(observed.length, 1)
+  assert.equal(observed[0].rootMargin, "600px 0px")
+  view.unmount()
+})
+
+test("multiple vertical FillLines share one scroll listener and batch reads before writes", async () => {
+  const listeners = new Map()
+  const log = []
+  const views = [hooks(), hooks()]
+  let current
+  const react = {
+    createElement: (type, props, ...children) => ({ type, props: { ...props, children } }),
+    useRef: (v) => current.react.useRef(v),
+    useState: (v) => current.react.useState(v),
+    useEffect: (fn, deps) => current.react.useEffect(fn, deps),
+  }
+  const { FillLine } = await load("../src/components/fill-line.tsx", {
+    react,
+    "@/lib/utils": { cn: (...classes) => classes.filter(Boolean).join(" ") },
+    "@/utils/motion": { useInView: () => false, useReducedMotion: () => false },
+  }, {
+    window: {
+      innerHeight: 1000,
+      addEventListener: (type, fn) => {
+        const set = listeners.get(type) ?? new Set()
+        set.add(fn)
+        listeners.set(type, set)
+      },
+      removeEventListener: (type, fn) => listeners.get(type)?.delete(fn),
+    },
+    requestAnimationFrame: (fn) => { fn(); return 0 },
+    cancelAnimationFrame() {},
+    matchMedia: () => assert.fail("direction='down' needs no media query"),
+  })
+
+  let scrollY = 0
+  const mountLine = (view, id, top) => {
+    current = view
+    const node = view.render(() => FillLine({ direction: "down" }))
+    node.props.ref.current = {
+      getBoundingClientRect: () => {
+        log.push(`read:${id}`)
+        return { top: top - scrollY, height: 200 }
+      },
+      closest: () => null,
+    }
+    node.props.children[0].props.ref.current = {
+      style: { setProperty: () => log.push(`write:${id}`) },
+    }
+    current = view
+    view.render(() => FillLine({ direction: "down" }))
+  }
+
+  mountLine(views[0], "a", 500)
+  mountLine(views[1], "b", 900)
+  assert.equal(listeners.get("scroll").size, 1, "all vertical lines must share one scroll listener")
+
+  log.length = 0
+  scrollY = 350
+  for (const fn of listeners.get("scroll")) fn()
+  assert.deepEqual(log, ["read:a", "read:b", "write:a", "write:b"], "all reads must precede all writes")
+
+  // Scrolling again with no change in clamped progress performs zero writes
+  log.length = 0
+  for (const fn of listeners.get("scroll")) fn()
+  assert.deepEqual(log, ["read:a", "read:b"], "unchanged progress must skip DOM writes")
+
+  views[0].unmount()
+  assert.equal(listeners.get("scroll").size, 1, "listener stays attached while one line remains")
+  views[1].unmount()
+  assert.equal(listeners.get("scroll").size, 0, "listener is removed when the last line unmounts")
+})
+
 // The timed reveal is the one of lines running across: down the page, a line follows the scroll (tested below)
 async function timeline() {
   let current, now = 0, id = 0

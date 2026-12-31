@@ -204,3 +204,17 @@ test("leaving the page removes every listener", async () => {
   unmount()
   assert.equal(scroller.listeners.size, 0)
 })
+
+test("scroll frames reuse cached geometry instead of re-reading scrollWidth and clientWidth", async () => {
+  const { scroller, send, settle } = await mountRail()
+  settle()
+  let widthReads = 0
+  const scrollWidth = scroller.scrollWidth
+  const clientWidth = scroller.clientWidth
+  Object.defineProperty(scroller, "scrollWidth", { get: () => { widthReads++; return scrollWidth } })
+  Object.defineProperty(scroller, "clientWidth", { get: () => { widthReads++; return clientWidth } })
+  scroller.scrollLeft = 120
+  send("scroll")
+  settle()
+  assert.equal(widthReads, 0, "paint must not read scrollWidth or clientWidth during scroll frames")
+})

@@ -91,7 +91,7 @@ const pick = <T,>(items: T[]) => items[Math.floor(Math.random() * items.length)]
 export function ProblemSection() {
   const t = useTranslations("chiSiamo.problem")
   const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { amount: 0.3 })
+  const inView = useInView(ref, { amount: 0.05, rootMargin: "100px 0px" })
   const reduceMotion = useReducedMotion()
   const wide = useSyncExternalStore(
     subscribeWide,
@@ -150,11 +150,11 @@ export function ProblemSection() {
 
     // Empty spots first fill one after the other, in a random order, quickly
     const empty = spots.map((_, i) => i).filter((i) => !latest.current.some((bubble) => bubble.spot === i))
-    let filled = 150
+    let filled = 0
     for (const spot of shuffled(empty)) {
       refilling.add(spot)
       later(() => fill(spot), filled)
-      filled += random(180, 320)
+      filled += random(60, 120)
     }
 
     // Then, every second or so, one or two bubbles fade out, and each comes back with a new question a moment later

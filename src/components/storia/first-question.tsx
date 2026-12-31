@@ -21,12 +21,12 @@ const messages = [
 export function FirstQuestion() {
   const t = useTranslations("storia.firstQuestion")
   const list = useRef<HTMLOListElement>(null)
-  const shown = useInView(list, { amount: 0.6, once: true })
+  const shown = useInView(list, { amount: 0.15, once: true })
 
   return (
     <Glass
       aria-hidden
-      className="flex w-full max-w-110 flex-col gap-3 rounded-rectangles border-edge/50 bg-background-blur p-5 sm:p-6"
+      className="flex w-full max-w-110 flex-col gap-3 rounded-rectangles border-edge/50 bg-background-blur p-5 max-md:bg-surface/65 max-md:backdrop-blur-none sm:p-6 dark:max-md:bg-surface/55"
     >
       <ol ref={list} data-shown={shown || undefined} className="chat-reveal flex flex-col gap-3">
         {messages.map((message, i) => (

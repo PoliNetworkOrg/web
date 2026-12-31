@@ -91,7 +91,7 @@ export function Footer() {
   const hasPosts = useHasPosts()
   return (
     <footer className={cn(CONTAINER, "pt-8 pb-6 md:pt-12 md:pb-8")}>
-      <Glass className="rounded-[32px] border-edge/60 bg-background-blur px-4 py-8 backdrop-blur-xl sm:rounded-[36px] sm:px-10 sm:py-10 md:rounded-[48px] md:px-14 md:py-12">
+      <Glass className="rounded-[32px] border-edge/60 bg-surface/65 px-4 py-8 backdrop-blur-none sm:rounded-[36px] sm:px-10 sm:py-10 md:rounded-[48px] md:bg-background-blur md:px-14 md:py-12 md:backdrop-blur-md dark:bg-surface/55 dark:md:bg-background-blur">
         <div className="flex flex-col items-center gap-6">
           <h2 className={cn(SECTION_TITLE, "text-center")}>{t("keepInTouch")}</h2>
           <CardMultipleIcons

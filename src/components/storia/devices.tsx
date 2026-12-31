@@ -26,9 +26,9 @@ export function Devices({ className }: { className?: string }) {
           ))}
         </div>
 
-        {/* 36% of its real size, next to the laptop */}
-        <div className="device-scene-phone absolute right-0 bottom-0 text-[0.36em] drop-shadow-xl">
-          <div className="device device-iphone-14-pro device-black">
+        {/* 36% of its real size, next to the laptop. Box shadow on the frame instead of `drop-shadow` filter so the scroll animation stays GPU-composited */}
+        <div className="device-scene-phone absolute right-0 bottom-0 text-[0.36em]">
+          <div className="device device-iphone-14-pro device-black [&>.device-frame]:shadow-xl">
             <div className="device-frame">
               <Image src={siteMobile} alt="" sizes="(min-width: 1280px) 120px, 20vw" className="device-screen" />
             </div>

@@ -1,3 +1,10 @@
+/* Not inherited: updating `--fill` on every scroll frame never invalidates descendants */
+@property --fill {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
 /*
   A timeline's tiles light up as its line reaches them: the blue that runs down the line pours into the tile from the
   side it arrives from, and the symbol turns white over it. `FillLine` marks the items: the one the line leaves as soon

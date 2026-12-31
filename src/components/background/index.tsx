@@ -44,6 +44,8 @@ export function Background() {
   return <Scene key={key} pathname={key} footer={hasFooter(pathname)} shared={SHARED_SCENES.includes(key)} />
 }
 
+const DESKTOP_MEDIA = "(min-width: 48rem)"
+
 /**
  * `shared`: the scene of a flow (see `SHARED_SCENES`). Its Figma shapes are spread over the content as tall as it was
  * when the flow opened, not as it is now, so moving to a taller or shorter step doesn't move them.
@@ -51,16 +53,31 @@ export function Background() {
 function Scene({ pathname, footer, shared }: { pathname: string; footer: boolean; shared: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
   const [segments, setSegments] = useState(INITIAL_SEGMENTS)
+  // SSR renders both desktop and mobile frames so the first paint matches any viewport; after hydration, prune the
+  // inactive layout so mobile doesn't keep dozens of hidden desktop shape nodes in the DOM.
+  const [activeLayout, setActiveLayout] = useState<"mobile" | "desktop" | null>(null)
   // Pages composed in Figma keep their layout; the others get a generated segment per screen of page
   const fixedShapes = useMemo(() => figmaScene(pathname), [pathname])
-  const shapes = useMemo(
-    () => fixedShapes ?? Array.from({ length: segments }, (_, i) => sceneSegment(pathname, i)).flat(),
-    [fixedShapes, pathname, segments]
+  const shapes = useMemo(() => {
+    if (fixedShapes) {
+      return activeLayout ? fixedShapes.filter((shape) => !shape.layout || shape.layout === activeLayout) : fixedShapes
+    }
+    return Array.from({ length: segments }, (_, i) => sceneSegment(pathname, i)).flat()
+  }, [fixedShapes, activeLayout, pathname, segments])
+  // When View Transitions cross-fade the whole page, a second 600ms opacity fade on a tall scene container is redundant
+  // and forces a full-page offscreen compositing layer.
+  const [fadeIn] = useState(
+    () =>
+      session.navigated && (typeof CSS === "undefined" || !CSS.supports("selector(:active-view-transition-type(a))"))
   )
-  const [fadeIn] = useState(() => session.navigated)
 
   useEffect(() => {
     session.navigated = true
+    const media = matchMedia(DESKTOP_MEDIA)
+    const sync = () => setActiveLayout(media.matches ? "desktop" : "mobile")
+    sync()
+    media.addEventListener("change", sync)
+    return () => media.removeEventListener("change", sync)
   }, [])
 
   // a layout effect, so the shapes are placed by the measured footer before the new page is painted. On the first

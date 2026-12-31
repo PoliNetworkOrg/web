@@ -1,4 +1,13 @@
-import { type CSSProperties, type KeyboardEvent, type ReactNode, type Ref, useImperativeHandle, useRef } from "react"
+import {
+  type CSSProperties,
+  type KeyboardEvent,
+  type ReactNode,
+  type Ref,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+} from "react"
 import { RailControls } from "@/components/rail-controls"
 import { cn } from "@/lib/utils"
 import { useInView } from "@/utils/motion"
@@ -8,6 +17,9 @@ import { type RailFrame, useRail } from "@/utils/rail"
 const READY = 2
 /** The speed, in photos per second, at which the wall has backed off as far as it goes */
 const FULL_SPEED = 9
+/** Per-frame smoothing factor for `--wall-back`, replacing the CSS transition that restarted on every scroll frame */
+const BACK_SMOOTHING = 0.22
+const BACK_EPSILON = 0.004
 
 export type PhotoWallHandle = {
   /** Brings a photo to the middle, or as near to it as the row allows */
@@ -47,21 +59,57 @@ export function PhotoWall<T>({
   const scroller = useRef<HTMLDivElement>(null)
   const list = useRef<HTMLUListElement>(null)
   const fill = useRef<HTMLSpanElement>(null)
-  // The images wait for the wall to be on screen, however near they are to the first one
-  const seen = useInView(root, { once: true })
+  const wallBack = useRef(0)
+  const lastBack = useRef("0")
+  const decayFrame = useRef(0)
+  // Start warming up visible photos 600px before the wall enters the screen so they are ready on arrival
+  const seen = useInView(root, { once: true, rootMargin: "600px 0px" })
+
+  useEffect(() => () => cancelAnimationFrame(decayFrame.current), [])
+
+  const writeBack = useCallback((value: number) => {
+    const formatted = value < BACK_EPSILON ? "0" : value.toFixed(3)
+    if (formatted !== lastBack.current) {
+      lastBack.current = formatted
+      list.current?.style.setProperty("--wall-back", formatted)
+    }
+  }, [])
 
   const count = items.length
-  const { index, last, goTo, goBy } = useRail({
-    scroller,
-    list,
-    glide: 0.45,
-    onFrame: ({ progress, velocity, step, width }: RailFrame) => {
-      list.current?.style.setProperty("--wall-back", Math.min(1, Math.abs(velocity) / FULL_SPEED).toFixed(3))
+  const onFrame = useCallback(
+    ({ progress, velocity, step, width }: RailFrame) => {
+      cancelAnimationFrame(decayFrame.current)
+      decayFrame.current = 0
+      const target = Math.min(1, Math.abs(velocity) / FULL_SPEED)
+      const next =
+        Math.abs(target - wallBack.current) < BACK_EPSILON
+          ? target
+          : wallBack.current + (target - wallBack.current) * BACK_SMOOTHING
+      wallBack.current = next
+      writeBack(next)
+      // When scrolling stops while backed off, decay smoothly back to 0 without fighting a CSS transition
+      if (target === 0 && next >= BACK_EPSILON) {
+        const settle = () => {
+          wallBack.current *= 1 - BACK_SMOOTHING
+          if (wallBack.current < BACK_EPSILON) {
+            wallBack.current = 0
+            writeBack(0)
+            decayFrame.current = 0
+            return
+          }
+          writeBack(wallBack.current)
+          decayFrame.current = requestAnimationFrame(settle)
+        }
+        decayFrame.current = requestAnimationFrame(settle)
+      }
       if (!fill.current) return
       const done = Math.min(1, (progress + Math.max(1, Math.floor(width / step))) / count)
       fill.current.style.transform = `translateX(${(done - 1) * 100}%)`
     },
-  })
+    [count, writeBack]
+  )
+
+  const { index, last, goTo, goBy } = useRail({ scroller, list, glide: 0.45, onFrame })
   // The row stops when the last photo is at the far side, not when it is in the middle
   const shown = last === null ? 1 : count - last
   const side = (shown - 1) / 2

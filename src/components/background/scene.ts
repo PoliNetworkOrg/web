@@ -1,7 +1,6 @@
-import type { StaticImage } from "@/components/image"
 import type { ShapeVariant } from "@/components/shapes"
 import { matchesRoutePrefix } from "@/utils/route-match"
-import { BLOB_BLEED, blobImage } from "./blobs"
+import { BLOB_BLEED, blobImage, type ThemedBlob } from "./blobs"
 import {
   DESKTOP_FOOTER,
   DESKTOP_FRAMES,
@@ -19,8 +18,8 @@ export type SceneShape = {
   box: { left: string; top: string; width: string; height: string }
   /** Shown only on phones (below md) or only from md: pages composed in Figma have a frame for each */
   layout?: "mobile" | "desktop"
-  /** The image to draw a blob with, when it isn't the default one (see `blobImage`) */
-  image?: StaticImage
+  /** The light/dark images to draw a blob with, when it isn't the default one (see `blobImage`) */
+  image?: ThemedBlob
   /** Static rotation, in degrees */
   rotate: number
   /** Looper only: vertical stretch of the curve, for instances Figma resized out of their aspect ratio */

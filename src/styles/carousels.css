@@ -82,6 +82,21 @@
     height: 100%;
   }
 
+  /*
+    Stacked sticky cards with live backdrop-filter force cascading GPU offscreen readbacks on iOS WebKit and
+    drop swiping to single-digit FPS. A denser translucent fill keeps the frosted look over the already-blurred
+    background shapes while staying locked at 60-120fps.
+  */
+  .card-deck .card-deck-card > * {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background-color: color-mix(in oklab, var(--color-surface) 72%, transparent);
+  }
+
+  .dark .card-deck .card-deck-card > * {
+    background-color: color-mix(in oklab, var(--color-surface) 58%, transparent);
+  }
+
   .card-deck-stop {
     left: calc(var(--deck-index) * (var(--deck-width) + var(--deck-gap)));
 
@@ -101,22 +116,13 @@
       & .card-deck-list > li {
         position: sticky;
         right: var(--deck-gutter-right);
+        contain: layout style;
       }
 
       & .card-deck-card {
-        transform: var(--deck-transform, none);
         transform-origin: 100% 50%;
-        opacity: var(--deck-card, 1);
-        will-change: transform;
+        will-change: transform, opacity;
         backface-visibility: hidden;
-      }
-
-      /*
-        What is written on the card, not the card: an opacity around its glass would cut the glass off from the page
-        behind it. The hover shapes keep the opacity they have.
-      */
-      & .card-deck-card > * > :not(.card-hover-background) {
-        opacity: var(--deck-text, 1);
       }
     }
   }
@@ -192,11 +198,11 @@
       .photo-wall-list {
         transform-style: preserve-3d;
         transform: translateZ(calc(var(--wall-back) * -9cqi));
-        transition: transform var(--motion-scene) var(--ease-ui-out);
 
         & > li {
           transform-style: preserve-3d;
           view-timeline: --photo inline;
+          contain: layout style;
         }
       }
 

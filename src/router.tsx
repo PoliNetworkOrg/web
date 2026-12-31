@@ -10,6 +10,10 @@ export function getRouter() {
     routeTree,
     // Start loading a page when the pointer reaches its link, so it is usually ready by the click
     defaultPreload: "intent",
+    // Keep recently visited and preloaded routes warm in memory so mobile navigation and back/forward are instant;
+    // routes that must always refetch (e.g. draft previews) override with `staleTime: 0`.
+    defaultStaleTime: 30_000,
+    defaultPreloadStaleTime: 60_000,
     scrollRestoration: true,
     // Only where the change can be told what kind it is: the others would also play it when just a filter changes
     defaultViewTransition:

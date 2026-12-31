@@ -70,7 +70,8 @@ export function Image({
   unoptimized = false,
   sizes,
   style,
-  decoding = "async",
+  decoding,
+  fetchPriority,
   ...rest
 }: ImageProps) {
   const image = typeof src === "string" ? { src, width: width ?? 0, height: height ?? 0 } : src
@@ -82,7 +83,9 @@ export function Image({
       w = image.width
       h = image.height
     } else if (w !== undefined && h === undefined) h = Math.round(image.height * (w / image.width))
-    else if (w === undefined && h !== undefined) w = Math.round(image.width * (h / image.height))
+    else if (w !== undefined && h !== undefined) {
+      // keep explicit width & height
+    } else if (h !== undefined) w = Math.round(image.width * (h / image.height))
   }
   const picked = unoptimized || typeof src === "string" ? { src: image.src } : sources(image, w, sizes)
   const lazy = !priority && loading !== "eager"
@@ -96,6 +99,7 @@ export function Image({
           href={picked.srcSet ? undefined : picked.src}
           imageSrcSet={picked.srcSet}
           imageSizes={picked.sizes}
+          fetchPriority="high"
         />
       )}
       <img
@@ -104,7 +108,8 @@ export function Image({
         loading={lazy ? "lazy" : loading}
         width={w}
         height={h}
-        decoding={decoding}
+        decoding={decoding ?? (priority ? "auto" : "async")}
+        fetchPriority={fetchPriority ?? (priority ? "high" : undefined)}
         style={{ ...(fill ? FILL_STYLE : undefined), color: "transparent", ...style }}
         sizes={picked.sizes}
         srcSet={picked.srcSet}

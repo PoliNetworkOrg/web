@@ -330,7 +330,7 @@
     .device-macbook-pro :is(.device-frame, .device-header) {
       animation: device-open linear both;
       animation-timeline: --devices;
-      animation-range: entry 40% cover 50%;
+      animation-range: entry 10% cover 38%;
       transform-origin: 50% 4.1em;
     }
 
@@ -341,7 +341,7 @@
     .device-macbook-pro .device-screen {
       animation: device-wake linear both;
       animation-timeline: --devices;
-      animation-range: cover 25% cover 50%;
+      animation-range: entry 15% cover 38%;
     }
 
     .device-scene {
@@ -351,7 +351,7 @@
     .device-scene-phone {
       animation: device-arrive linear both;
       animation-timeline: --devices;
-      animation-range: cover 20% cover 52%;
+      animation-range: entry 12% cover 40%;
     }
   }
 }
