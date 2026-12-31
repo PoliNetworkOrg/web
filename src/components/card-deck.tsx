@@ -1,4 +1,13 @@
-import { type CSSProperties, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react"
+import {
+  type CSSProperties,
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react"
 import { RailControls } from "@/components/rail-controls"
 import { cn } from "@/lib/utils"
 import { deckPose } from "@/utils/deck-pose"
@@ -58,13 +67,15 @@ type CachedPose = { transform: string; card: number; text: number }
 const quantize = (value: number) => Math.round(value * 1000) / 1000
 
 /** Direct non-hover content children inside a card wrapper, faded out while a card waits under the front one */
-function contentNodes(cardEl: HTMLElement): HTMLElement[] {
+function contentNodes(cardEl: HTMLElement): (HTMLElement | SVGElement)[] {
   const surface = cardEl.firstElementChild
   if (!surface) return []
-  const nodes: HTMLElement[] = []
+  const nodes: (HTMLElement | SVGElement)[] = []
   for (let i = 0; i < surface.children.length; i++) {
     const child = surface.children[i]
-    if (child instanceof HTMLElement && !child.classList.contains("card-hover-background")) nodes.push(child)
+    // An icon can be a direct child too
+    if (!(child instanceof HTMLElement || child instanceof SVGElement)) continue
+    if (!child.classList.contains("card-hover-background")) nodes.push(child)
   }
   return nodes
 }
@@ -78,6 +89,7 @@ function Deck<T>({ items, getKey, render, label, className, controlsClassName }:
   const layout = useRef({ shown: 1, peek: 0 })
   /** Last written pose per card, so unchanged or offscreen cards skip DOM mutations entirely */
   const poses = useRef<CachedPose[]>([])
+  const lastFrame = useRef<RailFrame | null>(null)
   const indexRef = useRef(0)
   // The cards pile up once the script that moves them is here
   const [ready, setReady] = useState(false)
@@ -95,7 +107,6 @@ function Deck<T>({ items, getKey, render, label, className, controlsClassName }:
       if (!(cardEl instanceof HTMLElement)) continue
       cardEl.style.transform = ""
       cardEl.style.opacity = ""
-      cardEl.style.visibility = ""
       for (const node of contentNodes(cardEl)) node.style.opacity = ""
     }
   }, [reduceMotion])
@@ -117,7 +128,9 @@ function Deck<T>({ items, getKey, render, label, className, controlsClassName }:
   }, [])
 
   const onFrame = useCallback(
-    ({ progress, step }: RailFrame) => {
+    (frame: RailFrame) => {
+      lastFrame.current = frame
+      const { progress, step } = frame
       const row = list.current
       if (!row) return
       const { shown, peek } = layout.current
@@ -134,8 +147,8 @@ function Deck<T>({ items, getKey, render, label, className, controlsClassName }:
             cardEl.style.transform = raw.transform === "none" ? "" : raw.transform
           }
           if (!prev || prev.card !== card) {
+            // Never `visibility: hidden`: the buried cards must stay in the tab order and be read by screen readers
             cardEl.style.opacity = card === 1 ? "" : String(card)
-            cardEl.style.visibility = card === 0 ? "hidden" : ""
           }
           if (!prev || prev.text !== text) {
             const value = text === 1 ? "" : String(text)
@@ -151,6 +164,12 @@ function Deck<T>({ items, getKey, render, label, className, controlsClassName }:
     },
     [count, reduceMotion]
   )
+  // The poses are kept by position: other items in the same places have to be posed again
+  useLayoutEffect(() => {
+    poses.current = []
+    if (lastFrame.current) onFrame(lastFrame.current)
+  }, [items, onFrame])
+
   const { index, last, goTo, goBy } = useRail({ scroller, list, glide: 0.12, onFrame, onMeasure })
   indexRef.current = index
 

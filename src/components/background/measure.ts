@@ -11,13 +11,8 @@ export function measureScene(el: HTMLElement | null) {
   if (!el || !page) return 0
   const footer = el.dataset.footer === "none" ? null : page.querySelector<HTMLElement>(":scope > footer")
   // the region from the top of the footer to the end of the page, which Figma's footer shapes are spread over
-  const prevFooter = el.style.getPropertyValue?.("--bg-footer")
-  if (footer) {
-    const nextFooter = `${el.offsetHeight - footer.offsetTop}px`
-    if (prevFooter !== nextFooter) el.style.setProperty("--bg-footer", nextFooter)
-  } else if (prevFooter !== "") {
-    el.style.removeProperty("--bg-footer")
-  }
+  if (footer) el.style.setProperty("--bg-footer", `${el.offsetHeight - footer.offsetTop}px`)
+  else el.style.removeProperty("--bg-footer")
   // the width the content height was frozen at: a resized window lays the page out again, so it is measured again
   const width = String(el.offsetWidth)
   if (el.dataset.freeze !== undefined && el.dataset.frozen !== width) {
@@ -28,6 +23,7 @@ export function measureScene(el: HTMLElement | null) {
   // Shown from now on (see `.shape-scene` in background.css). "parse": measured by the inline script, while the page
   // was still loading, so the shapes fade in
   el.dataset.measured ||= document.readyState === "loading" ? "parse" : "1"
+  // A frozen scene is drawn in Figma: it has no generated segments
   if (el.dataset.freeze !== undefined) return 0
   const segment = Number.parseFloat(getComputedStyle(el).getPropertyValue("--bg-segment"))
   return Math.max(1, Math.ceil(el.offsetHeight / segment))

@@ -80,7 +80,10 @@ export function GroupSearch({
       />
 
       {term && (
-        <Glass className="absolute top-15 z-20 grid w-full animate-content-enter overflow-hidden rounded-xl p-0">
+        <Glass
+          frosted
+          className="absolute top-15 z-20 grid w-full animate-content-enter overflow-hidden rounded-xl p-0"
+        >
           {groups ? (
             <div className="unfold">
               <div

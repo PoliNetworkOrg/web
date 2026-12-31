@@ -83,9 +83,7 @@ export function Image({
       w = image.width
       h = image.height
     } else if (w !== undefined && h === undefined) h = Math.round(image.height * (w / image.width))
-    else if (w !== undefined && h !== undefined) {
-      // keep explicit width & height
-    } else if (h !== undefined) w = Math.round(image.width * (h / image.height))
+    else if (w === undefined && h !== undefined) w = Math.round(image.width * (h / image.height))
   }
   const picked = unoptimized || typeof src === "string" ? { src: image.src } : sources(image, w, sizes)
   const lazy = !priority && loading !== "eager"

@@ -39,6 +39,7 @@ type ScrollEntry = {
  */
 const scrollEntries = new Set<ScrollEntry>()
 let scrollFrame = 0
+let mounting = false
 
 function applyScrollEntry(entry: ScrollEntry, next: number) {
   entry.progress.current = next
@@ -56,14 +57,20 @@ function applyScrollEntry(entry: ScrollEntry, next: number) {
 }
 
 function flushScrollLines() {
+  cancelAnimationFrame(scrollFrame)
   scrollFrame = 0
   if (!scrollEntries.size) return
   const readingLine = window.innerHeight * READING_LINE
   const readings: { entry: ScrollEntry; progress: number }[] = []
   for (const entry of scrollEntries) {
     const box = entry.line.getBoundingClientRect()
-    // A hidden track (another layout's line) has no height: it is left alone
-    if (!box.height) continue
+    // A hidden track (another layout's line) has no height: it is left alone. The line shown in its place marks the same
+    // items, so this one has to mark them again when it comes back
+    if (!box.height) {
+      entry.lastLeaves = null
+      entry.lastReached = null
+      continue
+    }
     readings.push({ entry, progress: Math.min(1, Math.max(0, (readingLine - box.top) / box.height)) })
   }
   for (const { entry, progress } of readings) applyScrollEntry(entry, progress)
@@ -80,10 +87,13 @@ function registerScrollEntry(entry: ScrollEntry) {
     window.addEventListener("scroll", scheduleScrollLines, { passive: true })
     window.addEventListener("resize", scheduleScrollLines)
   }
-  // Measure immediately on mount so above-the-fold lines paint in their right state on the first frame
-  const box = entry.line.getBoundingClientRect()
-  if (box.height) {
-    applyScrollEntry(entry, Math.min(1, Math.max(0, (window.innerHeight * READING_LINE - box.top) / box.height)))
+  // The lines of a page mount together: measured in one pass once they are all here, still before the next paint
+  if (!mounting) {
+    mounting = true
+    queueMicrotask(() => {
+      mounting = false
+      flushScrollLines()
+    })
   }
   return () => {
     scrollEntries.delete(entry)

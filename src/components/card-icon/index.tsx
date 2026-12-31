@@ -38,7 +38,7 @@ export function CardIcon(props: CardIconProps) {
   return (
     <Glass
       className={cn(
-        "w-full overflow-hidden rounded-rectangles border-edge/50 bg-background-blur p-0 text-card-foreground max-md:bg-surface/65 max-md:backdrop-blur-none dark:max-md:bg-surface/55",
+        "w-full overflow-hidden rounded-rectangles border-edge/50 bg-background-blur p-0 text-card-foreground",
         (href || onClick) &&
           "transition-transform has-[>a:active]:scale-[0.98] has-[>button:active]:scale-[0.98] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-blue-secondary",
         className

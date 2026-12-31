@@ -19,7 +19,7 @@ type ArticleCardProps = {
 export function ArticleCard({ article, heading: Heading = "h2", priority }: ArticleCardProps) {
   const { slug, title, summary, cover } = article
   return (
-    <Glass className="relative flex h-full flex-col overflow-hidden rounded-rectangles border-white/50 bg-background-blur p-0 transition-transform has-[h2>a:active,h3>a:active]:scale-[0.98] has-[h2>a:focus-visible,h3>a:focus-visible]:ring-2 has-[h2>a:focus-visible,h3>a:focus-visible]:ring-blue-secondary max-md:bg-surface/65 max-md:backdrop-blur-none dark:max-md:bg-surface/55">
+    <Glass className="relative flex h-full flex-col overflow-hidden rounded-rectangles border-white/50 bg-background-blur p-0 transition-transform has-[h2>a:active,h3>a:active]:scale-[0.98] has-[h2>a:focus-visible,h3>a:focus-visible]:ring-2 has-[h2>a:focus-visible,h3>a:focus-visible]:ring-blue-secondary">
       {cover ? (
         <Image
           src={cover.image}

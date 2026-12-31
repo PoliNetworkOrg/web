@@ -21,7 +21,7 @@ async function load(file, imports, globals = {}) {
     .replace(/^export\s+\{([^}]*)\};?/gm, (_, list) => `Object.assign(exports, {${list}});`)
   const exports = {}
   runInNewContext(commonjs, {
-    exports, React: imports.react, ...globals,
+    exports, React: imports.react, queueMicrotask, ...globals,
     require(id) {
       assert.ok(id in imports, `Unexpected import: ${id}`)
       return imports[id]
@@ -189,6 +189,9 @@ test("multiple vertical FillLines share one scroll listener and batch reads befo
 
   mountLine(views[0], "a", 500)
   mountLine(views[1], "b", 900)
+  assert.deepEqual(log, [], "nothing is measured until every line has mounted")
+  await Promise.resolve()
+  assert.deepEqual(log, ["read:a", "read:b", "write:a", "write:b"], "lines mounting together are measured in one pass")
   assert.equal(listeners.get("scroll").size, 1, "all vertical lines must share one scroll listener")
 
   log.length = 0
@@ -297,6 +300,7 @@ test("a line running down fills as the page scrolls through it, and empties on t
   const lit = () => [...left.attributes, ...reached.attributes].join(" ")
   node.props.children[0].props.ref.current = { style: { setProperty: (_name, value) => { progress = Number(value) } } }
   render()
+  await Promise.resolve()
   assert.equal(progress, 0.5)
   assert.equal(lit(), "data-line-leaves")
   scrollY = 200; listeners.scroll()

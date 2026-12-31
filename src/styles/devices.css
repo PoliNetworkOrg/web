@@ -172,7 +172,8 @@
   border-color: #5c5956;
   box-shadow:
     inset 0 0 0.04em 0.02em white,
-    inset 0 0 0 0.06em #76726f;
+    inset 0 0 0 0.06em #76726f,
+    0 9px 14px rgb(0 0 0 / 0.1);
 }
 .device-iphone-14-pro.device-black .device-btns {
   background: #5c5956;

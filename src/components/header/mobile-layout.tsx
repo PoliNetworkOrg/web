@@ -50,6 +50,7 @@ export const MobileLayout = ({ logoOnly = false }: { logoOnly?: boolean }) => {
 
   return (
     <Glass
+      frosted
       ref={panelRef}
       className={cn(
         "glass-depth fixed top-(--nav-top) right-[max(1.5rem,env(safe-area-inset-right))] left-[max(1.5rem,env(safe-area-inset-left))] z-20 box-border rounded-[36px] border-0 px-6 py-5",

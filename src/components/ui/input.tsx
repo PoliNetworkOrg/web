@@ -13,6 +13,7 @@ function Input({ icon, end, className, containerClassName, ...inputProps }: Inpu
   const padding = icon ? "px-6" : "px-4"
   return (
     <Glass
+      frosted
       className={cn(
         "inline-flex w-full items-stretch",
         "border border-edge/50",

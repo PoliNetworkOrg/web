@@ -82,21 +82,6 @@
     height: 100%;
   }
 
-  /*
-    Stacked sticky cards with live backdrop-filter force cascading GPU offscreen readbacks on iOS WebKit and
-    drop swiping to single-digit FPS. A denser translucent fill keeps the frosted look over the already-blurred
-    background shapes while staying locked at 60-120fps.
-  */
-  .card-deck .card-deck-card > * {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background-color: color-mix(in oklab, var(--color-surface) 72%, transparent);
-  }
-
-  .dark .card-deck .card-deck-card > * {
-    background-color: color-mix(in oklab, var(--color-surface) 58%, transparent);
-  }
-
   .card-deck-stop {
     left: calc(var(--deck-index) * (var(--deck-width) + var(--deck-gap)));
 
@@ -401,5 +386,19 @@
         calc((1 - cos(-1 * var(--wall-turn))) * var(--wall-radius) * 1cqi)
       )
       rotateY(calc(1rad * var(--wall-turn)));
+  }
+}
+
+/*
+  The cards of a deck lie on one another, and a live blur on each made iOS drop to a few frames per second during a
+  swipe. A denser fill keeps the frosted look, as the shapes behind are already blurred. Outside the layers, or the
+  utilities on the cards (`backdrop-blur-md`, `bg-background-blur`) would win.
+*/
+.card-deck-card > * {
+  backdrop-filter: none;
+  background-color: color-mix(in oklab, var(--color-surface) 72%, transparent);
+
+  .dark & {
+    background-color: color-mix(in oklab, var(--color-surface) 58%, transparent);
   }
 }

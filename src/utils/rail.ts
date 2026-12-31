@@ -232,6 +232,8 @@ export function useRail({
 
     const observer = new ResizeObserver(measure)
     observer.observe(el)
+    // The row changes width on its own when its items change, and the end of the scroll with it
+    observer.observe(row)
     el.addEventListener("scroll", schedule, { passive: true })
     el.addEventListener("wheel", rest, { passive: true })
     el.addEventListener("pointerdown", down)
