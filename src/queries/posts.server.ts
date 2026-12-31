@@ -22,7 +22,14 @@ const TOKEN_MAX_LENGTH = 200
 
 /** `unavailable`: the backend didn't answer, which says nothing about whether the post exists */
 type Missing = { article: null; unavailable: boolean }
-export type ArticleResult = { article: Article & { slug: string; publishedAt: string; authorName: string } } | Missing
+type PublishedArticle = Article & {
+  slug: string
+  publishedAt: string
+  authorName: string
+  /** The article's short link in this language, only for sharing it: the site's own links use its address */
+  shortUrl: string | null
+}
+export type ArticleResult = { article: PublishedArticle } | Missing
 export type ArticlePreviewResult =
   | { article: Article; missing: Pick<PostPreview, "missing" | "missingAlts"> }
   | (Missing & { missing?: undefined })
@@ -34,8 +41,16 @@ export async function getArticle(slug: string, locale: Locale): Promise<ArticleR
     const post = await withDeadline((signal) => trpc.web.posts.get.query({ slug }, { signal }))
     // Named one by one: what the summary leaves nullable for the drafts, a published post has
     const { publishedAt, authorName } = post
+    const shortUrl = locale === "en" ? post.shortUrlEn : post.shortUrlIt
     return {
-      article: { ...articleSummary(post, locale), slug: post.slug, publishedAt, authorName, body: body(post, locale) },
+      article: {
+        ...articleSummary(post, locale),
+        slug: post.slug,
+        publishedAt,
+        authorName,
+        shortUrl,
+        body: body(post, locale),
+      },
     }
   } catch (error) {
     return missing(error)

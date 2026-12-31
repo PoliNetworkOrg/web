@@ -4,10 +4,11 @@ import { useTranslations } from "use-intl"
 import { Button } from "@/components/ui/button"
 
 /**
- * Shares the page's address: with the phone's own menu where there is one, else by copying it. Computers get the copy
- * even when their browser has a menu, which there offers little more than that.
+ * Shares the article's short link, or the page's address when it has none: with the phone's own menu where there is one,
+ * else by copying it. Computers get the copy even when their browser has a menu, which there offers little more than
+ * that.
  */
-export function ShareButton({ title }: { title: string }) {
+export function ShareButton({ title, shortUrl }: { title: string; shortUrl: string | null }) {
   const t = useTranslations("blog.share")
   const [copied, setCopied] = useState(false)
   const [failed, setFailed] = useState(false)
@@ -19,8 +20,8 @@ export function ShareButton({ title }: { title: string }) {
   }, [copied])
 
   async function share() {
-    // The address of the article alone, without the section or the campaign it was opened with
-    const url = window.location.origin + window.location.pathname
+    // Else the address of the article alone, without the section or the campaign it was opened with
+    const url = shortUrl ?? window.location.origin + window.location.pathname
     // Missing in some browsers, whatever its type says
     if ("share" in navigator && window.matchMedia("(pointer: coarse)").matches) {
       try {
