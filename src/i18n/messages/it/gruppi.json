@@ -3,6 +3,7 @@
     "title": "Gruppi",
     "description": "Esplora i gruppi del Politecnico di Milano, dai gruppi didattici a quelli extra-curriculari."
   },
+  "unavailable": "I gruppi non sono disponibili al momento. Riprova più tardi.",
   "home": {
     "title": "Gruppi",
     "cards": {

@@ -127,12 +127,34 @@ export const fetchArticlePreview = createServerFn({ method: "POST" })
 const levelInput = z.object({ school: z.string(), level: z.string() })
 const courseInput = levelInput.extend({ course: z.string() })
 
-/** The courses of a level that have groups, each with the facets (campus, language…) of its groups */
+/**
+ * The visible groups, or `null` while the backend can't be asked. The page then says so, and its status says so too
+ * (503), instead of listing no groups or answering 404 for a course that exists.
+ */
+async function visibleGroupsOrOutage() {
+  try {
+    return await getVisibleGroups()
+  } catch (error) {
+    console.error(error)
+    setResponseStatus(503)
+    return null
+  }
+}
+
+/**
+ * The courses of a level that have groups, each with the facets (campus, language…) of its groups. `unavailable`: the
+ * backend couldn't be asked, so the list is empty without meaning the level has no courses.
+ */
 export const fetchCourses = createServerFn()
   .validator(levelInput)
   .handler(async ({ data }) => {
-    const facetsByCourse = courseFacetsForLevel(await getVisibleGroups(), data.school, data.level)
-    return [...facetsByCourse].map(([slug, facets]) => ({ slug, facets })).sort((a, b) => (a.slug < b.slug ? -1 : 1))
+    const groups = await visibleGroupsOrOutage()
+    if (!groups) return { courses: [], unavailable: true }
+    const facetsByCourse = courseFacetsForLevel(groups, data.school, data.level)
+    const courses = [...facetsByCourse]
+      .map(([slug, facets]) => ({ slug, facets }))
+      .sort((a, b) => (a.slug < b.slug ? -1 : 1))
+    return { courses, unavailable: false }
   })
 
 /** The slugs of the courses of a level that have groups, sorted */
@@ -140,16 +162,23 @@ export const fetchCourseSlugs = createServerFn()
   .validator(levelInput)
   .handler(({ data }) => getCoursesForLevel(data.school, data.level))
 
-/** Whether the course has groups, which is what makes it exist on the site */
+/** Whether the course has groups, which is what makes it exist on the site; `null` when the backend can't say */
 export const fetchCourseExists = createServerFn()
   .validator(courseInput)
-  .handler(async ({ data }) => courseFacetsForLevel(await getVisibleGroups(), data.school, data.level).has(data.course))
+  .handler(async ({ data }) => {
+    const groups = await visibleGroupsOrOutage()
+    return groups && courseFacetsForLevel(groups, data.school, data.level).has(data.course)
+  })
 
-/** The groups of a course as its page lists them, or `null` when the course has none */
+/**
+ * The groups of a course as its page lists them, or `null` when the course has none. `unavailable`: the backend
+ * couldn't be asked, so the course may exist and its lists are empty.
+ */
 export const fetchCourseGroups = createServerFn()
   .validator(courseInput)
   .handler(async ({ data: { school, level, course } }) => {
-    const groups = await getVisibleGroups()
+    const groups = await visibleGroupsOrOutage()
+    if (!groups) return { general: [], cohorts: [], hasAnyGroup: false, unavailable: true }
     if (!courseFacetsForLevel(groups, school, level).has(course)) return null
 
     const site = mergeGroupsByTitle(groups.filter((g) => g.labels.includes(SITE_LABEL)))
@@ -182,14 +211,17 @@ export const fetchCourseGroups = createServerFn()
         groups: mergeGroupsByTitle(byCohort.get(cohort) ?? []),
       })),
       hasAnyGroup: site.length > 0 || ofSchool.length > 0 || ofLevel.length > 0 || courseGroups.length > 0,
+      unavailable: false,
     }
   })
 
-export const fetchExtraGroups = createServerFn().handler(async () =>
-  mergeGroupsByTitle((await getVisibleGroups()).filter((g) => matchesLabelBranch(g.labels, EXTRA_LABEL))).sort((a, b) =>
-    a.title.localeCompare(b.title)
-  )
-)
+/** The extra groups, merged by title and sorted. `unavailable`: the backend couldn't be asked, so there are none */
+export const fetchExtraGroups = createServerFn().handler(async () => {
+  const groups = await visibleGroupsOrOutage()
+  if (!groups) return { groups: [], unavailable: true }
+  const extra = mergeGroupsByTitle(groups.filter((g) => matchesLabelBranch(g.labels, EXTRA_LABEL)))
+  return { groups: extra.sort((a, b) => a.title.localeCompare(b.title)), unavailable: false }
+})
 
 export const searchGroupsFn = createServerFn()
   .validator(z.object({ query: z.string(), limit: z.number().int().positive().max(50) }))
