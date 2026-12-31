@@ -25,7 +25,7 @@ export function Hero() {
           >
             <Link href="/gruppi">
               {t("moreGroups")}
-              <FiNavigation className="nudge-out" />
+              <FiNavigation />
             </Link>
           </Button>
         </div>

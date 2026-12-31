@@ -28,7 +28,7 @@ export function Projects({ featured }: { featured: Project[] }) {
         <Button variant="primary" size="lg" className="w-fit" asChild>
           <Link href="/progetti">
             {t("cta")}
-            <FiArrowUpRight className="nudge-out" />
+            <FiArrowUpRight />
           </Link>
         </Button>
       </div>

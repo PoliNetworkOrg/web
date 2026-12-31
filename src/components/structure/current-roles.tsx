@@ -81,7 +81,7 @@ export function CurrentRoles() {
       </ul>
       <Button asChild size="lg">
         <Link href="/storia#incarichi">
-          {t("allRoles")} <FiArrowRight aria-hidden className="nudge-right" />
+          {t("allRoles")} <FiArrowRight aria-hidden />
         </Link>
       </Button>
     </div>

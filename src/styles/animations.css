@@ -2,7 +2,7 @@
   The site's motion, in one place. Things answer at once and settle without bouncing; what leaves is quicker than what
   arrives. The same role always takes the same values:
 
-  - `fast`   a colour, a press, an arrow under the pointer
+  - `fast`   a colour, a press
   - `quick`  something small opens over the page: a menu, a tooltip, a list of results
   - `exit`   the same thing closes
   - `move`   part of the page changes size or place: an accordion, a tab's panel, a step of the wizard
@@ -47,22 +47,6 @@
 @theme {
   --default-transition-duration: var(--motion-fast);
   --default-transition-timing-function: var(--ease-ui-out);
-}
-
-@keyframes school-icon-hover {
-  0%,
-  100% {
-    transform: translateY(0) rotate(-2deg);
-  }
-  50% {
-    transform: translateY(-5px) rotate(2deg);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .school-card:is(:hover, :focus-within) [data-card-media] {
-    animation: school-icon-hover 1800ms ease-in-out infinite;
-  }
 }
 
 @utility glass-glow {
@@ -160,43 +144,6 @@
   &[data-state="closed"] {
     animation: ui-exit var(--motion-exit) var(--ease-ui-in) both;
     pointer-events: none;
-  }
-}
-
-/*
-  An arrow leans the way it leads while its link, its button or its card is pointed at. One class per direction, on the
-  icon: `nudge-out` is the arrow that goes up and to the right.
-*/
-@utility nudge-right {
-  --nudge: 3px 0;
-}
-
-@utility nudge-left {
-  --nudge: -3px 0;
-}
-
-@utility nudge-up {
-  --nudge: 0 -3px;
-}
-
-@utility nudge-down {
-  --nudge: 0 3px;
-}
-
-@utility nudge-out {
-  --nudge: 2px -2px;
-}
-
-@layer components {
-  :is(.nudge-right, .nudge-left, .nudge-up, .nudge-down, .nudge-out) {
-    transition: translate var(--motion-fast) var(--ease-ui-out);
-  }
-
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    :is(a, button:not(:disabled), .group\/card):hover
-      :is(.nudge-right, .nudge-left, .nudge-up, .nudge-down, .nudge-out) {
-      translate: var(--nudge);
-    }
   }
 }
 

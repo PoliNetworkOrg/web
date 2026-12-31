@@ -166,7 +166,7 @@ function Pagination({ tag, page, pages }: { tag?: string; page: number; pages: n
         {page > 1 && (
           <Button variant="secondary" size="lg" asChild>
             <Link href={blogPath({ tag, page: page - 1 })} rel="prev">
-              <FiArrowLeft aria-hidden className="nudge-left" /> {t("previous")}
+              <FiArrowLeft aria-hidden /> {t("previous")}
             </Link>
           </Button>
         )}
@@ -178,7 +178,7 @@ function Pagination({ tag, page, pages }: { tag?: string; page: number; pages: n
         {page < pages && (
           <Button variant="secondary" size="lg" asChild>
             <Link href={blogPath({ tag, page: page + 1 })} rel="next">
-              {t("next")} <FiArrowRight aria-hidden className="nudge-right" />
+              {t("next")} <FiArrowRight aria-hidden />
             </Link>
           </Button>
         )}

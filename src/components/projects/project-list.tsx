@@ -57,11 +57,7 @@ export function ProjectList({
             onClick={() => setExpanded((previous) => !previous)}
           >
             {expanded ? t("showLess") : t("showAll", { count: projects.length })}
-            {expanded ? (
-              <FiArrowUp aria-hidden="true" className="nudge-up" />
-            ) : (
-              <FiArrowDown aria-hidden="true" className="nudge-down" />
-            )}
+            {expanded ? <FiArrowUp aria-hidden="true" /> : <FiArrowDown aria-hidden="true" />}
           </Button>
         )}
       </div>

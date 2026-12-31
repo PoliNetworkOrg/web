@@ -16,8 +16,6 @@ export function AccordionTrigger({
           "relative z-10 flex w-full items-center justify-between gap-4 rounded-3xl p-6 text-left",
           "typo-title-medium text-blue-secondary outline-none transition-colors",
           "focus-visible:glass-glow focus-visible:ring-2 focus-visible:ring-blue-secondary focus-visible:ring-inset",
-          // The chevron nudges toward where the answer opens
-          "motion-safe:[&[data-state=closed]:hover>svg]:translate-x-1",
           "[&[data-state=open]>svg]:rotate-90",
           className
         )}
