@@ -391,14 +391,16 @@
 
 /*
   The cards of a deck lie on one another, and a live blur on each made iOS drop to a few frames per second during a
-  swipe. A denser fill keeps the frosted look, as the shapes behind are already blurred. Outside the layers, or the
-  utilities on the cards (`backdrop-blur-md`, `bg-background-blur`) would win.
+  swipe. Without it a see-through card would show the outlines of the ones it covers, across its own text: so the fill
+  is solid, in the color the glass has over the page. A faint shadow parts the edges of the pile. Outside the layers, or
+  the utilities on the cards (`backdrop-blur-md`, `bg-background-blur`) would win.
 */
 .card-deck-card > * {
+  --tw-shadow: 2px 0 12px -4px color-mix(in oklab, var(--color-slate-900) 22%, transparent);
   backdrop-filter: none;
-  background-color: color-mix(in oklab, var(--color-surface) 72%, transparent);
+  background-color: color-mix(in oklab, var(--color-surface) 50%, var(--color-background));
 
   .dark & {
-    background-color: color-mix(in oklab, var(--color-surface) 58%, transparent);
+    background-color: color-mix(in oklab, var(--color-surface) 70%, var(--color-background));
   }
 }
