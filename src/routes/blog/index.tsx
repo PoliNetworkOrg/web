@@ -164,7 +164,7 @@ function Pagination({ tag, page, pages }: { tag?: string; page: number; pages: n
     <nav aria-label={t("pages")} className="grid grid-cols-2 items-center gap-4 sm:grid-cols-[1fr_auto_1fr]">
       <div className="justify-self-start max-sm:order-2">
         {page > 1 && (
-          <Button variant="tertiary" size="lg" asChild>
+          <Button variant="secondary" size="lg" asChild>
             <Link href={blogPath({ tag, page: page - 1 })} rel="prev">
               <FiArrowLeft aria-hidden /> {t("previous")}
             </Link>
@@ -176,7 +176,7 @@ function Pagination({ tag, page, pages }: { tag?: string; page: number; pages: n
       </p>
       <div className="justify-self-end max-sm:order-3">
         {page < pages && (
-          <Button variant="tertiary" size="lg" asChild>
+          <Button variant="secondary" size="lg" asChild>
             <Link href={blogPath({ tag, page: page + 1 })} rel="next">
               {t("next")} <FiArrowRight aria-hidden />
             </Link>
