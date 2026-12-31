@@ -43,7 +43,7 @@ function EventCard({ event, now }: { event: UpcomingEvent; now: string }) {
       : format.dateTime(start, WHEN)
   const place = [event.online && t("online"), event.venue].filter(Boolean).join(" · ")
   return (
-    <div className="grid h-full grid-cols-5 overflow-hidden rounded-rectangles border border-white/50 bg-white/60 backdrop-blur-md">
+    <div className="grid h-full grid-cols-5 overflow-hidden rounded-rectangles border border-edge/50 bg-surface/60 backdrop-blur-md">
       {event.poster && (
         <div className="relative col-span-2 bg-blue-secondary/5">
           <Image src={event.poster} alt="" fill className="object-cover" referrerPolicy="no-referrer" />

@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react"
 import { useTranslations } from "use-intl"
 import membersPhoto from "@/assets/images/join/members.webp?img"
 import { highlight } from "@/components/collabora/section"
@@ -34,7 +35,12 @@ export function MembershipSection() {
             <li key={step.key} className="flex min-w-0 items-stretch gap-4 md:gap-6">
               <div className="flex shrink-0 flex-col items-center">
                 <TimelineTile className="size-12 md:size-16">
-                  <Image src={step.icon} alt="" className="size-full" />
+                  <Image
+                    src={step.icon}
+                    alt=""
+                    className="image-icon dark:icon-gradient size-full"
+                    style={{ "--icon": `url("${step.icon.src}")` } as CSSProperties}
+                  />
                 </TimelineTile>
                 {index < membershipSteps.length - 1 && (
                   // Fills down toward the next step as it comes into view
@@ -43,7 +49,7 @@ export function MembershipSection() {
                     step={index}
                     steps={membershipSteps.length - 1}
                     className="my-2 min-h-6 w-1 flex-1"
-                    fillClassName="bg-linear-to-b from-blue-secondary to-blue-primary"
+                    fillClassName="bg-linear-to-b from-blue-secondary to-blue-primary dark:to-blue-secondary"
                   />
                 )}
               </div>

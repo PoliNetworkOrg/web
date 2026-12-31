@@ -125,7 +125,7 @@ export function Councils() {
               <EmptyState
                 icon={FiSearch}
                 action={
-                  <Button variant="tertiary" onClick={() => setQuery("")}>
+                  <Button variant="secondary" onClick={() => setQuery("")}>
                     {t("councils.search.clear")}
                   </Button>
                 }

@@ -2,11 +2,13 @@ import { createFileRoute, redirect } from "@tanstack/react-router"
 import { useLocale, useTranslations } from "use-intl"
 import { ArticleNotice } from "@/components/blog/article-notice"
 import { ArticleView } from "@/components/blog/article-view"
+import { RelatedArticles } from "@/components/blog/related-articles"
 import { ShareButton } from "@/components/blog/share-button"
 import { Button } from "@/components/ui/button"
 import { translate } from "@/i18n"
 import { localizePath } from "@/i18n/config"
-import { articlePath } from "@/lib/articles"
+import { articleHead, siteOrigin } from "@/lib/article-meta"
+import { articlePath, feedLink } from "@/lib/articles"
 import { missingPage, pageMeta } from "@/lib/seo"
 import { fetchArticle } from "@/queries/functions"
 
@@ -32,13 +34,13 @@ export const Route = createFileRoute("/blog/$slug")({
     }
     return result.article
   },
-  head: ({ loaderData: article, match }) => {
+  head: ({ loaderData: article, match, matches }) => {
     if (article === undefined) return { meta: [] }
-    return {
-      meta: article
-        ? pageMeta({ title: article.title, description: article.summary })
-        : pageMeta({ title: translate(match.context, "blog")("unavailable.title"), noindex: true }),
-    }
+    const t = translate(match.context, "blog")
+    if (!article) return { meta: pageMeta({ title: t("unavailable.title"), noindex: true }) }
+    const { locale } = match.context
+    const head = articleHead(article, { origin: siteOrigin(matches), locale, imageAlt: t("imageAlt") })
+    return { ...head, links: [feedLink(locale, t("feed.title"))] }
   },
   component: ArticlePage,
 })
@@ -61,5 +63,17 @@ function ArticlePage() {
       />
     )
   }
-  return <ArticleView article={article} actions={<ShareButton title={article.title} shortUrl={article.shortUrl} />} />
+  return (
+    <>
+      {/* React moves them into the head. One for each tag, which the route's `head` can't do */}
+      {article.tags.map((tag) => (
+        <meta key={tag.slug} property="article:tag" content={tag.name} />
+      ))}
+      <ArticleView
+        article={article}
+        actions={<ShareButton title={article.title} shortUrl={article.shortUrl} />}
+        after={"related" in article && <RelatedArticles articles={article.related} />}
+      />
+    </>
+  )
 }

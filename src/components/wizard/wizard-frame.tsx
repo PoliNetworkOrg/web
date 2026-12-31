@@ -32,7 +32,7 @@ export function WizardFrame({ depth, children }: { depth: number; children: Reac
       className={`${PAGE_HERO_TOP} ${CONTENT_END} flex min-h-svh w-full min-w-0 flex-col items-center pr-[max(1.5rem,env(safe-area-inset-right))] pl-[max(1.5rem,env(safe-area-inset-left))]`}
     >
       {/* Anchored to the top, not centred: centred, it would also move while changing height */}
-      <Glass className="mx-auto w-full max-w-7xl border-0 bg-transparent p-0 backdrop-blur-none md:rounded-rectangles md:border md:border-white/50 md:bg-background-blur md:backdrop-blur-md">
+      <Glass className="mx-auto w-full max-w-7xl border-0 bg-transparent p-0 backdrop-blur-none md:rounded-rectangles md:border md:border-edge/50 md:bg-background-blur md:backdrop-blur-md">
         {/* The animated box clips the new step while it grows to its height */}
         <div
           className="overflow-hidden transition-[height] duration-(--motion-move) ease-(--ease-ui-move) motion-reduce:transition-none"

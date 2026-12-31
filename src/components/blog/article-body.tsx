@@ -170,7 +170,7 @@ function List({ list }: { list: Extract<ArticleBlock, { type: "list" }> }) {
               checked={item.checked}
               disabled
               aria-label={t(item.checked ? "done" : "toDo")}
-              className="mt-1 size-4 shrink-0 accent-sky-700"
+              className="mt-1 size-4 shrink-0 accent-blue-secondary"
             />
             <div className={cn("flex min-w-0 flex-col", list.loose ? "gap-4" : "gap-2")}>{blocks}</div>
           </>

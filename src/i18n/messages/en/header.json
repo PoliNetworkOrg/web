@@ -12,6 +12,7 @@
     "freshmen": "New students",
     "associations": "Associations",
     "events": "Events",
+    "blog": "Blog",
     "representatives": "Representatives",
     "aboutUs": "About us",
     "about": "Who we are",
@@ -26,5 +27,6 @@
   },
   "openMenu": "Open the menu",
   "closeMenu": "Close the menu",
-  "mainMenu": "Main menu"
+  "mainMenu": "Main menu",
+  "switchTheme": "Switch theme"
 }

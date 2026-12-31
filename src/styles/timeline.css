@@ -47,11 +47,20 @@
 :is([data-line-leaves], [data-line-reached]) > div > .timeline-tile {
   color: var(--color-white);
 
+  /* the dark theme's blues are light: the symbol goes dark, like the labels of the buttons in the same blues */
+  .dark & {
+    color: var(--color-text-accent-lightbg);
+  }
+
   &::before {
     translate: 0 0;
   }
 
   & > img {
     filter: brightness(0) invert(1);
+
+    .dark & {
+      filter: brightness(0);
+    }
   }
 }

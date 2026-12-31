@@ -14,6 +14,7 @@ const PUBLIC_FILES = [
   "/logo.png",
   "/logo.svg",
   "/polinetwork_meta.png",
+  "/blog_meta.png",
   "/guida-della-matricola.pdf",
   "/icons/**",
   "/pdfjs/**",

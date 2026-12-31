@@ -12,6 +12,7 @@
     "freshmen": "Matricole",
     "associations": "Associazioni",
     "events": "Eventi",
+    "blog": "Blog",
     "representatives": "Rappresentanti",
     "aboutUs": "Chi siamo",
     "about": "Su di noi",
@@ -26,5 +27,6 @@
   },
   "openMenu": "Apri il menu",
   "closeMenu": "Chiudi il menu",
-  "mainMenu": "Menu principale"
+  "mainMenu": "Menu principale",
+  "switchTheme": "Cambia tema"
 }

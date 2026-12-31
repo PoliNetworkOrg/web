@@ -15,13 +15,14 @@ function Input({ icon, end, className, containerClassName, ...inputProps }: Inpu
     <Glass
       className={cn(
         "inline-flex w-full items-stretch",
-        "border border-white/50",
+        "border border-edge/50",
         // The label carries the horizontal padding and the input the vertical one (p-0 drops Glass's p-4): a 44px+
         // tap target where every click focuses the input
         "p-0",
         // The input drops its own outline: the field brightens instead, like the site's other glass on hover. A blue
-        // ring showed on every click, since a text field is always :focus-visible
-        "transition-colors focus-within:border-white focus-within:bg-white/70",
+        // ring showed on every click, since a text field is always :focus-visible. The dark surface is the same slate as the
+        // glass, so there the rim brightens too
+        "transition-colors focus-within:border-edge focus-within:bg-surface/70 dark:focus-within:border-white/60",
         "rounded-buttonsM",
         "bg-background-blur",
         containerClassName

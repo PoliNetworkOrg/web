@@ -35,7 +35,7 @@ import {
   groupByPerson,
 } from "./directory"
 
-const accent = "text-blue-secondary dark:text-sky-300"
+const accent = "text-blue-secondary"
 const panel = "rounded-rectangles border-white/40 bg-background-blur dark:border-white/15"
 /**
  * A card inside the directory's glass panel: the same surface without a blur of its own, since a backdrop blur
@@ -262,7 +262,7 @@ export function AcknowledgementsDirectory({ data }: { data: Acknowledgements }) 
     <EmptyState
       icon={FiSearch}
       action={
-        <Button variant="tertiary" onClick={clearSearch}>
+        <Button variant="secondary" onClick={clearSearch}>
           {t("directory.clear")}
         </Button>
       }
@@ -293,7 +293,7 @@ export function AcknowledgementsDirectory({ data }: { data: Acknowledgements }) 
                     aria-label={t("directory.clear")}
                     title={t("directory.clear")}
                     onClick={clearSearch}
-                    className="-me-2 flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-text-secondary outline-none transition-colors hover:bg-white/70 hover:text-text-primary focus-visible:ring-2 focus-visible:ring-blue-secondary"
+                    className="-me-2 flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-text-secondary outline-none transition-colors hover:bg-surface/70 hover:text-text-primary focus-visible:ring-2 focus-visible:ring-blue-secondary"
                   >
                     <FiX aria-hidden className="size-5" />
                   </button>

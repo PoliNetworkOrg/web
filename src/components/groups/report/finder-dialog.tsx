@@ -126,7 +126,7 @@ export function ReportFinderDialog({
                 </CardContent>
               </Card>
               {(status === "error" || status === "rateLimited") && (
-                <p aria-live="polite" className="typo-body-small animate-content-enter text-red-600">
+                <p aria-live="polite" className="typo-body-small animate-content-enter text-red-600 dark:text-red-300">
                   {t(status === "rateLimited" ? "rateLimited" : "error")}
                 </p>
               )}

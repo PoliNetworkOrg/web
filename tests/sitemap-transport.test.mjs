@@ -44,6 +44,7 @@ test("the sitemap cancels a stalled groups request and keeps the healthy backend
     "web.documents.getCatalog": rpc.procedure.query(() => [
       { slug: "regulations", documents: [{ slug: "example-document", latest: { file: "example.pdf" } }] },
     ]),
+    "web.posts.index": rpc.procedure.query(() => []),
   })
   const dispatched = Promise.withResolvers()
   const requests = new Map()
@@ -70,6 +71,7 @@ test("the sitemap cancels a stalled groups request and keeps the healthy backend
   assert.deepEqual([...requests.keys()].sort(), [
     "/api/trpc/groups.search.getAll",
     "/api/trpc/web.documents.getCatalog",
+    "/api/trpc/web.posts.index",
     "/api/trpc/web.projects.getAllProjects",
   ])
   const groupsSignal = requests.get("/api/trpc/groups.search.getAll")

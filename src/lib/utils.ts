@@ -42,8 +42,15 @@ const twMerge = extendTailwindMerge({
           bg: [
             "background",
             "background-blur",
+            "surface",
             "button-primary",
-            "button-tertiary",
+            "button-primary-hover",
+            "button-primary-pressed",
+            "button-primary-disabled",
+            "button-secondary",
+            "button-secondary-hover",
+            "button-secondary-pressed",
+            "button-secondary-disabled",
             "red",
             "green",
             "grey",
@@ -58,9 +65,23 @@ const twMerge = extendTailwindMerge({
       // custom text colors from figma
       "text-color": [
         {
-          text: ["text-primary", "text-secondary", "text-accent-darkbg", "text-accent-lightbg", "card-foreground"],
+          text: [
+            "text-primary",
+            "text-secondary",
+            "text-muted",
+            "text-accent-darkbg",
+            "text-accent-lightbg",
+            "text-accent-variable",
+            "button-primary-label",
+            "button-primary-disabled-label",
+            "button-secondary-label",
+            "button-secondary-disabled-label",
+            "logo",
+            "card-foreground",
+          ],
         },
       ],
+      "border-color": [{ border: ["edge", "grey"] }],
     },
   },
 })

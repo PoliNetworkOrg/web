@@ -11,12 +11,13 @@ import { Footer } from "@/components/footer"
 import { Header } from "@/components/header/header"
 import { LanguageBanner } from "@/components/language/language-banner"
 import { NotFound } from "@/components/not-found"
+import { ShapeTints } from "@/components/shapes"
 import { ThemeProvider } from "@/components/theme-provider"
 import { TIME_ZONE, translate } from "@/i18n"
 import { LOCALES, localizePath, OG_LOCALES, splitLocalePath } from "@/i18n/config"
 import { loadMessages } from "@/i18n/messages"
 import { DYNAMIC_PAGE_HEADERS, missingPageMeta, pageMeta } from "@/lib/seo"
-import { fetchSiteOrigin } from "@/queries/functions"
+import { fetchHasPosts, fetchSiteOrigin } from "@/queries/functions"
 import appCss from "@/styles/globals.css?url"
 
 /** The Latin files of the three typefaces: every page needs them to draw its text */
@@ -31,10 +32,14 @@ export const Route = createRootRoute({
     const { locale } = splitLocalePath(new URL(location.publicHref, "http://localhost").pathname)
     return { locale, messages: await loadMessages(locale) }
   },
-  loader: () => fetchSiteOrigin(),
-  // The origin never changes while the site is open: ask once
+  loader: async () => {
+    const [origin, hasPosts] = await Promise.all([fetchSiteOrigin(), fetchHasPosts()])
+    return { origin, hasPosts }
+  },
+  // The origin never changes while the site is open, and the blog gets its first post once: ask once
   staleTime: Number.POSITIVE_INFINITY,
-  head: ({ loaderData: origin, match, matches }) => {
+  head: ({ loaderData, match, matches }) => {
+    const origin = loaderData?.origin
     const { locale } = match.context
     const t = translate(match.context, "common.meta")
     // The page whose loader found its content missing still names itself in the 404's title
@@ -45,7 +50,9 @@ export const Route = createRootRoute({
     // The page's own address, then the same page in each language, for search engines. A missing page has neither.
     const leaf = matches.at(-1)
     const found = !missing && leaf && !matches.some((m) => m._notFound)
-    const path = leaf && leaf.pathname.length > 1 ? leaf.pathname.replace(/\/$/, "") : "/"
+    // A page whose query changes what it shows names its own address, with it
+    const own = (leaf?.loaderData as { canonical?: string } | undefined)?.canonical
+    const path = own ?? (leaf && leaf.pathname.length > 1 ? leaf.pathname.replace(/\/$/, "") : "/")
     const organization =
       found && origin && (path === "/" || path === "/noi")
         ? {
@@ -137,18 +144,13 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
       </head>
       <body className="overflow-y-scroll">
         <IntlProvider locale={locale} messages={messages} timeZone={TIME_ZONE}>
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="light"
-            enableSystem={false} // TODO: enable when dark mode design is ready
-            // storageKey="polinetwork_darkmode_temp" // TODO: enable when dark mode design is ready
-            disableTransitionOnChange
-          >
+          <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
             <ForgottenManTrigger />
             {/* Outside the page wrapper: inside it, Chromium did not blur the content behind the fixed header's glass */}
             <Header />
             <PagePending />
             <div className="relative isolate flex min-h-screen w-full flex-col items-center justify-start overflow-clip">
+              <ShapeTints />
               <Background />
               <div className="flex w-full flex-col items-center">{children}</div>
               <ConditionalFooter>

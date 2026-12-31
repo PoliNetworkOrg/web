@@ -15,7 +15,7 @@ export function ReportFab() {
       trigger={
         <ButtonIcon
           icon={FiFlag}
-          variant="tertiary"
+          variant="secondary"
           size="icon-lg"
           aria-label={t("open")}
           className="fixed right-[max(1.25rem,env(safe-area-inset-right))] bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-40 touch-manipulation rounded-full shadow-lg sm:right-[max(2rem,env(safe-area-inset-right))]"

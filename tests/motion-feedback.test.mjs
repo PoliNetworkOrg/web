@@ -279,13 +279,16 @@ test("history navigation never reopens a previously open mobile menu", async () 
     "@/components/link": { Link: "link" },
     "@/lib/utils": { cn: (...classes) => classes.filter(Boolean).join(" ") },
     "@/utils/use-route-pathname": { useRoutePathname: () => pathname },
-    "./constants": { headerMenuItems: [], isActiveHref: () => false },
+    "./constants": { isActiveHref: () => false },
+    "./use-menu-items": { useMenuItems: () => [] },
     "./logo": { Logo: "logo" },
+    "@/components/theme-button": { ThemeButton: "theme-button" },
   }, {
     document: { addEventListener() {}, removeEventListener() {} },
   })
   const render = () => view.render(() => MobileLayout({}))
-  const toggle = tree => tree.props.children[0].props.children[1]
+  // after the logo and the theme button
+  const toggle = tree => tree.props.children[0].props.children[2]
   toggle(render()).props.onClick()
   assert.equal(toggle(render()).props["aria-expanded"], true)
   pathname = "/storia"
