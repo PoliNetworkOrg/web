@@ -10,7 +10,7 @@ import {
 } from "react"
 import { RailControls } from "@/components/rail-controls"
 import { cn } from "@/lib/utils"
-import { deckPose } from "@/utils/deck-pose"
+import { deckCut, deckPose } from "@/utils/deck-pose"
 import { useReducedMotion } from "@/utils/motion"
 import { type RailFrame, type RailMeasure, useRail } from "@/utils/rail"
 
@@ -62,7 +62,7 @@ export function CardDeck<T>({
 const BLEED =
   "[--deck-gutter-left:max(1.5rem,env(safe-area-inset-left))] [--deck-gutter-right:max(1.5rem,env(safe-area-inset-right))] sm:[--deck-gutter-left:max(2.5rem,env(safe-area-inset-left))] sm:[--deck-gutter-right:max(2.5rem,env(safe-area-inset-right))] lg:[--deck-gutter-left:max(4rem,env(safe-area-inset-left))] lg:[--deck-gutter-right:max(4rem,env(safe-area-inset-right))]"
 
-type CachedPose = { transform: string; card: number; text: number }
+type CachedPose = { transform: string; cut: string; card: number; text: number }
 
 const quantize = (value: number) => Math.round(value * 1000) / 1000
 
@@ -85,8 +85,8 @@ function Deck<T>({ items, getKey, render, label, className, controlsClassName }:
   const list = useRef<HTMLUListElement>(null)
   const fill = useRef<HTMLSpanElement>(null)
   const reduceMotion = useReducedMotion()
-  /** Geometry read once on resize (never per frame): how many cards lie in front and the room for waiting edges */
-  const layout = useRef({ shown: 1, peek: 0 })
+  /** Geometry read once on resize (never per frame): how many cards lie in front, the room for waiting edges, a card's box */
+  const layout = useRef({ shown: 1, peek: 0, width: 0, height: 0, radius: 0 })
   /** Last written pose per card, so unchanged or offscreen cards skip DOM mutations entirely */
   const poses = useRef<CachedPose[]>([])
   const lastFrame = useRef<RailFrame | null>(null)
@@ -107,6 +107,7 @@ function Deck<T>({ items, getKey, render, label, className, controlsClassName }:
       if (!(cardEl instanceof HTMLElement)) continue
       cardEl.style.transform = ""
       cardEl.style.opacity = ""
+      cardEl.style.clipPath = ""
       for (const node of contentNodes(cardEl)) node.style.opacity = ""
     }
   }, [reduceMotion])
@@ -118,12 +119,15 @@ function Deck<T>({ items, getKey, render, label, className, controlsClassName }:
     const style = getComputedStyle(row)
     const start = Number.parseFloat(style.paddingLeft)
     const end = Number.parseFloat(style.paddingRight)
-    const gap = step - Number.parseFloat(getComputedStyle(card).width)
+    const cardWidth = Number.parseFloat(getComputedStyle(card).width)
+    const gap = step - cardWidth
     const shown = Math.max(1, Math.round((width - start - end + gap) / step))
     // The row ends with the right gutter and the room for the edges of the pile
     const deck = scroller.current?.parentElement
     const endGutter = deck ? -Number.parseFloat(getComputedStyle(deck).marginRight) : start
-    layout.current = { shown, peek: end - endGutter }
+    const surface = card.firstElementChild?.firstElementChild
+    const radius = surface ? Number.parseFloat(getComputedStyle(surface).borderTopRightRadius) || 0 : 0
+    layout.current = { shown, peek: end - endGutter, width: cardWidth, height: card.offsetHeight, radius }
     poses.current = []
   }, [])
 
@@ -140,12 +144,14 @@ function Deck<T>({ items, getKey, render, label, className, controlsClassName }:
           const cardEl = children[index]?.firstElementChild
           if (!(cardEl instanceof HTMLElement)) continue
           const raw = deckPose(index - progress, { shown, step, peek })
+          const cut = deckCut(index - progress, { ...layout.current, step })
           const card = quantize(raw.card)
           const text = quantize(raw.text)
           const prev = poses.current[index]
           if (!prev || prev.transform !== raw.transform) {
             cardEl.style.transform = raw.transform === "none" ? "" : raw.transform
           }
+          if (!prev || prev.cut !== cut) cardEl.style.clipPath = cut === "none" ? "" : cut
           if (!prev || prev.card !== card) {
             // Never `visibility: hidden`: the buried cards must stay in the tab order and be read by screen readers
             cardEl.style.opacity = card === 1 ? "" : String(card)
@@ -154,7 +160,7 @@ function Deck<T>({ items, getKey, render, label, className, controlsClassName }:
             const value = text === 1 ? "" : String(text)
             for (const node of contentNodes(cardEl)) node.style.opacity = value
           }
-          poses.current[index] = { transform: raw.transform, card, text }
+          poses.current[index] = { transform: raw.transform, cut, card, text }
         }
       }
       if (fill.current) {
