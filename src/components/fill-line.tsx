@@ -189,9 +189,15 @@ export function FillLine({
       if (reduceMotion) fillUp()
       return
     }
-    if (reduceMotion || progress.current === 1) {
+    if (reduceMotion) {
       progress.current = 1
       fillUp()
+      return
+    }
+    if (progress.current === 1) {
+      el.style.setProperty("--fill", "1")
+      // Out of view it may be hidden, with another layout's line marking the same items: it marks them when it's back
+      if (inView) markItems(track.current, joins, 1)
       return
     }
     if (!inView) return

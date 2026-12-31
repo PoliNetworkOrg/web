@@ -2,9 +2,10 @@
 // theme, ready to draw, as recoloring them in the browser with an SVG filter made every scroll slow. Run it after
 // changing a blob or one of the colors below, then commit the images: `node scripts/tint-shapes.mjs`.
 import { mkdir } from "node:fs/promises"
+import { fileURLToPath } from "node:url"
 import sharp from "sharp"
 
-const SHAPES = new URL("../src/assets/shapes/", import.meta.url).pathname
+const SHAPES = fileURLToPath(new URL("../src/assets/shapes/", import.meta.url))
 
 /** Tailwind's blue-600, which every dark blob is painted in (see `--figma-*-blur` in src/styles/figma.css) */
 const BLUE = { r: 21, g: 93, b: 251 }

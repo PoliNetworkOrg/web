@@ -10,7 +10,7 @@ import { fetchDocumentCatalog } from "@/queries/functions"
 export const Route = createFileRoute("/documenti")({
   // Uploaded from the admin dashboard: read from the backend at request time, like /progetti
   loader: () => fetchDocumentCatalog(),
-  // A preload that found the backend down must not be what the page opens with
+  // A preloaded list opens at once and is asked for again behind it: one that found the backend down doesn't stay
   preloadStaleTime: 0,
   component: DocumentsLayout,
 })

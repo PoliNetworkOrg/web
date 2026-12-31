@@ -242,10 +242,14 @@ async function timeline() {
       let progress = 0
       const render = () => { current = view; return view.render(() => FillLine({ direction: "across" })) }
       const node = render()
-      node.props.ref.current = { closest: selector => selector === "ol" ? list : null }
+      // The item the line leaves, which another layout's line can mark too
+      const marks = new Set()
+      const item = { toggleAttribute: (name, on) => { on ? marks.add(name) : marks.delete(name) } }
+      node.props.ref.current = { closest: selector => selector === "ol" ? list : item }
       node.props.children[0].props.ref.current = { style: { setProperty: (_name, value) => { progress = Number(value) } } }
       return {
         value: () => progress,
+        marks,
         async enter() { view.visible = true; render(); await flush() },
         async leave() { view.visible = false; render(); await flush() },
         async reduce(value) { view.reduced = value; render(); await flush() },
@@ -355,6 +359,22 @@ test("reduced motion completes timeline segments and turning it off never emptie
   assert.equal(line.value(), 1)
   await line.reduce(false)
   assert.equal(line.value(), 1)
+  line.unmount()
+})
+
+test("a full line out of view leaves the marks to the line shown in its place, and marks again when it returns", async () => {
+  const view = await timeline()
+  const line = view.line()
+  await line.enter()
+  await view.tick(600)
+  assert.equal(line.marks.size, 1)
+  // The page narrows: the line running down, shown instead, hasn't started and clears the shared item
+  line.marks.clear()
+  await line.leave()
+  assert.equal(line.marks.size, 0)
+  assert.equal(line.value(), 1)
+  await line.enter()
+  assert.equal(line.marks.size, 1)
   line.unmount()
 })
 
