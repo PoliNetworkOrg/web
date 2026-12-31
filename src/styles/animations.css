@@ -345,14 +345,14 @@
 
 /*
   A touch screen has no hover: there the shapes are not rendered at all, so they are neither fetched nor composited,
-  except where something else shows them (the keyboard's focus, an open filter).
+  except where something else shows them (the keyboard's focus, an open filter). The active tab never has them.
 */
 @media (hover: none) {
   .card-hover-background {
     display: none;
   }
 
-  :is(a, button):focus-visible .card-hover-background,
+  :is(a, button):not([data-state="active"]):focus-visible .card-hover-background,
   [data-slot="card"]:has(:focus-visible) .card-hover-background,
   [data-slot="select-trigger"][data-state="open"] .card-hover-background,
   .group\/accordion:has([data-slot="accordion-trigger"]:focus-visible) .card-hover-background,
